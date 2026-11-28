@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课程目录</title>
+<style>
+:root{
+  --accent:#2563eb; --bg:#ffffff; --bg2:#f6f8fa; --fg:#1f2328; --fg2:#57606a;
+  --border:#d0d7de; --code-bg:#f6f8fa; --quote-bg:#f0f6ff; --quote-bd:#a5c8f8;
+  --ok:#1a7f37;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --accent:#6f9ceb; --bg:#0d1117; --bg2:#161b22; --fg:#e6edf3; --fg2:#8b949e;
+    --border:#30363d; --code-bg:#161b22; --quote-bg:#121b2c; --quote-bd:#2a4a7a;
+    --ok:#3fb950;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg); color:var(--fg); line-height:1.85; font-size:16px;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+/* 密码门 */
+#gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:99}
+#gate .box{width:min(360px,88vw);padding:36px 28px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);text-align:center}
+#gate h1{font-size:20px;margin:0 0 6px}
+#gate p{color:var(--fg2);font-size:13px;margin:0 0 20px}
+#gate input{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);outline:none}
+#gate input:focus{border-color:var(--accent)}
+#gate button{width:100%;margin-top:14px;padding:10px;font-size:15px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+#gate label{display:block;margin-top:12px;font-size:13px;color:var(--fg2);cursor:pointer}
+#gateMsg{color:#e5534b;font-size:13px;margin-top:12px;min-height:18px}
+/* 目录主体 */
+main{max-width:820px;margin:0 auto;padding:32px 22px 60px}
+.hero h1{font-size:28px;line-height:1.4;margin:0 0 8px}
+.hero .sub{color:var(--fg2);font-size:15px;margin:0 0 4px}
+.hero .upd{color:var(--fg2);font-size:13px;margin:0 0 16px}
+.pbar{height:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);overflow:hidden}
+.pfill{height:100%;background:var(--accent);border-radius:6px;transition:width .3s}
+.pdone{color:var(--fg2);font-size:13px;margin:8px 0 0}
+.cards{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.card{border:1px solid var(--border);border-radius:12px;background:var(--bg2);padding:18px 20px}
+.cardHead{display:flex;gap:14px;align-items:flex-start}
+.cardHead .no{font-size:22px;font-weight:700;color:var(--accent);line-height:1.4;min-width:34px}
+.cardHead h2{font-size:17px;margin:0 0 4px}
+.cardHead .desc{margin:0;color:var(--fg2);font-size:13.5px}
+.chs{margin:12px 0 0;padding-left:2px;list-style:none}
+.chs li{font-size:13.5px;color:var(--fg2);padding:2px 0}
+.chs li::before{content:"· ";color:var(--accent)}
+.cardFoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tag{font-size:12px;padding:2px 10px;border:1px solid var(--border);border-radius:999px;color:var(--fg2)}
+.tag.done{border-color:var(--ok);color:var(--ok)}
+.enter{font-size:14px}
+@media (max-width:640px){
+  main{padding:24px 16px 50px}
+  .card{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="box">
+    <h1>🔒 课程内容已加密</h1>
+    <p>输入访问密码后解锁全部课程内容</p>
+    <input id="pw" type="password" placeholder="访问密码" autocomplete="current-password">
+    <button id="go">解锁</button>
+    <label><input type="checkbox" id="remember" checked> 在此设备记住密码</label>
+    <div id="gateMsg"></div>
+  </div>
+</div>
+<main id="content" style="display:none"></main>
+<script>
+const CIPHER = {"salt":"23exBXP51T1ybKwHDvMV4Q==","iv":"hHFDBbSdgJyxWbHJ","ct":"G97666cSCCqOqYQEa3iTSt4jgMzz05obiWXN4blat1u76V0MO6FtMSPfHofoyfLriNn7Pq/ntbUhmE739mmoi2yFW0qnLcwJ6xAlPjZ7m/v9zNgNv+0QW3bsyV0A1z24vSG7+ktrWA1OSC302ySUZWKNrvMrkinUpJOh1MtbANLRdyq8UQj//PKt+fyMClw1+ATPPiP5ebBC/IhmRM4S+BqypmYDWtAJrgOVAYVzFJGFp3mU8Gpoo5VUUK203q0Na5zx6eZoC4Me7OWmtV5GYEgIXx+zM8XybvbuNYk+lkdcFQI0ve9u7Ysc6pMOOV1uU6qShhjKAjS4XU9K08KIpk0wkdcuIvOHVqNBfoRYBhu8mwYpHavMn/srw7cWSXwzrxG1aa1fYTqFzOTZmBvAht07lXI6xt2mqpkQyr+XhpYjDGo34WRBF3G2KYGa0GSX0Y1k9Lt1PRYVDmjZCVCC916KHLSvH9V4zVzCbO4NTWDA6+esEHsLuG1NSYuMyncSHUVGnTYHYmy8YTaLFGKqJaDmx0BzzFbP9LzzqcWCxL2XZnpVkARRSZI3FxFU8SaMzcSnIYETUH4prPZ3ZGpJCl27u4PcK9IqmOoBzE7hLRxBja/VUUmOa6b5rEHe1E/5+D7Tczigd9MCb83V5j+nGlGUcZ2uy0A4rTIVLGTrAYMXXfh7vRIVnm4Lhuw3q96yO3PzBBKsCNTqgffpaVyJKrozN20YUWv/wh+hp0Ep9Vq70+ypneWSZPP/N+Lj3nkSgwPKkCxqfnvs8h9eU0oUaU7QunRrs/TQZ+8MEX22wNtkc+0IQYXtQescHo96vtQ77PaHzEAxb+2UShcPyi7kVR29QGECo9OqAzU9oe0+Wk/JXBMnQwJh+Nl19g2dlC72wU1cuevL3B+gyLjegW3I88+sekjKvUrML/7Ze0un4QqCpQ60+ZCN2xCKvm2hRHk5pcS12eTDad0mxTtOF1yVP4I+RT93exzJN5nl1trZ6VY65zq6XKSM1OgN6oOJtCDPbLItFll4sw4Gt2pYNy1o/XyAeQc/5YETv7v7bfSvPwJ0EoOZ5/ZNiFRk/NpsGBpAXDshxCy7hDGhizP5Hz0jnIlCNIL1qv4KBIUJfWeYxge9ACqkELmn8NLBeENp/VRyvlio8eUHJeRXKj/v42v6hw+iaeTtS7CWsGBuAxnqsm8uHzDZM+97I2JaC/o1W5ZKrPUWZVT/Qa2Wux2x0QoKUYQeE4gN0NpNNELn3DQc4Wnxah1KDADyOJdhU5p5nyMY2va88nZi7lV5mM1gwo3yeOQ3DyGy2YO9LZadEUeUKYbJqqkTdOjSwS0ubUXm4Ls2mXP7iGsgeve8Wq7m6pZARvmBECwx277E1N2Dvbjo2TDRnSD8r9GSKy7VJmY8ZGCZk/zRA6NjYSysTGvoiRms5DaRORHp04aSOCLpJObXXN4+xKlyykz8YRm10dIQ3JGqv7A6+hxSUUFMbrWyL81O0jS6W1PYi7DnA9f0Bb4WgukWgIRr0HAiPxLSL70YTS/XwihPH0k66MpvoF1UmmNB3lkDu2AwBE3FU6YssfmdgUCnLPmibJLsJdrbx1lOJ557wQBy8oh68PrWOo2bZD7wNX3iAoOWDooToMGEPKNxJn92nPxgm2CI3SdpkJj6QMCbfrE9dwgl9B3M3USl2yyqnwBcCMG9NYRJbinLeLZf+cSOqGXmsrXEFzzFu93VFl5Tc3Dxb5pNHX9s17fHITTRKI0UsJv2Ci5Foa1SY44wBAxGuGEI7DlYL6ONknkq6fYNr5Sabg4aoEyixr4ZtAd6kIaGLM9PCUfbz6xZOPjgpcHbuIAW2+7OGHyAgEMNIbRQ58y/GGj5zGCgT7ito2DvJFgUJF4yxI2sm54VsYEss6H+jY0hqfGAzozk/RqfWWy/oh4oP11TjxzS0hOkw2s0O0psavP7Xdwf4RMNd6GOggHHAreoGwp8u6ocreCo0YDoPDIhxijLLHawFUdN18T2Ihx3VtZtoZogaugqxXo3YWERW9WtZ42rzk7Ir1uhYhIeI77ecGgxLiByAB/E/Yfvqw54QJqhJrfMCjhX0NyRbLpmLPXBrPlxXQmL4k4jA339RcDU6mn3OYaAmGQ0rAwi1eJGQ89DiYRTQfjWsRN28suNIb5UV1901h0zaizn6WQ1HjggoX8ZgUHPMDUbklrKvDOgD7O0bRfhHdLyfJcc/7jY24ae9YtotBN5Rg0JJp4VuVEm43kx/QdSaeCffzJjY+kJXFbwpNPWjUHCjK6L5nd0TxB4Ertd8U4yfhpt5veWqe5hX5G7tIwKr80kiS2fqHTYanB6gLoFRYmGODZ5H986RTZkcCPThljT9kwD1uXwELf6rWY4amqo8aTw6EHrv8fwBaFl9+Xn9KfdpCgV/oA2/L9b1ecby0wym60vwmke/tqACvkawJDbPla3Cy9o06pQTDgzYi163q3qPnFE5RkOA204nYyQej3nVaqTM/vnH64S0Y0BcpKgdkwnh7ZJSmOd245PvmYi8H9pfrOO9moECi2qMKaiNLvtFvADeLpl9q2g8zHPv8z/twEYQmLA95Repc48CxC1QrQC2n2V5bzNWD3adJGHkyXsWCjl2M3aYF8IiWvA7DuWlH5uFK5bFCbMJzJ44asMe9qfrZh/e4pIfOr0DqwjrEmwJJDJ9Zc8PyC8ASRsQ/IPz9PmbMokk8F5pINe4imiZBKuUPA1n9s05CM9TsQQLPOc3VRDPrcIxxkDzgau3tPDtfHc5pUOQeJ1VIgwdQA3U/eYL1G7vf3zhSvxDkOHYoHUYcanUnjLo5LOhaFo+CJid4nlUlui/NJtDAthoN2hO1+Cdy4Wc6t1qKxvrq7ftpbX0eoj6cdtmMoM05aCObzcI/KJxKZRCqd08r2JVR+G/vVyLXO7BLVWUyexJFlP1jg7QvNfEjjq9kfiLxLzUe1m9E8bXHte+75FV51AU+sxImkMkL8w3vSwCNJG/msfDOr2cP6EQSpCjJ/9hyzYnTVbJeqx1pGfgFe8zIKSJAZS4D6fGFDXWCtQ37/ybOmn7GbLwa6J/zvvluM+hrRcxZ2/AbuUsmVfl5X7mRdiodjWxWvHcEbiiE+tqsROj1YW0pEtoLX9L9yqyXG3wnLXMjqNIjkYju3CzwaYOX+WZwsFf7SmEklcg/cEnFM1wvVld/Rw1yywMYGiU8m0/lraC+xV6G+zGuI70+o/JYuDQWZMyRtzxwH36bjSUoWuFO1ZkyqoAZk/CW5HhxvKdL3wgnDUKFjleEspFL+93ToafyquL54FqcBKaTg/B66UZQvDVLvpDA0oxGZgERY4WSONfi/FwsfYjb1x54tGHZcHP0MlLQ+WO8DwudwSqRtMXK9EfYNGiugcl95sSFMoOylSVIekAFEqMhCE+RFl0tG1kff88mqmuyRUASc1d0RRph8qLher0S9G8r4hFfZXoPE0r4UWpW7CfMJ2lIAa7CncgfhIUcDPKABuUxYZJTPb20eoX/xY0qTJ8pO3in8qrWgOPFiXOhl2xTa+CWqbhR0fq5o6TyBUlnBP1zROH1Fi5gkivZSidN7PoTPIt+F9FpOyAT7bOzoCW8y0bO2qusjnRaI7Wmn9lADmY3RfKXXE8QHJCyD77qzSY/FHbN998/CpBe9YCc5aGl3KeKjBpTVTkz0aaQngJqDSJzFvig9hC5EBkEnHH3kmT7h0xZECMDUbJZyEqkS91mH0Pbu4AD7OlZ2FGszJ4V5phOeAANU7NBC7JWRsPlSWiBB7AAPd8vHzqEz2jCfHoOpb4n4FEY0pDR2gg0S19Pu4b0vljO8nO5LZqJaEbBptKhERdEpLmR/DF7zFQhUnskZNZGmUFeyWXv8lv3oRnVvyeL2VrMsU0VwG+VgAYXzW18p75LNcaq4+YV2iB4yr1hy4XtGJJtPj7pTSbCDHTmQ7OiUGPRDhmdRBt7pWBAbDcAXbKgiyqCj/0yMvUITraN6ueBRLvDRFXAcgWEK+l20w9qP8I/8IggkNSf4a0L0pE6bEUXsKuG6fcbiZ87Q2wxYsPUrO5m4qfi+cBa1EAfrX3dOA7BOZKyV/MQS9hET5tk0r+lwXtmpH0e0MZrnzRzbfvEwDYp+KVNmxDV2bSzo3nBFhBxABzOSKrNQbZEPc8SuCWm7pEIp90WYoucSHzZbOMNPbdA+RWpaYRHqPXzYMsHa7YpIqrl2DPgAaEDGGlMg+IY1Ntx/plrKVq+35X5U0s5RZvBHEZSd55xVWMUjfJ87E0cJf5b7nOxGjvzJ+gSDzuMNZB7k9g1WP1L0VcqrdfkhQhvNzvcZAA2kDJ+df8wHfLnq2XI7zl1BBazO5hcx2/m2dEuBwbhGzXl/W22QtVD2RI7fEBgpUPQzlZG7J5Q1aZTfhNk4U5bNlGcyDZPJWHbji1gwCucXw1mmqnzFSisWZFWmTpASTpg5ytJed1h/OqKZAwKJtD6Y3Epp6QiFi4yEqyvJx497mtg6pT9IgKdqzOnRqW3JvM6EFWos3ZDiXR5/Fw4y272rVe4QzdqPYpNywrJZrkg1iVy5dTIoyo0tZKBR/nfZu4sxhG+Twn5DOYBRSg4UcDfPzmcIkV+KtAsVkD9GMqJHbUxFp128fISIqNiRpfnwlLV8nWkLqDxzW9ghn1H3YjXs1q78Bu8wUQvaSeDfMPoZdH4NIWzqUjyQZUmSLcrxuBSLkK5FPLidQdIZVWucH8Lf1l+xWLkiCX+ZHptt0oKheNvodzG4rk9msCg9qnNR7TMZ5iUasLy+UTXpyNT+CdGlatJVwqAkLczAUd1DYUoNjPESmXr9VyrNpj8aG3M5pkXnDietoPpi+S/hjfPA9XvESCD2bJkbGjiXxIih0AV+P46PLZKuTy+yxHsbuqjCaNYrZFmkzpOcVHQ86QT2nxTn94S/QyftGpEkIkcx8HRY5NFSTVMUbI+YCBDo8E2xCxim1/uCBeWvNskoFIGJzMxsWANzMnVQtMaZVGP1M8qrdBE9pohE0hnKD4w+zT0LxOnvPVnQrLuk=","iter":300000};
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function decrypt(pass){
+  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  const aes = await crypto.subtle.deriveKey(
+    {name:"PBKDF2", salt:b64(CIPHER.salt), iterations:CIPHER.iter, hash:"SHA-256"},
+    km, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  const buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(CIPHER.iv)}, aes, b64(CIPHER.ct));
+  return JSON.parse(new TextDecoder().decode(buf));
+}
+function savePass(p, remember){
+  sessionStorage.setItem("qc_pass", p);
+  if (remember) localStorage.setItem("qc_pass", p);
+}
+function cachedPass(){
+  return sessionStorage.getItem("qc_pass") || localStorage.getItem("qc_pass");
+}
+async function unlock(pass, remember){
+  try{
+    const payload = await decrypt(pass);
+    savePass(pass, remember);
+    document.getElementById("gate").style.display = "none";
+    renderOutline(payload);
+  }catch(e){
+    document.getElementById("gateMsg").textContent = "密码不正确，请重试";
+    localStorage.removeItem("qc_pass"); sessionStorage.removeItem("qc_pass");
+  }
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function renderOutline(payload){
+  document.title = payload.title;
+  const done = new Set(JSON.parse(localStorage.getItem("qc_done") || "[]"));
+  const total = payload.modules.length;
+  let finished = 0;
+  payload.modules.forEach(m => { if (done.has(m.id)) finished++; });
+  const pct = total ? Math.round(finished / total * 100) : 0;
+  let html = "";
+  html += '<div class="hero">';
+  html += '<h1>' + esc(payload.title) + '</h1>';
+  html += '<p class="sub">' + esc(payload.subtitle) + '</p>';
+  html += '<p class="upd">更新于 ' + esc(payload.updated) + ' · 共 ' + total + ' 个模块</p>';
+  html += '<div class="pbar"><div class="pfill" style="width:' + pct + '%"></div></div>';
+  html += '<p class="pdone">已完成 ' + finished + ' / ' + total + ' 个模块（' + pct + '%）</p>';
+  html += '</div>';
+  html += '<div class="cards">';
+  payload.modules.forEach(function(m, i){
+    const isDone = done.has(m.id);
+    html += '<div class="card">';
+    html += '<div class="cardHead">';
+    html += '<span class="no">' + String(i + 1).padStart(2, "0") + '</span>';
+    html += '<div><h2>' + esc(m.title) + '</h2><p class="desc">' + esc(m.desc) + '</p></div>';
+    html += '</div>';
+    if (m.chapters && m.chapters.length){
+      html += '<ul class="chs">';
+      m.chapters.forEach(function(ch){ html += '<li>' + esc(ch) + '</li>'; });
+      html += '</ul>';
+    }
+    html += '<div class="cardFoot">';
+    html += '<span class="tag' + (isDone ? ' done' : '') + '">' + (isDone ? '已完成' : '未完成') + '</span>';
+    html += '<a class="enter" href="' + esc(m.href) + '">进入 →</a>';
+    html += '</div>';
+    html += '</div>';
+  });
+  html += '</div>';
+  document.getElementById("content").innerHTML = html;
+  document.getElementById("content").style.display = "block";
+  window.scrollTo(0, 0);
+}
+const inp = document.getElementById("pw");
+document.getElementById("go").onclick = () => {
+  const v = inp.value.trim();
+  if (v) unlock(v, document.getElementById("remember").checked);
+};
+inp.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("go").click(); });
+(async () => {
+  const c = cachedPass();
+  if (c){ await unlock(c, !!localStorage.getItem("qc_pass")); }
+  else inp.focus();
+})();
+</script>
+</body>
+</html>

@@ -100,7 +100,7 @@
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 2｜因子研究</div>
     <a class="termLink" href="./m00.html#术语与背景" title="查 CAPM、α、β、IC 等术语的背景解释">术语表</a>
-    <span class="readMeta">约 24 分钟</span>
+    <span class="readMeta">约 25 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -120,9 +120,9 @@
 <li>学会用回归框架判断自己的候选是否只是风格暴露</li>
 </ul>
 <h3 id="正文">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87" aria-label="直达本段">#</a></h3>
-<h4>先讲背景：CAPM 到底在说什么</h4>
+<p><strong>先讲人话。</strong> 你买的一只股票涨了 20%，这是市场整体在涨，还是它真的比市场多涨了一块？资本资产定价模型（CAPM）就是第一把用来分开这两件事的尺子：它先算“承担市场风险本来该拿多少”，多出来的部分，才可能是本事。</p>
 <blockquote>
-<p>如果“市场组合”“风险溢价”“β”这些词还很陌生，先回 <a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">开始之前｜术语与背景</a> 看一页人话版；下面这一节再把 CAPM 放回它诞生的年代。</p>
+<p><strong>先讲背景（CAPM 到底在说什么）：</strong> 如果“市场组合”“风险溢价”“β”这些词还很陌生，先回 <a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">开始之前｜术语与背景</a> 看一页人话版；下面再把 CAPM 放回它诞生的年代。</p>
 </blockquote>
 <p><strong>CAPM 是 Capital Asset Pricing Model 的缩写，中文叫资本资产定价模型。</strong> 在它出现之前，大家嘴上都说“高风险高收益”，但没人说得清：到底哪种风险该被补偿、补偿多少。CAPM 是 1960 年代 Sharpe、Lintner、Mossin 等人给出的第一个可计算的答案。</p>
 <p>它先做了一个思想实验：<strong>假设市场上所有人都拿同一个“市场组合”——也就是所有股票按市值比例凑成的一个大组合——那么某只股票比市场更敏感，它应该多给你多少预期收益？</strong></p>
@@ -283,8 +283,8 @@ CAPM 只有市场因子；FF3 加规模 SMB 与价值 HML；Carhart 加动量 UM
 <li>会把 IC 序列与 m1.3 的 t 检验串起来</li>
 </ul>
 <h3 id="正文-2">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-2" aria-label="直达本段">#</a></h3>
-<p><strong>先讲人话。</strong> 你听到“小市值因子”“IC 0.05”，这些数字到底在说什么？这一章把因子检验拆成三件事：准不准（IC）、稳不稳（ICIR）、扣完成本还赚不赚（分层与换手）。</p>
-<p>因子按信息来源分族，常见族谱：价值（估值倒数）、成长（营收/利润增速）、质量（ROE/毛利率/负债率）、动量（过去收益延续）、反转（短期过度反应）、规模（市值）、波动率（低波异象）、流动性（换手/成交额）、分析师与预期类。个人挖 α 因子时，先确认候选属于哪一族、与该族已有因子的相关性多大。</p>
+<p><strong>先讲人话。</strong> 你听到“小市值因子”“因子打分和未来涨跌的吻合度只有 0.05”，这些数字到底在说什么？这一章把因子检验拆成三件事：预测准不准、这种准稳不稳定、扣掉交易成本之后还赚不赚。</p>
+<p>因子按信息来源分族，常见族谱：价值（估值倒数）、成长（营收/利润增速）、质量（净资产收益率 ROE / 毛利率 / 负债率）、动量（过去收益延续）、反转（短期过度反应）、规模（市值）、波动率（低波异象）、流动性（换手/成交额）、分析师与预期类。个人挖 α 因子时，先确认候选属于哪一族、与该族已有因子的相关性多大。</p>
 <p><strong>IC（信息系数）</strong>，单期检验的第一指标：</p>
 <pre class="formula"><code>IC = corr(rank(f_t), r_{t+K})
 </code></pre>

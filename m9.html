@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 9｜微观结构与 A 股</div>
-    <span class="readMeta">约 27 分钟</span>
+    <span class="readMeta">约 18 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -106,7 +113,7 @@
 </ul>
 <h3 id="正文">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87" aria-label="直达本段">#</a></h3>
 <p>任何交易所撮合的核心都是订单簿（order book）。买单按价格从高到低排队，卖单从低到高排队，最高的买价叫 bid，最低的卖价叫 ask：</p>
-<pre><code>bid    = 10.02   （买一价，挂单 500 手）
+<pre class="formula"><code>bid    = 10.02   （买一价，挂单 500 手）
 ask    = 10.04   （卖一价，挂单 300 手）
 mid    = (bid + ask) / 2 = 10.03
 spread = ask − bid = 0.02
@@ -115,7 +122,7 @@ spread = ask − bid = 0.02
 <p>符号：<code>bid</code> 是买一价、<code>ask</code> 是卖一价、<code>mid</code> 是中间价、<code>spread</code> 是买卖价差、<code>s</code> 是相对价差（spread 除以 mid，换成百分比）；A 股 1 手 = 100 股，500 手就是 5 万股。这里的 0.2% 是&quot;立刻买、立刻卖&quot;一次要付的价差成本量级——来回就是约 0.4%，还没算佣金和印花税。</p>
 <p><strong>spread 就是流动性的价格。</strong> 你想&quot;立刻成交&quot;（市价单吃对手盘），就要付 spread；你愿意&quot;挂单排队&quot;（限价单），可以省下 spread，但要承担不成交与逆向选择的风险——你的限价单最容易被&quot;知道消息的人&quot;成交。流动性好的股票，这张&quot;立刻成交的门票&quot;便宜；流动性差的股票，门票贵到能吃掉全部预期收益。</p>
 <p>深度决定市场冲击。买 100 股，卖一的 300 手就够，成交价就是 ask；买 100 万股，会从卖一一路吃到卖五甚至更深，平均成交价显著高于下单时的 ask——这就是市场冲击。工程上有名的平方根近似：</p>
-<pre><code>impact ≈ k · σ · √(Q / ADV)
+<pre class="formula"><code>impact ≈ k · σ · √(Q / ADV)
 </code></pre>
 <p><code>Q</code> 是下单量，<code>ADV</code> 是日均成交额（或成交量），<code>σ</code> 是日波动率，<code>k</code> 是经验系数。单位必须对齐：<code>Q</code> 与 <code>ADV</code> 要么都用股数、要么都用金额，不能一个股一个元；<code>σ</code> 用小数（2% 写成 0.02）。<code>k</code> 是无量纲经验系数，股票冲击的常见量级约 0.1~1——不同市场、不同口径差异很大，回测里应从自己的成交数据反推，不要照抄。算例：<code>σ=2%</code>、<code>Q/ADV=1%</code>、取 <code>k=0.5</code>，则 <code>impact ≈ 0.5×0.02×√0.01 = 0.5×0.02×0.1 = 0.001 = 0.1%</code>，即这笔交易的平均冲击约 10 个基点。平方根的含义：冲击随规模增长远慢于线性——量放大 10 倍，冲击约放大 3 倍；但它同时意味着任何大资金都无法免费进出流动性差的小票。</p>
 <p>为什么这对回测致命：回测引擎按收盘价成交，隐含&quot;零 spread、零冲击&quot;假设。最省力的压力测试，是把成交价向不利方向挪半个价差（买按 ask、卖按 bid）重跑一遍，看夏普衰减多少。衰减大，说明你的&quot;收益&quot;本来就住在微观结构的缝隙里，实盘复制不出来。</p>
@@ -159,76 +166,20 @@ spread = ask − bid = 0.02
   <text x="390" y="276" font-size="12" fill="var(--fg2)">深度越长，市场冲击越小</text>
 </svg><figcaption>图 9.1-1 订单簿深度示意：bid 10.02（挂单 500 手）/ ask 10.04（挂单 300 手），spread = 0.02 ≈ 0.2%——spread 就是"立刻成交"的价格，深度越长冲击越小</figcaption></figure>
 
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你持仓标的的 spread 量级有多大？一次进出要付多少&quot;流动性门票&quot;？你的收益住在缝隙里（价差敏感）还是住在趋势里（低换手）？</p>
-<p><strong>输入及字段口径</strong>：<code>stock_history</code> 的日频高低收——<code>trade_date</code>（交易日）、<code>high</code>（当日最高价）、<code>low</code>（当日最低价）、<code>close</code>（收盘价）；按股票代码逐只取数（示例用 <code>600519.SH</code>）。Corwin-Schultz 法只用高低价，估出的是相对价差，乘 2 才是一次进出的双边成本量级。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：从成交价差和活跃度侧面估流动性成本</p>
+<p><strong>入口</strong>：市场 → 市场数据中心 → 市场全景 / 龙虎榜；交易 → 模拟交易 → 信号与成交</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>用 stock_history 的日频高低价估 spread（Corwin-Schultz 两日高低价法）：<pre><code class="language-sql">SELECT trade_date, high, low, close
-FROM stock_history
-WHERE ts_code = &#39;600519.SH&#39;
-ORDER BY trade_date;
-</code></pre>
-</li>
-<li>Python 伪代码（完整公式见原论文）：<pre><code class="language-python">h2l   = np.log(high / low) ** 2
-beta  = h2l.rolling(2).sum()                # 相邻两日高低波幅平方和
-hh    = high.rolling(2).max()
-ll    = low.rolling(2).min()
-gamma = np.log(hh / ll) ** 2                # 两日区间极值
-d     = 3 - 2 * np.sqrt(2)
-s     = (np.sqrt(2 * beta) - np.sqrt(beta)) / d \
-        - np.sqrt(gamma / 3) / d
-s = s.clip(lower=0)                          # 相对价差估计
-</code></pre>
-</li>
-<li>把估计出的单边价差乘 2 得到一次进出的成本量级，与 m3.4 的成本摩擦口径对照：你的策略年换手几倍？成本吃掉几成收益？</li>
-<li>写进研究日志：持仓最集中的 3 只标的的 spread 量级，判断你的收益&quot;住在缝隙里&quot;（价差敏感型）还是&quot;住在趋势里&quot;（低换手型）。</li>
+<li>打开市场全景，看成交额、换手和买卖活跃度。</li>
+<li>到模拟交易信号与成交，抽查成交价与信号价的差。</li>
+<li>对低流动性标的，按正文 spread 逻辑估算一次进出成本；没有 L2 页面就如实说侧面估。</li>
 </ol>
-<p><strong>可观察结果</strong>：每只标的得到一条非负的相对价差估计序列；标与标之间有量级差异——按正文，流动性差的股票&quot;门票&quot;贵到能吃掉全部预期收益。把双边价差放进你的换手频率里，就能回答&quot;成本吃掉几成收益&quot;；若进一步按正文压力测试口径（买入按 ask、卖出按 bid）重跑回测，夏普衰减大即&quot;住在缝隙里&quot;的信号，衰减小且低换手则是&quot;住在趋势里&quot;。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>估计出现负值没有截断：公式原始输出可能为负，必须 <code>clip(lower=0)</code>，否则读数失真。</li>
-<li>停牌缺日混进滚动窗口：两日高低法要求相邻交易日连续，先剔除缺日再滚动，否则 <code>beta</code>、<code>gamma</code> 被扭曲。</li>
-<li>忘了乘 2：估出的是单边价差，一次进出是双边，直接对照成本会低估一半。</li>
-<li>用单只标的的读数外推全池：不同流动性层级的 spread 差异巨大，持仓要逐只算。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记一条——持仓最集中 3 只标的的 spread 量级与&quot;缝隙/趋势&quot;判定；脚本按股票代码参数化，可对任一代码复跑。</p>
-<h3 id="理论补编：平方根冲击律不是定律">理论补编：平方根冲击律不是定律<a class="anchor" href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%B9%B3%E6%96%B9%E6%A0%B9%E5%86%B2%E5%87%BB%E5%BE%8B%E4%B8%8D%E6%98%AF%E5%AE%9A%E5%BE%8B" aria-label="直达本段">#</a></h3>
-<p><strong>一句话结论。</strong> 订单簿里的价格冲击不是线性的。Kyle 模型给出“线性”的基准，真实市场更常见的是“平方根”形状：冲击随下单量增加，但边际递增递减。它是经验规律，不是物理定律。</p>
-<p><strong>Kyle lambda。</strong> 在 Kyle (1985) 的简化模型里，做市商观察总订单流 <code>Q</code>，价格调整 <code>Δp = λ Q</code>。λ 衡量“每单位订单流推动价格多少”，由知情交易者比例、噪声交易者波动和做市商风险厌恶共同决定。线性冲击的假设很美，但它要求订单流、信息、风险都高度简化。</p>
-<p><strong>平方根律。</strong> 大量实证发现，执行一笔量为 Q、日均成交量为 V 的订单，冲击近似：</p>
-<p><code>impact ≈ k × σ × sqrt(Q / V)</code></p>
-<p><code>σ</code> 是日波动，<code>k</code> 是市场/股票/时段相关的系数（常见量级 0.1~1）。平方根意味着：下单量翻 4 倍，冲击约翻 2 倍；边际成本递减，但总成本仍随规模上升。它不是从均衡模型严格推导出来的，更像是一个跨市场稳健的经验规律。</p>
-<p><strong>为什么重要。</strong> 回测里“按收盘价成交”等于假设冲击为零；实盘里大单会把价格推走。平方根模型让成本随规模非线性上升，从而给出容量上限：资金越大，策略越接近“自己把自己挤出去”。<code>k</code> 必须用你自己的成交数据标定，不能抄一个 0.5 就用。</p>
-<p><strong>对参考项目的含义。</strong> 执行漏斗用冲击模型估算“这笔单值不值得下”，风控用成本压力测试回答“规模翻倍后还剩多少收益”。小市值股票容量低，不是策略不行，是冲击成本吃掉了 alpha。个人量化的一个优势是资金小、冲击低；但这也意味着策略容量有限，不能简单线性放大。</p>
-<figure>
-<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="线性冲击与平方根冲击曲线">
-<title>线性冲击与平方根冲击</title>
-<desc>横轴为下单量占日均成交量比例，纵轴为价格冲击；虚线线性增长，实线平方根增长，边际冲击递减。</desc>
-<line x1="70" y1="270" x2="636" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<line x1="70" y1="36" x2="70" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<path d="M70,270 L620,100" fill="none" stroke="var(--fg3)" stroke-width="2" stroke-dasharray="6 5"/>
-<path d="M70,270 C150,200 220,170 300,148 C400,120 500,105 620,98" fill="none" stroke="var(--accent)" stroke-width="2.8"/>
-<line x1="125" y1="216" x2="125" y2="270" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4"/>
-<line x1="620" y1="98" x2="620" y2="270" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4"/>
-<circle cx="125" cy="216" r="4" fill="var(--accent)"/>
-<circle cx="620" cy="98" r="4" fill="var(--accent)"/>
-<text x="130" y="208" font-size="11" fill="var(--accent)">1% ADV → 0.32%</text>
-<text x="614" y="88" text-anchor="end" font-size="11" fill="var(--accent)">10% ADV → 1.0%</text>
-<line x1="80" y1="76" x2="114" y2="76" stroke="var(--accent)" stroke-width="2.6"/>
-<text x="122" y="80" font-size="11" fill="var(--fg)">平方根冲击</text>
-<line x1="80" y1="100" x2="114" y2="100" stroke="var(--fg3)" stroke-width="2" stroke-dasharray="6 5"/>
-<text x="122" y="104" font-size="11" fill="var(--fg2)">线性冲击（Kyle 基准）</text>
-<text x="350" y="300" text-anchor="middle" font-size="12" fill="var(--fg2)">下单量 / 日均成交量 Q/V →</text>
-<text x="28" y="156" text-anchor="middle" font-size="12" fill="var(--fg2)" transform="rotate(-90 28 156)">价格冲击</text>
-<text x="350" y="318" text-anchor="middle" font-size="11" fill="var(--fg3)">平方根：边际冲击递减，但总冲击仍随规模上升</text>
-</svg>
-<figcaption>图 9.1-2 线性冲击与平方根冲击：平方根曲线前端更陡、后端更平，意味着小单也不能忽略固定价差，大单的边际成本则递减。k 要用自己的成交数据标定。</figcaption>
-</figure>
-
+<p><strong>看什么</strong>：成交价差、换手、成交额、活跃度；参考项目没有 L2 订单簿页面。</p>
+<p><strong>边界</strong>：不要假装能看到盘口深度；spread 只能从成交和公开数据侧面估。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
-<li>Corwin &amp; Schultz, &quot;A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices&quot;, Journal of Finance, 2012 — 两日高低价估 spread 的经典方法，本节实验的出处</li>
+<li>Corwin &amp; Schultz, &quot;A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices&quot;, Journal of Finance, 2012 — 两日高低价估 spread 的经典方法，本节功能验证的出处</li>
 <li><a href="https://github.com/vnpy/vnpy">vnpy</a> — 国内开源事件驱动交易框架，订单簿、滑点与撮合建模的参考实现</li>
 <li><a href="https://github.com/microsoft/qlib">microsoft/qlib</a> — 微软开源量化平台，含交易成本与执行层的工程示例</li>
 </ul>
@@ -282,30 +233,17 @@ impact ≈ k·σ·√(Q/ADV)：冲击随规模按平方根增长（10 倍量约 
 <p><strong>参考项目印证</strong>
 北向停披露这条制度变化，在参考项目里落地成了一条数据管道纪律：项目已摘除北向实时链路——停披露后沪股通/深股通净买停披露恒 0，属于&quot;字段存在但永远无效&quot;的死链路，勿接回；南向保留（披露未受影响）；另确认一条活链路：龙虎榜的&quot;深股通专用&quot;席位仍在正常披露，可作为外资动向的低频代理。经验法则：接任何外部数据前先问&quot;这个字段在现行制度下是否还会变&quot;——恒 0、恒空、恒等的字段都是定时炸弹。</p>
 </blockquote>
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你的池子里&quot;连续涨停买不进&quot;的样本有多大？涨停不可成交修正会让动量信号翻转多少？T+1 制度下费用一年吃掉多少基点？数据管道里还埋着几条死链路？</p>
-<p><strong>输入及字段口径</strong>：<code>stock_history</code> 的 <code>ts_code</code>（股票代码）、<code>trade_date</code>（交易日）、<code>pct_chg</code>（当日涨跌幅，%）、<code>volume</code>（成交量）；涨停筛选用 <code>pct_chg &gt;= 9.9</code>（主板板宽口径，创业板/科创板 ±20%、主板 ST ±5% 的标的需按各自板宽调整阈值）。用 9.9 而不是 10.0，是因为涨停价按&quot;分&quot;四舍五入，实际涨幅可能略低于 10%，9.9 是保守阈值；费用口径为印花税仅卖方 0.05% 加佣金双边。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看涨跌停、T+1、停牌、ST 如何拦截订单</p>
+<p><strong>入口</strong>：交易 → 模拟交易 → 当日计划 / 委托单；设置 → 行情数据 → 数据体检</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>找出你池子里的连续涨停样本，验证&quot;买不进&quot;的量级：<pre><code class="language-sql">SELECT ts_code, trade_date, pct_chg, volume
-FROM stock_history
-WHERE pct_chg &gt;= 9.9 AND trade_date &gt;= &#39;2025-01-01&#39;
-ORDER BY ts_code, trade_date;
-</code></pre>
-</li>
-<li>对你的任一动量信号做&quot;涨停不可成交&quot;修正：信号日收盘触及涨停 → 改为 T+1 开盘价成交或剔除该样本，重算收益，看结论翻转多少。</li>
-<li>算一笔账：年换手 12 倍的策略，印花税（仅卖方 0.05%）加佣金双边，合计吃掉年化收益多少个基点。</li>
-<li>排查你的数据表：写一段 SQL 找&quot;近 N 个月恒为 0 或恒为 NULL&quot;的字段，列一份死链路清单，逐个标注处置（摘除 / 换低频代理）。</li>
+<li>打开当日计划，看有没有涨停/跌停/停牌/ST 标记。</li>
+<li>到委托单看被拒绝或延迟的订单，读原因。</li>
+<li>回数据体检看这些状态字段的覆盖率和更新时间。</li>
 </ol>
-<p><strong>可观察结果</strong>：从正文推导——涨停样本在池子里有明确聚集，而这些&quot;信号日买入&quot;按正文纪律大多应视为不可成交；修正后动量策略收益会被显著压缩，压缩幅度就是你此前被系统性美化的部分；费用账会给出一个确定性的基点数，印花税单边征收、随换手线性增长；死链路清单里应出现&quot;字段存在但恒 0&quot;类条目（如停披露后的北向实时链路），逐条标注摘除或换低频代理。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>阈值一刀切用 9.9%：创业板/科创板 ±20%、主板 ST ±5%，同一阈值会漏判误判，按标的板宽分档处理。</li>
-<li>修正时仍按可成交假设用信号日收盘价：触及涨停的信号日一律视为不可成交，改 T+1 开盘价成交或剔除。</li>
-<li>印花税算成双边：印花税仅卖方征收 0.05%，双边都算会高估一倍费用。</li>
-<li>死链路只查恒 0：恒为 NULL 的字段同样是死链路，两类都要进清单。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记一条——涨停样本量级、修正前后的结论翻转、费用基点数与死链路处置清单；SQL 按日期窗口与阈值参数化，可复跑。</p>
+<p><strong>看什么</strong>：涨跌停、T+1、停牌、ST 标记、拒绝原因；制度约束是硬边界。</p>
+<p><strong>边界</strong>：回测里的「必成交」假设在 A 股经常不成立；先看制度，再谈策略。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li>沪深交易所《交易规则》《融资融券交易实施细则》 — T+1、涨跌幅与费用制度的权威原文（交易所官网可查，不贴易变链接）</li>
@@ -350,7 +288,7 @@ ORDER BY ts_code, trade_date;
 <h3 id="正文-3">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-3" aria-label="直达本段">#</a></h3>
 <p>龙虎榜是交易所每日披露的异动股票席位明细：哪些营业部席位买了多少、卖了多少。它是最容易激发直觉的公开数据——&quot;机构席位买入=聪明钱进场&quot;&quot;拉萨席位（散户大本营）上榜=要接盘&quot;，每条听起来都像因子。把这类直觉系统化，就得到龙虎榜五维评分：把席位信息拆成若干维度加权打分，分高者优先。</p>
 <p>然后是检验。流程与 m2 的八步一致：点在时计算（只用披露后可见的数据）→ 算 IC 序列 → 看分层单调性 → 扣成本后检验。结论用两个数字说完：</p>
-<pre><code>rank IC：ρ ≈ 0.017
+<pre class="formula"><code>rank IC：ρ ≈ 0.017
 超额收益：+0.22pp（噪声级）
 </code></pre>
 <p><code>ρ</code> 是秩相关系数（rank IC，口径同 m2：因子排名与未来收益排名的相关）；<code>pp</code> 是百分点（percentage point），<code>+0.22pp</code> 就是 <code>+0.22%</code>。0.017 的 IC 与 0.22% 的超额，在日频噪声里都属&quot;几乎为零&quot;的量级。</p>
@@ -362,35 +300,17 @@ ORDER BY ts_code, trade_date;
 <p><strong>参考项目印证</strong>
 龙虎榜五维评分在参考项目的研究线里走完了完整闭环：上线前先跑检验，实测 rank IC ρ≈0.017、超额 +0.22pp——噪声级，证伪。同时留下一条反直觉的存档：拉萨席位计 +10 分这一子项未被证伪，勿按直觉摘除——直觉说&quot;散户席位是反向指标&quot;，但数据没支持摘除，规则就保留原状、等更强证据。这条存档的价值不在评分本身（它已被证伪），而在它示范了&quot;摘除也要数据拍板&quot;的纪律。</p>
 </blockquote>
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：&quot;涨停次日继续上涨&quot;这个最直觉的动量假设，点在时检验后能过 Harvey-Liu-Zhu 的 t≥3 门槛吗？扣掉双边成本还剩多少？</p>
-<p><strong>输入及字段口径</strong>：<code>stock_history</code> 的 <code>ts_code</code>（股票代码）、<code>trade_date</code>（交易日）、<code>close</code>（收盘价）、<code>pct_chg</code>（当日涨跌幅 %）；事件样本用 <code>pct_chg &gt;= 9.9</code> 筛出涨停日；成交时点固定为信号日次一交易日（T+1）开盘，事件窗口 T+1 进、T+2 出；基准收益 <code>bench_ret</code> 与事件窗口同区间对齐；t 值门槛按 Harvey-Liu-Zhu 用 t≥3。</p>
-<p><strong>操作步骤</strong>：用 stock_history 做一次微型证伪，完整走一遍 m2 八步的简化版：</p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：用龙虎榜五维评分验证「涨停次日继续涨」的直觉</p>
+<p><strong>入口</strong>：市场 → 市场数据中心 → 龙虎榜（五维评分 + AI 复盘）；投研 → 因子工作台 → 因子验证</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>提出假设：&quot;涨停次日继续上涨&quot;（动量延续）。</li>
-<li>点在时取数：信号日收盘可见涨停，T+1 开盘成交：<pre><code class="language-sql">SELECT ts_code, trade_date, close, pct_chg
-FROM stock_history
-WHERE pct_chg &gt;= 9.9
-ORDER BY ts_code, trade_date;
-</code></pre>
-</li>
-<li>Python 伪代码算事件后超额与 t 值：<pre><code class="language-python">ret = (next_open.shift(-1) / next_open - 1) - bench_ret   # T+1 进、T+2 出，减基准
-t = ret.mean() / (ret.std() / np.sqrt(len(ret)))
-print(len(ret), ret.mean(), t)
-</code></pre>
-</li>
-<li>按 Harvey-Liu-Zhu 的 t≥3 门槛判断：显著吗？扣掉双边成本后还剩多少？</li>
-<li>写一份三行证伪报告进研究日志：假设、数字、结论。三个月后回看，你会感谢它。</li>
+<li>打开龙虎榜，看五维评分和 AI 复盘。</li>
+<li>抽查评分后的次日/五日表现，和基准对比。</li>
+<li>到因子验证看 t 值和成本后收益；过不了门槛就证伪，不要改口径救它。</li>
 </ol>
-<p><strong>可观察结果</strong>：从正文推导——本章五维评分的直觉因子检验后落在噪声级（rank IC ρ≈0.017、超额 +0.22pp），一个同样纯靠直觉的涨停延续假设，若你的 t 值也够不到 3、扣成本后均值被噪声覆盖，结论同样是证伪；无论显著与否，你都会得到一条可写进日志的明确结论——被证伪时它替你排除了一个方向，未被证伪时按&quot;摘除也要数据拍板&quot;的纪律存档等更强证据。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>用信号日收盘价当成交价：涨停信息盘后才确定，当日收盘成交是未来函数，必须 T+1 开盘成交。</li>
-<li>t 值门槛用常规 2 倍线：多重检验环境下按 Harvey-Liu-Zhu 用 t≥3。</li>
-<li>忘减基准收益：不减 <code>bench_ret</code>，事件&quot;超额&quot;会混入大盘涨跌，t 值失真。</li>
-<li>相邻事件窗口重叠不去重：同一标的连续涨停产生重叠样本，t 值被虚增。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记一条三行证伪报告（假设、数字、结论）；脚本按涨停阈值与事件窗口参数化，可复跑。</p>
+<p><strong>看什么</strong>：五维评分、次日表现、t 值、成本后收益；一个直觉最后由证伪流程决定。</p>
+<p><strong>边界</strong>：龙虎榜是公开数据，不是内幕；评分高不等于未来涨。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Jegadeesh &amp; Titman, &quot;Returns to Buying Winners and Selling Losers&quot;, Journal of Finance, 1993 — 动量因子的原始检验，对照你的微型证伪</li>
@@ -443,27 +363,17 @@ print(len(ret), ret.mean(), t)
 <p><strong>参考项目印证</strong>
 参考项目在工程层落实了这条边界：仓库的 harness 自检（<code>scripts/harness-check.sh</code>）内置敏感配置检查，AGENTS.md 明确列出禁止提交清单——<code>.env*</code>、<code>*.pem</code>、<code>credentials.json</code>、含 token/api_key/secret 的本地配置；<code>.playwright-mcp/</code>、<code>.codegraph/</code> 等产物目录也在 <code>.gitignore</code> 内。开源节奏上，项目选择先稳内功、后开源，与&quot;推迟到稳定盈利后&quot;的原则一致。经验：合规不是事后审查，是写进工具链的默认约束——靠人记忆守不住的边界，靠 pre-commit 和 harness 才守得住。</p>
 </blockquote>
-<h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你的仓库历史里有没有密钥进过提交？<code>.gitignore</code> 兜不兜得住敏感文件？真发生泄露时你的处置清单能不能照着执行？数据管道里有没有来源写不出来的&quot;黑数据&quot;？</p>
-<p><strong>输入及字段口径</strong>：对象是你的本地 git 仓库全历史（<code>git log --all -p</code> 的输出）与 <code>.gitignore</code> 文件；扫描关键词覆盖 <code>api[_-]?key|secret|password|token</code> 四类；数据源清单以研究日志或配置中登记的每个外部数据源为单位。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-4">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-4" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：检查配置和仓库里有没有密钥、黑数据、不可追溯来源</p>
+<p><strong>入口</strong>：设置 → 配置中心 / AI 服务；项目仓库的密钥扫描与 .gitignore</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>给你的仓库做一次密钥扫描：<pre><code class="language-bash">git log --all -p | grep -iE &#39;api[_-]?key|secret|password|token&#39; | head
-</code></pre>
-或安装 gitleaks / trufflehog 跑全历史扫描。</li>
-<li>核对 <code>.gitignore</code>：<code>.env*</code>、<code>*.pem</code>、<code>credentials.json</code>、券商配置是否都在？</li>
-<li>做一次&quot;泄露演练&quot;：假设某个 key 昨天进了提交，写下处置清单（轮换 key → 清理历史 → 检查克隆与 fork）。</li>
-<li>写进研究日志：数据管道里每个数据源逐个标注&quot;公开来源？获取方式？限速策略？&quot;——写不出来的源先停用。</li>
+<li>打开配置中心/AI 服务，确认页面上不展示明文密钥。</li>
+<li>在仓库里跑一次密钥扫描，检查 <code>.gitignore</code> 是否兜住敏感文件。</li>
+<li>抽查数据来源，确认每条数据都能说清出处；没有合规页面，合规是工程纪律。</li>
 </ol>
-<p><strong>可观察结果</strong>：从正文推导——凡扫描命中的密钥（哪怕只是测试用假 key）按正文纪律一律视为已泄露，处置动作是轮换而不是删除；<code>.gitignore</code> 核对后得到一份缺口清单；泄露演练产出一份可执行粒度的处置顺序；数据源逐个标注后，写不出公开来源的源先停用——这是&quot;收益模型里每条信息都要能写出公开来源&quot;的落地动作。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>只扫工作区不扫历史：删掉文件的密钥仍留在 git 历史里，必须 <code>git log --all -p</code> 或全历史工具扫描。</li>
-<li>命中后只删文件了事：等于没处理，正确顺序是轮换密钥 → 清理历史（filter-repo/BFG）→ 检查克隆与 fork。</li>
-<li><code>.gitignore</code> 补晚了：加入 ignore 前已被跟踪的文件 ignore 不生效，要先移出跟踪再提交。</li>
-<li>演练清单太抽象：要写到&quot;轮换哪个 key、用什么工具清历史、检查哪些 fork&quot;的可执行粒度，否则真出事用不上。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记一条——扫描结果、ignore 缺口、泄露演练处置清单与数据源合规标注；扫描命令保存成可复跑脚本约定。</p>
+<p><strong>看什么</strong>：密钥是否入界面/入提交、数据来源是否可追溯、敏感文件是否被忽略；这一节没有产品按钮。</p>
+<p><strong>边界</strong>：公开数据、不碰内幕、密钥不进提交；合规是习惯，不是页面功能。</p>
 <h3 id="参考资料-4">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-4" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《中华人民共和国证券法》及内幕交易相关司法解释 — 合规红线的权威文本（官方渠道可查，不贴易变链接）</li>
@@ -498,7 +408,7 @@ print(len(ret), ret.mean(), t)
 </details></li>
 </ol>
 </main>
-    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#9.1%E8%AE%A2%E5%8D%95%E7%B0%BF%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%EF%BC%9Aspread%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E4%BB%B7%E6%A0%BC">9.1 订单簿与流动性：spread 是流动性的价格</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%B9%B3%E6%96%B9%E6%A0%B9%E5%86%B2%E5%87%BB%E5%BE%8B%E4%B8%8D%E6%98%AF%E5%AE%9A%E5%BE%8B">理论补编：平方根冲击律不是定律</a></li></ol></li><li><a href="#9.2A%E8%82%A1%E5%88%B6%E5%BA%A6%E7%BA%A6%E6%9D%9F%EF%BC%9AT%2B1%E3%80%81%E6%B6%A8%E8%B7%8C%E5%81%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E9%87%8C%E7%9A%84%E6%AD%BB%E9%93%BE%E8%B7%AF">9.2 A 股制度约束：T+1、涨跌停与数据管道里的死链路</a></li><li><a href="#9.3%E4%B8%80%E4%B8%AA%E5%9B%A0%E5%AD%90%E7%9A%84%E8%AF%81%E4%BC%AA%EF%BC%9A%E9%BE%99%E8%99%8E%E6%A6%9C%E4%BA%94%E7%BB%B4%E8%AF%84%E5%88%86%E8%A7%A3%E5%89%96">9.3 一个因子的证伪：龙虎榜五维评分解剖</a></li><li><a href="#9.4%E5%90%88%E8%A7%84%E8%BE%B9%E7%95%8C%EF%BC%9A%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E3%80%81%E4%B8%8D%E7%A2%B0%E5%86%85%E5%B9%95%E3%80%81%E5%BC%80%E6%BA%90%E6%97%B6%E6%9C%BA">9.4 合规边界：公开数据、不碰内幕、开源时机</a></li></ol></aside>
+    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#9.1%E8%AE%A2%E5%8D%95%E7%B0%BF%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%EF%BC%9Aspread%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E4%BB%B7%E6%A0%BC">9.1 订单簿与流动性：spread 是流动性的价格</a></li><li><a href="#9.2A%E8%82%A1%E5%88%B6%E5%BA%A6%E7%BA%A6%E6%9D%9F%EF%BC%9AT%2B1%E3%80%81%E6%B6%A8%E8%B7%8C%E5%81%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E9%87%8C%E7%9A%84%E6%AD%BB%E9%93%BE%E8%B7%AF">9.2 A 股制度约束：T+1、涨跌停与数据管道里的死链路</a></li><li><a href="#9.3%E4%B8%80%E4%B8%AA%E5%9B%A0%E5%AD%90%E7%9A%84%E8%AF%81%E4%BC%AA%EF%BC%9A%E9%BE%99%E8%99%8E%E6%A6%9C%E4%BA%94%E7%BB%B4%E8%AF%84%E5%88%86%E8%A7%A3%E5%89%96">9.3 一个因子的证伪：龙虎榜五维评分解剖</a></li><li><a href="#9.4%E5%90%88%E8%A7%84%E8%BE%B9%E7%95%8C%EF%BC%9A%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E3%80%81%E4%B8%8D%E7%A2%B0%E5%86%85%E5%B9%95%E3%80%81%E5%BC%80%E6%BA%90%E6%97%B6%E6%9C%BA">9.4 合规边界：公开数据、不碰内幕、开源时机</a></li></ol></aside>
   </div>
   <footer class="pager"><a class="prev" href="m8.html"><span>上一篇</span>模块 8｜研究工程化</a> <a class="next" href="m10.html"><span>下一篇</span>模块 10｜心态预期与路线</a></footer>
 </div>

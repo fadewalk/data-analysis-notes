@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 6｜交易系统架构</div>
-    <span class="readMeta">约 32 分钟</span>
+    <span class="readMeta">约 23 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -153,29 +160,17 @@
 <p><strong>参考项目印证</strong>
 参考项目的 9 模块划分是 ADR-007 定的口径（cds 已无独立实体，业务系统加 DAL/DMS 与扩展能力域），权威文档在 <code>docs/04-架构决策记录/ADR-007-9模块架构.md</code>，速查在 <code>docs/02-规范与标准/CLAUDE-架构速查.md</code>。架构的核心约束是&quot;业务系统 → DAL → DMS → DB&quot;——DAL 是数据访问层（Data Access Layer），DMS 是数据迁移层（负责 schema 变更与迁移），这就是层间契约的落地：业务不摸库、schema 不懒建，表结构变化必须走 DMS migration。这一条约束在实际开发中拦住过的不只是坏代码，更是&quot;研究脚本顺手改生产表&quot;这类短期方便、长期致命的习惯。</p>
 </blockquote>
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-你的系统离机构六层差在哪一层、一次真实故障坏在哪一层？——用一张对照表和一次复盘把&quot;分层&quot;从概念变成你自己的故障定位坐标系。</p>
-<p><strong>输入及字段口径</strong>
-对象是参考项目仓库（或你自己系统的等价物）：后端业务代码目录用于 smell 审计；架构口径以 <code>docs/04-架构决策记录/ADR-007-9模块架构.md</code> 与 <code>docs/02-规范与标准/CLAUDE-架构速查.md</code> 为准。本实验不连库、不跑交易，纯静态审读。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：用系统健康的四个页签给 9 模块做一次体检</p>
+<p><strong>入口</strong>：设置 → 系统健康 → 服务状态 / 数据源状态 / 数据新鲜度 / 盘前就绪</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>给自己的系统画一张六层对照表，每层列出：职责、入口代码路径、上游契约、下游消费者；</li>
-<li>做一次跨层 smell 审计：在后端代码里 grep 直接拼 SQL 的业务入口（绕过 DAL），统计数量并评估各自的风险等级；</li>
-<li>选一次你遇到过的故障，按&quot;哪一层坏了&quot;重写复盘：数据层、研究层、执行层、风控层还是运维层？层间契约哪一条被破坏了？</li>
-<li>对照机构分层，列出你自己系统&quot;有管道没方法&quot;的部分（例如：能批量回测但没有预注册假设的纪律），作为 m8 研究工程化的预习清单。</li>
+<li>四个页签各看一遍，记下每个页签回答的问题。</li>
+<li>对照 9 模块表，标出每个模块在哪个页签可见、哪些完全不可见。</li>
+<li>把不可见且属于研究方法的模块写成「待补」清单。</li>
 </ol>
-<p><strong>可观察结果</strong>
-第 1 步应得到一张六行表格，每层都填得出入口路径与上下游——填不出的那一行就是你的盲区；第 2 步应产出一份&quot;绕过 DAL 的业务入口&quot;清单（正文立场：这类跨层伸手每一处都在埋未来的事故），发现一处就评估是否收编回 DAL；第 3 步复盘应能一句话指认&quot;坏的是哪一层、破坏了哪条契约&quot;——&quot;数据不对&quot;先查数据层，&quot;没成交&quot;先查执行层，&quot;风控误报&quot;查风控层；第 4 步产出&quot;有管道没方法&quot;清单，条目应属于研究方法论范畴（预注册、样本外、证伪纪律）而不是管道工程范畴，作为 m8 的预习材料。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li>对照表某层说不清职责：说明层间边界本来就是糊的，先按正文三个目的（职责单一、故障可隔离、契约清晰）重新切分，而不是硬填。</li>
-<li>smell 审计把数据层自己的 SQL 也算进去：数据层摸库是正当职责，只统计业务入口绕过 DAL 的那些。</li>
-<li>复盘写成&quot;系统坏了&quot;一笔带过：一次事故可能多层失守，但必须指出第一处违约的契约，否则定位结论不可用。</li>
-<li>分不清&quot;管道问题&quot;与&quot;方法问题&quot;：回看正文结尾——管道靠测试、守护、评审收敛，方法论靠预注册、样本外、证伪纪律收敛，后者在 m8 展开。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：六层对照表、跨层 smell 清单与故障复盘各留一份可复看文档，把存放路径写进日志。</p>
+<p><strong>看什么</strong>：服务状态、数据源、数据新鲜度、盘前就绪；系统健康只证明管道，不证明研究。</p>
+<p><strong>边界</strong>：分层是故障定位工具，不是页面越多越好；个人玩家可以把层做薄，但不能无层。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《Inside the Black Box》（Rishi Narang, 2009） — 机构量化系统分层的经典科普，六层对照的原始参照。</li>
@@ -262,38 +257,17 @@
   <text x="40" y="372" font-size="12" fill="var(--fg2)">PIT 原则：t 日决策只能用 t 日可知的数据——不多（前视）也不少（覆盖缺口）</text>
 </svg><figcaption>图 6.2-1 数据管道分层与质量守卫：原始→清洗→特征→信号逐层契约传递；右侧哨兵自愈（每 4h 水位检查）、停牌探针与幂等键重算（口径变更即原子变更）构成审计之外的兜底</figcaption></figure>
 
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-你的管道的幂等键真的防重吗、历史数据里有没有前视污染、审计盲区有没有哨兵兜着？——用三条检查把&quot;审计零记录 ≠ 没被清&quot;落到自己的表上。</p>
-<p><strong>输入及字段口径</strong>
-数据库按你的 <code>DATABASE_URL</code> 连接；事件表以 <code>intel_item</code>（幂等键 <code>event_key</code>）为示例口径，因子表与财务表按你的实际 schema 替换表名与列名；所有检查均为只读查询，不改数据、不动结构。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：用数据体检和新鲜度检查 PIT 与幂等风险</p>
+<p><strong>入口</strong>：设置 → 行情数据 → 数据体检；设置 → 系统健康 → 数据新鲜度</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>给一张事件表验证幂等键覆盖度：</li>
+<li>打开数据体检，看缺失、重复、单位、覆盖率和异常行。</li>
+<li>到数据新鲜度看最后更新时间和连续未更新轮数。</li>
+<li>抽查一条财报/公告数据，确认用的是公告日而不是报告期。</li>
 </ol>
-<pre><code class="language-sql">SELECT event_key, COUNT(*) AS dup
-FROM intel_item
-GROUP BY event_key
-HAVING COUNT(*) &gt; 1
-ORDER BY dup DESC
-LIMIT 20;
-</code></pre>
-<ol start="2">
-<li>做 PIT 交叉验证：取某个因子的历史值，join 其依赖数据的公告/发布时间，写一条 SQL 找出&quot;因子在 t 日用了发布日 &gt; t 的数据&quot;的行——找到即前视污染；</li>
-<li>写一个最小哨兵（伪代码）：定时对关键表执行 <code>COUNT(*)</code> 与心跳比对，低于水位线先尝试从源重灌、失败则告警；把它跑成 4h 间隔的定时任务；</li>
-<li>审计表加一道&quot;应写入未写入&quot;检查：上游任务成功但下游表行数不变时主动告警，补上触发器抑制这类审计盲区。</li>
-</ol>
-<p><strong>可观察结果</strong>
-第 1 步的正常结果是 <code>dup &gt; 1</code> 的行为空——一旦返回行，说明键没覆盖全部语义维度，或改口径时历史行的键没同步重算（正文里的&quot;同一事件两行&quot;幽灵数据）；第 2 步的正常结果是 0 行，凡返回&quot;发布日 &gt; t&quot;的行即前视污染，要回溯管道而不是先改模型；第 3 步哨兵上线后，日志里应能看到每次 4h 水位检查的记录，人为清空一张测试表后应触发重灌或告警——这就是把&quot;发现→修复&quot;变成系统行为的验证；第 4 步上线后，模拟&quot;上游任务成功但下游行数不变&quot;，应能收到主动告警——触发器抑制正是要靠这类主动检查补上的审计盲区。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li>连不上库：先检查 <code>DATABASE_URL</code> 配置，再确认目标表在你的库中确实存在（表名是示例口径）。</li>
-<li>第 1 步返回 0 行就宣布&quot;防重没问题&quot;：0 行只说明当前无重复，不证明键覆盖了全部语义维度——按正文核对键是否含事件标识、来源、时间口径三个维度。</li>
-<li>第 2 步查不出任何污染行：先检查 join 用的公告/发布时间字段口径（&quot;报告期&quot;不是&quot;公告日&quot;，混用就测不出污染），再确认窗口覆盖了财报集中披露期。</li>
-<li>哨兵只手动跑过一次：水位检查必须是 4h 间隔的定时任务，一次性脚本不算&quot;哨兵提频自愈&quot;。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：记录幂等键覆盖度、PIT 污染检查与哨兵/盲区检查的上线状态，SQL 与伪代码存入你的脚本目录并注明数据快照日期。</p>
+<p><strong>看什么</strong>：覆盖率、异常行、最后更新时间、公告日/报告期；PIT 不是开关，是取数习惯。</p>
+<p><strong>边界</strong>：审计零记录不等于没被清；幂等键和哨兵仍在正文，页面只能给现状。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://www.postgresql.org/docs/current/">PostgreSQL 官方文档</a> — 触发器、约束、UPSERT 与幂等写入的原语都在这里。</li>
@@ -344,39 +318,17 @@ LIMIT 20;
 <p><strong>参考项目印证</strong>
 两段事故换来的两条防线。2026-10-07/08 我遇到过一次孤儿 worker 双调度事故：调度器重启后旧 worker 没死，新 worker 又起来，同一任务两路并发写库。修复是 process_guard 双防线——预防线（单实例锁，拿不到锁直接退出）+ 检测线（守护进程定期扫描孤儿并清理）。同一时期还修了周末 cron 复活问题：非交易日任务没拦住，曾两次复活出事故，最后落地为节假日白名单加防回归测试——把&quot;人记住&quot;变成&quot;测试记住&quot;。这两条教训都已沉淀进 <code>docs/02-规范与标准/CLAUDE-后端并发与启动.md</code> 与 <code>docs/03-功能文档/故障排查.md</code>，后者是排障时的第一入口。</p>
 </blockquote>
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-你的定时任务经得起&quot;跑两次&quot;&quot;重启一次&quot;&quot;周末触发一次&quot;吗？——用单实例锁、幂等体检、防回归测试与退避重试给调度心跳做一次体检。</p>
-<p><strong>输入及字段口径</strong>
-环境是你自己的开发机与调度配置；锁文件用 <code>/tmp/job_data_sync.lock</code>（示例路径，本机互斥即可）；幂等体检需要你的任务结果表，最好带 (job, biz_date) 唯一约束；防回归测试需能遍历你的调度注册表；本实验不改业务代码。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看定时任务的上次/下次运行和失败通知</p>
+<p><strong>入口</strong>：设置 → 定时任务；通知中心；设置 → 系统健康</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>单实例锁最小实现（Python 伪代码）：</li>
+<li>打开定时任务，看任务列表、上次运行、下次运行和状态。</li>
+<li>到通知中心看失败/延迟通知，确认失败有没有人知道。</li>
+<li>回系统健康看服务是否守护、数据是否新鲜；三者合起来才是「调度 + 守护」。</li>
 </ol>
-<pre><code class="language-python">import fcntl
-lock = open(&quot;/tmp/job_data_sync.lock&quot;, &quot;w&quot;)
-try:
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-except BlockingIOError:
-    sys.exit(&quot;another instance running&quot;)   # 拿不到锁直接退出
-# ... 任务主体
-</code></pre>
-<ol start="2">
-<li>幂等性体检：对每个定时任务连续手动触发两次，断言结果表行数不变、无重复事件；</li>
-<li>防回归测试：写一条测试，遍历调度注册表，断言非交易日列表里没有任何任务的触发日期；把它挂进 CI；</li>
-<li>给一个会失败的外部依赖调用补上指数退避加抖动的重试（三次封顶），并验证：连续失败时重试间隔按 1/2/4 秒展开。</li>
-</ol>
-<p><strong>可观察结果</strong>
-第 1 步开两个终端同时跑同一脚本：应看到一个进程启动、另一个立即以 &quot;another instance running&quot; 退出——拿不到锁直接退出就是预防线；第 2 步两次触发后结果表行数应完全不变（幂等调度：重跑不重复落库），行数翻倍说明缺 (job, biz_date) 唯一约束或执行前没检查当天是否已完成；第 3 步测试挂进 CI 后，向调度注册表加一个会落在周末的任务，CI 应直接红——白名单要靠测试记住而不是靠人记住；第 4 步让依赖持续失败，日志里的重试间隔应按 1/2/4 秒展开并带随机抖动，三次后封顶放弃。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li>两个实例同时拿到了锁：检查是否用了非阻塞 <code>LOCK_EX | LOCK_NB</code>，以及两个进程是否指向同一个锁文件路径。</li>
-<li>行数不变但出现了重复事件：结果表可能只看行数没约束事件键，回看 6.2——键要覆盖全部语义维度。</li>
-<li>第 3 步测试一直绿但任务确实在周末跑过：测试遍历的&quot;调度注册表&quot;与实际生效的 cron 配置可能是两份来源，让测试读真实生效的那份。</li>
-<li>第 4 步重试间隔匀速出现：退避公式没生效，对照正文 <code>delay = min(cap, base × 2^n) × (0.5 + random())</code> 检查指数项与抖动项是否都乘上了。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：记录锁、幂等体检、防回归测试、退避重试四项的验证结论，测试与伪代码存入你的脚本目录并注明版本。</p>
+<p><strong>看什么</strong>：上次/下次运行、失败记录、通知、数据新鲜度；定时器没挂不等于守护有效。</p>
+<p><strong>边界</strong>：页面不会展示所有重试逻辑；关键看失败后有没有通知和自愈。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://apscheduler.readthedocs.io/en/3.x/">APScheduler 官方文档</a> — misfire_grace_time、coalesce 与并发配置是防双调度的第一道参数。</li>
@@ -429,37 +381,17 @@ except BlockingIOError:
 <p><strong>参考项目印证</strong>
 我把执行链路测了一次完整漏斗：整体成交率 4.6%，其中最大堵点不是报单失败也不是风控拦截，而是 94% 的计划条目在变成订单之前就过期作废。这个数字直接改写了优化优先级：第一杠杆不在撮合细节，而在计划生命周期管理。改进方向定了三个：计划 TTL（计划带过期时间，过期自动清理而不是挂在队列里）、追单（未成交订单自动追价）、部分成交（剩余量的显式处理）。94% 同时也是一面镜子——它说明上游研究的产出有九成多根本没有进入成交环节就被漏掉了，此时谈&quot;提高信号质量&quot;不如先补漏。</p>
 </blockquote>
-<h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-你的执行链路在哪一级漏得最狠、该先修哪一级？——把链路画成漏斗，用泄漏占比而不是直觉分配优化精力。</p>
-<p><strong>输入及字段口径</strong>
-数据库按你的 <code>DATABASE_URL</code> 连接；SQL 以 <code>exec_plan</code> / <code>exec_order</code>（字段 <code>plan_id</code>、<code>order_id</code>、<code>filled_qty</code>）为示例口径，表名按你的实际 schema 替换；第 3 步需要计划表能查到生成时间与作废原因，第 4 步的 TTL 字段属于表结构变更，要走 migration 流程而不是懒建表。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证-4">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-4" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：沿计划 → 委托 → 成交看执行漏斗，算一遍成交率</p>
+<p><strong>入口</strong>：交易 → 模拟交易 → 当日计划 / 委托单 / 信号与成交；交易 → 交易流水</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>从订单/计划表构造漏斗统计（表名按你的实际 schema 替换）：</li>
+<li>打开当日计划，记下计划买入/卖出数量。</li>
+<li>到委托单看创建、送券商、成交、拒绝的状态，记下拒绝原因。</li>
+<li>到信号与成交/交易流水核对成交价和数量，算成交率与漏单率。</li>
 </ol>
-<pre><code class="language-sql">SELECT
-  COUNT(DISTINCT plan_id)  AS plans,
-  COUNT(DISTINCT plan_id) FILTER (WHERE order_id IS NOT NULL)  AS ordered,
-  COUNT(DISTINCT order_id) FILTER (WHERE filled_qty &gt; 0)       AS filled
-FROM exec_plan p LEFT JOIN exec_order o USING (plan_id);
-</code></pre>
-<ol start="2">
-<li>计算每级转化率与端到端成交率，找出泄漏占比最大的一级；</li>
-<li>对过期计划做归因：统计计划从生成到过期的停留时长分布，区分&quot;信号失效&quot;&quot;价格越界&quot;&quot;队列积压&quot;三类原因，各占多少；</li>
-<li>给计划表加 TTL 字段与过期 job，重跑一周后对比漏斗——用数据验证 TTL 对成交率的影响，而不是凭感觉宣布改善。</li>
-</ol>
-<p><strong>可观察结果</strong>
-第 1 步应得到三列计数：<code>plans</code>（计划数）、<code>ordered</code>（已转订单的计划数）、<code>filled</code>（有成交的订单数），三个数应逐级递减，端到端成交率就是 filled / plans；第 2 步的正常产出是一句明确的&quot;最大堵点&quot;指认——正文立场：最大堵点不一定在报单一级，计划过期往往是被低估的那级，优化精力按泄漏占比分配；第 3 步应得到三类原因的占比分布，若原因字段大量为空，说明过期时没落原因，先补归因字段再谈优化；第 4 步对比前后漏斗时，除 TTL 外不得混入其他改动，变化必须体现在漏斗数字上——不允许凭感觉宣布改善。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li>连不上库：检查 <code>DATABASE_URL</code>，并确认替换后的表名在你的 schema 里存在。</li>
-<li><code>filled</code> 比 <code>ordered</code> 还大：join 或去重口径写错了（一个订单对应了多条计划行），检查 <code>DISTINCT</code> 与 <code>USING (plan_id)</code> 连接键。</li>
-<li>归因三类加起来对不上过期总数：还有第四类原因没建模——先补齐枚举再统计，别让&quot;其他&quot;吞掉大头。</li>
-<li>第 4 步前后漏斗不可比：重跑窗口要覆盖同类行情与同一信号集，只留 TTL 一个变量，否则变化无法归因到 TTL。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：漏斗三列计数、每级转化率、最大堵点结论与 TTL 前后对比一并留痕，SQL 存入你的脚本目录。</p>
+<p><strong>看什么</strong>：计划数、委托数、成交数、拒绝原因、成交价差；成交率低不一定是坏事。</p>
+<p><strong>边界</strong>：漏斗是执行层的账，不是策略好坏的全部；先分清「没信号」和「有信号没成交」。</p>
 <h3 id="参考资料-4">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-4" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://github.com/vnpy/vnpy">vnpy 开源框架</a> — 事件驱动交易系统的订单状态机实现，追单与部分成交的参考代码。</li>
@@ -546,29 +478,17 @@ RMS 的日亏熔断曾持续误报，根因排查出来很朴素：每次重启�
   <text x="300" y="304" font-size="12" text-anchor="middle" fill="var(--fg2)">审计反哺前两道闸：标定阈值，误报率可测、可收敛</text>
 </svg><figcaption>图 6.5-1 风控三道闸横向流程：事前预检查（订单发出前，纯规则）→ 事中熔断（当日锚点持久化，防重启重锚漂移）→ 事后审计（影子盈亏校准阈值）；审计数据反哺前两道闸</figcaption></figure>
 
-<h3 id="动手实验-5">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-5" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-你的风控闸门经得起重启吗、误报率敢不敢在影子期先测？——把三道闸、日锚点持久化与影子盈亏做成最小可验证的实现。</p>
-<p><strong>输入及字段口径</strong>
-环境为你自己的开发环境，三道闸骨架是伪代码、不要求连库；日锚点以 <code>risk_anchor:{YYYYMMDD}</code> 为键、值为当日起始净值（键格式照抄本章口径）；影子盈亏需要同一信号流的两份独立账本（影子账本与实盘账本）及每日对照数据。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证-5">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-5" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看三道风控闸分别拦了什么</p>
+<p><strong>入口</strong>：交易 → 风控中心 → 仪表盘 / 配置日志；模拟交易 → 委托单；设置 → 配置中心</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>三道闸最小实现骨架（伪代码）：事前 <code>precheck(order) -&gt; [violations]</code>；事中 <code>breaker.on_tick(pnl)</code> 维护当日累计并触发停开仓；事后 <code>audit(day) -&gt; {mismatch, anomalies}</code>；</li>
-<li>持久化日锚点：以 <code>risk_anchor:{YYYYMMDD}</code> 为键存当日起始净值，进程启动时先读键、键不存在才写入；同一天重启后锚点必须不变；</li>
-<li>写重启不变性测试：盘中注入亏损、重启进程，断言熔断状态保持、锚点未变——这个测试就是本次事故的防回归；</li>
-<li>影子盈亏对照表：同一信号流同时记影子账本与实盘账本，每日对比偏差，偏差超阈值告警——先在影子侧测熔断阈值，再上实盘。</li>
+<li>打开风控中心，看事前预检、事中熔断、事后审计的记录。</li>
+<li>到委托单看被拦截的订单和原因。</li>
+<li>回配置中心确认规则阈值；没有阈值的风控只是口号。</li>
 </ol>
-<p><strong>可观察结果</strong>
-第 1 步骨架跑通后，任何违反规则的订单应在 <code>precheck</code> 的 violations 列表里被拦下（纯规则、零模型、订单不存在）；第 2 步同一天内反复重启进程，锚点值应保持同一数字——若每次重启锚点都变，说明启动逻辑先写后读，这就是重锚漂移；第 3 步测试应始终绿：盘中注入亏损后重启，熔断状态保持而非被重启&quot;治愈&quot;；第 4 步每日对照应产出偏差记录，偏差超阈值触发告警——影子期观察到误报（不该熔乱熔）时先调阈值再放量，正文口径：影子期正是误报率的测试床。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li>重启后锚点还是变了：检查启动逻辑是否&quot;先写后读&quot;，正确顺序是先读 <code>risk_anchor:{YYYYMMDD}</code>、键不存在才写入。</li>
-<li>熔断在重启后解除：当日累计盈亏只存在进程内存里——风控状态是交易日维度的状态机，不是进程维度的变量，熔断器的状态也要随锚点一起持久化。</li>
-<li>影子与实盘账本长期零偏差：先怀疑两份账本记的是同一份计算结果——对照表要在两路独立落账的前提下才有校准价值。</li>
-<li>事前闸成了性能瓶颈：事前预检查的特征是纯规则、微秒级，若它慢了多半混入了模型调用或外部 IO，把这些挪回事中或事后。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：三道闸骨架、锚点持久化与重启不变性测试、影子对照的验证结论一并留痕，伪代码与测试存入你的脚本目录并注明版本。</p>
+<p><strong>看什么</strong>：预检结果、熔断状态、拦截原因、审计日志、阈值配置；三道闸缺一不可。</p>
+<p><strong>边界</strong>：风控不是预测市场，是限制错误后果；不要因为一次误拦就关掉整道闸。</p>
 <h3 id="参考资料-5">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-5" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《Inside the Black Box》（Rishi Narang, 2009） — 机构风控三道闸的工业描述。</li>

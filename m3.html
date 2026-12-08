@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 3｜回测科学</div>
-    <span class="readMeta">约 38 分钟</span>
+    <span class="readMeta">约 24 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -114,42 +121,17 @@
 <p><strong>参考项目印证</strong>
 参考项目按这个漏斗搭了双轨：<code>src/backend/app/services/rs/playbook/</code> 的研究引擎走向量化路线，批量跑打法候选的 IC、分层与成本后收益，秒级出全量结果，承担筛选职能；模拟盘（sim）是事件驱动撮合，订单、成交回报、持仓与现金按真实时序推进，承担验证职能。规矩是：研究线过线的候选才有资格进模拟盘复跑，两轨结论一致才谈放量——向量化的快负责把候选空间压到幸存者，事件驱动的真负责给幸存者下最终判断。两边各干各擅长的事，缺一不可。</p>
 </blockquote>
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：一个最小向量化回测长什么样？它和模拟盘复跑的净值差多少，差值量出了什么？</p>
-<p><strong>输入及字段口径</strong>：环境用环境变量 <code>DATABASE_URL</code> 连 psql；表 <code>stock_history</code>（约 613 万行日线），取 <code>600519.SH</code> 的 <code>trade_date</code>、<code>close</code> 两列，按日期升序；信号为 5/20 均线交叉并滞后一根 bar。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：对比回测净值和模拟盘净值，感受两种引擎的差异</p>
+<p><strong>入口</strong>：投研 → 策略工作台 → 策略回测；交易 → 模拟交易 → 信号与成交 / 复盘</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>用 <code>stock_history</code>（约 613 万行日线）做一个最小向量化回测，然后与模拟盘对照——先取一只股票近两年日线（psql，用环境变量 DATABASE_URL 连接）：</li>
+<li>在策略回测里跑一个策略，记下净值、年化和回撤。</li>
+<li>到模拟交易看同一策略的信号与成交，记下实际成交价和净值。</li>
+<li>把两条净值曲线放在一起，差异超过预期就逐日找原因：成交价、成交时机、成本还是漏单。</li>
 </ol>
-<pre><code class="language-sql">-- 取一只股票近两年日线（psql，用环境变量 DATABASE_URL 连接）
-SELECT trade_date, close
-FROM stock_history
-WHERE ts_code = &#39;600519.SH&#39;
-ORDER BY trade_date;
-</code></pre>
-<ol start="2">
-<li>生成均线交叉信号并累乘出理想净值：</li>
-</ol>
-<pre><code class="language-python">import pandas as pd
-
-df     = pd.read_sql(sql, engine)
-ma5    = df.close.rolling(5).mean()
-ma20   = df.close.rolling(20).mean()
-sig    = (ma5 &gt; ma20).astype(float).shift(1)   # 信号滞后一根 bar，防前视（3.2）
-ret    = df.close.pct_change().fillna(0)
-equity = (1 + sig * ret).cumprod()             # 无成本的理想净值
-</code></pre>
-<ol start="3">
-<li>三条曲线对比：理想净值（无成本）、乘上双边成本的净值（量级见 3.4）、模拟盘复跑净值。若“模拟盘 vs 向量化”差超过 0.5%，逐日对账找原因——差值本身就是信息，它量出了两轨假设的差距。</li>
-</ol>
-<p><strong>可观察结果</strong>：理想净值应能正常累乘出一条曲线；两轨对照时，“模拟盘 vs 向量化”差在 0.5% 以内属两轨假设差距的正常范围，超过 0.5% 就必须逐日对账定位。成本后净值相对理想净值的塌方量级，可用 3.4 的换手拖累公式（<code>年拖累 ≈ 双边成本 × 年换手次数</code>）校验。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>连不上库：检查 <code>DATABASE_URL</code> 是否已导出、psql 能否直连。</li>
-<li>拉回 0 行：检查 <code>ts_code</code> 写法（<code>600519.SH</code> 带交易所后缀）与日期窗口是否落在库内。</li>
-<li>两轨差值异常大：先确认信号做了 <code>shift(1)</code>（3.2 前视），再核对成本口径与 3.4 量级公式是否一致。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记一条“最小向量化回测 + 两轨对照差值”，SQL 与 Python 按仓库约定存成可复跑脚本。</p>
+<p><strong>看什么</strong>：回测净值 vs 模拟盘净值、成交价、成交日期；差异本身就是信息。</p>
+<p><strong>边界</strong>：回测是地图，模拟盘是开车；不要用回测净值代替真实成交。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://github.com/kernc/backtesting.py">kernc/backtesting.py</a> — 千行级事件驱动回测框架，读源码理解撮合循环的最小实现</li>
@@ -241,68 +223,17 @@ equity = (1 + sig * ret).cumprod()             # 无成本的理想净值
 <figcaption>图 3.2-1 前视偏差滑窗示意：绿色窗口只用过去；斜线纹理窗口从决策时点向前伸进未来区域——np.convolve 型错误，正文案例虚胖 8 倍</figcaption>
 </figure>
 
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：手头的信号函数有没有前视泄漏？卷积窗口没对齐时会发生什么？冻结测试能不能把它当场揪出来，连“好看得可疑”的净值一起现形？</p>
-<p><strong>输入及字段口径</strong>：手算例子只用五个数，不依赖数据库；真实数据沿用 3.1 的 SQL（环境变量 <code>DATABASE_URL</code> 连 psql，表 <code>stock_history</code>）取日线。冻结测试口径：<code>signal_fn(df)</code> 必须返回与输入<strong>等长、逐行对齐</strong>的信号；把样本切成前 80% 与全样本，比较前 80% 区间内两版信号的逐值一致性（<code>np.allclose</code>，<code>equal_nan=True</code>——只有“两边同为 NaN”才算相等）。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：用回测一致性和成交日期检查前视偏差</p>
+<p><strong>入口</strong>：投研 → 策略工作台 → 回测一致性；策略回测</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li><p>先用手算例子对齐窗口（离线可跑，五行数据）：</p>
-<pre><code class="language-python">import numpy as np, pandas as pd
-
-a = np.array([10, 20, 30, 40, 90], float)            # t1..t5
-n = 3
-k = np.ones(n) / n
-
-trail = pd.Series(a).rolling(n).mean())              # 向后看：第 t 个 = a[t-n+1 : t+1]
-same  = pd.Series(np.convolve(a, k, mode=&quot;same&quot;))    # 长度一致，但窗口居中、读到未来
-valid = np.convolve(a, k, mode=&quot;valid&quot;)              # 长度 M-n+1；第 i 个 = a[i : i+n]，向前窗
-print(pd.DataFrame({&quot;trail&quot;: trail, &quot;same&quot;: same}))
-print(&quot;valid:&quot;, valid, &quot;长度&quot;, len(valid), &quot;≠ 输入长度&quot;, len(a))
-
-b = a.copy(); b[-1] = 900                             # 冻结测试：只改“未来”
-print(pd.DataFrame({&quot;trail&quot;: pd.Series(b).rolling(n).mean(),
-                    &quot;same&quot;: np.convolve(b, k, mode=&quot;same&quot;)}))
-</code></pre>
-</li>
-<li><p>冻结测试函数，加入对齐检查——长度对不上时直接报出原因，而不是让 <code>allclose</code> 抛形状错误：</p>
-<pre><code class="language-python">def leakage_test(signal_fn, df, cut=0.8):
-    &quot;&quot;&quot;signal_fn(df) 须返回与 df 等长、逐行对齐的信号序列。&quot;&quot;&quot;
-    def run(d):
-        sig = np.asarray(signal_fn(d), dtype=float)
-        if sig.shape != (len(d),):
-            raise ValueError(f&quot;信号未对齐：输入 {len(d)} 行，输出形状 {sig.shape}，先对齐窗口再测&quot;)
-        return sig
-    n    = int(len(df) * cut)
-    full = run(df)[:n]                                 # 全样本信号的前 80%
-    part = run(df.iloc[:n])                            # 只喂前 80% 数据算出的信号
-    print(&quot;无泄漏&quot; if np.allclose(full, part, equal_nan=True) else &quot;发现前视泄漏&quot;)
-</code></pre>
-</li>
-<li><p>用 3.1 的 SQL 拉一只股票近两年日线，五个版本各过一遍 <code>leakage_test</code>：</p>
-<pre><code class="language-python">leakage_test(lambda d: d.close.rolling(5).mean(), df)                        # 正确：右对齐滚动
-try:
-    leakage_test(lambda d: np.convolve(d.close, np.ones(5)/5), df)           # 默认 full：先报“信号未对齐”
-except ValueError as e:
-    print(&quot;对齐检查拦下：&quot;, e)
-leakage_test(lambda d: np.convolve(d.close, np.ones(5)/5, mode=&quot;same&quot;), df)  # 居中窗：读到未来
-fwd = lambda d: np.r_[np.convolve(d.close, np.ones(5)/5, mode=&quot;valid&quot;), np.full(4, np.nan)]
-fix = lambda d: np.r_[np.full(4, np.nan), np.convolve(d.close, np.ones(5)/5, mode=&quot;valid&quot;)]
-leakage_test(fwd, df)   # 向前窗对齐到原索引：泄漏
-leakage_test(fix, df)   # 末尾对齐（右移 n−1）：无泄漏，等价于 rolling
-</code></pre>
-</li>
-<li><p>把 <code>same</code> 版与 <code>rolling</code> 版各做成金叉/死叉信号（按 3.1 的 <code>shift(1)</code> 口径），各算一遍净值并对比——你自己的数据里也能看到案例同款的失真倍数。</p>
-</li>
+<li>打开回测一致性，看同窗重跑和模拟盘实际成交的差异。</li>
+<li>抽查几笔交易：信号日、下单日、成交日是否按 T+1 顺序。</li>
+<li>如果信号日用了当天收盘后才知道的信息，先修时点，再谈策略好坏。</li>
 </ol>
-<p><strong>可观察结果</strong>：第 1 步对照 t4 一行：<code>trail</code> 恒为 30；<code>same</code> 从 53.3 变成 323.3；<code>valid</code> 只有 3 个输出。第 3 步：<code>rolling</code> 打印“无泄漏”；默认 <code>full</code> 被对齐检查拦下（输出比输入多 4 行）；<code>same</code> 与向前对齐的 <code>valid</code> 报“发现前视泄漏”；末尾对齐的 <code>valid</code> 报“无泄漏”。第 4 步两条净值里，泄漏版会明显更好看——好看得可疑，就是前视“虚胖”的信号。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>手算例子里 <code>same</code> 的 t4 没有变化：检查是不是用了 <code>valid</code> 且按末尾对齐（那是修复版），或窗口长度不是 3。</li>
-<li>默认 convolve 报形状错误（如 <code>(500,) (504,)</code>）：那是没做窗口对齐，不是“测出了泄漏”——先对齐回原索引再测。</li>
-<li>两版都报“无泄漏”：检查 convolve 版是不是被顺手右移了 n−1（右移后等于已修复，测不出差异）。</li>
-<li>rolling 版也报“发现前视泄漏”：信号里通常混进了全样本统计量（如用整段历史的均值和标准差做标准化）或用了 <code>center=True</code>——冻结测试只看“未来能否改变过去”，与窗口函数无关的泄漏同样会现形。
-<strong>提交物</strong>：研究日志记录两版信号的冻结测试结论与净值对比，<code>leakage_test</code> 存成可复跑脚本。</li>
-</ul>
+<p><strong>看什么</strong>：一致性差异、信号日/成交日错位；页面不会主动标「前视」，需要你解释差异。</p>
+<p><strong>边界</strong>：一致性页面只能发现「对不上」，不能证明没有前视；冻结测试的思路仍在正文。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li>López de Prado《Advances in Financial Machine Learning》(Wiley, 2018) — lookahead bias 是全书反复强调的回测失效首因</li>
@@ -329,7 +260,7 @@ leakage_test(fix, df)   # 末尾对齐（右移 n−1）：无泄漏，等价于
 <h3 id="学习目标-3">学习目标<a class="anchor" href="#%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>认识四类数据陷阱：幸存者偏差、point-in-time 缺口、复权基准漂移、单位口径错乱</li>
-<li>掌握用 SQL 对 <code>stock_history</code> 做数据体检的判别式</li>
+<li>掌握用数据体检页面识别缺口、重复、单位错误与复权断裂</li>
 <li>理解数据错误为什么&quot;不报错、只歪曲&quot;</li>
 </ul>
 <h3 id="正文-3">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-3" aria-label="直达本段">#</a></h3>
@@ -368,41 +299,22 @@ leakage_test(fix, df)   # 末尾对齐（右移 n−1）：无泄漏，等价于
 <figcaption>图 3.3-1 前复权基准漂移：无漂移曲线平滑连续；漂移曲线在除息日处出现本不该有的阶梯错位——正文案例 44% 股票受影响</figcaption>
 </figure>
 
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：<code>stock_history</code> 的 volume 单位口径与复权连续性，现在到底干不干净？</p>
-<p><strong>输入及字段口径</strong>：环境用环境变量 <code>DATABASE_URL</code> 连 psql；表 <code>stock_history</code>。体检 1 用判别式 <code>amount / (volume * 100) / close &lt;= 0.15</code> 扫“股”口径行（按“手”口径该值约等于 1、按“股”约等于 0.01）；体检 2 对单票 <code>600519.SH</code> 算日收益，挑绝对值超过 0.099 的跳变日做复权连续性抽查。</p>
-<p><strong>操作步骤</strong>：</p>
-<p>对 <code>stock_history</code> 跑一遍体检，先跑两条体检 SQL：</p>
-<pre><code class="language-sql">-- 体检 1：单位口径扫描（“股”口径行的数量与时间分布）
-SELECT min(trade_date) AS d0, max(trade_date) AS d1, count(*) AS n_stockunits
-FROM stock_history
-WHERE amount / (volume * 100) / close &lt;= 0.15;
-</code></pre>
-<pre><code class="language-sql">-- 体检 2：复权连续性抽查——无对应除权事件却出现跳变即漂移嫌疑
-WITH px AS (
-  SELECT trade_date, close,
-         close / lag(close) OVER (ORDER BY trade_date) - 1 AS r
-  FROM stock_history WHERE ts_code = &#39;600519.SH&#39;
-)
-SELECT * FROM px WHERE abs(r) &gt; 0.099 ORDER BY trade_date;
-</code></pre>
-<p>然后核对与常态化：</p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：用数据体检和新鲜度确认回测地基干净</p>
+<p><strong>入口</strong>：设置 → 行情数据 → 数据体检；设置 → 系统健康 → 数据新鲜度 / 数据源状态</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>体检 1 若命中行，核对命中区间与已知口径切换点是否吻合；2. 体检 2 挑出的跳变日逐一对照除权除息事件，无事件却跳变即漂移；3. 把两个体检写成定时检查（可挂到 OCM 调度），让体检常态化而不是一次性。</li>
+<li>打开数据体检，看缺失、重复、单位、覆盖率和异常行。</li>
+<li>到系统健康看数据新鲜度和数据源状态，确认最后更新时间。</li>
+<li>抽查一只标的的复权、成交量和停牌记录；数据不干净时，先停回测。</li>
 </ol>
-<p><strong>可观察结果</strong>：体检 1 正常应返回 0 行——命中即说明存在“股”口径段，正文项目案例正是靠这个判别式定位出一段被污染的区间，命中区间的起止日就是口径切换点的候选；体检 2 无跳变行、或跳变日都能对上除权除息事件即为通过。判读原则来自正文白话直觉：数据 bug 不报错、只歪曲，“跑通了”不算验收，判别式过关才算。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>连不上库：检查 <code>DATABASE_URL</code> 是否已导出、psql 能否直连。</li>
-<li>体检 1 返回 0 行但仍怀疑口径：确认判别式分母写法（<code>volume * 100</code>）没有写反，也别忘了口径污染可能只集中在某段日期。</li>
-<li>体检 2 命中过多跳变日：确认该票样本是否含停牌复牌、涨跌停连续跳变等非除权跳变，逐日对照除权事件再下结论。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录两条体检的命中行数与核对结论，两条 SQL 存成可复跑脚本并可挂到定时调度。</p>
+<p><strong>看什么</strong>：缺失/重复、单位、覆盖率、最后更新时间、停牌记录。</p>
+<p><strong>边界</strong>：数据体检通过不代表没有 PIT 问题；公告日、财报日仍需按正文口径检查。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>López de Prado《Advances in Financial Machine Learning》(Wiley, 2018) — 第 1-2 章讲金融数据结构与 point-in-time 的特殊形态</li>
 <li><a href="https://github.com/polakowo/vectorbt">polakowo/vectorbt</a> — 其数据清洗层展示了复权与对齐的工程处理</li>
-<li>项目表 <code>stock_history</code> — 约 613 万行日线，本节全部判别式的实验场</li>
+<li>项目表 <code>stock_history</code> — 约 613 万行日线，本节数据体检的案例来源</li>
 </ul>
 <h3 id="自测-3">自测<a class="anchor" href="#%E8%87%AA%E6%B5%8B-3" aria-label="直达本段">#</a></h3>
 <ol>
@@ -438,33 +350,17 @@ SELECT * FROM px WHERE abs(r) &gt; 0.099 ORDER BY trade_date;
 <p><strong>参考项目印证</strong>
 模拟盘出过一次&quot;冻结 tickbuffer 假滑点&quot;事故：用于成交的行情快照（tickbuffer 冻结）与实际撮合时点使用的行情不一致，账上出现根本没发生过的价差，被当成了滑点记入损益。项目随后在模拟盘滑点侧落了三道防线，治理思路是：滑点必须先证明&quot;真的发生了成交价与理论价的偏离&quot;，而不是由记账逻辑自己制造出来。这与 3.2 的教训同构——防线本身也可能是污染源，防线要能自证清白。</p>
 </blockquote>
-<h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：成本和换手会把我的策略净值拖成什么样？账上的“滑点”是真实的成交偏离，还是记账逻辑制造出来的？</p>
-<p><strong>输入及字段口径</strong>：换手估算用 <code>factor_scores_daily</code> 或 <code>factor_value</code> 的历史打分，口径为相邻两日 top-N 名单重合度，<code>换手率 = 1 − 重合数/N</code>；滑点审计从模拟盘成交回报取“成交价 vs 下单时参考价”的差值；敏感性表用 <code>年拖累 = 双边成本 × 年换手次数</code>。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-4">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-4" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：把成本开关前后各跑一次，看到成本真实拖累</p>
+<p><strong>入口</strong>：投研 → 策略工作台 → 策略回测（成本参数）；交易 → 模拟盘业绩 → 口径与假设；交易 → 交易流水</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>成本敏感性表：用同一信号，扫描年换手次数 × 双边成本，看净值如何塌方：</li>
+<li>在策略回测里把成本参数设为 0 和真实值，各跑一次，记下净值差。</li>
+<li>看换手率和成交价差，判断成本主要来自佣金、印花税还是滑点。</li>
+<li>到交易流水抽查成交价与信号价的偏离，别把账面滑点当成真实滑点。</li>
 </ol>
-<pre><code class="language-python">turnovers = [12, 60, 244]              # 年换手次数
-costs     = [0.001, 0.0015, 0.003]     # 双边成本
-for n in turnovers:
-    for c in costs:
-        print(f&quot;年换手 {n:&gt;4} 次 × 双边 {c:.2%} ≈ 年拖累 {c * n:.1%}&quot;)
-</code></pre>
-<ol start="2">
-<li><p>估算你策略的实际换手：用 <code>factor_scores_daily</code> 或 <code>factor_value</code> 的历史打分，取相邻两日 top-N 名单的重合度，<code>换手率 = 1 − 重合数/N</code>。<code>N</code> 是名单长度，<code>重合数</code> 是两天名单交集的大小；换手率 0 表示名单一只没换，1 表示全换。</p>
-</li>
-<li><p>滑点审计：从模拟盘成交回报里拉“成交价 vs 下单时参考价”的差值分布——存在系统性非零偏移时，先查快照冻结一致性，再谈滑点参数。</p>
-</li>
-</ol>
-<p><strong>可观察结果</strong>：敏感性表应复现正文量级公式——(244, 0.15%) 档位约 36.6%/年，与正文 <code>0.15%×244≈36.6%</code> 对上；换手越高、成本越高塌方越深，“年化 30% 的策略每天全仓倒手会被拖进负收益”能在对应档位看到。换手估算应得到一个介于 0 与 1 之间的实际换手率；滑点差值分布集中在 0 附近、无系统性偏移属正常，出现系统性非零偏移时按步骤 3 先查快照冻结一致性，再谈滑点参数。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>打分表拉不出数据：确认 <code>factor_scores_daily</code> / <code>factor_value</code> 的表名、字段与日期窗口写对。</li>
-<li>换手率恒为 0 或恒为 1：检查相邻两日名单是否同一日期口径、N 与名单长度是否一致。</li>
-<li>年拖累与正文量级对不上：核对 <code>c * n</code> 里 c 是否为双边口径（单边成本要乘 2 再比）。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录敏感性表、你策略的实际换手率与滑点差值分布结论，脚本存成可复跑。</p>
+<p><strong>看什么</strong>：成本前后净值、换手、成交价差；成本量级要和正文公式对得上。</p>
+<p><strong>边界</strong>：回测成本参数是假设，真实滑点要看成交；两者不要混为一谈。</p>
 <h3 id="参考资料-4">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-4" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Ilmanen《Expected Returns》(Wiley, 2011) — 成本与容量对&quot;可收割收益&quot;的约束贯穿全书</li>
@@ -530,90 +426,17 @@ playbook 引擎对 262 个打法候选（24 种引擎变体 + 238 候选）做�
 <figcaption>图 3.5-1 样本内外夏普落差：样本内挑出的高夏普到样本外大幅缩水；正文案例 262 个候选校正后 0 个过线，正是引擎在正确拒绝噪声</figcaption>
 </figure>
 
-<h3 id="动手实验-5">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-5" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：参数网格挑出的“最优参数”是真规律还是这段历史的噪声？探索量从 10 个候选扩到 60 个，PBO 会怎么变？</p>
-<p><strong>输入及字段口径</strong>：输入为同一策略多个参数变体的收益矩阵（如均线周期 5..60 的日收益序列拼成 <code>returns_matrix</code>）；口径：把样本切成 S = 16 块做 CSCV，<code>PBO = 训练冠军落在测试集下半区（λ ≤ 0.5）的频率</code>，λ 为该策略在测试集的相对排名。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-5">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-5" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看策略进化如何用 PBO/DSR 拦住过拟合冠军</p>
+<p><strong>入口</strong>：投研 → 策略工作台 → 策略进化；投研 → 研究台 → 进化</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>手写一个简化 PBO 探针，对同一策略的多个参数变体做 CSCV：</li>
+<li>打开策略进化，找到变体数量和最优变体。</li>
+<li>看 PBO、DSR、Reality Check 三个指标，确认不过线是否被拦截。</li>
+<li>把「参数孤峰」和「样本外失效」对照，理解为什么好看的参数不能直接上线。</li>
 </ol>
-<pre><code class="language-python">S = 16                                        # 把 T 个交易日切成 S 块
-blocks = np.array_split(returns_matrix, S)
-lams = []
-# 遍历对称的训练/测试块组合（示意，完整实现见 Bailey et al 2017）
-for train_idx, test_idx in symmetric_splits(S):
-    best   = argmax_by_sharpe(blocks, train_idx)   # 训练集夏普冠军
-    lams.append(rel_rank_in_test(blocks, best, test_idx))  # ∈ [0,1]
-pbo_est = np.mean(np.array(lams) &lt;= 0.5)          # 训练冠军掉进测试集下半区的频率
-</code></pre>
-<ol start="2">
-<li><p>把你的策略参数网格（如均线周期 5..60）当成 N 个候选算 PBO——PBO 高说明“最优参数”只是这段历史的产物。</p>
-</li>
-<li><p>对比两套网格的 PBO：一套 10 个候选、一套 60 个候选，体会“探索越多，PBO 越糟”——探索量与可信度的权衡从此有了数字。</p>
-</li>
-</ol>
-<p><strong>可观察结果</strong>：<code>pbo_est</code> 落在 [0,1]。PBO 高（训练冠军经常掉进测试集下半区）说明排行榜由噪声驱动，不要相信那个“最优参数”；候选从 10 扩到 60，PBO 应上升或至少不降——m1 的先验（N 个独立候选期望 N/20 个假阳性）说“探索越多假信号越多”，这里变成了数字。校正后 0 过线不是失败，是引擎在正确拒绝噪声。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li><code>symmetric_splits</code> 等函数未定义：步骤 1 是示意骨架，完整实现见 Bailey et al 2017，先补全再跑。</li>
-<li>PBO 恒为 0 或恒为 1：检查训练/测试块索引是否互斥、λ 是否只取到极端值（块切分重叠会让 λ 失真）。</li>
-<li>各参数变体结果长度不一：确认所有候选用同一日期窗口对齐后再拼 <code>returns_matrix</code>。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录两套网格的 PBO 与结论，探针脚本存成可复跑。</p>
-<h3 id="理论补编：PBO/CSCV的逻辑与局限">理论补编：PBO / CSCV 的逻辑与局限<a class="anchor" href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9APBO%2FCSCV%E7%9A%84%E9%80%BB%E8%BE%91%E4%B8%8E%E5%B1%80%E9%99%90" aria-label="直达本段">#</a></h3>
-<p><strong>一句话结论。</strong> PBO 回答的是“我按样本内表现选出来的冠军，到样本外掉到下半区的概率有多大”。它衡量的是<strong>选择过程</strong>的过拟合，不是某条净值曲线的过拟合。</p>
-<p><strong>CSCV 怎么做。</strong> 把整段回测期切成 S 个等长块（S 取偶数），枚举所有“一半块做训练、一半块做测试”的组合，共 <code>C(S, S/2)</code> 种。每一种组合里：</p>
-<ol>
-<li>在训练集上给所有候选策略排名，选出第一名；</li>
-<li>看它在测试集上的排名；</li>
-<li>若测试排名落在后半区（劣于中位数），记一次“失败”。</li>
-</ol>
-<p><code>PBO = 失败次数 / 组合总数</code>。S=16 时 <code>C(16,8)=12870</code> 种组合，计算量可控但不算小。</p>
-<p><strong>它成立的前提。</strong> 块之间近似可交换（市场状态没有系统性漂移）；候选集合事前固定；绩效指标在训练/测试上同口径；不包含交易成本或包含同样成本。若市场结构在样本期内发生断点，CSCV 的“随机切块”会把不同状态混在一起，PBO 会被高估或低估。</p>
-<p><strong>它不回答什么。</strong> PBO 低不等于未来能赚钱：可能所有候选都很差，只是排名稳定；PBO 高也不等于策略一定亏：可能只是候选太相似，排名噪声大。PBO 是“选择可信度”的体检，不是“收益预测”。</p>
-<p><strong>Deflated Sharpe。</strong> 当你试了 N 个策略，最大夏普本身就会因最大值统计而偏高。Deflated Sharpe Ratio 用“N 次试验下的期望最大夏普”做基准，并修正偏度、峰度和样本长度；它和 PBO 是互补的两把尺：一个看排名稳定性，一个看最大值的显著性。</p>
-<p><strong>对参考项目的含义。</strong> 262 个候选、0 个过线，本身就是 PBO 极高的信号：样本内冠军大概率是噪声。项目后来把“候选配额、预注册、PBO 报告”写进流程，不是为了挑出更好的策略，而是为了在候选阶段就承认“这次选择不可信”。0/262 不是失败，是选择过程被证伪。</p>
-<figure>
-<svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CSCV 切块与 PBO 排名示意">
-<title>CSCV 切块与 PBO</title>
-<desc>左图把时间序列切成 8 块，前 4 块训练、后 4 块测试；右图是训练排名与测试排名的散点，训练冠军掉到测试下半区即记为一次 PBO 失败。</desc>
-<text x="170" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">一种 CSCV 切法（S=8）</text>
-<g font-size="11" fill="var(--fg2)">
-<rect x="40" y="58" width="32" height="36" rx="5" fill="var(--accent)" opacity=".85"/><text x="56" y="81" text-anchor="middle" fill="#fff">1</text>
-<rect x="76" y="58" width="32" height="36" rx="5" fill="var(--accent)" opacity=".85"/><text x="92" y="81" text-anchor="middle" fill="#fff">2</text>
-<rect x="112" y="58" width="32" height="36" rx="5" fill="var(--accent)" opacity=".85"/><text x="128" y="81" text-anchor="middle" fill="#fff">3</text>
-<rect x="148" y="58" width="32" height="36" rx="5" fill="var(--accent)" opacity=".85"/><text x="164" y="81" text-anchor="middle" fill="#fff">4</text>
-<rect x="184" y="58" width="32" height="36" rx="5" fill="var(--bg3)" stroke="var(--border)"/><text x="200" y="81" text-anchor="middle">5</text>
-<rect x="220" y="58" width="32" height="36" rx="5" fill="var(--bg3)" stroke="var(--border)"/><text x="236" y="81" text-anchor="middle">6</text>
-<rect x="256" y="58" width="32" height="36" rx="5" fill="var(--bg3)" stroke="var(--border)"/><text x="272" y="81" text-anchor="middle">7</text>
-<rect x="292" y="58" width="32" height="36" rx="5" fill="var(--bg3)" stroke="var(--border)"/><text x="308" y="81" text-anchor="middle">8</text>
-</g>
-<text x="106" y="118" text-anchor="middle" font-size="11" fill="var(--accent)">训练（4 块）</text>
-<text x="258" y="118" text-anchor="middle" font-size="11" fill="var(--fg2)">测试（4 块）</text>
-<text x="170" y="146" text-anchor="middle" font-size="11" fill="var(--fg3)">枚举 C(8,4)=70 种切法</text>
-<line x1="170" y1="162" x2="170" y2="186" stroke="var(--border)" stroke-width="1.5"/>
-<path d="M164,180 L170,188 L176,180" fill="none" stroke="var(--fg3)" stroke-width="1.5"/>
-<text x="170" y="210" text-anchor="middle" font-size="11" fill="var(--fg2)">每次选训练冠军</text>
-<text x="170" y="228" text-anchor="middle" font-size="11" fill="var(--fg2)">记录测试排名</text>
-<text x="510" y="32" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">训练排名 vs 测试排名</text>
-<line x1="400" y1="270" x2="650" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<line x1="400" y1="50" x2="400" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<line x1="400" y1="160" x2="650" y2="160" stroke="var(--fg3)" stroke-width="1.2" stroke-dasharray="4 4"/>
-<text x="650" y="154" text-anchor="end" font-size="10" fill="var(--fg3)">测试中位数</text>
-<text x="525" y="296" text-anchor="middle" font-size="11" fill="var(--fg2)">训练排名（1=最好）→</text>
-<text x="382" y="160" text-anchor="middle" font-size="11" fill="var(--fg2)" transform="rotate(-90 382 160)">测试排名</text>
-<g fill="var(--fg3)">
-<circle cx="430" cy="90" r="4"/><circle cx="455" cy="110" r="4"/><circle cx="480" cy="130" r="4"/>
-<circle cx="505" cy="145" r="4"/><circle cx="530" cy="175" r="4"/><circle cx="555" cy="195" r="4"/>
-<circle cx="580" cy="220" r="4"/><circle cx="605" cy="240" r="4"/>
-</g>
-<circle cx="430" cy="220" r="7" fill="var(--danger)"/>
-<text x="442" y="225" font-size="11" fill="var(--danger)">训练冠军 → 测试下半区</text>
-<text x="525" y="320" text-anchor="middle" font-size="11" fill="var(--fg2)">PBO = 这类失败的频率</text>
-</svg>
-<figcaption>图 3.5-2 CSCV 的切块与排名：训练集第一名在测试集掉到下半区，就记一次失败；PBO 是这种失败在全部切法中的比例。</figcaption>
-</figure>
-
+<p><strong>看什么</strong>：变体数、PBO、DSR、Reality Check、晋级状态；PBO 不是收益指标。</p>
+<p><strong>边界</strong>：不要用单次最优结果反驳校正；校正问的是「试了这么多次，这个最好有多可信」。</p>
 <h3 id="参考资料-5">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-5" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Bailey, Borwein, López de Prado, Zhu &quot;The Probability of Backtest Overfitting&quot;, Journal of Computational Finance, 2017 — PBO/CSCV 的原始论文</li>
@@ -638,7 +461,7 @@ pbo_est = np.mean(np.array(lams) &lt;= 0.5)          # 训练冠军掉进测试�
 </details></li>
 </ol>
 </main>
-    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#3.1%E5%90%91%E9%87%8F%E5%8C%96vs%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E4%B8%A4%E6%9D%A1%E8%BD%A8%E9%81%93">3.1 向量化 vs 事件驱动：回测的两条轨道</a></li><li><a href="#3.2%E5%89%8D%E8%A7%86%E5%81%8F%E5%B7%AE%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%9D%80%E6%89%8B">3.2 前视偏差：回测的第一杀手</a></li><li><a href="#3.3%E6%95%B0%E6%8D%AE%E9%99%B7%E9%98%B1%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E5%9C%B0%E5%9F%BA%E9%AA%8C%E6%94%B6">3.3 数据陷阱：回测的地基验收</a></li><li><a href="#3.4%E6%88%90%E6%9C%AC%E6%91%A9%E6%93%A6%EF%BC%9A%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%8B%96%E7%B4%AF%E4%B8%8E%E6%BB%91%E7%82%B9%E9%98%B2%E7%BA%BF">3.4 成本摩擦：确定性拖累与滑点防线</a></li><li><a href="#3.5%E8%BF%87%E6%8B%9F%E5%90%88%E6%A0%A1%E6%AD%A3%EF%BC%9APBO%E4%B8%8EDeflatedSharpe">3.5 过拟合校正：PBO 与 Deflated Sharpe</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9APBO%2FCSCV%E7%9A%84%E9%80%BB%E8%BE%91%E4%B8%8E%E5%B1%80%E9%99%90">理论补编：PBO / CSCV 的逻辑与局限</a></li></ol></li></ol></aside>
+    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#3.1%E5%90%91%E9%87%8F%E5%8C%96vs%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E4%B8%A4%E6%9D%A1%E8%BD%A8%E9%81%93">3.1 向量化 vs 事件驱动：回测的两条轨道</a></li><li><a href="#3.2%E5%89%8D%E8%A7%86%E5%81%8F%E5%B7%AE%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%9D%80%E6%89%8B">3.2 前视偏差：回测的第一杀手</a></li><li><a href="#3.3%E6%95%B0%E6%8D%AE%E9%99%B7%E9%98%B1%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E5%9C%B0%E5%9F%BA%E9%AA%8C%E6%94%B6">3.3 数据陷阱：回测的地基验收</a></li><li><a href="#3.4%E6%88%90%E6%9C%AC%E6%91%A9%E6%93%A6%EF%BC%9A%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%8B%96%E7%B4%AF%E4%B8%8E%E6%BB%91%E7%82%B9%E9%98%B2%E7%BA%BF">3.4 成本摩擦：确定性拖累与滑点防线</a></li><li><a href="#3.5%E8%BF%87%E6%8B%9F%E5%90%88%E6%A0%A1%E6%AD%A3%EF%BC%9APBO%E4%B8%8EDeflatedSharpe">3.5 过拟合校正：PBO 与 Deflated Sharpe</a></li></ol></aside>
   </div>
   <footer class="pager"><a class="prev" href="m2.html"><span>上一篇</span>模块 2｜因子研究</a> <a class="next" href="m4.html"><span>下一篇</span>模块 4｜绩效评估</a></footer>
 </div>

@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,19 +90,22 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">贯穿实战线</div>
-    <span class="readMeta">约 57 分钟</span>
+    <span class="readMeta">约 58 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
   <div class="pageWrap">
     <main class="article" id="content"><h1>贯穿实战线｜一份研究档案的四次交付</h1>
-<p>课程模块教你每一环怎么做，这条线让你在同一道题上把它们连起来做一遍。整条线只用一个研究假设和一份可离线运行的样例数据：四个阶段各交一份产出——研究假设卡、信号检验报告、信号到成交的流程图与检查记录、迁移考核——四份产出累积成同一份研究档案。前两个阶段给完整示范，你照着复现；第三个阶段只给规格，代码自己写；第四个阶段换一份没见过的数据、再换一个条件，独立做完，最后用评分表定位该回哪一章回练。</p>
+<blockquote>
+<p>这条实战线是可选的：不要求读数据库，也不要求写代码。只想理解方法时，读四次交付、规格和评分表即可；想动手时再用离线 CSV 跑一遍。</p>
+</blockquote>
+<p>课程模块教你每一环怎么做，这条线让你在同一道题上把它们连起来做一遍。整条线只用一个研究假设和一份可离线运行的样例数据：四个阶段各交一份产出——研究假设卡、信号检验报告、信号到成交的流程图与检查记录、迁移考核——四份产出累积成同一份研究档案。前两个阶段给完整示范，你照着复算；第三个阶段只给规格，想动手时自己写代码，不想写代码就只读规格和评分表；第四个阶段换一份没见过的数据、再换一个条件，独立做完，最后用评分表定位该回哪一章回练。</p>
 <h2 id="lab.1使用说明与样例数据">lab.1 使用说明与样例数据<a class="anchor" href="#lab.1%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%A0%B7%E4%BE%8B%E6%95%B0%E6%8D%AE" aria-label="直达本段">#</a></h2>
 <h3 id="学习目标">学习目标<a class="anchor" href="#%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87" aria-label="直达本段">#</a></h3>
 <ul>
@@ -704,7 +714,7 @@ print(np.allclose(sig_fn(close).iloc[:n], sig_fn(close.iloc[:n]), equal_nan=True
 </tr>
 </tbody></table>
 <p><strong>逐日对账恒等式。</strong> 回放每天收盘后，下面这条式子必须成立，差一分钱都是回放器的 bug：</p>
-<pre><code>今日净值 − 昨日净值 = Σ 续持仓股数 × (今收 − 昨收)
+<pre class="formula"><code>今日净值 − 昨日净值 = Σ 续持仓股数 × (今收 − 昨收)
                    + Σ 当日买入股数 × (今收 − 买入价)
                    + Σ 当日卖出股数 × (卖出价 − 昨收)
                    − 当日全部费用
@@ -927,7 +937,7 @@ if __name__ == &quot;__main__&quot;:
 <p><strong>迁移考核考的是不迁就。</strong> 流程在数据集 A 上跑通以后，一行不改地搬到数据集 B 上。结论只有三种：支持、驳回、证据不足。考核验收的是结论和证据对不对得上，不是策略赚没赚钱。会有两种诱惑：已实现收益很好看，但统计量不过线；朴素池化的 t 过了线，按日聚类的 t 没过。遇到任何一种，回到假设卡——判据是看结果之前定的，结果出来之后不再改。</p>
 <p><strong>换一个条件。</strong> 三选一：持有期从 5 日改成 10 日；费用乘以 3；把成交约束前移（近 5 日出现过收盘封板的标的不买）。动手之前，用你已经掌握的证据写出预期的方向和理由；做完再对照。预期错了也是一种结果——它说明你对机制的理解有缺口，照实写下来。还要记住一件事：样本小的时候，实现值可以严重偏离预期，这时结论要靠预先约定的统计量和样本内外是否一致，而不是某一段的收益。</p>
 <p><strong>研究档案。</strong> 四份产出放进同一个目录，别人拿到它就能复做：</p>
-<pre><code>research/lab/
+<pre class="formula"><code>research/lab/
 ├── README.md            数据来源、运行入口、结论、复查条件
 ├── log.md               操作日志：日期、做了什么、看到什么数字、下一步
 ├── card/                假设卡与数据审计记录（阶段一）

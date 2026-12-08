@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod current" data-id="m0" open>
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 0｜导论</div>
-    <span class="readMeta">约 23 分钟</span>
+    <span class="readMeta">约 19 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -185,25 +192,17 @@
 <figcaption>图 0.1-1 三类优势（信息 / 技术 / 结构）与个人可得性定位</figcaption>
 </figure>
 
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：用参考项目的数据感受&quot;信息处理有报酬&quot;——近一年全市场横截面日收益的波动是否聚集？你打算在哪个维度上做到比平均参与者更纪律？</p>
-<p><strong>输入及字段口径</strong>：环境为 <code>export DATABASE_URL=...</code> 后进 psql，<code>stock_history</code> 约 613 万行日线可查；粒度为每个交易日每只标的一行，<code>pct_chg</code> 为当日涨跌幅，按 <code>trade_date</code> 聚合即得横截面日收益标准差。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：确认自己押的是哪一类优势，而不是先找买卖点</p>
+<p><strong>入口</strong>：首页（今日结论、指数打分）→ 市场 → 市场信号</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>连库：<code>export DATABASE_URL=...</code> 后进 psql，<code>stock_history</code> 约 613 万行日线可查。</li>
-<li>统计近一年全市场横截面日收益标准差，观察波动聚集：<pre><code class="language-sql">SELECT trade_date, stddev(pct_chg) AS cross_vol
-FROM stock_history
-WHERE trade_date &gt;= &#39;2025-01-01&#39;
-GROUP BY trade_date
-ORDER BY trade_date;
-</code></pre>
-</li>
-<li>找出波动最高的 20 个交易日，回看当日事件：市场在为什么定价？</li>
-<li>写进研究日志：你打算在哪个维度上做到比平均参与者更纪律？不许写&quot;更聪明&quot;。</li>
+<li>打开首页，先看「今日结论」和指数打分，知道系统今天在关注什么。</li>
+<li>打开市场信号，浏览事件流和异动，判断这些信息是公开信息、技术信号还是结构机会。</li>
+<li>回到正文，写下自己准备长期积累的优势：信息、技术还是结构；写不出就说明还没定位。</li>
 </ol>
-<p><strong>可观察结果</strong>：第 2 步应得到每日一行的 <code>cross_vol</code> 序列，日期连续无断档；应观察到波动聚集——高波动日扎堆出现，而非均匀散布。第 3 步挑出的 20 个高波动日应能对应上当日可查证的事件，对应不上的日子要标记存疑。</p>
-<p><strong>常见失败及排查</strong>：连不上库→检查 <code>DATABASE_URL</code> 是否 export 后再进 psql；查询 0 行→确认 <code>2025-01-01</code> 起的窗口在你的数据覆盖范围内；个别日期 <code>cross_vol</code> 为空→当日无行情行或 <code>pct_chg</code> 缺失，属正常缺失，换日期继续观察。</p>
-<p><strong>提交物</strong>：高波动 20 日的事件对照清单与&quot;你的纪律维度选择&quot;登记进研究日志，SQL 存为自命名的可复跑脚本。</p>
+<p><strong>看什么</strong>：首页的结论、市场信号的事件流，以及你自己写下的优势定位；页面不会直接告诉你「Alpha 在哪」。</p>
+<p><strong>边界</strong>：首页和市场信号是「看结果」的入口，不是 Alpha 生成器；真正的优势判断在正文和你的研究假设里。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Grossman &amp; Stiglitz, &quot;On the Impossibility of Informationally Efficient Markets&quot;, American Economic Review, 1980 — 本节理论核心，全课程的经济学地基</li>
@@ -374,40 +373,17 @@ ORDER BY trade_date;
 <figcaption>图 0.2-1 机构价值链六层与参考项目模块一一对照，底部标出课程要补的研究方法论层</figcaption>
 </figure>
 
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你的每一层管道有没有对应的机构原型与成熟度判断？mds 层的数据完备性检查，问题、查询粒度与验收口径是否三者对齐？</p>
-<p><strong>输入及字段口径</strong>：<code>docs/02-规范与标准/CLAUDE-架构速查.md</code>（模块对照速查表）+ psql 环境（<code>DATABASE_URL</code> 连库）；<code>stock_history</code> 粒度为 (ts_code, trade_date)，同一交易日每只在市标的一行，停牌日无行情行属正常缺失。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：把 9 个模块逐一对应到系统健康的四个页签，找出「有管道、没方法」的层</p>
+<p><strong>入口</strong>：设置 → 系统健康 → 服务状态 / 数据源状态 / 数据新鲜度 / 盘前就绪</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li><p>打开 <code>docs/02-规范与标准/CLAUDE-架构速查.md</code>，对照本节两张表，给你自己的每个模块写一句&quot;机构原型 + 当前成熟度&quot;评语。</p>
-</li>
-<li><p>找出你最薄弱的一层（多数个人项目是信号研究或执行），在研究日志里写下&quot;如果只能改进一层，改哪层、为什么&quot;。</p>
-</li>
-<li><p>数据完备性检查——问题、查询粒度与验收口径三者对齐：</p>
-<ul>
-<li><strong>问题</strong>：近 30 个自然日窗口内，全市场日线覆盖了哪些预期交易日？个股级覆盖又如何？</li>
-<li><strong>口径声明</strong>：<code>stock_history</code> 粒度为 (ts_code, trade_date)，同一交易日每只在市标的一行；标的池 = 窗口内有任意行情的标的并集；停牌日无行情行属正常缺失，不算缺口。</li>
-<li>日历级覆盖（逐日标的数应稳定在标的池规模，日期序列无断档）：<pre><code class="language-sql">SELECT trade_date, count(*) AS n_rows, count(DISTINCT ts_code) AS n_codes
-FROM stock_history
-WHERE trade_date &gt;= current_date - interval &#39;30 days&#39;
-GROUP BY trade_date
-ORDER BY trade_date;
-</code></pre>
-</li>
-<li>个股级覆盖（覆盖天数明显低于窗口内全市场交易日数、又无停牌解释的，才是真缺口）：<pre><code class="language-sql">SELECT ts_code, count(DISTINCT trade_date) AS n_days
-FROM stock_history
-WHERE trade_date &gt;= current_date - interval &#39;30 days&#39;
-GROUP BY ts_code
-ORDER BY n_days ASC
-LIMIT 10;
-</code></pre>
-</li>
-</ul>
-</li>
+<li>打开系统健康，四个页签各看一遍：服务活着吗、数据从哪来、数据新不新、开盘前准备好了吗。</li>
+<li>对照正文的 9 模块表，给每个模块标一个状态：有页面、只在后台、完全没有。</li>
+<li>把「完全没有」且属于研究方法论的模块记下来，作为后续模块的重点。</li>
 </ol>
-<p><strong>可观察结果</strong>：日历级 <code>n_codes</code> 稳定在标的池规模、日期序列无断档；个股级末位标的的覆盖天数应能被停牌或新上市解释——解释不了的才是数据平台的真缺口。</p>
-<p><strong>常见失败及排查</strong>：连不上库→检查 <code>DATABASE_URL</code> 是否 export；查询 0 行→窗口内可能尚未建库，把 <code>current_date - interval &#39;30 days&#39;</code> 的窗口往前挪再试；日历级 <code>n_codes</code> 逐日大幅跳变→先区分两种情况：整段日期缺失是数据源问题，个别标的无行是停牌（正常缺失），不要混为一谈。</p>
-<p><strong>提交物</strong>：每模块&quot;机构原型 + 成熟度&quot;评语、最薄弱层的选择与两级覆盖检查结果一并登记进研究日志，SQL 存为自命名的可复跑脚本。</p>
+<p><strong>看什么</strong>：服务状态、数据源状态、数据新鲜度、盘前就绪；哪一层没有页面，往往就是方法论要补的地方。</p>
+<p><strong>边界</strong>：系统健康只证明管道活着，不证明研究有效；不要用「服务全绿」代替「策略有效」。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《Inside the Black Box》(Rishi Narang, Wiley) — 前三章正是 alpha 生成 → 风控 → 执行的机构分层介绍</li>
@@ -432,18 +408,18 @@ LIMIT 10;
 </li>
 <li><p><strong>变式迁移</strong>：把&quot;全市场日历级完备性检查&quot;换成个股级——某只股票近 30 天窗口只有 18 天行情，你该怎么判断这是数据缺口还是正常现象？</p>
 <details><summary>查看答案</summary>
-判断依据：`stock_history` 粒度为 (ts_code, trade_date)，停牌日无行情行属正常缺失；只有覆盖天数明显低于窗口内全市场交易日数、又无停牌解释的才是真缺口，新上市（上市晚于窗口起点）同样能解释低覆盖。最常见失误：直接拿个股天数对照自然日数宣布缺口，忘了停牌与新上市这两种正常解释。建议回练：m0.2。
+判断依据：行情表粒度为 (ts_code, trade_date)，停牌日无行情行属正常缺失；只有覆盖天数明显低于窗口内全市场交易日数、又无停牌解释的才是真缺口，新上市（上市晚于窗口起点）同样能解释低覆盖。最常见失误：直接拿个股天数对照自然日数宣布缺口，忘了停牌与新上市这两种正常解释。建议回练：m0.2。
 </details></li>
 </ol>
 <h2 id="0.3学习地图与使用说明">0.3 学习地图与使用说明<a class="anchor" href="#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E" aria-label="直达本段">#</a></h2>
 <h3 id="学习目标-3">学习目标<a class="anchor" href="#%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>能复述全课程四阶段结构与各模块前置关系</li>
-<li>掌握每章六段式的用法，建立&quot;读完必动手&quot;的节奏</li>
+<li>掌握每章六段式的用法，建立“读完原理 → 对照功能 → 再做自测”的节奏</li>
 <li>记住三条贯穿课程的主线：统计纪律、成本意识、工程化</li>
 </ul>
 <h3 id="正文-3">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-3" aria-label="直达本段">#</a></h3>
-<p>课程共 11 个模块（m0-m10），建议按序推进：</p>
+<p>课程有 1 个功能地图 + 11 个主模块（m0-m10），建议按序推进：</p>
 <table>
 <thead>
 <tr>
@@ -453,9 +429,14 @@ LIMIT 10;
 </tr>
 </thead>
 <tbody><tr>
+<td>m00</td>
+<td>功能地图（先读）</td>
+<td>无</td>
+</tr>
+<tr>
 <td>m0</td>
 <td>导论（本模块）</td>
-<td>无</td>
+<td>m00</td>
 </tr>
 <tr>
 <td>m1</td>
@@ -508,7 +489,7 @@ LIMIT 10;
 <td>全部</td>
 </tr>
 </tbody></table>
-<p><strong>四阶段结构</strong>：全课程按四个阶段推进，每阶段交出一份可评审的产出，四份产出累积为同一份研究档案，让统计、研究、组合和交易系统在同一条研究主线上接起来：</p>
+<p><strong>四阶段结构</strong>：目录页把功能地图单列为“开始之前”，但它不占四阶段；全课程按四个阶段推进，每阶段交出一份可评审的产出，四份产出累积为同一份研究档案，让统计、研究、组合和交易系统在同一条研究主线上接起来：</p>
 <table>
 <thead>
 <tr>
@@ -543,7 +524,7 @@ LIMIT 10;
 <td>专项项目满足 m10.3 的专项标准，研究档案支持综合答辩与变式考核</td>
 </tr>
 </tbody></table>
-<p>首次学习请从导论的学习说明开始：先完成一个可手算或用小样例复现的任务（如 3.2 的前视最小例子），再进入依赖真实数据的实验；需要项目代码、数据库或特定数据表的任务，正文已逐章标明。按问题查阅时，可直接跳到目标章节，遇到必需的前置概念请按正文标注的章节编号回看。</p>
+<p>首次学习请从<a href="m00.html">开始之前｜功能地图</a>进入：先读原理，再按地图找到对应菜单和页面，打开看一眼；需要手算的地方用正文的小例子，不需要连数据库，也不需要跑代码。按问题查阅时，可直接跳到目标章节，遇到必需的前置概念请按正文标注的章节编号回看。</p>
 <p>四个阶段的产出在<strong>贯穿实战线</strong>上用同一份离线研究案例练手：从研究假设卡一路做到样本外检验、组合风控和成交回放，最后换一份没见过的数据独立完成，并用评分表定位该回哪一章回练。读完本模块先做它的第一节（环境自检与样例数据），之后每读完一个阶段的模块就交一份产出——<a href="lab.html">进入贯穿实战线</a>，目录页顶部的卡片和每个阅读页页头的「实战线」也都能到。</p>
 <p>两条主线并行：m1-m5 是&quot;科学&quot;线（统计、因子、回测、绩效、组合），m6-m9 是&quot;工程&quot;线（系统架构、ML 工程、研究工程化、微观结构），m10 收尾。你有工程底子，科学线是陌生的部分，请逐字读；金融制度细节不熟的，m9 会解释很多 A 股的&quot;为什么&quot;。</p>
 <p><strong>公式阅读约定（先看这一条，后面不再重复）</strong></p>
@@ -552,12 +533,12 @@ LIMIT 10;
 <li>收益一律用小数：<code>0.05</code> 就是 5%；波动与收益同年化时默认一年 244 个交易日（依据见 m4.2）。</li>
 <li>每个公式按同一顺序交代：<strong>它在算什么 → 每个符号是什么 → 口径与单位 → 一个可手算的例子</strong>。公式不是装饰，看到公式先找这四样；缺了任何一样，都算这一节没写清。</li>
 </ul>
-<p>每章固定六段式，建议节奏：</p>
+<p>每章固定六段式（学习目标 → 正文 → 项目印证 → 功能验证 → 参考资料 → 自测），建议节奏：</p>
 <ol>
 <li>先读学习目标，带着问题进正文</li>
-<li>正文里的公式手推一遍（本课程不用 LaTeX，公式全部用行内代码或代码块，降低门槛）</li>
+<li>正文里的公式手推一遍（本课程不用 LaTeX，公式用行内代码或独立公式块，降低门槛）</li>
 <li>项目印证是真实项目的历史，数字一律逐字给出——它们不是故事，是统计纪律的活教材</li>
-<li>动手实验都用参考项目自己的数据（<code>DATABASE_URL</code> 连 psql 直查 <code>stock_history</code> 约 613 万行日线 / <code>factor_value</code> / <code>factor_scores_daily</code>），做完才算读完</li>
+<li>功能验证不要求读数据库：按功能地图打开对应菜单，看页面上的指标、状态和记录；页面没有的，就如实标注“无独立入口”，不要为它去查库</li>
 <li>自测答案折叠在 details 标签里，先自己答再展开</li>
 </ol>
 <p>三条贯穿主线，读到任何模块都请自查：</p>
@@ -651,25 +632,23 @@ LIMIT 10;
 <td>IC 与 BR 两手抓，先补执行漏斗</td>
 </tr>
 </tbody></table>
-<p>用法：每读完一个模块，回到这张表，把“对应章节”换成你自己的实验结论；如果某一行的“设计含义”你只能复述课程原话、说不出项目里的具体代码/配置/事故，就说明这一行还没吃透。</p>
+<p>用法：每读完一个模块，回到这张表，把“对应章节”换成你自己的实验结论；如果某一行的“设计含义”你只能复述课程原话、说不出项目里的具体页面/配置/事故，就说明这一行还没吃透。</p>
 <h3 id="项目印证-3">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-3" aria-label="直达本段">#</a></h3>
 <blockquote>
 <p><strong>参考项目印证</strong>
 本课程的学习地图就是按参考项目的实际成长顺序设计的：先有管道（m6 对应的 9 模块），再有统计纪律（m1-m5 对应 playbook 闸门收紧的过程），最后工程化研究循环（m8 对应想法飞轮、预注册与退役机制）。你手里若也有一个&quot;能跑但说不清质量&quot;的平台，课程顺序恰好是把它从&quot;跑得起来&quot;推进到&quot;科学产出&quot;的路径。</p>
 </blockquote>
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你的学习环境是否可用（能连库、能复跑本章 SQL）？研究日志与模块地图是否已在你自己的仓库里落地？</p>
-<p><strong>输入及字段口径</strong>：Demo 项目仓库（建研究日志入口）+ psql 环境（<code>DATABASE_URL</code> 连 <code>stock_history</code>，约 613 万行日线，粒度同 0.1——每个交易日每只标的一行）；模块清单以 <code>docs/04-架构决策记录/ADR-007-9模块架构.md</code> 为准。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：找到课程结构、搜索和进度记录，建立自己的学习路径</p>
+<p><strong>入口</strong>：课程首页、左侧课程树、搜索框、本页功能地图</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>在Demo 项目仓库建一个研究日志入口（如 <code>research/learning-log.md</code> 或等价物），从今天起每次实验记四行：假设 / 方法 / 结果 / 结论。</li>
-<li>打开<a href="lab.html">贯穿实战线</a>，完成 lab.1：下载数据集 A，跑通环境自检，把档案目录建在研究日志旁边。</li>
-<li>连一次库并跑通 0.1 的横截面波动 SQL，确认环境可用。</li>
-<li>预习：翻 <code>docs/04-架构决策记录/ADR-007-9模块架构.md</code> 的模块清单，对照 0.2 的表确认每个模块你都知道代码入口在哪。</li>
+<li>从课程首页看阶段划分，点进任意模块，确认左侧课程树仍在。</li>
+<li>用搜索框搜一个概念（例如 PBO），确认能定位到章节。</li>
+<li>打开本页功能地图，按自己的薄弱环节选 3 个入口，写进学习日志。</li>
 </ol>
-<p><strong>可观察结果</strong>：第 2 步应打印数据集 A 的规模 <code>(19641, 7)</code> 与 40 只标的的起止日期；第 3 步应返回每日一行的 <code>cross_vol</code> 序列（与 0.1 相同），说明连库成功、环境可用；第 1 步后你的仓库里应出现研究日志入口，且写入首条&quot;假设 / 方法 / 结果 / 结论&quot;记录；第 3 步应能对 0.2 表里的每个模块说出代码入口。</p>
-<p><strong>常见失败及排查</strong>：连不上库→检查 <code>DATABASE_URL</code> 是否 export；SQL 0 行→确认 <code>2025-01-01</code> 起的窗口在你的数据覆盖范围内；模块清单与你项目对不上→以 ADR-007 文档为准，回看 0.2 对照表找出课程模块与你代码入口的命名差异。</p>
-<p><strong>提交物</strong>：研究日志入口建好并写入首条记录，SQL 存为自命名的可复跑脚本，完成情况一句话登记进研究日志；贯穿实战线 lab.1 的首次读数一并记入。</p>
+<p><strong>看什么</strong>：左树是否常驻、搜索是否能命中、完成标记是否记录；学习路径是否和你的短板对应。</p>
+<p><strong>边界</strong>：这一节没有产品按钮；它验证的是课程工具链，不是参考项目功能。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《Quantitative Trading》(Ernest Chan) — 与本课程定位最接近的个人量化入门书</li>
@@ -692,20 +671,20 @@ LIMIT 10;
 统计纪律（显著性/多重检验/样本外）、成本意识（扣成本后才谈收益）、工程化（想法→检验→影子→放量→退役的生命周期）。
 </details>
 </li>
-<li><p>动手实验为什么坚持用你自己的项目数据而不是练习数据集？</p>
+<li><p>功能验证为什么先看页面，而不是先读数据库？</p>
 <details><summary>查看答案</summary>
-用自己的数据（如 stock_history 约 613 万行）能让实验结果直接反哺你的策略研究：同一个 SQL 跑完，既是课程练习，也是你平台的数据体检。练习数据集做不到这一点。
+课程要建立的是“原理 → 功能 → 操作”的映射：先知道这个理论落在哪个菜单、页面看什么，才能判断系统有没有实现它。数据库是实现细节，不是学习入口；页面看不到的指标，正文会说明它落在哪条后台流程，不需要你为了验证一个概念去写 SQL。
 </details>
 </li>
 <li><p><strong>变式迁移</strong>：把&quot;按序从头学&quot;的情境换成&quot;接到紧急问题，只想直接看 m5 的仓位方法&quot;，你该怎么安排？</p>
 <details><summary>查看答案</summary>
-判断依据：按问题查阅可直接跳到目标章节，但 m5 的前置是 m4（再往前是 m3、m1/m2）——遇到必需的前置概念，按正文标注的章节编号回看；动手任务里依赖项目代码或数据库的，先做能手算或小样例复现的部分。最常见失误：一上来就跑依赖真实数据的实验，卡在前置概念上却不回看标注。建议回练：m0.3。
+判断依据：按问题查阅可直接跳到目标章节，但 m5 的前置是 m4（再往前是 m3、m1/m2）——遇到必需的前置概念，按正文标注的章节编号回看；功能验证先打开页面看结果，页面没有的再回正文找它的后台位置。最常见失误：一上来就找数据库或代码，卡在实现细节上，却没先弄懂原理。建议回练：m0.3。
 </details></li>
 </ol>
 </main>
     <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E5%8F%82%E8%80%83%E9%A1%B9%E7%9B%AE">0.2 机构怎么做 vs 参考项目</a></li><li><a href="#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E5%9C%B0%E5%9B%BE%EF%BC%9A%E6%AF%8F%E6%9D%A1%E7%90%86%E8%AE%BA%E5%AF%B9%E5%BA%94%E5%93%AA%E4%B8%AA%E8%AE%BE%E8%AE%A1%E5%86%B3%E7%AD%96">理论地图：每条理论对应哪个设计决策</a></li></ol></li></ol></aside>
   </div>
-  <footer class="pager"><span class="ph"></span> <a class="next" href="m1.html"><span>下一篇</span>模块 1｜统计地基</a></footer>
+  <footer class="pager"><a class="prev" href="m00.html"><span>上一篇</span>开始之前｜功能地图</a> <a class="next" href="m1.html"><span>下一篇</span>模块 1｜统计地基</a></footer>
 </div>
 <button class="tocFab" id="tocFab" type="button" aria-label="打开本章目录" aria-expanded="false">☰</button>
 <nav class="tocPanel" id="tocPanel" aria-label="本章目录"></nav>

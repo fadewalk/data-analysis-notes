@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 7｜机器学习</div>
-    <span class="readMeta">约 35 分钟</span>
+    <span class="readMeta">约 24 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -139,7 +146,7 @@
 <p><strong>非平稳。</strong> 图像里的猫五年后还是猫，但&quot;动量&quot;在 2015 年和 2020 年的含义可能完全不同：参与者结构变了、监管变了、风格轮动了。训练分布与未来分布不一致是量化 ML 独有的诅咒，它直接决定验证协议必须按时序走（7.3 的 walk-forward），而不是随机切分。</p>
 <p><strong>小样本。</strong> 12 年日线 ≈ 2900 个交易日，且这不是 2900 条独立样本——日收益有自相关，截面股票同涨同跌，有效样本还要打折。样本量直接封死模型复杂度上限：深度网络动辄百万参数，对 2900 个有效样本点是灾难。横向加股票能扩样本，但有效信息量远小于名义样本数。</p>
 <p><strong>评价指标：为什么不用 accuracy。</strong> 涨跌二分类的真实分布接近五五开，accuracy ≈ 50% 是无信息基线；而且微弱真信号对 accuracy 的贡献被噪声淹没，你根本看不出模型好坏。量化评价改用排序相关：</p>
-<pre><code>IC = corr(rank(f_t), r_{t+K})
+<pre class="formula"><code>IC = corr(rank(f_t), r_{t+K})
 </code></pre>
 <p><code>f_t</code> 是 t 日截面预测分（或因子值），<code>r_{t+K}</code> 是未来 K 日收益，rank 后算 Spearman 相关。经验标尺：日均 IC 绝对值 0.02~0.05 已可用，0.05 以上罕见且要怀疑过拟合；稳定性用 <code>ICIR = mean(IC) / std(IC)</code> 评估。注意这与 m2 的因子检验是同一把尺子——ML 模型只是把因子打分换成了机器打分，评价语言不变。</p>
 <p><strong>为什么重要。</strong> 这三条差异决定了量化 ML 的三个必然选择：模型族选浅的（线性回归、浅层梯度提升树），验证协议选时序的（walk-forward，不是 K 折），期望管理选保守的（IC 0.03 就是成功，别拿 Kaggle 的 0.9 AUC 想象量化）。</p>
@@ -148,77 +155,17 @@
 <p><strong>参考项目印证</strong>
 参考项目的 <code>stock_history</code> 表有约 613 万行日线，看着很&quot;大数据&quot;，但对单一信号的时序检验，你能用的独立时间截面就是 12 年日线 ≈ 2900 个交易日——数据多不等于样本多，这是给 pred 层扩 ML 线之前反复提醒的第一课。研究线上跑过的候选打法，在严格时序闸门下几乎无一存活，同样印证了低信噪比环境的残酷：问题不在模型不够强，而在信号本身微弱到需要极其克制的方法，才不会被噪声淹没。</p>
 </blockquote>
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-亲手感受金融数据的低信噪比：你挑的因子日均 IC 落在哪一档，随机切分又把它的样本外成绩吹高了多少？</p>
-<p><strong>输入及字段口径</strong>
-数据库按你的 <code>DATABASE_URL</code> 连接，列名以你库实际 schema 为准；SQL 以 <code>factor_value</code>（<code>trade_date</code>、<code>ts_code</code>、<code>factor_name</code>、<code>factor_value</code>）取 <code>ma20_bias</code> 因子为示例口径；Python 侧为伪代码，需自备未来 5 日收益截面。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看模型训练/验证怎么切，判断是不是量化 ML 而不是 Kaggle</p>
+<p><strong>入口</strong>：投研 → 模型工作台 → 模型训练 / 预测追踪 / 体检档案</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>从 <code>factor_value</code> 挑一个因子，取出因子截面与未来收益：</li>
+<li>打开模型训练，先看训练集、验证集和时间切分。</li>
+<li>到预测追踪看样本外表现，再到体检档案看有没有上线资格。</li>
+<li>如果切分是随机而不是按时间，先停：这更像 Kaggle，不是量化。</li>
 </ol>
-<pre><code class="language-sql">SELECT trade_date, ts_code, factor_value
-FROM factor_value
-WHERE factor_name = &#39;ma20_bias&#39;
-ORDER BY trade_date;
-</code></pre>
-<ol start="2">
-<li>Python 伪代码——逐日算 IC，得到 IC 序列与 ICIR：</li>
-</ol>
-<pre><code class="language-python">for t in trade_dates:
-    f = factors.loc[t]                 # 当日截面因子值
-    r = fwd_returns.loc[t]             # 未来 5 日收益
-    ic[t] = spearmanr(f.rank(), r.rank()).correlation
-print(ic.mean(), ic.mean() / ic.std()) # mean IC 与 ICIR
-</code></pre>
-<ol start="3">
-<li>对照实验：同一因子，分别用随机 K 折和按时序切分算样本外 R²——观察随机切分给出的乐观读数差多少。</li>
-</ol>
-<p><strong>可观察结果</strong>
-第 2 步应输出 mean IC 与 ICIR 两个数：按本章经验标尺，日均 IC 绝对值 0.02~0.05 已可用、0.05 以上要先怀疑过拟合而不是先高兴；IC 序列逐日符号来回翻转、围绕一个很小的均值波动，这就是低信噪比的直接体感。第 3 步的正常观察是随机 K 折的样本外读数明显高于时序切分——差额正是自相关泄漏与标签重叠泄漏送来的乐观读数（泄漏机理见 7.3 的 purge 与 embargo）。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li>连不上库：检查 <code>DATABASE_URL</code> 配置，并确认 <code>factor_name</code> 里的因子名与你的库一致（示例口径为 <code>ma20_bias</code>）。</li>
-<li>IC 大量 NaN：某些日期截面股票数太少或收益缺失，先过滤当日有效截面过小的日期再计算。</li>
-<li>随机 K 折没测出泄漏：检查随机切分是否按交易日整体同侧切——同一交易日的样本必须整体同侧，否则泄漏通道不完整。</li>
-<li>把单日 IC 高低当结论：本实验输出的是 IC 序列，评价看均值、ICIR 与分年度稳定性，单日读数没有意义。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：记录因子名、mean IC、ICIR 与随机/时序两种切分的读数对比，SQL 与伪代码存入你的脚本目录。</p>
-<h3 id="理论补编：偏差-方差权衡与低信噪比">理论补编：偏差-方差权衡与低信噪比<a class="anchor" href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1%E4%B8%8E%E4%BD%8E%E4%BF%A1%E5%99%AA%E6%AF%94" aria-label="直达本段">#</a></h3>
-<p><strong>一句话结论。</strong> 模型的泛化误差可以拆成偏差、方差和噪声三部分；量化数据里的噪声远大于信号，所以“更复杂的模型”通常只是把噪声记得更牢。</p>
-<p><strong>分解。</strong> 对平方损失：</p>
-<p><code>E[(y − ŷ)²] = Bias(ŷ)² + Var(ŷ) + σ²</code></p>
-<ul>
-<li><strong>偏差</strong>：模型假设太简单，连训练集的规律都拟合不好（欠拟合）；</li>
-<li><strong>方差</strong>：模型对训练样本太敏感，换一批数据结论就变（过拟合）；</li>
-<li><strong>噪声</strong>：数据本身不可预测的部分，任何模型都消不掉。</li>
-</ul>
-<p>模型复杂度上升，偏差下降、方差上升，总误差是一条 U 形曲线。最优复杂度在“偏差下降的收益”刚好被“方差上升的代价”抵消的位置。</p>
-<p><strong>量化里的特殊性。</strong> 日收益的信噪比极低（R² 常常不到 1%），方差项天然占主导。深度模型有百万级参数，在几千个独立样本上几乎必然过拟合；即使 walk-forward 也只能缓解，不能消除。所以量化 ML 的默认选择是：浅模型、强正则、少特征、滚动验证、集成平均。</p>
-<p><strong>对参考项目的含义。</strong> 13 个因子、浅层 GBDT、walk-forward、purge/embargo，这些不是“技术不够新”，而是对低信噪比的尊重。模型的价值不在于拟合得多好，而在于样本外是否稳定；一个 R²=0.5% 但稳定的模型，可能比 R²=5% 但每月变脸的模型更值钱。</p>
-<figure>
-<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="偏差方差权衡曲线">
-<title>偏差-方差权衡</title>
-<desc>横轴为模型复杂度，纵轴为误差；偏差随复杂度下降，方差随复杂度上升，总误差呈 U 形。</desc>
-<line x1="70" y1="270" x2="636" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<line x1="70" y1="36" x2="70" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<path d="M70,78 C190,130 340,200 620,235" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
-<path d="M70,240 C260,232 450,150 620,52" fill="none" stroke="var(--danger)" stroke-width="2.2"/>
-<path d="M70,112 C180,205 300,232 400,196 C500,156 570,84 620,56" fill="none" stroke="var(--fg)" stroke-width="2.8"/>
-<line x1="330" y1="60" x2="330" y2="270" stroke="var(--ok)" stroke-width="1.2" stroke-dasharray="4 4"/>
-<text x="330" y="50" text-anchor="middle" font-size="12" fill="var(--ok)">选择区</text>
-<text x="150" y="292" text-anchor="middle" font-size="12" fill="var(--fg2)">欠拟合</text>
-<text x="540" y="292" text-anchor="middle" font-size="12" fill="var(--fg2)">过拟合</text>
-<text x="490" y="120" text-anchor="middle" font-size="11" fill="var(--danger)">方差</text>
-<text x="200" y="150" text-anchor="middle" font-size="11" fill="var(--accent)">偏差</text>
-<text x="430" y="210" text-anchor="middle" font-size="11" fill="var(--fg)">总误差</text>
-<text x="350" y="304" text-anchor="middle" font-size="12" fill="var(--fg2)">模型复杂度 →</text>
-<text x="28" y="156" text-anchor="middle" font-size="12" fill="var(--fg2)" transform="rotate(-90 28 156)">误差</text>
-</svg>
-<figcaption>图 7.1-1 偏差-方差权衡：复杂度上升，偏差降、方差升，总误差先降后升。量化数据信噪比低，最优点通常比 Kaggle 直觉更靠左。</figcaption>
-</figure>
-
+<p><strong>看什么</strong>：训练/验证切分、样本外表现、上线状态；准确率高不等于能交易。</p>
+<p><strong>边界</strong>：低信噪比下，复杂模型很容易记住噪声；先看 walk-forward，再看模型复杂度。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《Advances in Financial Machine Learning》(López de Prado, Wiley, 2018) — 第 1~2 章系统讲金融 ML 的信噪比与样本问题</li>
@@ -261,7 +208,7 @@ print(ic.mean(), ic.mean() / ic.std()) # mean IC 与 ICIR
 <li><strong>跨期稳定</strong>：特征分布不能随时间剧烈漂移。今天截面均值 0、明年均值 3 的特征，模型学到的规律会失效。</li>
 </ol>
 <p><strong>截面标准化公式</strong>（推荐 rank 版，对肥尾更稳健）：</p>
-<pre><code>z_{i,t} = (x_{i,t} - median_t) / (1.4826 * MAD_t)     # 截面 z-score
+<pre class="formula"><code>z_{i,t} = (x_{i,t} - median_t) / (1.4826 * MAD_t)     # 截面 z-score
 rank_{i,t} = rank(x_{i,t}) / N_t - 0.5                # 截面 rank，落在 [-0.5, 0.5]
 </code></pre>
 <p>符号：<code>x_{i,t}</code> 是股票 i 在 t 日的原始特征值，<code>median_t</code> 是当天全截面的中位数，<code>MAD_t</code> 是当天全截面的<strong>中位绝对偏差</strong>（median absolute deviation：每个值减中位数取绝对值，再取这些绝对值的中位数），<code>N_t</code> 是当天截面股票数。<code>1.4826</code> 是换算常数：正态分布下 <code>1.4826 × MAD ≈ 标准差</code>，乘上它，按 MAD 标准化的结果才和普通 z-score 同量级。算例：当天中位数 0、MAD = 1，某股 <code>x = 2</code>，则 <code>z = 2/(1.4826×1) ≈ 1.35</code>；rank 版把该股排在当天第 80 百分位，则 <code>rank = 0.8 − 0.5 = 0.3</code>。MAD 与中位数都不受极端值支配，所以这版比&quot;减均值除标准差&quot;更抗肥尾。</p>
@@ -273,7 +220,7 @@ rank_{i,t} = rank(x_{i,t}) / N_t - 0.5                # 截面 rank，落在 [-0
 <li>重要性必须在多个滚动窗口上复现，单窗口的 top 特征经常是噪声</li>
 </ul>
 <p><strong>特征跨期稳定性：PSI。</strong> Population Stability Index 衡量特征分布从训练期到验证期的漂移：</p>
-<pre><code>PSI = Σ_i (p_train_i - p_oot_i) * ln(p_train_i / p_oot_i)
+<pre class="formula"><code>PSI = Σ_i (p_train_i - p_oot_i) * ln(p_train_i / p_oot_i)
 </code></pre>
 <p>符号：<code>i</code> 是分箱编号，<code>p_train_i</code> 是训练期第 i 箱的样本占比，<code>p_oot_i</code> 是观察期（out-of-time）同一箱的占比，<code>Σ_i</code> 对所有箱求和。直观理解：两期占比越接近，<code>p_train − p_oot</code> 与 <code>ln(p_train/p_oot)</code> 都趋近 0，PSI 就小；某一箱占比从 50% 掉到 30%，这一箱就会贡献明显的正值。算例：两箱占比从 (0.5, 0.5) 变成 (0.7, 0.3)，第一箱贡献 <code>(0.5−0.7)×ln(0.5/0.7) ≈ 0.067</code>，第二箱 <code>(0.5−0.3)×ln(0.5/0.3) ≈ 0.102</code>，PSI ≈ 0.17——落在&quot;警惕&quot;区间。按分位分箱后逐箱比较。经验阈值：PSI &lt; 0.1 稳定；0.1~0.25 警惕；&gt; 0.25 该特征在实盘不可信——分布已经换了人间，模型学到的是旧世界的规律。</p>
 <p><strong>为什么重要。</strong> 参考项目的 ML 线现行为 13 因子 ML 线——只用 13 个因子做特征。这不是算力限制，是选择：低信噪比环境下，几百个弱特征会让模型把噪声当规律，13 个稳定特征让模型没有作弊空间。特征工程的本质是给模型&quot;划定可以学的范围&quot;。</p>
@@ -282,38 +229,17 @@ rank_{i,t} = rank(x_{i,t}) / N_t - 0.5                # 截面 rank，落在 [-0
 <p><strong>参考项目印证</strong>
 参考项目的 13 因子 ML 线，候选因子先在研究平台沉淀为 <code>factor_value</code> 的逐日截面，再精选出 13 个跨期稳定、无前视的因子作为特征集。13 这个数字本身就是克制的产物——多加一个特征之前先问三件事：它 12 年里的 PSI 稳不稳？重要性在滚动窗口上复现吗？方向与已知经济学直觉一致吗？三问过不了就不进特征集。在研究线上反复看过候选打法的存活率之后，我更加确信：特征集做减法，比模型做加法更有价值。</p>
 </blockquote>
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-你选的因子在 12 年里分布稳不稳、gain 与 SHAP 两份榜单打架该信谁、时序标准化把多少前视藏进了特征？</p>
-<p><strong>输入及字段口径</strong>
-Python 环境（numpy / LightGBM / SHAP）；特征面板取自 <code>factor_value</code> 的逐日截面（示例口径，列名按你库实际 schema 为准）；PSI 按 20 分位分箱、观察窗取最近一月；训练器用浅层 LightGBM，本实验重点是重要性解读，不追求调参。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看特征重要性和因子定义，排除泄漏与共线</p>
+<p><strong>入口</strong>：投研 → 因子工作台 → 因子字典 / 候选因子；投研 → 模型工作台 → 模型训练</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>给 <code>factor_value</code> 里任一因子算 12 个月滚动 PSI（按 20 分位分箱）：</li>
+<li>在模型训练里看特征重要性列表。</li>
+<li>回因子字典确认每个特征的定义、方向和时点。</li>
+<li>对重要性异常高的特征，先查泄漏和共线，不要先高兴。</li>
 </ol>
-<pre><code class="language-python">for month_end in month_ends:
-    train = factor_panel.loc[:month_end].iloc[:-21]      # 除去最近一月
-    oot   = factor_panel.loc[month_end]                  # 最近一月做观察窗
-    bins  = np.quantile(train, np.linspace(0, 1, 21))
-    p_tr  = np.histogram(train, bins)[0] / len(train)
-    p_ot  = np.histogram(oot,  bins)[0] / len(oot)
-    psi   = np.sum((p_tr - p_ot) * np.log((p_tr + 1e-6) / (p_ot + 1e-6)))
-</code></pre>
-<ol start="2">
-<li>训练一个浅层 LightGBM，输出 gain importance 前 10 与 SHAP 前 10，对比两份榜单的差异与方向性。</li>
-<li>同一特征分别用时序标准化（减全样本均值）与截面 rank 喂模型，比较滚动 IC——体会&quot;截面变换无前视、时序标准化藏前视&quot;。</li>
-</ol>
-<p><strong>可观察结果</strong>
-第 1 步应得到一条逐月 PSI 序列：按本章阈值 PSI &lt; 0.1 稳定、0.1~0.25 警惕、&gt; 0.25 实盘不可信；序列在市场风格切换的月份抬升属于正常观察，长期高位说明因子本身漂移。第 2 步应得到两份榜单：gain 与 SHAP 的 top 10 通常不一致（gain 偏爱高基数连续特征与靠近根节点的分裂），结论打架时信 SHAP；SHAP 还给方向性，方向与经济学直觉相悖的特征要打问号。第 3 步的正常观察是截面 rank 版滚动 IC 可用、时序标准化版滚动 IC 虚高且跨期不稳——差额就是全样本均值里藏进来的未来信息。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li>PSI 出现异常值：观察窗样本落到训练期分箱边界之外时 <code>p_ot</code> 接近 0，公式里的 <code>1e-6</code> 平滑是为此设计的，若仍异常检查两段 <code>np.histogram</code> 是否用了同一组 <code>bins</code>。</li>
-<li>SHAP 算得太慢：树模型用 TreeExplainer，别用通用 Explainer；样本可先抽样再解释。</li>
-<li>第 3 步两个版本的滚动 IC 都接近 0：先检查标签窗口与持有周期是否对齐（K 与打算持有的周期一致），再确认喂给模型前是否已做截面变换。</li>
-<li>两份重要性榜单几乎完全一致：特征间几乎不相关或样本太少，把多个滚动窗口的复现性加进来再下结论——单窗口 top 特征经常是噪声。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：记录该因子的 PSI 序列结论、两份重要性榜单对比与第 3 步的 IC 对照，脚本存入你的脚本目录并注明数据截止日。</p>
+<p><strong>看什么</strong>：特征重要性、方向、覆盖率、定义；重要性不等于因果。</p>
+<p><strong>边界</strong>：页面不会替你判断泄漏；特征在 t 日是否可得，要回正文和 PIT 口径。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://github.com/shap/shap">shap/shap</a> — SHAP 官方仓库，TreeExplainer 对 LightGBM 开箱即用</li>
@@ -351,7 +277,7 @@ Python 环境（numpy / LightGBM / SHAP）；特征面板取自 <code>factor_val
 <h3 id="正文-3">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-3" aria-label="直达本段">#</a></h3>
 <p><strong>随机 K 折为什么错。</strong> 两个泄漏通道：其一，交易日相邻样本高度相似（价格序列自相关），随机切分等于让训练集&quot;见过&quot;测试日的孪生兄弟；其二，标签重叠——标签是未来 K 日收益，样本 t 与样本 t+1 的标签窗口重叠 K-1 天，训练样本的标签里含有测试期的收益，等于把答案抄进了训练集。</p>
 <p><strong>Walk-forward 协议。</strong> 严格模拟&quot;你只能用过去预测未来&quot;：</p>
-<pre><code>窗口 1: train [t0, t1) → 预测 [t1, t1+h)
+<pre class="formula"><code>窗口 1: train [t0, t1) → 预测 [t1, t1+h)
 窗口 2: train [t0, t2) → 预测 [t2, t2+h)      # expanding，或固定长度滚动
 ...
 把所有预测窗的 IC 拼起来 = 模型的真实外推成绩
@@ -363,7 +289,7 @@ Python 环境（numpy / LightGBM / SHAP）；特征面板取自 <code>factor_val
 <li><strong>Embargo（隔离）</strong>：在测试窗之后再额外空出一段缓冲（López de Prado 建议量级约等于标签跨度），防止测试期的极端行情通过残留自相关影响下一个训练窗。在日期轴上就是 <code>train_end = test_start - K</code> 与 <code>next_train_start = test_end + embargo_days</code> 两道剪裁：<code>train_end</code> 是本轮训练最后一天，<code>test_start</code> 是测试窗第一天，<code>K</code> 是标签跨度（未来 K 日收益），<code>test_end</code> 是测试窗最后一天，<code>embargo_days</code> 是隔离天数。算例：K=5、测试窗 6 月 1 日开始，训练只能用到 5 月 27 日（含）之前；测试窗 6 月 21 日结束、embargo 5 天，下一轮训练最早从 6 月 27 日开始。</li>
 </ul>
 <p><strong>LightGBM 超参克制。</strong> 2900 个有效样本点上，默认超参都嫌奢侈。克制清单：</p>
-<pre><code>num_leaves        15~31     # 默认 31 已是上限，别再放大
+<pre class="formula"><code>num_leaves        15~31     # 默认 31 已是上限，别再放大
 max_depth         3~5
 min_data_in_leaf  &gt;= 50     # 低于这个数就是在记样本
 learning_rate     0.01~0.05
@@ -418,41 +344,17 @@ early stopping    用时序后一段做验证集（不是随机验证集）
   <text x="62" y="264" font-size="12" fill="var(--fg)">embargo：测试窗后再空 5 日 ≈ 标签跨度，防残留自相关</text>
 </svg><figcaption>图 7.3-1 Walk-forward 滚动验证：训练窗只吃过去、测试窗只看未来；purge 删标签重叠（K−1=4 日），embargo 在测试窗后再空 5 日缓冲</figcaption></figure>
 
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-带 purge/embargo 的时序验证下你的特征 IC 是多少、随机 K 折把它吹高了几倍、多搜 20 组超参能多赚多少&quot;假 IC&quot;？</p>
-<p><strong>输入及字段口径</strong>
-Python 环境（LightGBM / pandas / scipy）；数据取 <code>stock_history</code> 日线，标签为未来 5 日收益（K=5）、预测窗 h=21、隔离 embargo=5（本实验口径）；超参起点用正文克制清单（<code>num_leaves</code> 15<del>31、<code>max_depth</code> 3</del>5、<code>min_data_in_leaf</code> &gt;= 50、<code>learning_rate</code> 0.01<del>0.05、<code>feature_fraction</code> 0.6</del>0.8），不另做搜索。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看滚动窗口和每折结果，判断模型稳不稳</p>
+<p><strong>入口</strong>：投研 → 模型工作台 → 模型训练 / 预测追踪 / 体检档案</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>写一个带 purge/embargo 的 walk-forward 循环：</li>
+<li>打开模型训练，看滚动窗口和折数。</li>
+<li>到预测追踪看每折的样本外表现，注意有没有某一折特别差。</li>
+<li>回体检档案看结论；一次切分的漂亮结果不算数。</li>
 </ol>
-<pre><code class="language-python">K, h, embargo = 5, 21, 5                # 标签 5 日、预测窗 21 日、隔离 5 日
-for test_start in range(w0, n, h):
-    train_idx = slice(0, test_start - K)          # purge：删掉标签重叠段
-    test_idx  = slice(test_start, test_start + h)
-    # embargo：下一窗训练起点推迟到 test_end + embargo
-    model = lgb.train(params, lgb.Dataset(X[train_idx], y[train_idx]))
-    preds[test_idx] = model.predict(X[test_idx])
-ics = pd.Series({t: spearmanr(preds[t], fwd_ret[t]).correlation
-                 for t in test_days})
-print(ics.mean(), ics.mean() / ics.std())
-</code></pre>
-<ol start="2">
-<li>在 <code>stock_history</code> 日线上构造 3 个截面特征，分别用随机 K 折和上面协议训练，对比预测窗 IC——预期看到随机 K 折 IC 虚高数倍。</li>
-<li>固定超参为克制清单验证一次；再&quot;偷跑&quot;一次网格搜索，把两组滚动 IC 摆在一起，体会调参自由度的诱惑与代价。</li>
-</ol>
-<p><strong>可观察结果</strong>
-第 1 步应输出滚动 IC 序列的均值与 ICIR——这是模型的&quot;真实外推成绩&quot;，按 7.1 的标尺读（0.02~0.05 可用）；评价要看分年度稳定性与最差窗口，不能只看均值。第 2 步的正常观察是随机 K 折 IC 虚高数倍——差额来自自相关泄漏与标签重叠泄漏，正是本章开头两条泄漏通道的体感。第 3 步的正常观察是网格搜索选出的那组&quot;最优超参&quot;滚动 IC 更高，但要把它当可疑读数对待：20 组候选里挑最大值，期望里约有一组是噪声峰值（呼应 m1 的 N/20 假阳性）——两组摆在一起看的目的只是体会诱惑与代价，不采纳网格结果。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li>walk-forward 跑出 NaN：检查 <code>test_days</code> 与 <code>fwd_ret</code> 日期对齐——预测窗最后几天标签尚未成熟，属正常缺值，剔除即可。</li>
-<li>随机 K 折只虚高一点点：检查随机切分是否按交易日整体同侧切，否则两类泄漏都不完整，测不出本章说的差额。</li>
-<li>purge 之后训练集太短：2900 点量级的小样本本来就紧，用 expanding 窗而不是截断更早历史；不要为凑样本放宽 <code>min_data_in_leaf</code>——低于 50 就是在记样本。</li>
-<li>偷跑网格之后忍不住采纳：把结论写死——超参范围事先定死、验证一次，两组对比只留作教学素材。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：记录固定超参与网格搜索两组滚动 IC 的对比结论，walk-forward 脚本存入你的脚本目录并注明数据截止日。</p>
+<p><strong>看什么</strong>：窗口、折数、每折表现、样本外稳定性；稳定性比单次收益重要。</p>
+<p><strong>边界</strong>：walk-forward 也会过拟合，如果窗口/参数被反复调；记录试验次数。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《Advances in Financial Machine Learning》— 第 7 章 Purged K-Fold CV 与 Embargo 的出处</li>
@@ -490,7 +392,7 @@ print(ics.mean(), ics.mean() / ics.std())
 <h3 id="正文-4">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-4" aria-label="直达本段">#</a></h3>
 <p><strong>反模式：每请求现训。</strong> 一切 ML 服务化的第一坑。一个查询接口每次被请求都重新训练一遍模型，三个代价同时发生：延迟吃满（训练秒级对推理毫秒级）、CPU 吃满（反复训练反复烧核）、结果不可复现（训练有随机性，同一时刻两次请求返回不同分数）。</p>
 <p><strong>正确姿势：模型是资产，训练是批任务。</strong></p>
-<pre><code>离线：定时 job 预训练 → 模型落盘（joblib / 原生格式）→ 写版本元数据
+<pre class="formula"><code>离线：定时 job 预训练 → 模型落盘（joblib / 原生格式）→ 写版本元数据
 在线：服务启动时加载落盘模型 → 内存缓存 → 请求只做 predict
 重训：由调度器触发（数据截止日变更 / 定期），灰度替换，可回滚
 </code></pre>
@@ -503,39 +405,17 @@ print(ics.mean(), ics.mean() / ics.std())
 <p><strong>参考项目印证</strong>
 参考项目的 <code>/pred/gate-status</code> 接口曾踩过完整的坑：每个请求都现场训练一遍 LightGBM，而且是 32 线程并发跑，一有流量就烧掉 4~6 核，后端的邻居进程跟着遭殃。修复方式是把训练移出请求路径——预训练落盘、服务启动加载、请求只做推理，修复后 CPU 归零（commit <code>5f933a72</code>）。这次事故沉淀成硬规则：模型必须缓存预训练，训练永远属于离线 job，不属于热路径。</p>
 </blockquote>
-<h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>
-&quot;每请求现训&quot;比&quot;加载落盘模型&quot;慢多少、缺了元数据的模型文件为什么没人敢加载、线程数和推理延迟到底是什么关系？</p>
-<p><strong>输入及字段口径</strong>
-本机 Python 环境（LightGBM），训练数据与超参沿用你 7.3 实验留下的一套；落盘模型文件以 <code>gate_lgb.txt</code> 为示例；线程对照 <code>num_threads=2 / 8 / 32</code> 三档；本实验只测延迟、元数据与线程，不涉及连库。</p>
-<p><strong>操作步骤</strong></p>
+<h3 id="功能验证-4">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-4" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看模型版本、训练时间和失败记录，排查 ML 工程坑</p>
+<p><strong>入口</strong>：投研 → 模型工作台 → 模型训练；设置 → 系统健康；通知中心</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>复现反模式的代价（在你自己的机器上，别开 32 线程）：</li>
+<li>在模型训练里看模型版本、训练时间、产物路径。</li>
+<li>到系统健康和通知中心看训练失败、数据版本和资源告警。</li>
+<li>抽查一次失败记录，确认是数据、代码还是资源问题。</li>
 </ol>
-<pre><code class="language-python">import time
-t0 = time.time()
-model = lgb.train(params, dtrain_full)            # &quot;每请求现训&quot;
-print(&quot;train latency:&quot;, time.time() - t0)
-model.save_model(&quot;gate_lgb.txt&quot;)
-t1 = time.time()
-model2 = lgb.Booster(model_file=&quot;gate_lgb.txt&quot;)   # &quot;缓存预训练&quot;
-print(&quot;load latency:&quot;, time.time() - t1)
-</code></pre>
-<ol start="2">
-<li>给落盘模型配一份 JSON 元数据（数据截止日 / 特征列及顺序 / 超参 / commit），并写一个加载前校验函数。</li>
-<li>分别测 <code>num_threads=2 / 8 / 32</code> 的单请求推理延迟与 CPU 占用，体会线程数与延迟的非线性关系，以及共享环境下显式限流的必要性。</li>
-</ol>
-<p><strong>可观察结果</strong>
-第 1 步应看到 train latency 是秒级、load latency 是毫秒级——两个数量级的差就是&quot;训练移出请求路径&quot;的直接证据；连续两次&quot;现训&quot;的分数允许不同（训练有随机性），而加载同一落盘模型的分数应可复现——这正是反模式第三个代价（不可复现）的对照。第 2 步元数据应含四要素：数据截止日、特征列清单及顺序、超参、commit；校验函数应在特征列缺失或顺序错乱时拒绝加载——特征顺序错了推理结果就是错的，且无报错。第 3 步的正常观察是线程数翻倍不等于延迟减半（收益递减、非线性），高线程数下 CPU 占用打满——共享机上这就是在抢邻居的饭碗，推理服务的线程数必须显式设小。</p>
-<p><strong>常见失败及排查</strong></p>
-<ul>
-<li><code>Booster(model_file=...)</code> 加载失败：模型文件与 LightGBM 版本不匹配或保存时特征名不一致，重训一次再落盘并核对版本。</li>
-<li>校验函数总是放行：检查它比较的是&quot;元数据里的特征列清单&quot;与&quot;请求侧实际特征列&quot;两份清单，而不是拿元数据自己校验自己。</li>
-<li>第 3 步各档延迟几乎没差：小模型推理本来就快，线程差异被测量噪声淹没——加大单请求特征量或多次统计取分布再看。</li>
-<li>测试顺手开了 32 线程跑训练：训练同样要显式限线程——训练永远属于离线 job，别在共享环境烧核。</li>
-</ul>
-<p><strong>提交物</strong>
-研究日志新增一条：记录两组延迟读数、元数据四要素清单与线程对照结论，脚本与元数据模板存入你的脚本目录并注明 commit。</p>
+<p><strong>看什么</strong>：模型版本、训练时间、产物、失败原因、数据版本；算法不是唯一的坑。</p>
+<p><strong>边界</strong>：没有版本号的模型不可复现；不要用「上次跑过」代替记录。</p>
 <h3 id="参考资料-4">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-4" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://github.com/microsoft/LightGBM">microsoft/LightGBM</a> — <code>num_threads</code> 等运行时参数文档</li>
@@ -562,7 +442,7 @@ print(&quot;load latency:&quot;, time.time() - t1)
 </details></li>
 </ol>
 </main>
-    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#7.1%E9%87%8F%E5%8C%96ML%E4%B8%8EKaggle%E7%9A%84%E5%8C%BA%E5%88%AB">7.1 量化 ML 与 Kaggle 的区别</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1%E4%B8%8E%E4%BD%8E%E4%BF%A1%E5%99%AA%E6%AF%94">理论补编：偏差-方差权衡与低信噪比</a></li></ol></li><li><a href="#7.2%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%E4%B8%8E%E9%87%8D%E8%A6%81%E6%80%A7%E8%A7%A3%E8%AF%BB">7.2 特征工程与重要性解读</a></li><li><a href="#7.3Walk-forward%E4%B8%8E%E6%BB%9A%E5%8A%A8%E9%AA%8C%E8%AF%81">7.3 Walk-forward 与滚动验证</a></li><li><a href="#7.4ML%E5%B7%A5%E7%A8%8B%E5%9D%91">7.4 ML 工程坑</a></li></ol></aside>
+    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#7.1%E9%87%8F%E5%8C%96ML%E4%B8%8EKaggle%E7%9A%84%E5%8C%BA%E5%88%AB">7.1 量化 ML 与 Kaggle 的区别</a></li><li><a href="#7.2%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%E4%B8%8E%E9%87%8D%E8%A6%81%E6%80%A7%E8%A7%A3%E8%AF%BB">7.2 特征工程与重要性解读</a></li><li><a href="#7.3Walk-forward%E4%B8%8E%E6%BB%9A%E5%8A%A8%E9%AA%8C%E8%AF%81">7.3 Walk-forward 与滚动验证</a></li><li><a href="#7.4ML%E5%B7%A5%E7%A8%8B%E5%9D%91">7.4 ML 工程坑</a></li></ol></aside>
   </div>
   <footer class="pager"><a class="prev" href="m6.html"><span>上一篇</span>模块 6｜交易系统架构</a> <a class="next" href="m8.html"><span>下一篇</span>模块 8｜研究工程化</a></footer>
 </div>

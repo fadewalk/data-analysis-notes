@@ -259,6 +259,7 @@
 
   /* ---------------- 代码复制 ---------------- */
   $$("#content pre").forEach(function (pre) {
+    if (pre.classList.contains("formula")) return;
     if (pre.parentElement && pre.parentElement.classList.contains("codeWrap")) return;
     var wrap = document.createElement("div");
     wrap.className = "codeWrap";

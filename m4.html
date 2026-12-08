@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 4｜绩效评估</div>
-    <span class="readMeta">约 32 分钟</span>
+    <span class="readMeta">约 22 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -156,41 +163,17 @@
 <p><strong>参考项目印证</strong>
 这套指标体系与标尺在参考项目里贯穿两条线：研究线的 playbook 批量回测按风险调整口径给候选排名，模拟盘绩效报表按同一套指标出数，夏普标尺（1 可接受 / 1.5 不错 / 2 很强 / 3+ 先怀疑过拟合）是审视自己结果时的默认直觉。这个标尺在项目实战中反复起到&quot;降温&quot;作用——一个候选回测曲线再漂亮，先问三件事：样本多长、成本扣了没、校正后夏普还剩多少。指标体系的用途不是庆祝，是防止自己被自己的曲线骗。</p>
 </blockquote>
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：同一份净值序列，四个核心指标（夏普、Sortino、Calmar、最大回撤+恢复天数）各自给出什么数？切成上涨年/下跌年后，Sortino 与 Sharpe 的排序会不会反转？</p>
-<p><strong>输入及字段口径</strong>：环境用环境变量 <code>DATABASE_URL</code> 连 psql；表 <code>stock_history</code>，取 <code>600519.SH</code> 的 <code>trade_date</code>、<code>close</code>；日收益按 <code>close.pct_change()</code> 计算，夏普与 Sortino 按 <code>sqrt(244)</code> 年化（Sortino 的 MAR 取 0），Calmar 为 <code>年化收益 / |最大回撤|</code>，恢复天数定义为最深回撤日之后首次收复前高的交易日数。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：把四个核心指标放在同一张桌子上看，而不是只盯夏普</p>
+<p><strong>入口</strong>：交易 → 模拟盘业绩 → 净值与回撤 / 分策略归因；交易 → 组合管理 → 绩效对比</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>取数（psql，<code>DATABASE_URL</code> 连接）：</li>
+<li>打开模拟盘业绩，记下夏普、最大回撤、年化和恢复天数。</li>
+<li>到组合管理绩效对比，看 Sortino、Calmar 和基准差。</li>
+<li>把四个指标按「收益/风险/回撤/恢复」分类，判断它们是否讲同一个故事。</li>
 </ol>
-<pre><code class="language-sql">SELECT trade_date, close FROM stock_history
-WHERE ts_code = &#39;600519.SH&#39; ORDER BY trade_date;
-</code></pre>
-<ol start="2">
-<li>用 <code>stock_history</code> 给一只股票算全指标包，体会指标间的张力：</li>
-</ol>
-<pre><code class="language-python">r       = close.pct_change().dropna()   # 用 r 代替 r_excess（假设无风险利率≈0）
-sharpe  = r.mean() / r.std() * np.sqrt(244)
-downside = r[r &lt; 0].std()               # MAR = 0：只统计跌破 0 的日子
-sortino = r.mean() / downside * np.sqrt(244)
-nav     = (1 + r).cumprod()
-dd      = nav / nav.cummax() - 1
-max_dd  = dd.min()                     # 最大回撤
-calmar  = ann_return / abs(max_dd)     # Calmar
-# 恢复天数：最深回撤日之后首次收复前高的交易日数
-</code></pre>
-<ol start="3">
-<li>把同一份收益序列切成上涨年/下跌年分别计算，观察 Sortino 与 Sharpe 的排序何时反转——那就是策略风格差异显形的位置。</li>
-</ol>
-<p><strong>可观察结果</strong>：四个指标应方向自洽又各有侧重：Sortino 只罚下行波动，在“上涨猛、下跌缓”的段落显著高于 Sharpe；Calmar 把年化收益挂到最疼那次回撤上；回撤深度与恢复天数分开读。上涨年/下跌年分列后，Sortino 与 Sharpe 的排序应在一侧反转——反转处即风格差异显形。对照正文标尺读结果：夏普 1 可接受、1.5 不错、2 很强、3+ 先怀疑过拟合。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>连不上库或 0 行：检查 <code>DATABASE_URL</code> 与 <code>ts_code</code> 写法（<code>600519.SH</code> 带后缀）。</li>
-<li>Sortino 异常巨大：下行样本过少会让 <code>r[r &lt; 0].std()</code> 不稳，确认样本长度足够、下行标准差不为 0。</li>
-<li>Calmar 算不出来：代码里 <code>ann_return</code> 是待补的年化收益（口径见 m4.2：<code>(1 + R_total)^(244/T) − 1</code>），先补上再除。</li>
-<li>恢复天数与直觉不符：确认“前高”用 <code>nav.cummax()</code> 口径、起点取最深回撤日而不是区间首日。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录四指标数值与上涨/下跌年的排序反转结论，脚本存成可复跑。</p>
+<p><strong>看什么</strong>：夏普、Sortino、Calmar、最大回撤、恢复天数；指标之间会打架，打架就是信息。</p>
+<p><strong>边界</strong>：短样本的年化指标只能当观察值；不要用一个夏普给策略下最终结论。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://github.com/ranaroussi/quantstats">ranaroussi/quantstats</a> — 一行代码出全指标绩效报表的开源库，指标定义可当速查表读</li>
@@ -232,32 +215,17 @@ calmar  = ann_return / abs(max_dd)     # Calmar
 <p><strong>参考项目印证</strong>
 项目曾混用 244/252/250 三种年化基数，历史数字差 ±3%；现已统一 CML 常量 244，并禁止在业务代码里写本地字面量。这个案例的价值在于它不是数学错误而是工程错误：每个人单看自己的报表都对，拼到一起就互相矛盾。口径类 bug（年化基数、复权口径、单位口径——见 m3.3）的共同特征是&quot;局部正确、全局失真&quot;，修法都是收敛到唯一定义点并禁止散写——靠自觉不靠机制的约定，最终都会被某次赶工破坏。</p>
 </blockquote>
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：同一个策略换 244/250/252 三种年化基数，数字会差多少？自己的脚本里有没有散写的年化字面量？一季度短样本年化会把噪声放大多少倍？</p>
-<p><strong>输入及字段口径</strong>：输入为同一份日收益序列 <code>r</code>；收益年化用 <code>(1 + r).prod() ** (base / len(r)) - 1</code>、夏普年化用 <code>r.mean() / r.std() * np.sqrt(base)</code>，base 取 244/250/252 三种口径；短样本实验取最近 63 个交易日（一季度）。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：检查页面用的是哪种年化基数，避免 244/250/252 的口径混用</p>
+<p><strong>入口</strong>：交易 → 模拟盘业绩 → 口径与假设；组合管理 → 绩效对比；因子工作台 → 因子回测</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>亲测基数差异：同一份日收益序列，分别按 244/250/252 年化收益与夏普，列表对比，确认 ±3% 量级：</li>
+<li>打开模拟盘业绩的「口径与假设」，看年化基数和样本天数。</li>
+<li>到组合管理和因子回测，分别看它们的年化说明。</li>
+<li>把同一段收益按 244/250/252 各算一次，记下差异；短样本不要年化。</li>
 </ol>
-<pre><code class="language-python">for base in (244, 250, 252):
-    ann_ret = (1 + r).prod() ** (base / len(r)) - 1
-    ann_shp = r.mean() / r.std() * np.sqrt(base)
-    print(f&quot;基数 {base}: 年化收益 {ann_ret:.2%}, 夏普 {ann_shp:.2f}&quot;)
-</code></pre>
-<ol start="2">
-<li><p>全文搜索你自己的分析脚本里写死的 252/250（grep 一遍），体会“禁止本地字面量”这条规矩的由来。</p>
-</li>
-<li><p>短样本年化实验：取最近 63 个交易日（一季度）收益做年化，与全样本年化对比，看噪声被放大了多少倍。</p>
-</li>
-</ol>
-<p><strong>可观察结果</strong>：三种基数的年化收益与夏普应呈现正文量级的历史数字差 ±3%——每份单独看都“正确”，排在一起才显形；候选间真实差异只有 1~2 个点时，这个差足以翻转排行榜排序。grep 命中不为零，就说明“禁止本地字面量”不是空话。63 日短样本年化与全样本年化的差会显著放大——年化可信度随样本长度衰减，短样本年化只能当参考。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>三种基数结果完全一样：检查 <code>base</code> 是否真的进了公式，而不是只改了打印文案。</li>
-<li>年化收益爆炸（几十倍级）：检查 <code>len(r)</code> 是否过小或为 0——除以过短窗口会把噪声平方级放大，这也正是步骤 3 要演示的现象。</li>
-<li>grep 无命中：确认搜索范围覆盖了全部脚本目录与 notebook，别只搜一个文件。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录三种基数的对比表与短样本放大倍数，脚本存成可复跑。</p>
+<p><strong>看什么</strong>：年化基数、样本天数、口径说明；差异通常来自基数和样本长度，不是策略变了。</p>
+<p><strong>边界</strong>：页面之间的年化口径可能不同；比较前先统一，否则是在比数字不是比策略。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://github.com/ranaroussi/quantstats">ranaroussi/quantstats</a> — 看成熟库如何集中管理年化参数而不是散写字面量</li>
@@ -296,7 +264,7 @@ calmar  = ann_return / abs(max_dd)     # Calmar
 </ul>
 <p>符号：<code>w_i</code> 是组合在板块 i 的权重，<code>w_b_i</code> 是基准在板块 i 的权重，<code>R_b_i</code> 是板块 i 的基准收益，<code>r_i</code> 是组合在板块 i 内持仓的实际收益，<code>Σ</code> 表示对所有板块求和。两项相加 = 组合相对基准的总超额收益；配置项看&quot;板块押得偏不偏&quot;，选股项看&quot;板块内选得好不好&quot;。算例：基准 50/50，组合 70/30，两板块基准收益 5%/8%，组合内选股收益 6%/7%——配置项 = 0.2×5% + (−0.2)×8% = −0.6%，选股项 = 0.7×1% + 0.3×1% = +0.4%，合计 −0.2%。</p>
 <p>风格归因是另一条路：拿一组风格因子收益做回归：</p>
-<pre><code>r_p = α + β1×动量 + β2×市值 + β3×波动 + … + ε
+<pre class="formula"><code>r_p = α + β1×动量 + β2×市值 + β3×波动 + … + ε
 </code></pre>
 <p><code>r_p</code> 是组合每期的超额收益，<code>动量</code>、<code>市值</code>、<code>波动</code> 是各风格因子的每期收益，<code>β1</code>、<code>β2</code>、<code>β3</code> 是组合对每个风格的暴露，<code>α</code> 是截距，<code>ε</code> 是残差。回归截距 α 就是风格解释不掉的部分——这正是 m2&quot;个人挖的是 α 因子&quot;在评估端的对应物：α 显著且暴露可控，才是真本事；α 不显著但 β 漂亮，说明你只是在某个风格上加了杠杆，收益随该风格涨落。</p>
 <p>白话直觉：不归因的绩效像体检只报体重——数字好看不代表健康。归因把收益拆成&quot;运气 / 风格 / 真本事&quot;三堆，只有第三堆可持续、可复制、值得加仓。</p>
@@ -306,36 +274,17 @@ calmar  = ann_return / abs(max_dd)     # Calmar
 <p><strong>参考项目印证</strong>
 项目已落地 style_attribution 三视角，把组合收益沿风格维度拆解评估，充当 pms 组合层与研究层之间的桥梁：研究线回答&quot;这个信号有 α 吗&quot;（m2 的 IC 与分层回测），归因层回答&quot;实盘组合的收益里有多少真是 α&quot;。两层的分工恰好对应本节两个公式——分层看的是因子对横截面的解释力，归因看的是单条净值对风格面的暴露。口径打通之后，&quot;策略排名靠前&quot;才第一次能翻译成&quot;组合里该给多少权重&quot;。</p>
 </blockquote>
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：组合收益里有多少是风格解释掉的 β、多少是解释不掉的 α？配置与选股各自贡献多少超额？</p>
-<p><strong>输入及字段口径</strong>：因子暴露取自 <code>factor_value</code> / <code>factor_scores_daily</code>，收益取自 <code>stock_history</code>；风格回归形式为 <code>r_p = α + β1×动量 + β2×市值 + β3×波动 + … + ε</code>，α 看 t 值（&gt; 2 才算显著）；Brinson 手算题口径：两板块基准各 50%，组合 70/30，板块基准收益 5%/8%，选股收益 6%/7%。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：把收益拆成策略、配置和基准三部分</p>
+<p><strong>入口</strong>：交易 → 模拟盘业绩 → 分策略归因；组合管理 → 绩效对比；AI 团队 → AI 归因师</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>用多因子回归做最简风格归因（因子暴露取自 <code>factor_value</code> / <code>factor_scores_daily</code>，收益取自 <code>stock_history</code>）：</li>
+<li>打开分策略归因，看每个策略的平仓笔数、胜率和已实现盈亏。</li>
+<li>到组合管理绩效对比，看组合与基准的差额。</li>
+<li>打开 AI 归因师，看它对收益来源的解释；把「β 解释的」和「α 留下的」分开。</li>
 </ol>
-<pre><code class="language-python">import statsmodels.api as sm
-
-F = pd.DataFrame({&#39;momentum&#39;: mom_ret, &#39;size&#39;: size_ret, &#39;vol&#39;: vol_ret})
-model = sm.OLS(r_p, sm.add_constant(F)).fit()
-alpha = model.params[&#39;const&#39;]
-betas = model.params.drop(&#39;const&#39;)
-print(model.summary())        # α 的 t 值 &gt; 2 才谈得上“有 α”
-</code></pre>
-<p><code>sm.add_constant(F)</code> 给因子矩阵加一列常数 1，截距 α 才会被估计；<code>params[&#39;const&#39;]</code> 是 α，<code>params</code> 里其余项是各 β；<code>summary()</code> 表里看每个系数的 t 值（<code>P&gt;|t|</code> 越小越显著）。</p>
-<ol start="2">
-<li><p>手算一个两层组合的 Brinson：两板块（消费/科技），基准各 50%，你的组合 70/30，板块基准收益 5%/8%，你的选股收益 6%/7%——分别拆出配置贡献与选股贡献。</p>
-</li>
-<li><p>把 α 的滚动估计画成时间序列看稳定性：一次性大 α 与持续小 α，意义完全不同——前者大概率是一次运气，后者才像能力。</p>
-</li>
-</ol>
-<p><strong>可观察结果</strong>：回归表里 α 的 t 值 &gt; 2 才谈得上“有 α”；β 漂亮而 α 不显著，说明只是某个风格上的杠杆暴露。Brinson 手算会拆出符号相反的两堆：配置效应 <code>Σ (w_i − w_b_i) × R_b_i</code> = 0.2×5% − 0.2×8% = −0.6%（超配了基准收益较低的板块），选股效应 <code>Σ w_i × (r_i − R_b_i)</code> = 0.7×1% − 0.3×1% = +0.4%（板块内选得更好）——配置为负不是算错，是超配低收益板块的自然结果。滚动 α 若是一次性大 α，大概率是运气；持续小 α 才像能力。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>回归跑不出来或系数离谱：检查 <code>F</code> 各列与 <code>r_p</code> 的日期索引是否对齐、长度一致；因子间共线会吹大标准误。</li>
-<li>α 大但 t 值小于 2：按正文口径就是“没有 α”——样本短、噪声大时正 α 很容易是运气，别只看 α 大小。</li>
-<li>Brinson 手算的配置贡献是负数：回公式 <code>Σ (w_i − w_b_i) × R_b_i</code> 核对——超配低基准收益板块时配置效应就是负的，这不是错。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录回归的 α/β/t 值与 Brinson 两堆贡献，脚本存成可复跑。</p>
+<p><strong>看什么</strong>：分策略盈亏、胜率、基准差、归因解释；归因是拆来源，不是给收益找理由。</p>
+<p><strong>边界</strong>：归因依赖口径和分类；分类变了，结论也会变，记录口径比记住结论重要。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Brinson, Hood, Beebower &quot;Determinants of Portfolio Performance&quot;, Financial Analysts Journal, 1986 — Brinson 归因的原始文献</li>
@@ -407,81 +356,17 @@ print(model.summary())        # α 的 t 值 &gt; 2 才谈得上“有 α”
   <text x="610" y="306" font-size="12" text-anchor="end" fill="var(--fg2)">时间 →</text>
 </svg><figcaption>图 4.4-1 回撤水下图：上为净值曲线、下为回撤填充区。最大回撤深度（-30%）度量最疼时刻，恢复天数（收复前高约 3 个月）度量疼痛持续多久——两者必须成组读</figcaption></figure>
 
-<h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：同一份收益序列，参数法、历史法、EWMA 三种 95% VaR 与 CVaR 各给多少？肥尾日里参数法低估了多少次？</p>
-<p><strong>输入及字段口径</strong>：环境用环境变量 <code>DATABASE_URL</code> 连 psql；表 <code>stock_history</code>，取 <code>600519.SH</code> 的 <code>trade_date</code>、<code>close</code>；VaR 统一取 95% 置信口径（参数法 <code>μ − 1.65×σ</code>、历史法 5% 分位、EWMA 法 λ=0.94），CVaR 为历史法尾部均值 <code>r[r &lt;= var_hist].mean()</code>。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-4">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-4" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：用最大回撤、止损和 QVIX 观察尾部，不假装页面有 VaR</p>
+<p><strong>入口</strong>：交易 → 风控中心 → 仪表盘（风控总览 / 熔断止损 / QVIX 波指）；模拟盘业绩 → 最大回撤</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>对同一份收益序列同时算三种 VaR 与 CVaR，看肥尾日的差异：</li>
+<li>打开风控中心，依次看风控总览、熔断止损、QVIX 波指。</li>
+<li>回到模拟盘业绩，找最大回撤和回撤恢复时间。</li>
+<li>把「VaR 是什么」和「页面能看到什么」分开：页面没有独立 VaR，但回撤、止损和波动率都在描述尾部。</li>
 </ol>
-<pre><code class="language-sql">SELECT trade_date, close FROM stock_history
-WHERE ts_code = &#39;600519.SH&#39; ORDER BY trade_date;
-</code></pre>
-<pre><code class="language-python">mu, sigma = r.mean(), r.std()
-var_param  = mu - 1.65 * sigma              # 参数法 95%
-var_hist   = np.percentile(r, 5)            # 历史法 95%
-lam = 0.94
-ewma_var = [sigma ** 2]
-for x in r:
-    ewma_var.append(lam * ewma_var[-1] + (1 - lam) * x ** 2)
-var_ewma   = mu - 1.65 * np.sqrt(ewma_var[-1])   # EWMA 法（时点值）
-cvar_hist  = r[r &lt;= var_hist].mean()             # 历史法 CVaR
-</code></pre>
-<ol start="2">
-<li><p>把样本里真实跌破 var_hist 的极端日拉出来，对照参数法给出的“5% 分位”——数一数参数法低估了多少次。</p>
-</li>
-<li><p>滚动窗口重算 EWMA VaR 序列并画图，观察急跌段 VaR 的自适应抬升——这就是 EWMA 相对恒定 σ 的价值。</p>
-</li>
-</ol>
-<p><strong>可观察结果</strong>：三种 95% VaR 量级相近但不相同；步骤 2 会数出参数法的低估——正态假设下跌破 95% VaR 的日子应约 5%，实际跌破参数法 VaR 的极端日更多且更深（m1.2 的 10σ 级事件正是在这里显形），这就是参数法的方向性错误。EWMA 序列（λ=0.94）应在急跌段自适应抬升、平静期收紧；CVaR 比 VaR 更深，回答的是“真出事时平均疼多少”。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>连不上库或 0 行：检查 <code>DATABASE_URL</code> 与 <code>ts_code</code> 写法（<code>600519.SH</code> 带后缀）。</li>
-<li>三种 VaR 完全相等：检查 <code>var_param</code>、<code>var_hist</code>、<code>var_ewma</code> 是否真的走了三条公式路径，而不是互相赋值。</li>
-<li>EWMA 曲线是平的：确认循环逐日更新 <code>ewma_var</code> 并保留时点值序列，别只画了最后一个时点。</li>
-<li>CVaR 等于 VaR：检查筛选条件 <code>r[r &lt;= var_hist]</code> 是否真的取到了尾部样本。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录三种 VaR 数值、参数法低估次数与 EWMA 抬升图，脚本存成可复跑。</p>
-<h3 id="理论补编：VaR不是一致性风险度量，CVaR才是">理论补编：VaR 不是一致性风险度量，CVaR 才是<a class="anchor" href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9AVaR%E4%B8%8D%E6%98%AF%E4%B8%80%E8%87%B4%E6%80%A7%E9%A3%8E%E9%99%A9%E5%BA%A6%E9%87%8F%EF%BC%8CCVaR%E6%89%8D%E6%98%AF" aria-label="直达本段">#</a></h3>
-<p><strong>一句话结论。</strong> VaR 只回答“95% 的日子里最多亏多少”，不回答“剩下 5% 的日子里平均亏多少”。前者是一个分位数，后者才是尾部损失的条件期望。</p>
-<p><strong>一致风险度量的四条公理。</strong> 一个风险度量 <code>ρ</code> 若满足下面四条，称为一致性风险度量（coherent risk measure）：</p>
-<ol>
-<li><strong>单调性</strong>：若组合 A 的损失处处不大于 B，则 <code>ρ(A) ≤ ρ(B)</code>；</li>
-<li><strong>平移不变性</strong>：现金增加 c，风险减少 c；</li>
-<li><strong>正齐次性</strong>：仓位放大 λ 倍，风险放大 λ 倍；</li>
-<li><strong>次可加性</strong>：<code>ρ(A+B) ≤ ρ(A)+ρ(B)</code>——合并不会比分开更危险。</li>
-</ol>
-<p>VaR 满足前三条，但<strong>不满足次可加性</strong>。经典反例：两个独立债券，各自违约概率 4%、违约损失 100；单个 95% VaR 都是 0，但合并后至少一个违约的概率约 7.8%，95% VaR 变成 100。分开看都“无风险”，合起来却出现风险——这违反分散化直觉。</p>
-<p><strong>CVaR 的定义。</strong> 对连续损失分布：</p>
-<p><code>CVaR_p = E[L | L &gt; VaR_p]</code></p>
-<p>即“超过 VaR 的那条线右边的平均损失”。它满足次可加性，是一致风险度量；同时它告诉你的不是一个点，而是尾部有多重。离散分布下要用积分/加权平均处理 VaR 处的概率质量，不能简单取平均。</p>
-<p><strong>估计方法。</strong> 历史模拟（用经验分位）、参数法（假设正态，最省事也最容易被肥尾打脸）、EWMA（让近期波动权重更高）、EVT（拟合尾部 GPD）、蒙特卡洛（模拟非线性组合）。方法没有绝对优劣，关键是与持仓期限、流动性、数据长度匹配，并做回测（Kupiec/Christoffersen 检验例外次数是否合理）。</p>
-<p><strong>对参考项目的含义。</strong> 日报用历史 VaR 给一个直观标尺，EWMA 跟踪波动状态；事中熔断用绝对亏损额，避免“模型说没事”的盲区；CVaR 用来回答“真出事时平均疼多少”。三者不是重复，是三个不同问题：分位线、状态变化、尾部平均。</p>
-<figure>
-<svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两个组合 VaR 相同但 CVaR 不同">
-<title>VaR 相同，CVaR 不同</title>
-<desc>组合 A 与 B 的 95% VaR 都在 5% 损失处，但 B 的尾部更厚，CVaR 更大。</desc>
-<line x1="56" y1="272" x2="636" y2="272" stroke="var(--border)" stroke-width="1.5"/>
-<line x1="56" y1="34" x2="56" y2="272" stroke="var(--border)" stroke-width="1.5"/>
-<path d="M60,268 C170,258 250,70 350,64 C400,62 440,180 470,232 C500,252 570,266 632,268" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
-<path d="M60,268 C170,258 250,70 350,64 C400,62 440,180 470,232 C520,180 560,130 590,155 C615,200 625,245 632,260" fill="none" stroke="var(--danger)" stroke-width="2.4" stroke-dasharray="7 5"/>
-<line x1="470" y1="58" x2="470" y2="272" stroke="var(--fg3)" stroke-width="1.4" stroke-dasharray="4 4"/>
-<text x="470" y="48" text-anchor="middle" font-size="12" fill="var(--fg2)">VaR 95% = 5%</text>
-<line x1="530" y1="72" x2="530" y2="272" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 4"/>
-<line x1="585" y1="72" x2="585" y2="272" stroke="var(--danger)" stroke-width="1.3" stroke-dasharray="3 4"/>
-<text x="530" y="64" text-anchor="middle" font-size="11" fill="var(--accent)">A 的 CVaR</text>
-<text x="600" y="64" text-anchor="middle" font-size="11" fill="var(--danger)">B 的 CVaR</text>
-<path d="M470,268 C500,200 540,150 585,120 C610,170 625,235 632,260 L632,272 Z" fill="var(--danger)" opacity=".12"/>
-<line x1="70" y1="86" x2="104" y2="86" stroke="var(--accent)" stroke-width="2.4"/>
-<text x="112" y="90" font-size="12" fill="var(--fg)">组合 A：尾部薄</text>
-<line x1="70" y1="110" x2="104" y2="110" stroke="var(--danger)" stroke-width="2.4" stroke-dasharray="7 5"/>
-<text x="112" y="114" font-size="12" fill="var(--fg2)">组合 B：尾部厚</text>
-<text x="330" y="300" text-anchor="middle" font-size="12" fill="var(--fg2)">损失从小到大 →</text>
-<text x="350" y="320" text-anchor="middle" font-size="12" fill="var(--danger)">同样的 VaR，B 的尾部平均损失更大 → CVaR 更高</text>
-</svg>
-<figcaption>图 4.4-2 两个组合的 95% VaR 都在 5%，但 B 的尾部更厚、CVaR 更大。VaR 看不见的这部分，正是 CVaR 要补的。</figcaption>
-</figure>
-
+<p><strong>看什么</strong>：最大回撤、止损触发、QVIX、仓位系数；不要伪造一个 VaR 读数。</p>
+<p><strong>边界</strong>：VaR/CVaR 是数学语言，不是每个系统都会单独做页；理解指标比找按钮重要。</p>
 <h3 id="参考资料-4">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-4" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://github.com/ranaroussi/quantstats">ranaroussi/quantstats</a> — 绩效报表里含尾部与回撤类指标，可对照自查口径</li>
@@ -506,7 +391,7 @@ cvar_hist  = r[r &lt;= var_hist].mean()             # 历史法 CVaR
 </details></li>
 </ol>
 </main>
-    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#4.1%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E4%B8%8E%E7%8E%B0%E5%AE%9E%E6%A0%87%E5%B0%BA">4.1 指标体系与现实标尺</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%A4%8F%E6%99%AE%E6%AF%94%E7%8E%87%E7%9A%84%E7%BB%9F%E8%AE%A1%E8%AF%AF%E5%B7%AE">理论补编：夏普比率的统计误差</a></li></ol></li><li><a href="#4.2%E5%B9%B4%E5%8C%96%E7%9A%84%E5%9D%91%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%B8%B8%E9%87%8F%E5%BC%95%E5%8F%91%E7%9A%84%C2%B13">4.2 年化的坑：一个常量引发的 ±3%</a></li><li><a href="#4.3%E5%BD%92%E5%9B%A0%E5%88%86%E6%9E%90%EF%BC%9A%E6%94%B6%E7%9B%8A%E4%BB%8E%E5%93%AA%E6%9D%A5">4.3 归因分析：收益从哪来</a></li><li><a href="#4.4%E5%B0%BE%E9%83%A8%E9%A3%8E%E9%99%A9%EF%BC%9AVaR%E7%9A%84%E4%B8%89%E7%A7%8D%E5%81%9A%E6%B3%95%E4%B8%8ECVaR">4.4 尾部风险：VaR 的三种做法与 CVaR</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9AVaR%E4%B8%8D%E6%98%AF%E4%B8%80%E8%87%B4%E6%80%A7%E9%A3%8E%E9%99%A9%E5%BA%A6%E9%87%8F%EF%BC%8CCVaR%E6%89%8D%E6%98%AF">理论补编：VaR 不是一致性风险度量，CVaR 才是</a></li></ol></li></ol></aside>
+    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#4.1%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E4%B8%8E%E7%8E%B0%E5%AE%9E%E6%A0%87%E5%B0%BA">4.1 指标体系与现实标尺</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%A4%8F%E6%99%AE%E6%AF%94%E7%8E%87%E7%9A%84%E7%BB%9F%E8%AE%A1%E8%AF%AF%E5%B7%AE">理论补编：夏普比率的统计误差</a></li></ol></li><li><a href="#4.2%E5%B9%B4%E5%8C%96%E7%9A%84%E5%9D%91%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%B8%B8%E9%87%8F%E5%BC%95%E5%8F%91%E7%9A%84%C2%B13">4.2 年化的坑：一个常量引发的 ±3%</a></li><li><a href="#4.3%E5%BD%92%E5%9B%A0%E5%88%86%E6%9E%90%EF%BC%9A%E6%94%B6%E7%9B%8A%E4%BB%8E%E5%93%AA%E6%9D%A5">4.3 归因分析：收益从哪来</a></li><li><a href="#4.4%E5%B0%BE%E9%83%A8%E9%A3%8E%E9%99%A9%EF%BC%9AVaR%E7%9A%84%E4%B8%89%E7%A7%8D%E5%81%9A%E6%B3%95%E4%B8%8ECVaR">4.4 尾部风险：VaR 的三种做法与 CVaR</a></li></ol></aside>
   </div>
   <footer class="pager"><a class="prev" href="m3.html"><span>上一篇</span>模块 3｜回测科学</a> <a class="next" href="m5.html"><span>下一篇</span>模块 5｜组合与仓位</a></footer>
 </div>

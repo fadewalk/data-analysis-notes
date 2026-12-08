@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 2｜因子研究</div>
-    <span class="readMeta">约 26 分钟</span>
+    <span class="readMeta">约 19 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -115,7 +122,7 @@
 </ul>
 <p>白话直觉：风格因子是市场的&quot;公共解释变量&quot;，像一张共享说明书。任何策略的收益都可以拆成&quot;风格暴露 × 风格收益 + 残差&quot;，<strong>残差里显著为正的部分，才叫 α</strong>。个人挖因子挖的不是再造一个 SMB，而是找风格解释不掉的残差来源：A 股特有制度（m9）、龙虎榜行为、公告节奏、资金结构等。</p>
 <p>回归框架是判定工具：</p>
-<pre><code>r_strategy − r_f = α + β_1·MKT + β_2·SMB + β_3·HML + β_4·UMD + ε
+<pre class="formula"><code>r_strategy − r_f = α + β_1·MKT + β_2·SMB + β_3·HML + β_4·UMD + ε
 </code></pre>
 <p>这是一条多元回归：左边是策略超过无风险利率的超额收益；<code>MKT</code>、<code>SMB</code>、<code>HML</code>、<code>UMD</code> 分别是市场、规模（小减大）、价值（高账面市值比减低）、动量（赢家减输家）四个风格因子的收益；<code>β_1…β_4</code> 是策略对每个风格的暴露，<code>α</code> 是四个风格都解释不掉的平均收益，<code>ε</code> 是残差。举例：<code>β_2 = 0.8</code> 表示策略在小市值风格上暴露很重，小盘跑赢的年份它会被抬着走、小盘跑输的年份它会被拖着走；此时即使 <code>α</code> 为正，也要先扣掉这份风格收益再谈&quot;本事&quot;。</p>
 <p>判定纪律：<strong>α 的 t≥2（自研候选建议 t≥3，承接 m1.4）且经济上讲得通</strong>，才值得进入标准八步流程（2.3）。t 不够、或 α 全被风格项吃掉，说明你挖到的只是风格换了个马甲。</p>
@@ -124,66 +131,17 @@
 <p><strong>参考项目印证</strong>
 参考项目研究线（<code>src/backend/app/services/rs/playbook/</code>）的闸门设计天然带正交化思想：候选打法过自身检验之外，还必须回答&quot;你比已有因子体系多解释了什么&quot;。0/262 那场战役（m1.4）的复盘结论之一就是换假设来源——把基本面、市值、股息字段纳入搜索空间，本质上是在扩充&quot;风格解释不掉的残差&quot;的候选来源，而不是在旧字段上换个名字再挖一遍（相关架构决策见 ADR-044、ADR-046）。</p>
 </blockquote>
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：项目已登记了哪些因子族？你手上的策略收益是 α，还是只是风格暴露（β 把收益吃掉了多少）？</p>
-<p><strong>输入及字段口径</strong>：psql 环境（<code>DATABASE_URL</code> 连库）；<code>factor_value</code> 表按 <code>factor_name</code> 汇总登记情况（行数、首末日期）；风格回归在日频收益上做，解释变量为 <code>mkt_ret - rf</code>，输出 α（<code>const</code>）及其 t 值，判定纪律为 t≥2（自研候选建议 t≥3）。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：把一个因子放到因子谱系里，看它解释的是哪一类收益</p>
+<p><strong>入口</strong>：投研 → 因子工作台 → 因子字典 / 因子竞技场；选股 → 因子选股</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>从 <code>factor_value</code> 表看项目已登记的因子族：<pre><code class="language-sql">SELECT factor_name, count(*) AS n_rows,
-       min(trade_date) AS first_day, max(trade_date) AS last_day
-FROM factor_value
-GROUP BY factor_name
-ORDER BY n_rows DESC;
-</code></pre>
-</li>
-<li>最简风格回归：拿你策略的日收益对市场收益回归，看 α 与 β：<pre><code class="language-python">import statsmodels.api as sm
-X = sm.add_constant(mkt_ret - rf)
-res = sm.OLS(strat_ret - rf, X).fit()
-print(res.params[&#39;const&#39;], res.tvalues[&#39;const&#39;])   # α 及其 t 值
-</code></pre>
-<code>sm.add_constant</code> 是给自变量加一列常数 1，回归的截距才会被估计出来；<code>params[&#39;const&#39;]</code> 就是 α，<code>tvalues[&#39;const&#39;]</code> 是 α 的 t 值。左右两边都用超额收益（减去 <code>rf</code>），口径必须一致。</li>
-<li>列出你自己所有在管策略，给每个标注主要风格暴露（市值 / 价值 / 动量 / 波动）。</li>
-<li>写进研究日志：你的下一个因子假设，打算从哪个&quot;风格解释不掉&quot;的来源出发？</li>
+<li>在因子字典里打开一个因子，看它的定义、分类和方向。</li>
+<li>到因子竞技场做同台对比，看它和经典因子/其他因子的相关性。</li>
+<li>打开因子选股，看当前选股结果里哪些因子在起作用，判断是 α 还是风格暴露。</li>
 </ol>
-<p><strong>可观察结果</strong>：第 1 步应列出已登记因子族及其覆盖区间；第 2 步打印的 α 与 t 值对照判定纪律——t≥2（自研 t≥3）且经济上讲得通才算候选 α；t 不够或 α 全被风格项吃掉，说明只是风格换了个马甲；第 3 步应产出每个策略的风格暴露标注清单。</p>
-<p><strong>常见失败及排查</strong>：连不上库→检查 <code>DATABASE_URL</code> 是否 export；SQL 0 行→确认 <code>factor_value</code> 已有登记数据（空表属正常，先登记因子再谈检验）；α 显著但讲不通经济逻辑→按判定纪律两个条件缺一不可，回看回归框架里各 β 的风格构成再下结论。</p>
-<p><strong>提交物</strong>：因子族清单、各策略风格暴露标注与下一个因子假设的来源登记进研究日志，SQL/脚本存为自命名的可复跑文件。</p>
-<h3 id="理论补编：因子模型是投影，不是因果">理论补编：因子模型是投影，不是因果<a class="anchor" href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%9B%A0%E5%AD%90%E6%A8%A1%E5%9E%8B%E6%98%AF%E6%8A%95%E5%BD%B1%EF%BC%8C%E4%B8%8D%E6%98%AF%E5%9B%A0%E6%9E%9C" aria-label="直达本段">#</a></h3>
-<p><strong>一句话结论。</strong> CAPM、FF3、FF5 都是把收益投影到一组因子上，<code>α</code> 是“这些因子解释不了的平均收益”，不是“因果效应”。因子选得不同，α 就不同；这不是 bug，是模型的定义。</p>
-<p><strong>模型在做什么。</strong> 对资产 i 的超额收益：</p>
-<p><code>r_i = α_i + β_i1 f_1 + … + β_iK f_K + ε_i</code></p>
-<p><code>β</code> 是暴露（敏感度），<code>ε</code> 是残差，<code>α</code> 是截距。回归把收益拆成“因子能解释的部分”和“解释不了的部分”；后者才是主动管理想赚的 alpha。若真实数据生成过程里还有一个风格 S 被漏掉，而 X 与 S 相关，则：</p>
-<p><code>E[β̂_X] = β_X + β_S × Cov(X, S) / Var(X)</code></p>
-<p>第二项就是遗漏变量偏误（omitted variable bias）。X 的系数会把 S 的作用算到自己头上，看起来像 alpha，其实是风格暴露。<strong>因子模型里的 alpha，永远相对于你选定的因子集而言。</strong></p>
-<p><strong>共线性。</strong> 市值、价值、动量、质量之间相关；把高度相关的因子一起回归，β 的符号和大小会剧烈跳动，单看某个 β 没有意义。做法是联合解释、看 VIF、做正交化，或者直接承认“这组因子无法分离”。</p>
-<p><strong>因子动物园。</strong> 学术上几百个“显著因子”，大部分是数据挖掘、代理变量和发表偏差的产物。经济上可解释、可交易、扣成本后仍活着的因子很少。因子模型的用途不是“找到更多因子”，而是“把已知风险剥离，看看还剩什么”。</p>
-<p><strong>对参考项目的含义。</strong> 风格回归不是为了预测，而是为了归因和去 beta：先确认收益不是市值/价值/动量的伪装，再谈 alpha。13 个因子的选择、正交化顺序、<code>t≥2/3</code> 的门槛，都是在控制“遗漏变量 + 共线性”这两个问题。换一组因子，alpha 的数值会变——所以报告必须写清因子集，不能只报一个 α。</p>
-<figure>
-<svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="遗漏变量偏误示意图">
-<title>遗漏变量偏误</title>
-<desc>风格因子 S 同时影响候选因子 X 和收益 R；若回归漏掉 S，X 到 R 的箭头会被误读为 alpha。</desc>
-<defs>
-<marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--fg3)"/></marker>
-<marker id="arr2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/></marker>
-</defs>
-<rect x="235" y="34" width="230" height="56" rx="10" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
-<text x="350" y="58" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">风格因子 S</text>
-<text x="350" y="78" text-anchor="middle" font-size="11" fill="var(--fg2)">市值 / 价值 / 动量</text>
-<rect x="58" y="205" width="190" height="56" rx="10" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
-<text x="153" y="229" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">候选因子 X</text>
-<text x="153" y="249" text-anchor="middle" font-size="11" fill="var(--fg2)">你正在检验的信号</text>
-<rect x="470" y="205" width="150" height="56" rx="10" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
-<text x="545" y="229" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">收益 R</text>
-<text x="545" y="249" text-anchor="middle" font-size="11" fill="var(--fg2)">超额收益</text>
-<line x1="300" y1="90" x2="190" y2="205" stroke="var(--fg3)" stroke-width="1.6" marker-end="url(#arr2)"/>
-<line x1="410" y1="90" x2="520" y2="205" stroke="var(--fg3)" stroke-width="1.6" marker-end="url(#arr2)"/>
-<line x1="248" y1="233" x2="470" y2="233" stroke="var(--accent)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr2a)"/>
-<text x="360" y="222" text-anchor="middle" font-size="11" fill="var(--accent)">回归估计出的 α？</text>
-<text x="350" y="300" text-anchor="middle" font-size="12" fill="var(--danger)">漏掉 S 时，X 的系数会把 S 的作用吸收进来 → 伪 alpha</text>
-</svg>
-<figcaption>图 2.1-1 遗漏变量偏误：S 同时影响 X 和 R；回归里不控制 S，X→R 的虚线就会被误读成 alpha。控制 S 后，虚线可能消失。</figcaption>
-</figure>
-
+<p><strong>看什么</strong>：因子定义、分类、相关性、选股结果的因子暴露；不要只看单因子 IC。</p>
+<p><strong>边界</strong>：因子模型是投影不是因果；页面能告诉你「像什么」，不能告诉你「为什么」。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Fama &amp; French, &quot;The Cross-Section of Expected Stock Returns&quot;, Journal of Finance, 1992 — 尺寸与账面市值比的横截面证据</li>
@@ -225,10 +183,10 @@ CAPM 只有市场因子；FF3 加规模 SMB 与价值 HML；Carhart 加动量 UM
 <h3 id="正文-2">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-2" aria-label="直达本段">#</a></h3>
 <p>因子按信息来源分族，常见族谱：价值（估值倒数）、成长（营收/利润增速）、质量（ROE/毛利率/负债率）、动量（过去收益延续）、反转（短期过度反应）、规模（市值）、波动率（低波异象）、流动性（换手/成交额）、分析师与预期类。个人挖 α 因子时，先确认候选属于哪一族、与该族已有因子的相关性多大。</p>
 <p><strong>IC（信息系数）</strong>，单期检验的第一指标：</p>
-<pre><code>IC = corr(rank(f_t), r_{t+K})
+<pre class="formula"><code>IC = corr(rank(f_t), r_{t+K})
 </code></pre>
 <p>即第 t 期因子值的横截面排名与未来 K 期收益排名的相关系数。<code>f_t</code> 是 t 日每只股票的因子值，<code>r_{t+K}</code> 是它未来 K 日的收益，<code>rank()</code> 是当天横截面内从低到高的排名，<code>corr()</code> 是相关系数。用排名（Spearman 秩相关）是为了对异常值稳健——A 股极端收益日频发，原始值相关容易被单点拉偏。IC&gt;0 表示因子值高的股票后续涨得多；IC=0.03 表示&quot;排名相关约 3%&quot;，方向对但很弱，日频里已算可用（经验标尺见下）。单期 IC 噪声大，要看序列：</p>
-<pre><code>ICIR = mean(IC) / std(IC)
+<pre class="formula"><code>ICIR = mean(IC) / std(IC)
 </code></pre>
 <p><code>mean(IC)</code> 是 IC 序列的平均值，<code>std(IC)</code> 是 IC 序列的波动；ICIR 衡量&quot;平均预测力是预测力波动的几倍&quot;，越大越稳。连回 m1.3 的 t 检验：<strong>t ≈ ICIR × √N</strong>（N 为 IC 样本期数）。例如 ICIR=0.05、月度 IC 五年 60 期，t≈0.39——不显著；ICIR=0.1、日度 IC 一年 244 期，t≈1.56——仍不够。这条换算让你能直接估计&quot;要攒多少数据才能确认因子&quot;。</p>
 <p><strong>分层回测</strong>是第二支柱：每期按因子值把股票分成 5 或 10 组，分别构建等权组合看收益。好因子的标志是<strong>分位单调</strong>：Q1 &gt; Q2 &gt; … &gt; Q10（或反向），且跨期稳定。只有两端显著、中间乱跳的因子，多半被极端值或小样本驱动，稳健性存疑。</p>
@@ -277,26 +235,17 @@ CAPM 只有市场因子；FF3 加规模 SMB 与价值 HML；Carhart 加动量 UM
 <figcaption>图 2.2-1 分层单调性对比：左侧五分位收益单调递增为通过；右侧中段塌陷、两端乱跳为不通过（IC 口径见标注）</figcaption>
 </figure>
 
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你手上最强的因子预测准不准（IC）、分组后整不整齐（分层单调）、准的代价多大（换手）？ICIR 与 t 够不够格？</p>
-<p><strong>输入及字段口径</strong>：psql 环境（<code>DATABASE_URL</code>）取 <code>factor_value</code> 某因子某日截面，与未来 5 日收益做 Spearman 秩相关；IC 序列攒够期数后算 <code>ICIR = mean(IC)/std(IC)</code>，换算 <code>t ≈ ICIR × √N</code>（N 为 IC 样本期数）；分层按截面分 5 组等权；换手用相邻两日持仓交集/并集估重合度。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：用 IC、分层、换手三个维度判断一个因子值不值得继续</p>
+<p><strong>入口</strong>：投研 → 因子工作台 → 因子验证 / 因子回测</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>算一个最简单的 IC：取 <code>factor_value</code> 某因子某日截面，与未来 5 日收益求秩相关：<pre><code class="language-python">from scipy.stats import spearmanr
-ic, _ = spearmanr(today_factor_rank, fwd5_ret_rank)
-</code></pre>
-</li>
-<li>攒出 IC 序列后手算 ICIR 与 t：<pre><code class="language-python">icir = ic_series.mean() / ic_series.std()
-t_stat = icir * (len(ic_series) ** 0.5)
-</code></pre>
-</li>
-<li>分层回测：把截面分 5 组，各建等权组合，画 5 条累计收益曲线，检查单调性。</li>
-<li>估算换手：相邻两日持仓的重合度（交集/并集），重合度越低换手越高；把双边成本套上去看净收益。</li>
-<li>写进研究日志：你手上最强的因子，ICIR 与 t 各是多少？</li>
+<li>在因子验证里看 IC、ICIR、分层单调性和换手。</li>
+<li>切到因子回测，看净值、年化、最大回撤和夏普。</li>
+<li>把「准不准（IC）」「整不整齐（分层）」「贵不贵（换手）」三件事分开记录，不要用一个 IC 下结论。</li>
 </ol>
-<p><strong>可观察结果</strong>：第 1 步得到单期 IC——噪声大，单点不说明问题；第 2 步 t 达不到 2（自研候选标准更高）就先当噪声；第 3 步好因子的 5 条曲线应单调排列（递增或递减）且跨期稳定，只有两端显著中间乱跳的多半被极端值或小样本驱动；第 4 步重合度低时，扣完双边成本的净收益可能明显低于 IC 暗示的毛收益。</p>
-<p><strong>常见失败及排查</strong>：连不上库→检查 <code>DATABASE_URL</code> 是否 export；截面 0 行→检查因子名与日期是否在 <code>factor_value</code> 覆盖内；算出的 t 偏高→检查 N 是否把同一天的截面重复计入（N 是 IC 样本期数，不是行数）；分层不单调→先查截面是否被极端值拉偏——本章用 rank 正是为了对异常值稳健。</p>
-<p><strong>提交物</strong>：IC/ICIR/t、分层单调性检查与换手成本估算登记进研究日志，脚本存为自命名的可复跑文件。</p>
+<p><strong>看什么</strong>：IC/ICIR、分层价差、换手、成本后净值；高 IC 但高换手，可能被成本吃光。</p>
+<p><strong>边界</strong>：因子验证和因子回测是两个页签，不要只看其中一个；样本池和调仓周期要记下来。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://github.com/quantopian/alphalens">quantopian/alphalens</a> — 因子检验标准工具：IC、分层、换手一站式分析</li>
@@ -437,19 +386,17 @@ t ≈ ICIR × √N，N 为 IC 序列期数。先由 IC 序列均值除以标准�
 <figcaption>图 2.3-1 因子研究八步流程：定义→点在时计算→IC 序列→分层回测→成本后检验→正交化→样本外→影子期，逐层过滤错误</figcaption>
 </figure>
 
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：对照八步标准流程，你的研究循环缺了哪几步？缺的那一步是不是最致命的？</p>
-<p><strong>输入及字段口径</strong>：以本章八步表为对照清单（定义→点在时计算→IC 序列→分层单调→成本后检验→正交化→样本外→影子期）；第 7 步演练用你策略的历史收益序列，前后两半各算夏普，不需要额外数据表。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：对照八步流程，看一个候选因子从想法走到转正还缺哪几步</p>
+<p><strong>入口</strong>：投研 → 研究台 → 研究台账 / 实验；投研 → 因子工作台 → 候选因子</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>给你现有一个策略逐项对照八步打分：哪几步做过？哪几步跳过？</li>
-<li>最容易补的是第 1 步：为你的因子写一段 50 字以内的假设声明，必须包含方向。</li>
-<li>第 7 步演练：把策略历史区间切成前后两半，前半调参、后半复验，报告两端的夏普。</li>
-<li>写进研究日志：你的研究循环里缺的第几步最致命？为什么？</li>
+<li>在研究台账里找一个课题，看看它现在处于哪一步、裁决是什么。</li>
+<li>打开候选因子，观察从创建、验证到转正的状态变化。</li>
+<li>对照正文八步流程，把缺失的步骤标出来；缺的那一步往往就是最致命的。</li>
 </ol>
-<p><strong>可观察结果</strong>：打分表应明确标出你跳过的步骤——正文特别点名影子期（第 8 步）是个人最容易跳过的一步，若你跳的正是它，优先补；第 2 步产出一段含方向的 50 字假设声明；第 3 步两端夏普若明显不一致，前半调参、后半失效就是过拟合的信号，别急着归因于运气差。</p>
-<p><strong>常见失败及排查</strong>：打分对不上号→对照本章八步表逐条过，不要按自己习惯的流程改了名再对；前后两半夏普差距大→先确认两半区间长度可比，再谈过拟合；假设声明写不出方向→说明第 1 步没做完，回看 2.4 的方向事故再补。</p>
-<p><strong>提交物</strong>：八步打分表、50 字假设声明与前后两半夏普对比登记进研究日志，演练脚本存为自命名的可复跑文件。</p>
+<p><strong>看什么</strong>：课题状态、裁决、候选因子的验证记录；没有「一键八步」按钮。</p>
+<p><strong>边界</strong>：流程是纪律，不是页面向导；页面只记录状态，不能替你决定要不要继续。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《Advances in Financial Machine Learning》(López de Prado) — 研究流程与样本外纪律的工程化表述</li>
@@ -504,24 +451,17 @@ t ≈ ICIR × √N，N 为 IC 序列期数。先由 IC 序列均值除以标准�
 <p><strong>参考项目印证</strong>
 研究员晋级链路曾出过一次真实方向事故：内存候选行缺&quot;声明方向&quot;字段，负向候选整体写反——方向信息在传递链路中丢失，下游按默认正向处理，IC 与排序全部翻转。修复 commit 是 <code>4dd8ab41</code>，此后项目把&quot;方向声明必填 + 符号校验&quot;固化进候选进入引擎的必检项。这次事故的教学价值在于：研究系统的 bug 未必表现为崩溃，也可以表现为&quot;安静地产出相反的结论&quot;——而相反的结论会被下游当真。工程上，元数据完整性检查和数值对错同样重要。</p>
 </blockquote>
-<h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你的因子库里方向（以及其他语义字段）是不是一等公民元数据？链路里还有哪些&quot;靠默认值撑着&quot;的字段？</p>
-<p><strong>输入及字段口径</strong>：以 <code>factor_value</code> 或你的等价因子表为审计对象，检查每因子是否携带显式方向字段；自检口径为&quot;全样本 IC 均值符号 vs 方向声明&quot;——声明正向而 IC 均值为负即报警。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-4">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-4" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：检查因子的方向字段，避免把有效因子反着用</p>
+<p><strong>入口</strong>：投研 → 因子工作台 → 因子字典；因子验证</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>审计你的因子库：<code>factor_value</code> 或等价表里，每个因子有没有显式方向字段？</li>
-<li>写一个自检脚本：对每个因子算全样本 IC 均值，比对方向声明，符号不符即报警：<pre><code class="language-python">for f in factors:
-    ic_mean = compute_ic_mean(f)
-    if f.direction == &#39;positive&#39; and ic_mean &lt; 0:
-        alert(f&quot;方向声明与实证不符: {f.name}&quot;)
-</code></pre>
-</li>
-<li>把第 2 步的自检挂进你项目的日常 job（如果还没有）。</li>
-<li>写进研究日志：你的链路里还有哪些&quot;靠默认值撑着&quot;的字段？（持有期？成本假设？复权口径？）</li>
+<li>打开因子字典，找到 <code>direction</code> 等语义字段，确认它是否存在、是否和定义一致。</li>
+<li>到因子验证看 IC 符号和分层方向，和字段对照。</li>
+<li>如果字段缺失，先补元数据再谈验证；不要靠默认值猜方向。</li>
 </ol>
-<p><strong>可观察结果</strong>：审计应给出明确清单——哪些因子有显式方向、哪些靠默认；自检脚本跑完应零报警，或产出一份&quot;声明与实证不符&quot;的因子名单（注意：不符未必是声明写错，也可能是因子本身失效，两种都要查）；日常 job 挂上后，每次入库都会重复这套符号校验。</p>
-<p><strong>常见失败及排查</strong>：因子表没有 direction 字段→这就是审计要抓的&quot;方向未声明&quot;形态，先补元数据再谈符号校验；脚本报 AttributeError→说明候选行缺 direction 键，正是本章事故的同款问题，不要静默跳过；报警过多→区分&quot;声明写反&quot;与&quot;因子失效&quot;两类分别处理，而不是简单关掉报警。</p>
-<p><strong>提交物</strong>：方向审计结果、自检脚本与日常 job 接入情况登记进研究日志，脚本存为自命名的可复跑文件。</p>
+<p><strong>看什么</strong>：方向字段、IC 符号、分层方向；字段缺失时页面可能仍然能跑，但结论会反。</p>
+<p><strong>边界</strong>：这是数据治理问题，不是模型问题；一行缺失的元数据足以让因子反着用。</p>
 <h3 id="参考资料-4">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-4" aria-label="直达本段">#</a></h3>
 <ul>
 <li>项目内：<code>src/backend/app/services/rs/playbook/</code>（候选结构与闸门实现）、ADR-044、ADR-046</li>
@@ -555,7 +495,7 @@ bug 未必崩溃，可能安静地产出相反结论并被下游采信；元数�
 </details></li>
 </ol>
 </main>
-    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#2.1%E5%9B%A0%E5%AD%90%E6%A8%A1%E5%9E%8B%E8%B0%B1%E7%B3%BB%EF%BC%9A%E4%BB%8ECAPM%E5%88%B0%E5%9B%A0%E5%AD%90%E5%8A%A8%E7%89%A9%E5%9B%AD">2.1 因子模型谱系：从 CAPM 到因子动物园</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%9B%A0%E5%AD%90%E6%A8%A1%E5%9E%8B%E6%98%AF%E6%8A%95%E5%BD%B1%EF%BC%8C%E4%B8%8D%E6%98%AF%E5%9B%A0%E6%9E%9C">理论补编：因子模型是投影，不是因果</a></li></ol></li><li><a href="#2.2%E5%9B%A0%E5%AD%90%E5%88%86%E7%B1%BB%E4%B8%8E%E6%A3%80%E9%AA%8C%E6%8C%87%E6%A0%87%EF%BC%9AIC%E3%80%81%E5%88%86%E5%B1%82%E3%80%81%E6%8D%A2%E6%89%8B">2.2 因子分类与检验指标：IC、分层、换手</a></li><li><a href="#2.3%E6%A0%87%E5%87%86%E5%85%AB%E6%AD%A5%E6%B5%81%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E4%B8%8A%E8%B5%84%E9%87%91">2.3 标准八步流程：从一个想法到可上资金</a></li><li><a href="#2.4%E6%96%B9%E5%90%91%E5%9D%91%EF%BC%9A%E4%B8%80%E8%A1%8C%E7%BC%BA%E5%A4%B1%E7%9A%84%E5%85%83%E6%95%B0%E6%8D%AE%E5%A6%82%E4%BD%95%E6%8A%8A%E5%9B%A0%E5%AD%90%E5%8F%8D%E7%9D%80%E7%94%A8">2.4 方向坑：一行缺失的元数据如何把因子反着用</a></li></ol></aside>
+    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#2.1%E5%9B%A0%E5%AD%90%E6%A8%A1%E5%9E%8B%E8%B0%B1%E7%B3%BB%EF%BC%9A%E4%BB%8ECAPM%E5%88%B0%E5%9B%A0%E5%AD%90%E5%8A%A8%E7%89%A9%E5%9B%AD">2.1 因子模型谱系：从 CAPM 到因子动物园</a></li><li><a href="#2.2%E5%9B%A0%E5%AD%90%E5%88%86%E7%B1%BB%E4%B8%8E%E6%A3%80%E9%AA%8C%E6%8C%87%E6%A0%87%EF%BC%9AIC%E3%80%81%E5%88%86%E5%B1%82%E3%80%81%E6%8D%A2%E6%89%8B">2.2 因子分类与检验指标：IC、分层、换手</a></li><li><a href="#2.3%E6%A0%87%E5%87%86%E5%85%AB%E6%AD%A5%E6%B5%81%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E4%B8%8A%E8%B5%84%E9%87%91">2.3 标准八步流程：从一个想法到可上资金</a></li><li><a href="#2.4%E6%96%B9%E5%90%91%E5%9D%91%EF%BC%9A%E4%B8%80%E8%A1%8C%E7%BC%BA%E5%A4%B1%E7%9A%84%E5%85%83%E6%95%B0%E6%8D%AE%E5%A6%82%E4%BD%95%E6%8A%8A%E5%9B%A0%E5%AD%90%E5%8F%8D%E7%9D%80%E7%94%A8">2.4 方向坑：一行缺失的元数据如何把因子反着用</a></li></ol></aside>
   </div>
   <footer class="pager"><a class="prev" href="m1.html"><span>上一篇</span>模块 1｜统计地基</a> <a class="next" href="m3.html"><span>下一篇</span>模块 3｜回测科学</a></footer>
 </div>

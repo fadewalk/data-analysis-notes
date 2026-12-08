@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 5｜组合与仓位</div>
-    <span class="readMeta">约 33 分钟</span>
+    <span class="readMeta">约 22 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -106,11 +113,11 @@
 </ul>
 <h3 id="正文">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87" aria-label="直达本段">#</a></h3>
 <p>1952 年 Markowitz 在《Portfolio Selection》里把&quot;组合&quot;从一份持仓清单变成了一个优化问题——这就是现代组合理论（MPT，Modern Portfolio Theory）的起点：给定各资产的期望收益 μ 与协方差矩阵 Σ，找权重向量 w，在方差约束下最大化收益（或在收益约束下最小化方差）。两资产版本最好记：</p>
-<pre><code class="language-text">σ_p² = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·ρ·σ₁σ₂
+<pre class="formula"><code>σ_p² = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·ρ·σ₁σ₂
 </code></pre>
 <p>符号：<code>σ_p²</code> 是组合方差，<code>w₁</code>、<code>w₂</code> 是两个资产的权重（通常和为 1），<code>σ₁</code>、<code>σ₂</code> 是各自波动率，<code>ρ</code> 是两者相关系数（−1 到 1）。算例：两只各配 50%，波动率 10% 与 20%，ρ=0.3，则 <code>σ_p² = 0.25×0.01 + 0.25×0.04 + 2×0.25×0.3×0.02 = 0.0155</code>，开方得组合波动 ≈ 12.5%——低于两只波动率的简单平均 15%。</p>
 <p>白话直觉：分散化的收益不来自“买很多只”，而来自“买很多只<strong>且它们不一起跌</strong>”。把组合方差与“方差的加权平均”（w₁σ₁² + w₂σ₂²）相减，差就是分散化红利：</p>
-<pre><code>w₁σ₁² + w₂σ₂² − σ_p² = w₁w₂(σ₁−σ₂)² + 2·w₁w₂·(1−ρ)·σ₁σ₂
+<pre class="formula"><code>w₁σ₁² + w₂σ₂² − σ_p² = w₁w₂(σ₁−σ₂)² + 2·w₁w₂·(1−ρ)·σ₁σ₂
 </code></pre>
 <p>左边是&quot;方差的加权平均 − 组合方差&quot;，即分散化省下来的风险；右边两项分别是<strong>波动率混合红利</strong>（<code>w₁w₂(σ₁−σ₂)²</code>，只与两只波动率差有关）与<strong>相关性红利</strong>（<code>2·w₁w₂·(1−ρ)·σ₁σ₂</code>，ρ 越小越大，ρ=1 时归零）。第二项就是“相关性是唯一免费午餐”的严格版本：预期收益要付代价、风险降低通常要牺牲收益，唯独“两样东西不完全同步波动”这件事不花成本就降低风险。第一项只是“没有满仓押在高波动那只上”的算术结果，与相关性无关。</p>
 <p>接着上面的算例：加权平均方差 = <code>0.5×0.01 + 0.5×0.04 = 0.025</code>，组合方差 0.0155，总红利 0.0095；其中相关性红利 <code>2×0.25×0.7×0.02 = 0.007</code>，波动率混合红利 <code>0.25×(0.1−0.2)² = 0.0025</code>，两项相加正好 0.0095。两项都非负，所以只要权重为正，组合方差就不会超过方差的加权平均；只有“两只波动率相等且完全正相关”时两项同时为零，才是“买十只同步波动的票等于买一只”。</p>
@@ -146,93 +153,17 @@
   <text x="490" y="202" font-size="12" text-anchor="middle" fill="var(--fg2)">ρ = 1：相关性红利归零</text>
 </svg><figcaption>图 5.1-1 有效前沿示意：ρ&lt;1 时组合曲线向左弯出"免费午餐"——组合 P 风险低于单资产 B 而收益更高；ρ=1 时组合退化为 A、B 连线，相关性红利归零</figcaption></figure>
 
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：两只（或三只）股票的滚动相关性，在急跌段会不会明显跳向 1？我的分散化实际打了多少折扣？</p>
-<p><strong>输入及字段口径</strong>：环境为 <code>export DATABASE_URL=postgres://...</code> 后用 psql 直查；表 <code>stock_history</code>（约 613 万行日线），取 <code>symbol</code>、<code>trade_date</code>、<code>close</code> 三列，近 2 年（<code>2024-01-01</code> 起）；日收益按 <code>close.pct_change()</code> 计算，相关系数分全样本与 20 日滚动两种口径。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看组合波动和相关性，判断分散化是不是真的在起作用</p>
+<p><strong>入口</strong>：交易 → 组合管理 → 绩效对比；投研 → 因子工作台 → 因子验证（相关性诊断）</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>连库：<code>export DATABASE_URL=postgres://...</code> 后用 psql 直查，确认 <code>stock_history</code>（约 613 万行日线）可访问。</li>
-<li>取两只业务差异大的股票近 2 年日线：</li>
+<li>打开组合管理绩效对比，看组合波动、最大回撤和等权/基准的差异。</li>
+<li>到因子验证的相关性诊断，看持仓或因子之间的相关性。</li>
+<li>如果相关性在急跌段跳向 1，说明分散化打折；记录这个时间段。</li>
 </ol>
-<pre><code class="language-sql">SELECT symbol, trade_date, close
-FROM stock_history
-WHERE symbol IN (&#39;AAA&#39;, &#39;BBB&#39;)
-  AND trade_date &gt;= &#39;2024-01-01&#39;
-ORDER BY symbol, trade_date;
-</code></pre>
-<ol start="3">
-<li>用 Python 算全样本相关系数与 20 日滚动相关系数：</li>
-</ol>
-<pre><code class="language-python">import pandas as pd
-r = df.pivot(index=&quot;trade_date&quot;, columns=&quot;symbol&quot;, values=&quot;close&quot;).pct_change().dropna()
-print(r.corr())                       # 全样本 ρ
-print(r.rolling(20).corr().unstack()) # 滚动 ρ
-</code></pre>
-<ol start="4">
-<li>观察急跌段 ρ 是否明显跳升；对三只不同行业股票重复，记录“全样本 ρ”与“急跌段 ρ”的差——这个差就是你实际承受的分散化折扣。</li>
-</ol>
-<p><strong>可观察结果</strong>：全样本 ρ 应落在 0 与 1 之间；急跌段滚动 ρ 应明显跳升（正文的 correlation goes to one in crises）。“急跌段 ρ − 全样本 ρ”的差就是实际承受的分散化折扣，也直接对应正文结论——用历史 Σ 优化出的组合，危机中的真实风险几乎总是高于回测值，差越大，风险预算要留的余量越多。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>连不上库：检查 <code>DATABASE_URL</code> 是否已导出、psql 能否直连。</li>
-<li>拉回 0 行或不足两只：检查 <code>symbol</code> 代号写法与日期窗口（<code>2024-01-01</code> 起）是否在库内。</li>
-<li>滚动相关输出大面积 NaN：20 日窗口内有效样本不足（停牌、缺行），确认 <code>dropna</code> 与对齐方式。</li>
-<li>ρ 恒为 1：检查是否同一只票被选了两次、或 pivot 后列错位。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录“全样本 ρ 与急跌段 ρ 的差”，SQL 与 Python 存成可复跑脚本。</p>
-<h3 id="理论补编：均值-方差优化的估计误差">理论补编：均值-方差优化的估计误差<a class="anchor" href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%9D%87%E5%80%BC-%E6%96%B9%E5%B7%AE%E4%BC%98%E5%8C%96%E7%9A%84%E4%BC%B0%E8%AE%A1%E8%AF%AF%E5%B7%AE" aria-label="直达本段">#</a></h3>
-<p><strong>一句话结论。</strong> 马科维茨优化假设 <code>μ</code> 和 <code>Σ</code> 已知；现实中它们都是估计出来的。优化器会把估计误差放大成极端权重——这不是优化器坏，是输入太脏。</p>
-<p><strong>误差从哪来。</strong> 用 T 期样本估计 N 个资产的均值和协方差，参数个数是 <code>N(N+1)/2 + N</code>。当 N 接近 T，协方差矩阵接近奇异，求逆会把小误差放大成巨大的权重。Michaud 把这叫“误差最大化”（error maximization）：优化器最爱的不是高收益资产，而是<strong>估计误差最大的资产</strong>。</p>
-<p><strong>典型症状。</strong> 样本内夏普很高，样本外崩；权重在相邻两个月从 +80% 跳到 −40%；稍微改一下样本区间，组合完全变样；协方差矩阵条件数极大。只要出现这些，先别怀疑市场，先怀疑输入。</p>
-<p><strong>常见解法。</strong></p>
-<ul>
-<li><strong>收缩估计</strong>：Ledoit-Wolf 把样本协方差向结构化目标（如对角矩阵、单因子模型）收缩，用偏差换方差；</li>
-<li><strong>约束</strong>：多头、权重上限、换手上限、行业/风格中性，把优化器关进笼子；</li>
-<li><strong>重采样/稳健优化</strong>：对输入做 bootstrap，优化平均权重，而不是点估计；</li>
-<li><strong>风险平价 / 等权</strong>：放弃预测 μ，只分配风险，通常样本外更稳；</li>
-<li><strong>贝叶斯先验</strong>：把“不相信极端权重”写进先验。</li>
-</ul>
-<p><strong>对参考项目的含义。</strong> 组合层没有直接跑裸 MVO，而是仓位带、硬上限、波动率目标化和风控闸门。这些约束看起来“不优雅”，但它们是估计误差的对冲：先把权重限制在可解释、可执行的范围内，再谈优化。个人量化的样本长度通常不足以稳定估计 N 个资产的协方差，约束不是保守，是统计现实。</p>
-<figure>
-<svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="真实权重、样本 MVO 权重与约束后权重对比">
-<title>估计误差导致极端权重</title>
-<desc>四个资产的权重对比：真实最优较均衡，样本 MVO 把资产 A 推到 85% 并做空 B 40%，约束/收缩后回到可执行范围。</desc>
-<line x1="56" y1="200" x2="636" y2="200" stroke="var(--fg3)" stroke-width="1.2"/>
-<line x1="56" y1="52" x2="56" y2="282" stroke="var(--border)" stroke-width="1.5"/>
-<text x="30" y="60" text-anchor="middle" font-size="11" fill="var(--fg2)">100%</text>
-<text x="30" y="204" text-anchor="middle" font-size="11" fill="var(--fg2)">0</text>
-<text x="30" y="276" text-anchor="middle" font-size="11" fill="var(--fg2)">−50%</text>
-<text x="346" y="316" text-anchor="middle" font-size="12" fill="var(--fg2)">资产 A / B / C / D</text>
-<g font-size="11" fill="var(--fg2)" text-anchor="middle">
-<text x="130" y="300">A</text><text x="280" y="300">B</text><text x="430" y="300">C</text><text x="580" y="300">D</text>
-</g>
-<g>
-<rect x="96" y="158" width="18" height="42" rx="3" fill="var(--fg3)"/><text x="105" y="152" text-anchor="middle" font-size="10" fill="var(--fg2)">30</text>
-<rect x="120" y="165" width="18" height="35" rx="3" fill="var(--fg3)"/><text x="129" y="159" text-anchor="middle" font-size="10" fill="var(--fg2)">25</text>
-<rect x="246" y="165" width="18" height="35" rx="3" fill="var(--fg3)"/><text x="255" y="159" text-anchor="middle" font-size="10" fill="var(--fg2)">25</text>
-<rect x="392" y="172" width="18" height="28" rx="3" fill="var(--fg3)"/><text x="401" y="166" text-anchor="middle" font-size="10" fill="var(--fg2)">20</text>
-<rect x="546" y="172" width="18" height="28" rx="3" fill="var(--fg3)"/><text x="555" y="166" text-anchor="middle" font-size="10" fill="var(--fg2)">20</text>
-</g>
-<g>
-<rect x="138" y="81" width="18" height="119" rx="3" fill="var(--danger)" opacity=".85"/><text x="147" y="75" text-anchor="middle" font-size="10" fill="var(--danger)">85</text>
-<rect x="270" y="200" width="18" height="56" rx="3" fill="var(--danger)" opacity=".85"/><text x="279" y="272" text-anchor="middle" font-size="10" fill="var(--danger)">−40</text>
-<rect x="420" y="137" width="18" height="63" rx="3" fill="var(--danger)" opacity=".85"/><text x="429" y="131" text-anchor="middle" font-size="10" fill="var(--danger)">45</text>
-<rect x="570" y="186" width="18" height="14" rx="3" fill="var(--danger)" opacity=".85"/><text x="579" y="180" text-anchor="middle" font-size="10" fill="var(--danger)">10</text>
-</g>
-<g>
-<rect x="162" y="144" width="18" height="56" rx="3" fill="var(--ok)" opacity=".85"/><text x="171" y="138" text-anchor="middle" font-size="10" fill="var(--ok)">40</text>
-<rect x="294" y="172" width="18" height="28" rx="3" fill="var(--ok)" opacity=".85"/><text x="303" y="166" text-anchor="middle" font-size="10" fill="var(--ok)">20</text>
-<rect x="444" y="165" width="18" height="35" rx="3" fill="var(--ok)" opacity=".85"/><text x="453" y="159" text-anchor="middle" font-size="10" fill="var(--ok)">25</text>
-<rect x="594" y="179" width="18" height="21" rx="3" fill="var(--ok)" opacity=".85"/><text x="603" y="173" text-anchor="middle" font-size="10" fill="var(--ok)">15</text>
-</g>
-<rect x="96" y="52" width="14" height="14" fill="var(--fg3)"/><text x="116" y="63" font-size="11" fill="var(--fg2)">真实最优</text>
-<rect x="196" y="52" width="14" height="14" fill="var(--danger)" opacity=".85"/><text x="216" y="63" font-size="11" fill="var(--fg2)">样本 MVO</text>
-<rect x="296" y="52" width="14" height="14" fill="var(--ok)" opacity=".85"/><text x="316" y="63" font-size="11" fill="var(--fg2)">约束/收缩后</text>
-<text x="346" y="28" text-anchor="middle" font-size="12" fill="var(--danger)">估计误差把 30% 推到 85%，还做空 40%</text>
-</svg>
-<figcaption>图 5.1-2 同一组资产：真实最优较均衡；样本 MVO 把 A 推到 85%、B 做空 40%；约束/收缩后回到可执行范围。优化器放大的不是收益，是估计误差。</figcaption>
-</figure>
-
+<p><strong>看什么</strong>：组合波动、回撤、相关性；分散化不是买得多，是相关性低。</p>
+<p><strong>边界</strong>：相关性是时变的；用去年相关性直接推今年，是正文说的典型错误。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://www.jstor.org/stable/2975974">Markowitz, H. (1952). &quot;Portfolio Selection.&quot; Journal of Finance 7(1)</a> — 均值-方差框架原始论文，用两页纸讲清了免费午餐。</li>
@@ -273,11 +204,11 @@ print(r.rolling(20).corr().unstack()) # 滚动 ρ
 </ul>
 <h3 id="正文-2">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-2" aria-label="直达本段">#</a></h3>
 <p>Kelly 公式回答：给定一个正期望赌局，每次押多大比例，长期复合增长最快。二元版（胜率 p、赔率 b，赢赚 b 倍、输亏 1 倍）：</p>
-<pre><code class="language-text">f* = (b·p − q) / b，其中 q = 1 − p
+<pre class="formula"><code>f* = (b·p − q) / b，其中 q = 1 − p
 </code></pre>
 <p><code>f*</code> 是最优下注比例（占总资金的比例），<code>p</code> 是胜率，<code>q = 1 − p</code> 是败率，<code>b</code> 是赔率（赢时净赚 b 倍本金，输时亏掉 1 倍本金）。算例：<code>p=0.55</code>、<code>b=1</code>（赢亏各一倍），<code>f* = (1×0.55 − 0.45)/1 = 0.10</code>，即每次押 10% 资金；若赔率 <code>b=2</code>，<code>f* = (2×0.55 − 0.45)/2 = 0.325</code>，即 32.5%——优势不变、赔率变好，仓位就该加大。</p>
 <p>日频收益近连续时用连续版更实用：</p>
-<pre><code class="language-text">f* = μ / σ²
+<pre class="formula"><code>f* = μ / σ²
 </code></pre>
 <p><code>μ</code> 是策略每期的平均收益，<code>σ²</code> 是收益的方差，两者必须同频率（都日频或都年化）。它最大化的是 <code>E[ln(1 + f·r)]</code>——对数增长，即复合增长的期望。这个式子不是拍脑袋：把 <code>E[ln(1+f·r)]</code> 对 f 求导并令其为零，就解出 <code>f* = μ/σ²</code>。算例：年化 <code>μ=10%</code>、年化 <code>σ=20%</code>（<code>σ²=0.04</code>），<code>f* = 0.10/0.04 = 2.5</code>——理论上该押 2.5 倍资金；低波动策略的 Kelly 仓位常常远大于 1，实际会被杠杆上限和回撤承受力约束住。</p>
 <p>白话直觉：仓位是优势的乘数。优势为正时，仓位太小浪费优势，仓位太大摧毁优势——对数效用下亏损不对称（亏 50% 要涨 100% 回本），超押会让复合增长不升反降。最反直觉的事实：连续近似下增长率 <code>g(f) = f·μ − f²σ²/2</code> 是开口向下的抛物线（<code>g(f)</code> 是仓位比例 f 下的长期复合增长率，μ、σ² 同上），顶点在 <code>f* = μ/σ²</code>，把 <code>f = 2f*</code> 代进去：<code>g(2f*) = 2μ²/σ² − 2μ²/σ² = 0</code>——<strong>押两倍 Kelly 的策略长期复合增长为零</strong>，超过 2f* 则增长为负，等价于迟早爆仓。</p>
@@ -288,71 +219,17 @@ print(r.rolling(20).corr().unstack()) # 滚动 ρ
 <p><strong>参考项目印证</strong>
 参考项目里没有直接接 Kelly 公式，而是用了它的两个工程化替身。一个是状态仓位带 + 硬上限（见 5.4，仓位带超 30% 是代码规则确定性前置）：半 Kelly 的精神是&quot;按优势质量缩放仓位、给估计误差留余量&quot;，状态仓位带把&quot;优势质量&quot;换成&quot;市场状态评分&quot;，硬上限是对估计误差的兜底。另一个是 5.3 的 vol targeting：按实现波动缩放仓位，正是 f ∝ 1/σ² 把分子固定住之后的形态。两条线索通向同一句话：<strong>仓位由纪律决定，不由当时的情绪决定</strong>。</p>
 </blockquote>
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：我的策略按 Kelly 该押多大？全 Kelly、半 Kelly、四分之一 Kelly 的终值与回撤差多少？μ 被高估时哪个仓位档更扛得住？</p>
-<p><strong>输入及字段口径</strong>：输入为回测日收益序列（或从模拟盘导出的净值收益）；μ、σ² 按 <code>× 244</code> 年化，<code>f* = μ / σ²</code>，分数 Kelly 取 1/2 与 1/4 两档。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看仓位系数和上限，理解半 Kelly 的工程化替身</p>
+<p><strong>入口</strong>：交易 → 风控中心 → 仪表盘（仓位系数）；交易 → 模拟交易 → 设置 / 当日计划</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>用回测日收益序列（或从模拟盘导出的净值收益）估算 μ、σ² 并算分数 Kelly：</li>
+<li>打开风控中心，找到仓位系数和单笔/总仓位上限。</li>
+<li>到模拟交易的设置和当日计划，看目标仓位如何被上限裁剪。</li>
+<li>对照正文 Kelly 公式，判断当前仓位更像全 Kelly、半 Kelly 还是四分之一 Kelly。</li>
 </ol>
-<pre><code class="language-python">import numpy as np
-r = np.array(daily_rets)          # 日收益序列
-mu  = r.mean() * 244              # 年化均值
-var = r.var(ddof=1) * 244         # 年化方差
-f_star = mu / var
-print(f_star, f_star / 2, f_star / 4)
-</code></pre>
-<ol start="2">
-<li>分别按全 Kelly、1/2、1/4 仓位重放同一回测，比较终值、最大回撤、路径波动——重点看半 Kelly 保留了多大部分增长率。</li>
-<li>把 μ 砍半（模拟“回测高估了真实优势”）重算 f*，观察全 Kelly 与半 Kelly 结果的差距——这就是对估计误差敏感性的直观感受。</li>
-<li>思考题算一遍：夏普约 1、年化波动 15% 的策略，μ ≈ 15%，f* ≈ 15% / 15%² ≈ 6.7，远大于 1——低频策略的 Kelly 上限根本约束不到你，真正约束你的是回撤容忍度。</li>
-</ol>
-<p><strong>可观察结果</strong>：步骤 4 的思考题应得到 f* ≈ 6.7（远大于 1），说明低频策略的 Kelly 上限根本约束不到你，真正约束你的是回撤容忍度。重放对比中，半 Kelly 大约保留 3/4 的增长率、回撤显著小于全 Kelly；μ 砍半后 f* 减半，全 Kelly 档的恶化幅度明显大于半 Kelly——这就是估计误差敏感性的直观形式，也是正文“实务只用 1/4~1/2 Kelly”的数字注脚。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li><code>f*</code> 算出负数：说明样本段 μ &lt; 0，先确认输入是策略收益而不是基准收益；负优势下 Kelly 的答案是 0 仓。</li>
-<li><code>f*</code> 巨大（远大于 1）：先检查年化是否乘对（μ、σ² 都要 <code>× 244</code>），再回忆步骤 4——低频策略 Kelly 本就不构成实际约束。</li>
-<li>重放的三条曲线几乎一样：检查仓位缩放是否真的乘进了每期收益，而不是只改了标签。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录三个仓位档的终值/最大回撤对比与 μ 砍半的敏感性结论，脚本存成可复跑。</p>
-<h3 id="理论补编：Kelly的对数效用与分数Kelly">理论补编：Kelly 的对数效用与分数 Kelly<a class="anchor" href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9AKelly%E7%9A%84%E5%AF%B9%E6%95%B0%E6%95%88%E7%94%A8%E4%B8%8E%E5%88%86%E6%95%B0Kelly" aria-label="直达本段">#</a></h3>
-<p><strong>一句话结论。</strong> Kelly 不是“收益最大化”，是“长期复利最大化”。它最大化的是对数财富的期望增长；代价是路径波动大，且对 <code>μ</code>、<code>σ</code> 的估计误差极其敏感。</p>
-<p><strong>推导。</strong> 每次下注比例 f，单期收益 r，则财富乘数 <code>1 + f r</code>。长期增长率：</p>
-<p><code>g(f) = E[ln(1 + f r)]</code></p>
-<p>对小幅收益做二阶展开 <code>ln(1+x) ≈ x − x²/2</code>：</p>
-<p><code>g(f) ≈ f μ − f² σ² / 2</code></p>
-<p>对 f 求导并令其为零：</p>
-<p><code>g&#39;(f) = μ − f σ² = 0  →  f* = μ / σ²</code></p>
-<p>这就是连续版 Kelly。代入得最大增长率 <code>g(f*) = μ² / (2σ²)</code>。<code>g(f)</code> 是一条开口向下的抛物线：<code>f=0</code> 和 <code>f=2f*</code> 时增长率为 0，超过 <code>2f*</code> 后下注越多亏得越快。</p>
-<p><strong>假设。</strong> 收益独立同分布；<code>μ</code>、<code>σ</code> 已知且稳定；可以连续调整仓位；没有交易成本、滑点、涨跌停；收益分布没有肥尾。真实市场至少违反后三条，所以全 Kelly 几乎总是过度下注。</p>
-<p><strong>分数 Kelly。</strong> 用 <code>c f*</code>（c 常取 0.25~0.5）代替 <code>f*</code>。代价是增长率略低，收益是路径波动和回撤大幅下降；在参数不确定时，分数 Kelly 的“样本外增长”通常高于全 Kelly。实务上还要叠加仓位上限、波动率目标化和回撤熔断。</p>
-<p><strong>对参考项目的含义。</strong> 项目的仓位纪律体现的是“半个 Kelly 的精神”：不追求理论最优，先把单笔风险、总仓位、回撤阈值关进笼子。<code>μ</code> 的估计误差远大于 <code>σ</code>，而 Kelly 对 <code>μ</code> 是线性的、对 <code>σ²</code> 是倒数——所以宁可保守，也不要拿样本内均值当真实漂移。</p>
-<figure>
-<svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kelly 增长率抛物线">
-<title>Kelly 增长率抛物线</title>
-<desc>横轴为下注比例 f，纵轴为对数增长率 g(f)；f* 处最高，2f* 处回零，超过 2f* 进入过度下注区。</desc>
-<line x1="70" y1="270" x2="636" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<line x1="70" y1="36" x2="70" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<line x1="70" y1="139" x2="636" y2="139" stroke="var(--fg3)" stroke-width="1" stroke-dasharray="3 4"/>
-<path d="M70,139 C130,84 200,57 290,57 C380,57 460,84 510,139 C560,194 600,238 636,254" fill="none" stroke="var(--accent)" stroke-width="2.8"/>
-<path d="M510,139 C560,194 600,238 636,254 L636,270 L510,270 Z" fill="var(--danger)" opacity=".12"/>
-<line x1="290" y1="57" x2="290" y2="270" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4"/>
-<line x1="510" y1="139" x2="510" y2="270" stroke="var(--danger)" stroke-width="1.2" stroke-dasharray="4 4"/>
-<circle cx="290" cy="57" r="5" fill="var(--accent)"/>
-<circle cx="510" cy="139" r="5" fill="var(--danger)"/>
-<text x="290" y="46" text-anchor="middle" font-size="12" fill="var(--accent)">f* = μ/σ²</text>
-<text x="510" y="128" text-anchor="middle" font-size="12" fill="var(--danger)">2f*</text>
-<text x="572" y="196" text-anchor="middle" font-size="12" fill="var(--danger)">过度下注区</text>
-<text x="180" y="112" text-anchor="middle" font-size="12" fill="var(--ok)">分数 Kelly 区</text>
-<text x="350" y="300" text-anchor="middle" font-size="12" fill="var(--fg2)">下注比例 f →</text>
-<text x="28" y="156" text-anchor="middle" font-size="12" fill="var(--fg2)" transform="rotate(-90 28 156)">对数增长率 g(f)</text>
-<text x="60" y="143" text-anchor="end" font-size="11" fill="var(--fg3)">0</text>
-<text x="70" y="288" text-anchor="middle" font-size="11" fill="var(--fg3)">0</text>
-<text x="636" y="288" text-anchor="middle" font-size="11" fill="var(--fg3)">2.5f*</text>
-</svg>
-<figcaption>图 5.2-1 Kelly 增长率是一条抛物线：f* 处最高，2f* 处回零，超过 2f* 下注越多、长期增长越负。分数 Kelly 取 f* 左侧一段，用一点增长率换路径稳定。</figcaption>
-</figure>
-
+<p><strong>看什么</strong>：仓位系数、单笔上限、总仓位上限、目标仓位；不要找「Kelly 输入框」，它通常被工程规则替代。</p>
+<p><strong>边界</strong>：页面上的仓位是规则和估计误差的折中，不是理论最优；μ 的估计误差远大于 σ。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Kelly, J. L. (1956). &quot;A New Interpretation of Information Rate.&quot; Bell System Technical Journal 35(4) — 原始论文背景是信息传输速率，被赌场和华尔街各自发现金融含义。</li>
@@ -393,7 +270,7 @@ print(f_star, f_star / 2, f_star / 4)
 </ul>
 <h3 id="正文-3">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-3" aria-label="直达本段">#</a></h3>
 <p>vol targeting 把组合层的年化波动钉在一个目标值上。核心公式一行：</p>
-<pre><code class="language-text">仓位 = 目标波动 / 实现波动
+<pre class="formula"><code>仓位 = 目标波动 / 实现波动
 </code></pre>
 <p><code>目标波动</code> 是你希望组合长期保持的年化波动（如 15%），<code>实现波动</code> 是当前估计的年化波动（如近 20 日）；两者必须同频率、同单位。算例：目标 15%、当前实现 20%，仓位 = 0.15/0.20 = 0.75，即 75% 仓位；当前实现 10%，理论仓位 1.5，被上限裁剪为满仓 1。实现波动用近 N 日日收益的年化标准差估计（N 常取 20~60），仓位结果裁剪到 [0, 上限]（上限通常为 1，即满仓）。市场安静时仓位自动放大，市场狂躁时自动缩小。组合层还有两个常用变体：逆波动率加权（<code>wᵢ ∝ 1/σᵢ</code>，<code>∝</code> 读作&quot;正比于&quot;，让每只资产贡献近似相等的波动）与最小方差组合（直接最小化 <code>wᵀΣw</code>）。</p>
 <p>白话直觉：你的组合收益波动里，很大一部分不是&quot;优势不稳&quot;，而是&quot;市场整体噪音变大&quot;。vol targeting 把噪音部分削平，剩下的波动更多是优势本身。它对复利尤其友好——m1.1 的波动拖累 <code>几何 ≈ 算术 − σ²/2</code> 说明同样的算术均值下，σ 越小长期终值越高。</p>
@@ -424,34 +301,17 @@ print(f_star, f_star / 2, f_star / 4)
   <text x="395" y="222" font-size="12" text-anchor="middle" fill="var(--fg)">波动降 → 仓位升（触及上限 1）</text>
 </svg><figcaption>图 5.3-1 vol targeting 双区图：上半为实现波动率（对照目标 15%），下半为仓位阶梯——波动抬升段仓位自动压缩，波动回落段仓位放大、触及上限 1 后被裁剪在满仓</figcaption></figure>
 
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：把组合波动钉在 15% 目标上，净值曲线的风险指标能改善多少？收益会不会跟着改善？</p>
-<p><strong>输入及字段口径</strong>：环境用 <code>DATABASE_URL</code> 连 psql；表 <code>stock_history</code>，取 6 只低相关 ETF（或指数代理）近 3 年日线（<code>2023-01-01</code> 起）；实现波动取滚动 20 日年化标准差，仓位 <code>w_t = clip(0.15 / σ̂_t, 0, 1)</code> 裁剪到 [0, 1]（目标波动 15%）。<code>σ̂_t</code> 是 t 日的实现波动估计，<code>clip(x, a, b)</code> 表示把 x 夹在 a 与 b 之间：小于 a 取 a、大于 b 取 b。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看波动率档位如何影响仓位系数</p>
+<p><strong>入口</strong>：交易 → 风控中心 → 仪表盘（QVIX 波指 / 仓位系数）；交易 → 模拟盘业绩</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>从 <code>stock_history</code> 取 6 只低相关 ETF（或用指数代理）近 3 年日线：</li>
+<li>打开 QVIX 波指，看当前波动档位和仓位系数。</li>
+<li>回到模拟盘业绩，看净值波动是否被钉在目标附近。</li>
+<li>如果页面提示「波动率档未生效」，如实记录：这条约束当前不在链路里。</li>
 </ol>
-<pre><code class="language-sql">SELECT symbol, trade_date, close
-FROM stock_history
-WHERE symbol IN (&#39;E1&#39;,&#39;E2&#39;,&#39;E3&#39;,&#39;E4&#39;,&#39;E5&#39;,&#39;E6&#39;)
-  AND trade_date &gt;= &#39;2023-01-01&#39;
-ORDER BY symbol, trade_date;
-</code></pre>
-<ol start="2">
-<li>计算等权组合日收益与滚动 20 日年化波动 σ̂；</li>
-<li>构造 vol targeting 仓位序列 <code>w_t = clip(0.15 / σ̂_t, 0, 1)</code>（目标波动 15%），按 w_t 缩放组合收益；</li>
-<li>对比两条净值曲线的波动、最大回撤、夏普、年化收益，并把“波动下降幅度”与“收益变化幅度”分开报告——前者几乎必然改善，后者不一定；</li>
-<li>进阶：用逆波动率加权替代等权，重跑一遍，比较两者的最大回撤差异。</li>
-</ol>
-<p><strong>可观察结果</strong>：vol targeting 后的实现波动应明显贴近目标 15%——安静段仓位放大、狂躁段被裁剪，波动与最大回撤几乎必然下降；年化收益不一定提高，把两件事分开报告（正文边界条件：“低波动期收益不更低”只在部分资产成立）。急跌第一天的仓位来不及降，是已知的滞后特性（实现波动是滞后指标），不是 bug，挡第一跳要靠 5.4 的硬闸门。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>拉回 0 行或不足 6 只：检查 <code>symbol</code> 代号与日期窗口（<code>2023-01-01</code> 起）是否在库内。</li>
-<li>仓位恒为 1：检查 σ̂ 年化是否乘对了 <code>sqrt(244)</code>，目标波动与实现波动的量纲是否一致。</li>
-<li>仓位出现负值或远超 1：确认 <code>clip(0, 1)</code> 真的作用在了 <code>w_t</code> 上。</li>
-<li>波动没降反升：检查缩放是否乘在了当期组合收益上——乘错期，波动平滑就不成立。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志按“波动降幅与收益变化分开报告”的口径记录结论，SQL 与 Python 存成可复跑脚本。</p>
+<p><strong>看什么</strong>：QVIX、仓位系数、净值波动、未生效提示；不要把提示当成已生效。</p>
+<p><strong>边界</strong>：波动率目标化是仓位规则，不是收益保证；它降低波动，也可能降低收益。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Moreira, A. &amp; Muir, T. (2017). &quot;Volatility-Managed Portfolios.&quot; Journal of Finance 72(4) — vol targeting 学术代表作，&quot;低波动期收益不更低&quot;是本节边界条件的出处。</li>
@@ -501,36 +361,17 @@ ORDER BY symbol, trade_date;
 <p><strong>参考项目印证</strong>
 仓位侧我落了两块工程。一块是五步法纪律卡：定调 → 仓位带，映射表是 <code>_REGIME_POSITION_BAND</code>，仓位带超过 30% 是代码规则确定性前置——任何权重想突破它，根本生成不了订单，而不是生成后再拦。另一块是一次刹车：我曾接了一套 conformal 仓位校准器，重验时发现机制退化——45/45 全 0.25 深降仓，所有样本输出同一个值，这是校准器坏了而不是市场共识，拍板不接线。两次的共同教训都指向同一句话：<strong>校准器必须先验证分布覆盖再上</strong>，覆盖图不过线的校准器宁可没有；确定性规则则宁可简单、不可含糊。</p>
 </blockquote>
-<h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：闸门函数怎么保证同样输入必给同样输出、超限必被裁、每次裁剪都有日志？conformal 校准器接线前的覆盖验证怎么写？</p>
-<p><strong>输入及字段口径</strong>：输入为市场状态 <code>regime</code>（risk_on / neutral / risk_off）与原始权重 <code>raw_weight</code>；状态仓位带 <code>REGIME_BAND</code> 与硬上限 <code>HARD_CAP = 0.30</code> 是代码常量；覆盖验证在留出集上统计“真实值落入预测区间的比例”。<code>REGIME_BAND</code> 是每个状态允许的仓位区间（risk_on 0.6<del>1.0、neutral 0.3</del>0.6、risk_off 0~0.3），<code>HARD_CAP = 0.30</code> 表示单票不超过 30%；代码里的 <code>min(max(x, lo), hi)</code> 就是先把 x 夹进区间、再夹硬上限。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-4">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-4" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：看一次超限如何被仓位闸门拒绝，而不是靠人自觉</p>
+<p><strong>入口</strong>：交易 → 风控中心 → 仪表盘 / 配置日志；交易 → 模拟交易 → 委托单；设置 → 配置中心</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>写一个最小闸门函数：</li>
+<li>打开风控中心，查看规则和配置日志，确认单笔/总仓位/行业上限。</li>
+<li>到模拟交易委托单，找被拒绝或裁剪的记录，读拒绝原因。</li>
+<li>对照正文闸门函数，确认同样输入是否给同样输出、超限是否必被裁。</li>
 </ol>
-<pre><code class="language-python">REGIME_BAND = {&quot;risk_on&quot;: (0.6, 1.0), &quot;neutral&quot;: (0.3, 0.6), &quot;risk_off&quot;: (0.0, 0.3)}
-HARD_CAP = 0.30   # 单票硬上限，超过直接裁
-
-def position_gate(regime, raw_weight):
-    lo, hi = REGIME_BAND[regime]
-    w = min(max(raw_weight, lo), hi)
-    w = min(w, HARD_CAP)
-    log_gate(regime, raw_weight, w)   # 审计日志：原值/裁后/规则
-    return w
-</code></pre>
-<ol start="2">
-<li>单元测试三组边界：raw_weight 低于带下限、高于带上限、高于硬上限，断言输出与日志都正确；</li>
-<li>给 conformal 校准器写覆盖验证：在留出集上统计“真实值落入预测区间的比例”，若所有预测区间相同、或覆盖率远离目标置信度，判定退化、拒绝接线；</li>
-<li>把闸门审计日志落表，用 SQL 统计近一个月各规则的触发次数分布——这个分布本身就是仓位行为的研究素材。</li>
-</ol>
-<p><strong>可观察结果</strong>：三组边界测试应通过——低于带下限被抬到下限、高于带上限被压到上限、高于硬上限被压到 0.30，且每次调用都有“原值/裁后/规则”日志（前置性：超限权重根本不变成订单）。覆盖验证中，若所有预测区间相同（正文项目案例的退化形态是 45/45 全输出 0.25）或覆盖率远离目标置信度，判定机制退化、拒绝接线——覆盖图不过线的校准器宁可没有。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>闸门输出与预期不符：检查 <code>min(max(...))</code> 的嵌套顺序——先夹进状态带、再裁硬上限，顺序反了会把 risk_on 的 0.9 错压到 0.30。</li>
-<li>日志没落下来：确认 <code>log_gate</code> 是真实实现而不是占位——可审计是三性质之一，缺日志等于闸门失效。</li>
-<li>覆盖率恰好达标但区间全相同：仍按退化处理——区间无差别说明校准器没有对输入做区分，正文结论是宁可没有。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记录边界测试与覆盖验证结论，闸门函数与覆盖验证脚本存成可复跑。</p>
+<p><strong>看什么</strong>：规则、拦截原因、裁剪记录、配置日志；关键不是「能不能下单」，是「超限会不会被拒绝」。</p>
+<p><strong>边界</strong>：不要为了测试真去下超限单；用历史拦截记录和配置日志验证即可。</p>
 <h3 id="参考资料-4">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-4" aria-label="直达本段">#</a></h3>
 <ul>
 <li>《Advances in Financial Machine Learning》（López de Prado, 2018） — 确定性规则与统计模型的边界划分、元标签思路。</li>
@@ -562,7 +403,7 @@ def position_gate(regime, raw_weight):
 </details></li>
 </ol>
 </main>
-    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#5.1MPT%E4%B8%8E%E5%88%86%E6%95%A3%E5%8C%96">5.1 MPT 与分散化</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9A%E5%9D%87%E5%80%BC-%E6%96%B9%E5%B7%AE%E4%BC%98%E5%8C%96%E7%9A%84%E4%BC%B0%E8%AE%A1%E8%AF%AF%E5%B7%AE">理论补编：均值-方差优化的估计误差</a></li></ol></li><li><a href="#5.2Kelly%E5%85%AC%E5%BC%8F%E4%B8%8E%E4%BB%93%E4%BD%8D%E7%BA%AA%E5%BE%8B">5.2 Kelly 公式与仓位纪律</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9AKelly%E7%9A%84%E5%AF%B9%E6%95%B0%E6%95%88%E7%94%A8%E4%B8%8E%E5%88%86%E6%95%B0Kelly">理论补编：Kelly 的对数效用与分数 Kelly</a></li></ol></li><li><a href="#5.3%E6%B3%A2%E5%8A%A8%E7%8E%87%E7%9B%AE%E6%A0%87%E5%8C%96%EF%BC%88voltargeting%EF%BC%89">5.3 波动率目标化（vol targeting）</a></li><li><a href="#5.4%E4%BB%93%E4%BD%8D%E9%97%B8%E9%97%A8%E5%B7%A5%E7%A8%8B">5.4 仓位闸门工程</a></li></ol></aside>
+    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#5.1MPT%E4%B8%8E%E5%88%86%E6%95%A3%E5%8C%96">5.1 MPT 与分散化</a></li><li><a href="#5.2Kelly%E5%85%AC%E5%BC%8F%E4%B8%8E%E4%BB%93%E4%BD%8D%E7%BA%AA%E5%BE%8B">5.2 Kelly 公式与仓位纪律</a></li><li><a href="#5.3%E6%B3%A2%E5%8A%A8%E7%8E%87%E7%9B%AE%E6%A0%87%E5%8C%96%EF%BC%88voltargeting%EF%BC%89">5.3 波动率目标化（vol targeting）</a></li><li><a href="#5.4%E4%BB%93%E4%BD%8D%E9%97%B8%E9%97%A8%E5%B7%A5%E7%A8%8B">5.4 仓位闸门工程</a></li></ol></aside>
   </div>
   <footer class="pager"><a class="prev" href="m4.html"><span>上一篇</span>模块 4｜绩效评估</a> <a class="next" href="m6.html"><span>下一篇</span>模块 6｜交易系统架构</a></footer>
 </div>

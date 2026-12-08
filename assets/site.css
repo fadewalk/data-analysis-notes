@@ -252,6 +252,12 @@ details[open]>summary .car{transform:rotate(90deg)}
   padding:16px 16px;overflow-x:auto;line-height:1.65;margin:16px 0;
 }
 .article pre code{background:none;border:0;padding:0;font-size:13px}
+.article pre.formula{
+  background:var(--bg2);border:1px solid var(--border);
+  border-left:3px solid var(--accent);border-radius:0 10px 10px 0;
+  padding:12px 16px;color:var(--fg);
+}
+.article pre.formula code{font-size:15px;line-height:1.75;white-space:pre-wrap}
 .codeWrap{position:relative;margin:16px 0}
 .codeWrap pre{margin:0}
 .copyBtn{

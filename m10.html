@@ -26,6 +26,13 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
+      <details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
@@ -83,13 +90,13 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 10｜心态预期与路线</div>
-    <span class="readMeta">约 26 分钟</span>
+    <span class="readMeta">约 20 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -107,7 +114,7 @@
 <h3 id="正文">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87" aria-label="直达本段">#</a></h3>
 <p>谈努力之前，先校准三把标尺。标尺不校准，努力会全部花在错误的方向上。</p>
 <p><strong>第一把：夏普标尺</strong>（m4.1 详述其来龙去脉）：</p>
-<pre><code>夏普 1   → 可接受
+<pre class="formula"><code>夏普 1   → 可接受
 夏普 1.5 → 不错
 夏普 2   → 很强
 夏普 3+  → 先怀疑过拟合，再庆祝
@@ -197,28 +204,17 @@
 <figcaption>图 10.1-1 个人量化的夏普标尺：1 可接受、1.5 不错、2 很强、3+ 先怀疑过拟合</figcaption>
 </figure>
 
-<h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你的主策略夏普落在标尺哪一格？这个读数经不经得起抽样噪声？你的回撤底线、风控动作与优劣势自评是什么？</p>
-<p><strong>输入及字段口径</strong>：输入是你的主策略净值序列 <code>nav</code>；口径为日频收益 <code>nav.pct_change()</code> 的均值除以标准差、年化乘 <code>sqrt(244)</code>；bootstrap 参数固定为有放回抽样 1000 次、读 95% 区间；回撤标尺按正文口径——20% 在历史分布内即常态。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：用真实指标校准预期，而不是用愿望定目标</p>
+<p><strong>入口</strong>：交易 → 模拟盘业绩；交易 → 组合管理 → 绩效对比；交易 → 每日交易简报</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>给你的主策略算夏普，放进标尺读数：<pre><code class="language-python">r = nav.pct_change().dropna()
-sharpe = r.mean() / r.std() * np.sqrt(244)
-</code></pre>
-</li>
-<li>用 bootstrap 给夏普算置信区间：对日收益有放回抽样 1000 次，每次重算夏普，看 95% 区间有多宽——你会直观看到&quot;单年夏普&quot;为什么不算数。</li>
-<li>写预期备忘录进研究日志：我接受的最大回撤是多少？触发风控线的动作是什么？写下&quot;如果出现 X% 回撤且在历史分布内，我的动作是继续执行&quot;。</li>
-<li>对照优劣势表逐行自评：你的数据现状、人力现状、情绪隔离现状——每行写一句&quot;我如何补/我如何绕&quot;。</li>
+<li>打开模拟盘业绩，记下年化、夏普、最大回撤和样本长度。</li>
+<li>到组合管理绩效对比，和基准/等权对比。</li>
+<li>用正文现实标尺判断：这个水平是运气、市场环境还是能力；样本太短就写「不确定」。</li>
 </ol>
-<p><strong>可观察结果</strong>：从正文推导——夏普读数按标尺分层（1 可接受、1.5 不错、2 很强、3+ 先怀疑过拟合）；bootstrap 的 95% 区间宽度会让你直观看到单年读数的不稳定，落在 3+ 附近的读数尤其要先过&quot;回测偏差产物&quot;的排查；备忘录把 20% 回撤写成&quot;分布内即常态&quot;的动作规则；优劣势自评把每行劣势转成&quot;补或绕&quot;的工程问题，逐行落实&quot;小容量 + 中低频 + 系统化纪律&quot;的打法。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>年化因子不用 244：年化口径漂移会让夏普整体错位，与课程口径保持一致。</li>
-<li>bootstrap 抽的是累计净值：抽样对象必须是日收益序列，抽净值会破坏统计结构。</li>
-<li>夏普 3+ 直接庆祝：先做 m3.5 的过拟合校正再谈庆祝。</li>
-<li>备忘录写成愿望不写动作：必须落到&quot;出现 X% 回撤且在历史分布内 → 动作是继续执行&quot;的可执行句式。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记一条——标尺读数与置信区间、回撤备忘录、优劣势逐行自评；夏普计算脚本按净值序列参数化，可复跑。</p>
+<p><strong>看什么</strong>：年化、夏普、最大回撤、样本长度、基准差；先校准，再谈努力。</p>
+<p><strong>边界</strong>：短样本的高夏普不是能力证明；不要用一年业绩推十年复利。</p>
 <h3 id="参考资料">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Antti Ilmanen, &quot;Expected Returns&quot; (Wiley) — 各类资产预期收益的现实主义综述，本节标尺的深度版</li>
@@ -262,7 +258,7 @@ sharpe = r.mean() / r.std() * np.sqrt(244)
 </ul>
 <h3 id="正文-2">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-2" aria-label="直达本段">#</a></h3>
 <p>改进清单谁都有，缺的是排序标准。按&quot;单位努力的收益放大倍数&quot;排，而不是按兴趣排。Grinold-Kahn 的基本定律给了理论框架：</p>
-<pre><code>IR = IC × √BR
+<pre class="formula"><code>IR = IC × √BR
 </code></pre>
 <p>符号：<code>IR</code> 是信息比率（主动组合的年化超额收益 ÷ 跟踪误差，衡量每单位主动风险换来多少超额）；<code>IC</code> 是信息系数（预测值与实际收益的相关系数，约 −1~1；m2 的 rank IC 是它在因子检验里的一种具体算法）；<code>BR</code> 是广度（breadth），指一年里<strong>独立</strong>下注的次数——不是交易笔数，而是彼此不相关、能独立贡献统计证据的决策次数。算例：IC=0.05、每年 244 个独立下注，IR ≈ 0.05×√244 ≈ 0.78；若下注高度相关、有效 BR 只有 60，IR 掉到 0.05×√60 ≈ 0.39。读法：IC 翻倍，IR 翻倍；BR 翻四倍，IR 才翻倍——扩广度通常比抠 IC 便宜，但前提是新增下注真的独立。</p>
 <p>信息比率 = 信息系数 × 深度的平方根。它告诉我们：提升 <code>IC</code>（信号质量）是最贵的杠杆，而扩大&quot;广度&quot;（更多独立下注机会、更少实现损耗）是更便宜的杠杆。下面五个杠杆点，就是按这个逻辑从便宜到贵排的。</p>
@@ -336,55 +332,17 @@ sharpe = r.mean() / r.std() * np.sqrt(244)
 <figcaption>图 10.2-1 从当前位置出发的进化路线：执行漏斗成交率 → L2 体检补齐 → 基本面因子族 → 组合层 vol targeting → 研究日志习惯</figcaption>
 </figure>
 
-<h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：你的存量策略有多大比例根本没回测过？执行链哪一级流失最狠？你的路线图按什么顺序排？日志习惯建不建得起来？</p>
-<p><strong>输入及字段口径</strong>：盘点表字段为名称、层级、有回测记录与否、夏普、状态，统计口径是&quot;有回测记录占比&quot;；埋点沿&quot;信号数 → 计划数 → 委托数 → 成交数&quot;四级漏斗，口径为各级计数与相邻两级转化率；路线图固定五条目、每条配验收标准；日志模板六列：日期、想法、检验方式、数字、结论、下一步。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-2">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-2" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：按研究 → 执行 → 风控 → 运维找瓶颈，按杠杆点排序</p>
+<p><strong>入口</strong>：投研 → 研究台 → 今日结论 / 进化；投研 → 策略工作台 → 策略进化 / 上线体检；设置 → 系统健康</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>给你的策略资产建盘点表（哪怕一张 CSV）：名称、层级、有回测记录与否、夏普、状态——算出&quot;有回测记录占比&quot;，那就是你的体检工作量。</li>
-<li>给自己的执行链做逐级埋点：信号数 → 计划数 → 委托数 → 成交数，算每级转化率，找出流失最大的一级。</li>
-<li>写一份五条目的路线图，每条配验收标准（如&quot;体检：35 个策略全部有回测记录&quot;），按本节排序填入。</li>
-<li>建研究日志模板：日期、想法、检验方式、数字、结论、下一步——六列起步，坚持四周。</li>
+<li>在研究台看今天卡在哪：没想法、没验证、没资金闭环，还是没执行。</li>
+<li>到策略进化/上线体检看策略质量和晋级瓶颈。</li>
+<li>到系统健康看管道是否拖后腿；把瓶颈按「影响 × 可改」排序。</li>
 </ol>
-<p><strong>可观察结果</strong>：从正文推导——盘点表算出的&quot;有回测记录占比&quot;直接等于你的体检工作量（本项目&quot;35 个 0 有记录&quot;是极端参照，任何非零占比都仍需逐个补齐）；逐级转化率会指认流失最大的一级，对应加计划 TTL、追单、部分成交处理；五条目路线图按&quot;先实现层（漏斗、体检、日志）→ 再信号层（基本面族）→ 后组合层（vol targeting）&quot;的顺序填入；日志模板坚持四周后，应能看到证伪记录开始积累。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>盘点表只有名称没有状态：缺状态与回测记录的条目进不了生命周期管理，缺列要补。</li>
-<li>埋点只数最终成交数：只看终点会漏掉流失最大的一级，必须逐级计数、逐级算转化率。</li>
-<li>路线图按兴趣排：按&quot;单位努力的收益放大倍数&quot;排，便宜的杠杆先拉满，贵的精打细算。</li>
-<li>日志模板列太多坚持不下去：六列起步即可，列多反而难持续。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记一条——盘点占比、逐级转化率与五条目路线图；盘点表与埋点计数保存成可复跑脚本约定。</p>
-<h3 id="理论补编：Grinold-Kahn基本定律与BR的独立性">理论补编：Grinold-Kahn 基本定律与 BR 的独立性<a class="anchor" href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9AGrinold-Kahn%E5%9F%BA%E6%9C%AC%E5%AE%9A%E5%BE%8B%E4%B8%8EBR%E7%9A%84%E7%8B%AC%E7%AB%8B%E6%80%A7" aria-label="直达本段">#</a></h3>
-<p><strong>一句话结论。</strong> <code>IR ≈ IC × √BR</code> 不是“多挖因子就能提高夏普”的鸡汤。它成立的前提是：每个下注的 IC 相同、彼此独立、权重不受约束。现实里 BR 会被相关性、成本和约束大幅打折。</p>
-<p><strong>推导骨架。</strong> 设组合有 N 个独立下注，每个下注的主动收益 <code>α_i</code>、风险 <code>σ_i</code>，权重 <code>w_i</code>。最优权重与 <code>α_i/σ_i²</code> 成正比；组合的主动收益是 <code>Σ w_i α_i</code>，主动风险是 <code>sqrt(Σ w_i² σ_i²)</code>。在“每个下注 IC 相同、风险相同、彼此独立”的假设下，代入化简得：</p>
-<p><code>IR = IC × √BR</code></p>
-<p>其中 <code>IC</code> 是信息系数（预测与实现的秩相关），<code>BR</code> 是一年内独立下注的次数（breadth）。直觉：IC 是“每次下注的胜率优势”，BR 是“你下注多少次”；优势乘以次数的平方根，就是信息比率。</p>
-<p><strong>假设清单。</strong> 每个下注的 IC 相同；下注之间独立；可以自由做多/做空；没有交易成本、没有仓位约束；风险模型正确。任何一条不成立，实际 IR 都会低于公式。特别是<strong>相关性</strong>：10 个两两相关的因子，有效 BR 远小于 10，可能只有 2~3。</p>
-<p><strong>对参考项目的含义。</strong> 提高 IR 只有三条路：提高 IC（更难）、提高 BR（更多独立标的/期限/信号）、降低成本与约束（让理论 IR 落地）。项目把“五杠杆”按顺序排，先补执行漏斗和成本，再谈更多因子，就是因为 BR 的瓶颈常在工程侧，不在想法侧。<code>IR=IC×√BR</code> 是上限估计，不是承诺。</p>
-<figure>
-<svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IR 等值线：IC 与 BR 的组合">
-<title>IR 等值线</title>
-<desc>横轴为 IC，纵轴为独立下注数 BR；三条曲线分别是 IR=0.5、1.0、1.5 的组合。</desc>
-<line x1="70" y1="270" x2="636" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<line x1="70" y1="36" x2="70" y2="270" stroke="var(--border)" stroke-width="1.5"/>
-<path d="M190.7,50 L243.2,163 L295.6,207 L348,228.5 L400.4,240.6 L452.8,248.1 L505.2,253.1 L557.6,256.5 L610,259" fill="none" stroke="var(--fg3)" stroke-width="2"/>
-<path d="M311.5,50 L348.8,104.9 L386.1,141.6 L423.4,167.3 L460.7,186 L498.1,200 L535.4,210.8 L572.7,219.2 L610,226" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
-<path d="M432.2,50 L454.5,74.7 L476.7,95.5 L498.9,113.1 L521.1,128.1 L543.3,141.2 L565.6,152.4 L587.8,162.3 L610,171" fill="none" stroke="var(--ok)" stroke-width="2.4"/>
-<text x="632" y="259" font-size="11" fill="var(--fg3)">IR 0.5</text>
-<text x="632" y="226" font-size="11" fill="var(--accent)">IR 1.0</text>
-<text x="632" y="171" font-size="11" fill="var(--ok)">IR 1.5</text>
-<text x="330" y="300" text-anchor="middle" font-size="12" fill="var(--fg2)">IC（信息系数）→</text>
-<text x="28" y="156" text-anchor="middle" font-size="12" fill="var(--fg2)" transform="rotate(-90 28 156)">独立下注数 BR</text>
-<text x="90" y="62" font-size="10" fill="var(--fg3)">500</text>
-<text x="90" y="270" font-size="10" fill="var(--fg3)">0</text>
-<text x="70" y="288" text-anchor="middle" font-size="10" fill="var(--fg3)">0</text>
-<text x="620" y="288" text-anchor="middle" font-size="10" fill="var(--fg3)">0.10</text>
-<text x="350" y="318" text-anchor="middle" font-size="11" fill="var(--fg3)">同样的 IR，IC 越低，需要的独立下注数越高</text>
-</svg>
-<figcaption>图 10.2-2 IR 等值线：每条曲线是“达到该 IR 所需的 IC × BR 组合”。IC 从 0.05 提到 0.10，所需 BR 降到约 1/4；但 BR 受相关性和成本约束，不能按因子个数直接数。</figcaption>
-</figure>
-
+<p><strong>看什么</strong>：研究、执行、风控、运维的状态；不要平均用力，先修最卡的那一环。</p>
+<p><strong>边界</strong>：路线图不是功能清单；先解决瓶颈，再堆模块。</p>
 <h3 id="参考资料-2">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-2" aria-label="直达本段">#</a></h3>
 <ul>
 <li>Grinold &amp; Kahn, &quot;Active Portfolio Management&quot; (McGraw-Hill) — 基本定律 IR = IC×√BR，杠杆点排序的理论框架</li>
@@ -503,11 +461,11 @@ m8.3 的结论是换假设来源而非降门槛；基本面信号频率低、与
 </tr>
 </tbody></table>
 <p>读书方法：三层不是顺序死读。入门层各读一本建地图；进阶层按当前痛点挑（回测疼读 AFML，预期疼读 Ilmanen）；深度层每周一篇，读完在研究日志写三行笔记。</p>
-<p>最后是<strong>毕业设计</strong>——把课程装回参考项目，四选一（做过<a href="lab.html">贯穿实战线</a>的话，A 和 C 已经有半成品：把入口脚本和检验报告迁到 stock_history 上即可）：</p>
+<p>最后是<strong>毕业设计</strong>——把课程装回参考项目，四选一（做过<a href="lab.html">贯穿实战线</a>的话，A 和 C 已经有半成品：把入口脚本和检验报告迁到参考项目的行情数据上即可；没有数据库就继续用离线 CSV）：</p>
 <ul>
 <li>A：把 m2 的八步流程做成可复用的检验模板（notebook 或 CLI）</li>
 <li>B：给执行漏斗做逐级埋点与转化率看板（10.2 杠杆点一的落地）</li>
-<li>C：在 stock_history 上复现动量因子的完整检验报告（含 t≥3 门槛与成本后检验）</li>
+<li>C：在参考项目的行情数据上复现动量因子的完整检验报告（含 t≥3 门槛与成本后检验）；没有数据库就用离线 CSV</li>
 <li>D：给研究循环加一份月度证伪报告（10.2 杠杆点五的落地）</li>
 </ul>
 <p>统一交付一份可复做的记录：含数据或事件来源、运行入口、结果、结论与后续复查条件，并登记进研究日志。统计检验值只是其中一种证据：对以统计判断为结论的选题（A、C）是必交项；执行漏斗看板（B）交的是事件定义、分母、逐级转化和未成交路径，月度证伪报告（D）交的是登记假设、到期证据与决策记录。每个选题的专项合格证据：</p>
@@ -548,25 +506,17 @@ m8.3 的结论是换假设来源而非降门槛；基本面信号频率低、与
 <p><strong>参考项目印证</strong>
 本课程的章节顺序就是按参考项目的踩坑顺序组织的：统计地基对应绩效口径的历史教训，回测科学对应前视与成本事故，研究工程化对应想法飞轮与退役机制——书单因此可以直接映射到项目代码：AFML 读到哪章就去看 <code>src/backend/app/services/rs/playbook/</code> 的对应实现，Grinold-Kahn 读到基本定律就去 m5 的仓位闸门找落地。毕业设计 B 和 D 对应的埋点与月度证伪报告，正是项目路线图上已经排定的条目（10.2）——学完直接做，不是模拟题。</p>
 </blockquote>
-<h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
-<p><strong>我们要回答的问题</strong>：书单怎么挑才不浪费阅读带宽？毕业设计选哪个、按什么口径登记验收？</p>
-<p><strong>输入及字段口径</strong>：输入是本节三层书单与深度层论文表（每篇带出处/年份与对应模块）；毕业设计四选题 A/B/C/D，统一交付口径为可复做记录（数据或事件来源、运行入口、结果、结论、复查条件），各选题另配专项合格证据清单。</p>
-<p><strong>操作步骤</strong>：</p>
+<h3 id="功能验证-3">功能验证<a class="anchor" href="#%E5%8A%9F%E8%83%BD%E9%AA%8C%E8%AF%81-3" aria-label="直达本段">#</a></h3>
+<p><strong>验证什么</strong>：选一个毕业设计，用评分表把课程收口</p>
+<p><strong>入口</strong>：课程首页、功能地图、实战线</p>
+<p><strong>怎么做</strong>：</p>
 <ol>
-<li>制定 8 周阅读计划：入门、进阶各挑 1 本，深度层每周 1 篇，每本书/论文映射到 1-2 个模块章节。</li>
-<li>深度层论文每篇写三行笔记进研究日志：核心结论 / 对我的启发 / 与项目哪处呼应。</li>
-<li>毕业设计四选一，把统一交付口径（数据或事件来源、运行入口、结果、结论、复查条件）和该选题的专项合格证据清单（见正文表）登记进研究日志，设 deadline：A、C 另登记统计判据（如 t≥3 门槛与成本假设），B 登记事件定义、分母与观察区间，D 登记决策规则与复查节奏。</li>
-<li>把书单与论文清单整理成你自己的&quot;输入源&quot;页，与想法飞轮（m8.2）挂钩：每周回顾时检查输入是否新鲜。</li>
+<li>从功能地图里选一个自己最薄弱的模块，作为毕业设计方向。</li>
+<li>打开实战线的评分表，确认交付物和验收标准。</li>
+<li>把课程链接、研究档案和复盘记录放在一处，形成自己的体系。</li>
 </ol>
-<p><strong>可观察结果</strong>：从正文推导——你会得到一张 8 周计划表，每本书/论文都映射到具体模块；深度层每周一篇、每篇三行笔记在日志里累积；毕业设计登记后有一条带 deadline 的验收记录，按升级后的验收口径，登记时应同时写下所选选题的专项合格证据清单（A 记因子方向与判定、B 记分母与未成交路径、C 记样本外与成本后结果、D 记复查记录）；&quot;输入源&quot;页与想法飞轮挂钩后，每周回顾能看出输入是否新鲜。</p>
-<p><strong>常见失败及排查</strong>：</p>
-<ul>
-<li>只读不映射：读完结不出对应模块，回项目就断线，开读前先写映射。</li>
-<li>三层按顺序死读：入门层各一本建图、进阶层按痛点挑、深度层每周一篇，不是顺序通读。</li>
-<li>毕业设计只设 deadline 不登记证据：没有专项合格证据清单，验收时无从对表。</li>
-<li>论文笔记写成摘要复述：三行笔记要落&quot;对我的启发/与项目哪处呼应&quot;，纯复述等于没读。</li>
-</ul>
-<p><strong>提交物</strong>：研究日志记一条——8 周阅读计划、三行笔记序列与毕业设计选题的验收登记；书单与论文清单维护成可复跑的&quot;输入源&quot;页约定。</p>
+<p><strong>看什么</strong>：毕业设计题目、交付物、评分表、研究档案；这一节没有产品按钮。</p>
+<p><strong>边界</strong>：毕业设计不是再读一遍课程；是拿一个真实问题走完证据链。</p>
 <h3 id="参考资料-3">参考资料<a class="anchor" href="#%E5%8F%82%E8%80%83%E8%B5%84%E6%96%99-3" aria-label="直达本段">#</a></h3>
 <ul>
 <li><a href="https://www.statlearning.com">《An Introduction to Statistical Learning》</a> — 统计学习免费电子版官网</li>
@@ -603,7 +553,7 @@ A 对应 m2 八步流程；B 对应 10.2 杠杆点一（执行漏斗埋点）；
 </details></li>
 </ol>
 </main>
-    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#10.1%E4%B8%AA%E4%BA%BA%E9%87%8F%E5%8C%96%E7%9A%84%E7%8E%B0%E5%AE%9E%E9%A2%84%E6%9C%9F%EF%BC%9A%E5%85%88%E6%A0%A1%E5%87%86%E6%A0%87%E5%B0%BA%E5%86%8D%E8%B0%88%E5%8A%AA%E5%8A%9B">10.1 个人量化的现实预期：先校准标尺再谈努力</a></li><li><a href="#10.2%E4%BB%8E%E9%A1%B9%E7%9B%AE%E5%88%B0%E4%BD%93%E7%B3%BB%EF%BC%9A%E6%8C%89%E6%9D%A0%E6%9D%86%E7%82%B9%E6%8E%92%E5%BA%8F%E7%9A%84%E8%BF%9B%E5%8C%96%E8%B7%AF%E7%BA%BF">10.2 从项目到体系：按杠杆点排序的进化路线</a><ol class="tocSub"><li><a href="#%E7%90%86%E8%AE%BA%E8%A1%A5%E7%BC%96%EF%BC%9AGrinold-Kahn%E5%9F%BA%E6%9C%AC%E5%AE%9A%E5%BE%8B%E4%B8%8EBR%E7%9A%84%E7%8B%AC%E7%AB%8B%E6%80%A7">理论补编：Grinold-Kahn 基本定律与 BR 的独立性</a></li></ol></li><li><a href="#10.3%E4%B8%89%E5%B1%82%E4%B9%A6%E5%8D%95%E4%B8%8E%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%EF%BC%9A%E6%8A%8A%E8%AF%BE%E7%A8%8B%E8%A3%85%E8%BF%9B%E4%BD%A0%E7%9A%84%E7%B3%BB%E7%BB%9F">10.3 三层书单与毕业设计：把课程装进你的系统</a></li></ol></aside>
+    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#10.1%E4%B8%AA%E4%BA%BA%E9%87%8F%E5%8C%96%E7%9A%84%E7%8E%B0%E5%AE%9E%E9%A2%84%E6%9C%9F%EF%BC%9A%E5%85%88%E6%A0%A1%E5%87%86%E6%A0%87%E5%B0%BA%E5%86%8D%E8%B0%88%E5%8A%AA%E5%8A%9B">10.1 个人量化的现实预期：先校准标尺再谈努力</a></li><li><a href="#10.2%E4%BB%8E%E9%A1%B9%E7%9B%AE%E5%88%B0%E4%BD%93%E7%B3%BB%EF%BC%9A%E6%8C%89%E6%9D%A0%E6%9D%86%E7%82%B9%E6%8E%92%E5%BA%8F%E7%9A%84%E8%BF%9B%E5%8C%96%E8%B7%AF%E7%BA%BF">10.2 从项目到体系：按杠杆点排序的进化路线</a></li><li><a href="#10.3%E4%B8%89%E5%B1%82%E4%B9%A6%E5%8D%95%E4%B8%8E%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%EF%BC%9A%E6%8A%8A%E8%AF%BE%E7%A8%8B%E8%A3%85%E8%BF%9B%E4%BD%A0%E7%9A%84%E7%B3%BB%E7%BB%9F">10.3 三层书单与毕业设计：把课程装进你的系统</a></li></ol></aside>
   </div>
   <footer class="pager"><a class="prev" href="m9.html"><span>上一篇</span>模块 9｜微观结构与 A 股</a> <a class="next" href="lab.html"><span>下一篇</span>贯穿实战线</a></footer>
 </div>

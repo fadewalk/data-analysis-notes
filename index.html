@@ -1,423 +1,232 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>课程目录</title>
-<style>
-:root{
-  --accent:#2563eb; --bg:#ffffff; --bg2:#f6f8fa; --fg:#1f2328; --fg2:#57606a;
-  --border:#d0d7de; --code-bg:#f6f8fa; --quote-bg:#f0f6ff; --quote-bd:#a5c8f8;
-  --ok:#1a7f37;
-}
-/* 手动主题：data-theme 覆盖系统偏好；暗色为柔和蓝灰底（不要太黑） */
-:root[data-theme="dark"]{
-  --accent:#7aa5e8; --bg:#1e2433; --bg2:#272f42; --fg:#dde4f0; --fg2:#98a4bb;
-  --border:#3a4258; --code-bg:#272f42; --quote-bg:#253052; --quote-bd:#3c5a8f;
-  --ok:#3fb950;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --accent:#7aa5e8; --bg:#1e2433; --bg2:#272f42; --fg:#dde4f0; --fg2:#98a4bb;
-    --border:#3a4258; --code-bg:#272f42; --quote-bg:#253052; --quote-bd:#3c5a8f;
-    --ok:#3fb950;
-  }
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-  background:var(--bg); color:var(--fg); line-height:1.85; font-size:16px;
-}
-a{color:var(--accent); text-decoration:none}
-a:hover{text-decoration:underline}
-/* 密码门 */
-#gate{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:99}
-#gate .box{width:min(360px,88vw);padding:36px 28px;border:1px solid var(--border);border-radius:12px;background:var(--bg2);text-align:center}
-#gate h1{font-size:20px;margin:0 0 6px}
-#gate p{color:var(--fg2);font-size:13px;margin:0 0 20px}
-#gate input{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--fg);outline:none}
-#gate input:focus{border-color:var(--accent)}
-#gate button{width:100%;margin-top:14px;padding:12px;font-size:15px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
-#gate label{display:block;margin-top:12px;font-size:13px;color:var(--fg2);cursor:pointer}
-#gateMsg{color:#e5534b;font-size:13px;margin-top:12px;min-height:18px}
-/* ---------- 左目录树 + 右内容 ---------- */
-.topbar{display:none}
-.layout{display:grid;grid-template-columns:264px minmax(0,1fr);max-width:1200px;margin:0 auto;width:100%;align-items:start}
-#treewrap{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;border-right:1px solid var(--border);padding:20px 8px 40px 12px;scrollbar-width:thin}
-.treeRoot{font-size:11.5px;color:var(--fg2);letter-spacing:.14em;margin:2px 6px 12px}
-.treeProg{font-size:12px;color:var(--fg2);margin:0}
-#tree details{margin:0}
-#tree summary{list-style:none;cursor:pointer;border-radius:8px}
-#tree summary::-webkit-details-marker{display:none}
-.tStage>summary{display:flex;align-items:center;gap:7px;min-height:40px;padding:4px 8px;font-size:13px;font-weight:600;color:var(--fg)}
-.tStage>summary:hover{background:var(--bg2)}
-.tThread>summary{color:var(--accent)}
-.car{display:inline-block;width:0;height:0;border-left:5px solid var(--fg2);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .15s;flex:none}
-details[open]>summary .car{transform:rotate(90deg)}
-.tThread>summary .car{border-left-color:var(--accent)}
-.tCnt{margin-left:auto;font-size:11px;color:var(--fg2);font-weight:400;flex:none}
-.tMod>summary{display:flex;align-items:center;gap:7px;min-height:38px;padding:4px 8px 4px 20px;font-size:13px;font-weight:400}
-.tMod>summary:hover{background:var(--bg2)}
-.tModTitle{color:var(--fg);text-decoration:none;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tModTitle:hover{color:var(--accent);text-decoration:none}
-.tDone{color:var(--ok);font-size:12px;flex:none}
-.tChs{margin:2px 0 6px;padding-left:0;list-style:none}
-.tChs a{display:block;padding:5px 8px 5px 42px;font-size:12.5px;color:var(--fg2);border-radius:8px;line-height:1.5}
-.tChs a:hover{color:var(--accent);background:var(--bg2);text-decoration:none}
-/* 右侧内容列 */
-.mainCol{min-width:0;padding:32px 30px 60px}
-.mainInner{max-width:760px;margin:0 auto}
-/* 抽屉（窄屏目录） */
-.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none}
-body.drawer #treewrap{transform:translateX(0)}
-body.drawer .backdrop{display:block}
-.hero h1{font-size:28px;line-height:1.4;margin:0 0 8px}
-.hero .sub{color:var(--fg2);font-size:15px;margin:0 0 4px}
-.hero .upd{color:var(--fg2);font-size:13px;margin:0 0 16px}
-.pbar{height:8px;border:1px solid var(--border);border-radius:6px;background:var(--bg2);overflow:hidden}
-.pfill{height:100%;background:var(--accent);border-radius:6px;transition:width .3s}
-.pdone{color:var(--fg2);font-size:13px;margin:8px 0 0}
-.cards{display:flex;flex-direction:column;gap:16px;margin-top:28px}
-.card{border:1px solid var(--border);border-radius:12px;background:var(--bg2);padding:18px 20px}
-.cardHead{display:flex;gap:14px;align-items:flex-start}
-.cardHead .no{font-size:22px;font-weight:700;color:var(--accent);line-height:1.4;min-width:34px}
-.cardHead h2{font-size:17px;margin:0 0 4px}
-.cardHead .desc{margin:0;color:var(--fg2);font-size:13.5px}
-.chs{margin:12px 0 0;padding-left:2px;list-style:none}
-.chs li{font-size:13.5px;color:var(--fg2);padding:2px 0}
-.chs li::before{content:"· ";color:var(--accent)}
-.cardFoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.tag{font-size:12px;padding:2px 10px;border:1px solid var(--border);border-radius:999px;color:var(--fg2)}
-.tag.done{border-color:var(--ok);color:var(--ok)}
-.enter{font-size:14px;padding:8px 0}
-/* 主入口与阶段分组 */
-.entryBtn{display:block;text-align:center;padding:14px;margin-top:20px;background:var(--accent);color:#fff;border-radius:10px;font-size:16px;font-weight:600}
-.entryBtn:hover{text-decoration:none;opacity:.92}
-.stage{margin-top:34px}
-.stageHead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:4px}
-.stageHead h2{font-size:18px;margin:0}
-.stageDeliv{font-size:12px;padding:3px 10px;border:1px solid var(--accent);border-radius:999px;color:var(--accent)}
-.stageEv{color:var(--fg2);font-size:13px;margin:0 0 12px}
-.chsWrap{margin:12px 0 0}
-.chsWrap summary{cursor:pointer;font-size:13.5px;color:var(--accent);padding:8px 0;min-height:36px}
-.chsWrap summary:hover{text-decoration:underline}
-.chs li a{display:inline-block;padding:6px 0;font-size:13.5px;color:var(--fg2)}
-.chs li a:hover{color:var(--accent)}
-/* 贯穿实战线：置顶卡片与各阶段的主线任务入口 */
-.thread{border:1px solid var(--accent);border-radius:12px;background:var(--bg2);padding:16px 20px}
-.threadHead{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.threadHead h2{font-size:17px;margin:0}
-.thread>.desc{margin:6px 0 0;color:var(--fg2);font-size:13.5px}
-.threadSteps{margin:8px 0 0;padding-left:0;list-style:none}
-.threadSteps li{margin:0}
-.threadSteps a{display:flex;gap:10px;align-items:baseline;padding:6px 0;min-height:36px;font-size:13.5px;color:var(--fg2)}
-.threadSteps a:hover{color:var(--accent)}
-.threadSteps .no{min-width:22px;color:var(--accent);font-weight:700}
-.stageLab{font-size:13px;color:var(--accent);padding:6px 0;min-height:36px;display:inline-block}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-:root[data-theme="dark"] #gate button,:root[data-theme="dark"] .entryBtn{color:#1e2433}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]) #gate button,:root:not([data-theme="light"]) .entryBtn{color:#1e2433}
-}
-/* 主题切换按钮 */
-.themeBtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--fg);cursor:pointer;font-size:15px;white-space:nowrap}
-.themeBtn:hover{border-color:var(--accent)}
-.gateTheme{position:absolute;top:12px;right:12px;min-width:40px;min-height:40px}
-#gate .box{position:relative}
-.treeFoot{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
-@media (max-width:880px){
-  .layout{display:block}
-  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:10px;padding:8px 14px;background:var(--bg);border-bottom:1px solid var(--border)}
-  #menuBtn{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin-left:-10px;border:0;background:none;color:var(--fg);font-size:20px;cursor:pointer;border-radius:8px}
-  #menuBtn:hover{background:var(--bg2)}
-  .topTitle{font-size:15px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-  .topProg{margin-left:auto;font-size:12.5px;color:var(--fg2);flex:none}
-  #treewrap{position:fixed;top:0;left:0;bottom:0;width:min(300px,82vw);max-height:none;z-index:50;background:var(--bg);transform:translateX(-105%);transition:transform .2s;border-right:1px solid var(--border);padding-top:14px}
-  .mainCol{padding:24px 16px 50px}
-}
-@media (max-width:640px){
-  .card{padding:14px 16px}
-}
-</style>
-<script>try{var qcT=localStorage.getItem("qc_theme");if(qcT==="dark"||qcT==="light")document.documentElement.dataset.theme=qcT;}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据分析笔记</title>
+<meta name="description" content="数据分析与交易系统实战教程 · 基于 AlphaPilot">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="数据分析笔记">
+<meta property="og:description" content="数据分析与交易系统实战教程 · 基于 AlphaPilot">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css">
 </head>
-<body>
-<div id="gate">
-  <div class="box">
-    <button class="themeBtn gateTheme" type="button" aria-label="切换深色主题">🌙</button>
-    <h1>🔒 课程内容已加密</h1>
-    <p>输入访问密码后解锁全部课程内容</p>
-    <input id="pw" type="password" placeholder="访问密码" autocomplete="current-password">
-    <button id="go">解锁</button>
-    <label><input type="checkbox" id="remember" checked> 在此设备记住密码</label>
-    <div id="gateMsg"></div>
-  </div>
+<body data-page-id="index" data-page-title="数据分析笔记">
+<div class="progress"><i id="progressBar"></i></div>
+<a class="skip" href="#content">跳到正文</a>
+<div class="navBackdrop" id="navBackdrop"></div>
+<aside class="sidebar" id="courseNav" aria-label="课程目录"><div class="sidebarHead">
+      <a class="brand" href="./index.html">数据分析笔记<small>数据分析与交易系统实战教程 · 基于 AlphaPilot</small></a>
+      <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
+    </div>
+    <div class="searchBox">
+      <input id="searchInput" type="search" placeholder="搜索章节 / 概念（按 /）" autocomplete="off" aria-label="搜索课程">
+      <div class="searchResults" id="searchResults"></div>
+    </div>
+    <nav class="tree" id="tree" aria-label="课程目录">
+      <p class="treeRoot">课程模块</p>
+      <details class="navStage" open>
+      <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod " data-id="m0" >
+          <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E4%BD%A0%E7%9A%84AlphaPilot">0.2 机构怎么做 vs 你的 AlphaPilot</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
+        </details><details class="navMod " data-id="m1" >
+          <summary><span class="car"></span><a class="navModTitle" href="m1.html">模块 1｜统计地基</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m1.html#1.1%E5%AF%B9%E6%95%B0%E6%94%B6%E7%9B%8A%E4%B8%8E%E6%B3%A2%E5%8A%A8%E6%8B%96%E7%B4%AF">1.1 对数收益与波动拖累</a></li><li><a href="m1.html#1.2%E5%88%86%E5%B8%83%E4%B8%8E%E7%9F%A9%EF%BC%9A%E4%BD%A0%E7%9A%84%E6%94%B6%E7%9B%8A%E4%B8%8D%E6%98%AF%E6%AD%A3%E6%80%81%E7%9A%84">1.2 分布与矩：你的收益不是正态的</a></li><li><a href="m1.html#1.3%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%EF%BC%9A%E5%A4%9A%E5%B0%91%E6%A0%B7%E6%9C%AC%E6%89%8D%E6%95%A2%E4%B8%8B%E7%BB%93%E8%AE%BA">1.3 假设检验与置信区间：多少样本才敢下结论</a></li><li><a href="m1.html#1.4%E5%A4%9A%E9%87%8D%E6%A3%80%E9%AA%8C%EF%BC%9A262%E4%B8%AA%E5%80%99%E9%80%89%E9%87%8C%E6%B2%A1%E6%9C%89%E5%AE%9D%E8%97%8F%E4%B8%8D%E6%98%AF%E5%9D%8F%E6%B6%88%E6%81%AF">1.4 多重检验：262 个候选里没有宝藏不是坏消息</a></li></ul>
+        </details>
+      <a class="stageLab" href="lab.html#lab.2%E9%98%B6%E6%AE%B5%E4%B8%80%E4%BA%A4%E4%BB%98%EF%BC%9A%E7%A0%94%E7%A9%B6%E5%81%87%E8%AE%BE%E5%8D%A1%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%AE%A1%E8%AE%A1">阶段实战 →</a>
+    </details><details class="navStage" open>
+      <summary><span class="car"></span><span>验证信号</span><span class="navCnt">0/3</span></summary>
+      <details class="navMod " data-id="m2" >
+          <summary><span class="car"></span><a class="navModTitle" href="m2.html">模块 2｜因子研究</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m2.html#2.1%E5%9B%A0%E5%AD%90%E6%A8%A1%E5%9E%8B%E8%B0%B1%E7%B3%BB%EF%BC%9A%E4%BB%8ECAPM%E5%88%B0%E5%9B%A0%E5%AD%90%E5%8A%A8%E7%89%A9%E5%9B%AD">2.1 因子模型谱系：从 CAPM 到因子动物园</a></li><li><a href="m2.html#2.2%E5%9B%A0%E5%AD%90%E5%88%86%E7%B1%BB%E4%B8%8E%E6%A3%80%E9%AA%8C%E6%8C%87%E6%A0%87%EF%BC%9AIC%E3%80%81%E5%88%86%E5%B1%82%E3%80%81%E6%8D%A2%E6%89%8B">2.2 因子分类与检验指标：IC、分层、换手</a></li><li><a href="m2.html#2.3%E6%A0%87%E5%87%86%E5%85%AB%E6%AD%A5%E6%B5%81%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E4%B8%8A%E8%B5%84%E9%87%91">2.3 标准八步流程：从一个想法到可上资金</a></li><li><a href="m2.html#2.4%E6%96%B9%E5%90%91%E5%9D%91%EF%BC%9A%E4%B8%80%E8%A1%8C%E7%BC%BA%E5%A4%B1%E7%9A%84%E5%85%83%E6%95%B0%E6%8D%AE%E5%A6%82%E4%BD%95%E6%8A%8A%E5%9B%A0%E5%AD%90%E5%8F%8D%E7%9D%80%E7%94%A8">2.4 方向坑：一行缺失的元数据如何把因子反着用</a></li></ul>
+        </details><details class="navMod " data-id="m3" >
+          <summary><span class="car"></span><a class="navModTitle" href="m3.html">模块 3｜回测科学</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m3.html#3.1%E5%90%91%E9%87%8F%E5%8C%96vs%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E4%B8%A4%E6%9D%A1%E8%BD%A8%E9%81%93">3.1 向量化 vs 事件驱动：回测的两条轨道</a></li><li><a href="m3.html#3.2%E5%89%8D%E8%A7%86%E5%81%8F%E5%B7%AE%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%9D%80%E6%89%8B">3.2 前视偏差：回测的第一杀手</a></li><li><a href="m3.html#3.3%E6%95%B0%E6%8D%AE%E9%99%B7%E9%98%B1%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E5%9C%B0%E5%9F%BA%E9%AA%8C%E6%94%B6">3.3 数据陷阱：回测的地基验收</a></li><li><a href="m3.html#3.4%E6%88%90%E6%9C%AC%E6%91%A9%E6%93%A6%EF%BC%9A%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%8B%96%E7%B4%AF%E4%B8%8E%E6%BB%91%E7%82%B9%E9%98%B2%E7%BA%BF">3.4 成本摩擦：确定性拖累与滑点防线</a></li><li><a href="m3.html#3.5%E8%BF%87%E6%8B%9F%E5%90%88%E6%A0%A1%E6%AD%A3%EF%BC%9APBO%E4%B8%8EDeflatedSharpe">3.5 过拟合校正：PBO 与 Deflated Sharpe</a></li></ul>
+        </details><details class="navMod " data-id="m4" >
+          <summary><span class="car"></span><a class="navModTitle" href="m4.html">模块 4｜绩效评估</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m4.html#4.1%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E4%B8%8E%E7%8E%B0%E5%AE%9E%E6%A0%87%E5%B0%BA">4.1 指标体系与现实标尺</a></li><li><a href="m4.html#4.2%E5%B9%B4%E5%8C%96%E7%9A%84%E5%9D%91%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%B8%B8%E9%87%8F%E5%BC%95%E5%8F%91%E7%9A%84%C2%B13">4.2 年化的坑：一个常量引发的 ±3%</a></li><li><a href="m4.html#4.3%E5%BD%92%E5%9B%A0%E5%88%86%E6%9E%90%EF%BC%9A%E6%94%B6%E7%9B%8A%E4%BB%8E%E5%93%AA%E6%9D%A5">4.3 归因分析：收益从哪来</a></li><li><a href="m4.html#4.4%E5%B0%BE%E9%83%A8%E9%A3%8E%E9%99%A9%EF%BC%9AVaR%E7%9A%84%E4%B8%89%E7%A7%8D%E5%81%9A%E6%B3%95%E4%B8%8ECVaR">4.4 尾部风险：VaR 的三种做法与 CVaR</a></li></ul>
+        </details>
+      <a class="stageLab" href="lab.html#lab.3%E9%98%B6%E6%AE%B5%E4%BA%8C%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BF%A1%E5%8F%B7%E6%A3%80%E9%AA%8C%E6%8A%A5%E5%91%8A">阶段实战 →</a>
+    </details><details class="navStage" open>
+      <summary><span class="car"></span><span>接入交易系统</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod " data-id="m5" >
+          <summary><span class="car"></span><a class="navModTitle" href="m5.html">模块 5｜组合与仓位</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m5.html#5.1MPT%E4%B8%8E%E5%88%86%E6%95%A3%E5%8C%96">5.1 MPT 与分散化</a></li><li><a href="m5.html#5.2Kelly%E5%85%AC%E5%BC%8F%E4%B8%8E%E4%BB%93%E4%BD%8D%E7%BA%AA%E5%BE%8B">5.2 Kelly 公式与仓位纪律</a></li><li><a href="m5.html#5.3%E6%B3%A2%E5%8A%A8%E7%8E%87%E7%9B%AE%E6%A0%87%E5%8C%96%EF%BC%88voltargeting%EF%BC%89">5.3 波动率目标化（vol targeting）</a></li><li><a href="m5.html#5.4%E4%BB%93%E4%BD%8D%E9%97%B8%E9%97%A8%E5%B7%A5%E7%A8%8B">5.4 仓位闸门工程</a></li></ul>
+        </details><details class="navMod " data-id="m6" >
+          <summary><span class="car"></span><a class="navModTitle" href="m6.html">模块 6｜交易系统架构</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m6.html#6.1%E6%9C%BA%E6%9E%84%E5%88%86%E5%B1%82vs%E4%BD%A0%E7%9A%849%E6%A8%A1%E5%9D%97">6.1 机构分层 vs 你的 9 模块</a></li><li><a href="m6.html#6.2%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E4%B8%8E%E6%97%B6%E7%82%B9%E6%95%B0%E6%8D%AE">6.2 数据管道与时点数据</a></li><li><a href="m6.html#6.3%E8%B0%83%E5%BA%A6%E4%B8%8E%E5%AE%88%E6%8A%A4">6.3 调度与守护</a></li><li><a href="m6.html#6.4%E6%89%A7%E8%A1%8C%E7%B3%BB%E7%BB%9F">6.4 执行系统</a></li><li><a href="m6.html#6.5%E9%A3%8E%E6%8E%A7%E7%B3%BB%E7%BB%9F%E4%B8%89%E9%81%93%E9%97%B8">6.5 风控系统三道闸</a></li></ul>
+        </details>
+      <a class="stageLab" href="lab.html#lab.4%E9%98%B6%E6%AE%B5%E4%B8%89%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BB%8E%E4%BF%A1%E5%8F%B7%E5%88%B0%E6%88%90%E4%BA%A4">阶段实战 →</a>
+    </details><details class="navStage" open>
+      <summary><span class="car"></span><span>扩展并完成实战</span><span class="navCnt">0/4</span></summary>
+      <details class="navMod " data-id="m7" >
+          <summary><span class="car"></span><a class="navModTitle" href="m7.html">模块 7｜机器学习</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m7.html#7.1%E9%87%8F%E5%8C%96ML%E4%B8%8EKaggle%E7%9A%84%E5%8C%BA%E5%88%AB">7.1 量化 ML 与 Kaggle 的区别</a></li><li><a href="m7.html#7.2%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%E4%B8%8E%E9%87%8D%E8%A6%81%E6%80%A7%E8%A7%A3%E8%AF%BB">7.2 特征工程与重要性解读</a></li><li><a href="m7.html#7.3Walk-forward%E4%B8%8E%E6%BB%9A%E5%8A%A8%E9%AA%8C%E8%AF%81">7.3 Walk-forward 与滚动验证</a></li><li><a href="m7.html#7.4ML%E5%B7%A5%E7%A8%8B%E5%9D%91">7.4 ML 工程坑</a></li></ul>
+        </details><details class="navMod " data-id="m8" >
+          <summary><span class="car"></span><a class="navModTitle" href="m8.html">模块 8｜研究工程化</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m8.html#8.1%E5%AE%8C%E6%95%B4%E7%A0%94%E7%A9%B6%E5%BE%AA%E7%8E%AF">8.1 完整研究循环</a></li><li><a href="m8.html#8.2%E9%A2%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0">8.2 预注册与可复现</a></li><li><a href="m8.html#8.3%E4%B8%80%E4%B8%AA%E7%9C%9F%E5%AE%9E%E5%A4%8D%E7%9B%98">8.3 一个真实复盘</a></li><li><a href="m8.html#8.4%E9%80%80%E5%BD%B9%E6%9C%BA%E5%88%B6">8.4 退役机制</a></li></ul>
+        </details><details class="navMod " data-id="m9" >
+          <summary><span class="car"></span><a class="navModTitle" href="m9.html">模块 9｜微观结构与 A 股</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m9.html#9.1%E8%AE%A2%E5%8D%95%E7%B0%BF%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%EF%BC%9Aspread%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E4%BB%B7%E6%A0%BC">9.1 订单簿与流动性：spread 是流动性的价格</a></li><li><a href="m9.html#9.2A%E8%82%A1%E5%88%B6%E5%BA%A6%E7%BA%A6%E6%9D%9F%EF%BC%9AT%2B1%E3%80%81%E6%B6%A8%E8%B7%8C%E5%81%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E9%87%8C%E7%9A%84%E6%AD%BB%E9%93%BE%E8%B7%AF">9.2 A 股制度约束：T+1、涨跌停与数据管道里的死链路</a></li><li><a href="m9.html#9.3%E4%B8%80%E4%B8%AA%E5%9B%A0%E5%AD%90%E7%9A%84%E8%AF%81%E4%BC%AA%EF%BC%9A%E9%BE%99%E8%99%8E%E6%A6%9C%E4%BA%94%E7%BB%B4%E8%AF%84%E5%88%86%E8%A7%A3%E5%89%96">9.3 一个因子的证伪：龙虎榜五维评分解剖</a></li><li><a href="m9.html#9.4%E5%90%88%E8%A7%84%E8%BE%B9%E7%95%8C%EF%BC%9A%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E3%80%81%E4%B8%8D%E7%A2%B0%E5%86%85%E5%B9%95%E3%80%81%E5%BC%80%E6%BA%90%E6%97%B6%E6%9C%BA">9.4 合规边界：公开数据、不碰内幕、开源时机</a></li></ul>
+        </details><details class="navMod " data-id="m10" >
+          <summary><span class="car"></span><a class="navModTitle" href="m10.html">模块 10｜心态预期与路线</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m10.html#10.1%E4%B8%AA%E4%BA%BA%E9%87%8F%E5%8C%96%E7%9A%84%E7%8E%B0%E5%AE%9E%E9%A2%84%E6%9C%9F%EF%BC%9A%E5%85%88%E6%A0%A1%E5%87%86%E6%A0%87%E5%B0%BA%E5%86%8D%E8%B0%88%E5%8A%AA%E5%8A%9B">10.1 个人量化的现实预期：先校准标尺再谈努力</a></li><li><a href="m10.html#10.2%E4%BB%8E%E9%A1%B9%E7%9B%AE%E5%88%B0%E4%BD%93%E7%B3%BB%EF%BC%9A%E6%8C%89%E6%9D%A0%E6%9D%86%E7%82%B9%E6%8E%92%E5%BA%8F%E7%9A%84%E8%BF%9B%E5%8C%96%E8%B7%AF%E7%BA%BF">10.2 从项目到体系：按杠杆点排序的进化路线</a></li><li><a href="m10.html#10.3%E4%B8%89%E5%B1%82%E4%B9%A6%E5%8D%95%E4%B8%8E%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%EF%BC%9A%E6%8A%8A%E8%AF%BE%E7%A8%8B%E8%A3%85%E8%BF%9B%E4%BD%A0%E7%9A%84%E7%B3%BB%E7%BB%9F">10.3 三层书单与毕业设计：把课程装进你的系统</a></li></ul>
+        </details>
+      <a class="stageLab" href="lab.html#lab.5%E9%98%B6%E6%AE%B5%E5%9B%9B%E4%BA%A4%E4%BB%98%EF%BC%9A%E8%BF%81%E7%A7%BB%E8%80%83%E6%A0%B8">阶段实战 →</a>
+    </details>
+      <details class="navStage" open>
+      <summary><span class="car"></span><span>贯穿实战线</span><span class="navCnt">1</span></summary>
+      <details class="navMod " data-id="lab" >
+        <summary><span class="car"></span><a class="navModTitle" href="lab.html">贯穿实战线</a><span class="navDone">✓</span></summary>
+        <ul class="navChs"><li><a href="lab.html#lab.1%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%A0%B7%E4%BE%8B%E6%95%B0%E6%8D%AE">lab.1 使用说明与样例数据</a></li><li><a href="lab.html#lab.2%E9%98%B6%E6%AE%B5%E4%B8%80%E4%BA%A4%E4%BB%98%EF%BC%9A%E7%A0%94%E7%A9%B6%E5%81%87%E8%AE%BE%E5%8D%A1%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%AE%A1%E8%AE%A1">lab.2 阶段一交付：研究假设卡与数据审计</a></li><li><a href="lab.html#lab.3%E9%98%B6%E6%AE%B5%E4%BA%8C%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BF%A1%E5%8F%B7%E6%A3%80%E9%AA%8C%E6%8A%A5%E5%91%8A">lab.3 阶段二交付：信号检验报告</a></li><li><a href="lab.html#lab.4%E9%98%B6%E6%AE%B5%E4%B8%89%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BB%8E%E4%BF%A1%E5%8F%B7%E5%88%B0%E6%88%90%E4%BA%A4">lab.4 阶段三交付：从信号到成交</a></li><li><a href="lab.html#lab.5%E9%98%B6%E6%AE%B5%E5%9B%9B%E4%BA%A4%E4%BB%98%EF%BC%9A%E8%BF%81%E7%A7%BB%E8%80%83%E6%A0%B8">lab.5 阶段四交付：迁移考核</a></li><li><a href="lab.html#lab.6%E8%AF%84%E5%88%86%E8%A1%A8%E4%B8%8E%E5%9B%9E%E7%BB%83%E7%B4%A2%E5%BC%95">lab.6 评分表与回练索引</a></li></ul>
+      </details>
+    </details>
+    </nav>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/12</span><a href="./index.html">课程首页</a></div></aside>
+<div class="main">
+  <header class="topbar">
+    <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
+    <div class="docTitle">课程目录</div>
+    <span class="readMeta">更新于 2026-12-08</span>
+    <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
+  </header>
+  <main class="indexWrap" id="content"><section class="hero">
+    <p class="eyebrow">ALPHAPILOT · 个人量化研究课程</p>
+    <h1>数据分析笔记</h1>
+    <p class="sub">数据分析与交易系统实战教程 · 基于 AlphaPilot</p>
+    <p class="upd">更新于 2026-12-08 · 12 个学习单元 · 从统计地基到实盘工程</p>
+    <div class="progressBar"><i id="heroFill"></i></div>
+    <p class="pdone">已完成 <strong id="heroDone">0</strong> / <span id="heroTotal">12</span> 个学习单元</p>
+    <a class="entryBtn" id="startBtn" href="m0.html">开始学习 →</a>
+  </section>
+  <section class="stage">
+      <div class="stageHead"><h2>阶段 1 · 建立研究基础</h2><span class="stageDeliv">一页研究假设卡</span></div>
+      <p class="stageEv">写明假设、样本、对照和拒绝条件，能解释所选统计指标</p>
+      <div class="cards"><article class="card" data-mod="m0">
+          <div class="cardHead"><div class="no">00</div><div>
+            <h3><a href="m0.html">模块 0｜导论</a></h3>
+            <p class="desc">数据分析是什么、机构怎么做、你要成为什么样的人</p>
+          </div></div>
+          <details class="chsWrap"><summary>3 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E4%BD%A0%E7%9A%84AlphaPilot">0.2 机构怎么做 vs 你的 AlphaPilot</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m0">未完成</span><a class="enter" href="m0.html">进入模块 →</a></div>
+        </article><article class="card" data-mod="m1">
+          <div class="cardHead"><div class="no">01</div><div>
+            <h3><a href="m1.html">模块 1｜统计地基</a></h3>
+            <p class="desc">收益率、肥尾、假设检验与多重检验</p>
+          </div></div>
+          <details class="chsWrap"><summary>4 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m1.html#1.1%E5%AF%B9%E6%95%B0%E6%94%B6%E7%9B%8A%E4%B8%8E%E6%B3%A2%E5%8A%A8%E6%8B%96%E7%B4%AF">1.1 对数收益与波动拖累</a></li><li><a href="m1.html#1.2%E5%88%86%E5%B8%83%E4%B8%8E%E7%9F%A9%EF%BC%9A%E4%BD%A0%E7%9A%84%E6%94%B6%E7%9B%8A%E4%B8%8D%E6%98%AF%E6%AD%A3%E6%80%81%E7%9A%84">1.2 分布与矩：你的收益不是正态的</a></li><li><a href="m1.html#1.3%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%EF%BC%9A%E5%A4%9A%E5%B0%91%E6%A0%B7%E6%9C%AC%E6%89%8D%E6%95%A2%E4%B8%8B%E7%BB%93%E8%AE%BA">1.3 假设检验与置信区间：多少样本才敢下结论</a></li><li><a href="m1.html#1.4%E5%A4%9A%E9%87%8D%E6%A3%80%E9%AA%8C%EF%BC%9A262%E4%B8%AA%E5%80%99%E9%80%89%E9%87%8C%E6%B2%A1%E6%9C%89%E5%AE%9D%E8%97%8F%E4%B8%8D%E6%98%AF%E5%9D%8F%E6%B6%88%E6%81%AF">1.4 多重检验：262 个候选里没有宝藏不是坏消息</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m1">未完成</span><a class="enter" href="m1.html">进入模块 →</a></div>
+        </article></div>
+    </section><section class="stage">
+      <div class="stageHead"><h2>阶段 2 · 验证信号</h2><span class="stageDeliv">一份信号检验报告</span></div>
+      <p class="stageEv">交代数据时点、因子方向、样本划分、比较基准及成本前后结果</p>
+      <div class="cards"><article class="card" data-mod="m2">
+          <div class="cardHead"><div class="no">02</div><div>
+            <h3><a href="m2.html">模块 2｜因子研究</a></h3>
+            <p class="desc">从想法到可上线信号：因子检验标准流程与方向坑</p>
+          </div></div>
+          <details class="chsWrap"><summary>4 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m2.html#2.1%E5%9B%A0%E5%AD%90%E6%A8%A1%E5%9E%8B%E8%B0%B1%E7%B3%BB%EF%BC%9A%E4%BB%8ECAPM%E5%88%B0%E5%9B%A0%E5%AD%90%E5%8A%A8%E7%89%A9%E5%9B%AD">2.1 因子模型谱系：从 CAPM 到因子动物园</a></li><li><a href="m2.html#2.2%E5%9B%A0%E5%AD%90%E5%88%86%E7%B1%BB%E4%B8%8E%E6%A3%80%E9%AA%8C%E6%8C%87%E6%A0%87%EF%BC%9AIC%E3%80%81%E5%88%86%E5%B1%82%E3%80%81%E6%8D%A2%E6%89%8B">2.2 因子分类与检验指标：IC、分层、换手</a></li><li><a href="m2.html#2.3%E6%A0%87%E5%87%86%E5%85%AB%E6%AD%A5%E6%B5%81%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E4%B8%8A%E8%B5%84%E9%87%91">2.3 标准八步流程：从一个想法到可上资金</a></li><li><a href="m2.html#2.4%E6%96%B9%E5%90%91%E5%9D%91%EF%BC%9A%E4%B8%80%E8%A1%8C%E7%BC%BA%E5%A4%B1%E7%9A%84%E5%85%83%E6%95%B0%E6%8D%AE%E5%A6%82%E4%BD%95%E6%8A%8A%E5%9B%A0%E5%AD%90%E5%8F%8D%E7%9D%80%E7%94%A8">2.4 方向坑：一行缺失的元数据如何把因子反着用</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m2">未完成</span><a class="enter" href="m2.html">进入模块 →</a></div>
+        </article><article class="card" data-mod="m3">
+          <div class="cardHead"><div class="no">03</div><div>
+            <h3><a href="m3.html">模块 3｜回测科学</a></h3>
+            <p class="desc">防坑是核心竞争力：前视、数据、成本、过拟合四大陷阱</p>
+          </div></div>
+          <details class="chsWrap"><summary>5 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m3.html#3.1%E5%90%91%E9%87%8F%E5%8C%96vs%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E4%B8%A4%E6%9D%A1%E8%BD%A8%E9%81%93">3.1 向量化 vs 事件驱动：回测的两条轨道</a></li><li><a href="m3.html#3.2%E5%89%8D%E8%A7%86%E5%81%8F%E5%B7%AE%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%9D%80%E6%89%8B">3.2 前视偏差：回测的第一杀手</a></li><li><a href="m3.html#3.3%E6%95%B0%E6%8D%AE%E9%99%B7%E9%98%B1%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E5%9C%B0%E5%9F%BA%E9%AA%8C%E6%94%B6">3.3 数据陷阱：回测的地基验收</a></li><li><a href="m3.html#3.4%E6%88%90%E6%9C%AC%E6%91%A9%E6%93%A6%EF%BC%9A%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%8B%96%E7%B4%AF%E4%B8%8E%E6%BB%91%E7%82%B9%E9%98%B2%E7%BA%BF">3.4 成本摩擦：确定性拖累与滑点防线</a></li><li><a href="m3.html#3.5%E8%BF%87%E6%8B%9F%E5%90%88%E6%A0%A1%E6%AD%A3%EF%BC%9APBO%E4%B8%8EDeflatedSharpe">3.5 过拟合校正：PBO 与 Deflated Sharpe</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m3">未完成</span><a class="enter" href="m3.html">进入模块 →</a></div>
+        </article><article class="card" data-mod="m4">
+          <div class="cardHead"><div class="no">04</div><div>
+            <h3><a href="m4.html">模块 4｜绩效评估</a></h3>
+            <p class="desc">用数字说话：夏普、年化、归因与尾部风险</p>
+          </div></div>
+          <details class="chsWrap"><summary>4 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m4.html#4.1%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E4%B8%8E%E7%8E%B0%E5%AE%9E%E6%A0%87%E5%B0%BA">4.1 指标体系与现实标尺</a></li><li><a href="m4.html#4.2%E5%B9%B4%E5%8C%96%E7%9A%84%E5%9D%91%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%B8%B8%E9%87%8F%E5%BC%95%E5%8F%91%E7%9A%84%C2%B13">4.2 年化的坑：一个常量引发的 ±3%</a></li><li><a href="m4.html#4.3%E5%BD%92%E5%9B%A0%E5%88%86%E6%9E%90%EF%BC%9A%E6%94%B6%E7%9B%8A%E4%BB%8E%E5%93%AA%E6%9D%A5">4.3 归因分析：收益从哪来</a></li><li><a href="m4.html#4.4%E5%B0%BE%E9%83%A8%E9%A3%8E%E9%99%A9%EF%BC%9AVaR%E7%9A%84%E4%B8%89%E7%A7%8D%E5%81%9A%E6%B3%95%E4%B8%8ECVaR">4.4 尾部风险：VaR 的三种做法与 CVaR</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m4">未完成</span><a class="enter" href="m4.html">进入模块 →</a></div>
+        </article></div>
+    </section><section class="stage">
+      <div class="stageHead"><h2>阶段 3 · 接入交易系统</h2><span class="stageDeliv">信号到成交的流程图与检查记录</span></div>
+      <p class="stageEv">标出仓位约束、风控闸门、关键事件及一种异常的验证方法</p>
+      <div class="cards"><article class="card" data-mod="m5">
+          <div class="cardHead"><div class="no">05</div><div>
+            <h3><a href="m5.html">模块 5｜组合与仓位</a></h3>
+            <p class="desc">收益的第二来源：分散、Kelly、vol targeting 与仓位闸门</p>
+          </div></div>
+          <details class="chsWrap"><summary>4 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m5.html#5.1MPT%E4%B8%8E%E5%88%86%E6%95%A3%E5%8C%96">5.1 MPT 与分散化</a></li><li><a href="m5.html#5.2Kelly%E5%85%AC%E5%BC%8F%E4%B8%8E%E4%BB%93%E4%BD%8D%E7%BA%AA%E5%BE%8B">5.2 Kelly 公式与仓位纪律</a></li><li><a href="m5.html#5.3%E6%B3%A2%E5%8A%A8%E7%8E%87%E7%9B%AE%E6%A0%87%E5%8C%96%EF%BC%88voltargeting%EF%BC%89">5.3 波动率目标化（vol targeting）</a></li><li><a href="m5.html#5.4%E4%BB%93%E4%BD%8D%E9%97%B8%E9%97%A8%E5%B7%A5%E7%A8%8B">5.4 仓位闸门工程</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m5">未完成</span><a class="enter" href="m5.html">进入模块 →</a></div>
+        </article><article class="card" data-mod="m6">
+          <div class="cardHead"><div class="no">06</div><div>
+            <h3><a href="m6.html">模块 6｜交易系统架构</a></h3>
+            <p class="desc">交易系统全链路：机构分层、数据管道、调度、执行漏斗与风控三道闸</p>
+          </div></div>
+          <details class="chsWrap"><summary>5 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m6.html#6.1%E6%9C%BA%E6%9E%84%E5%88%86%E5%B1%82vs%E4%BD%A0%E7%9A%849%E6%A8%A1%E5%9D%97">6.1 机构分层 vs 你的 9 模块</a></li><li><a href="m6.html#6.2%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E4%B8%8E%E6%97%B6%E7%82%B9%E6%95%B0%E6%8D%AE">6.2 数据管道与时点数据</a></li><li><a href="m6.html#6.3%E8%B0%83%E5%BA%A6%E4%B8%8E%E5%AE%88%E6%8A%A4">6.3 调度与守护</a></li><li><a href="m6.html#6.4%E6%89%A7%E8%A1%8C%E7%B3%BB%E7%BB%9F">6.4 执行系统</a></li><li><a href="m6.html#6.5%E9%A3%8E%E6%8E%A7%E7%B3%BB%E7%BB%9F%E4%B8%89%E9%81%93%E9%97%B8">6.5 风控系统三道闸</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m6">未完成</span><a class="enter" href="m6.html">进入模块 →</a></div>
+        </article></div>
+    </section><section class="stage">
+      <div class="stageHead"><h2>阶段 4 · 扩展并完成实战</h2><span class="stageDeliv">专项项目与全链路研究档案</span></div>
+      <p class="stageEv">满足毕业专项标准，支持综合答辩与变式考核</p>
+      <div class="cards"><article class="card" data-mod="m7">
+          <div class="cardHead"><div class="no">07</div><div>
+            <h3><a href="m7.html">模块 7｜机器学习</a></h3>
+            <p class="desc">低信噪比下的克制：特征工程、walk-forward 与工程坑</p>
+          </div></div>
+          <details class="chsWrap"><summary>4 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m7.html#7.1%E9%87%8F%E5%8C%96ML%E4%B8%8EKaggle%E7%9A%84%E5%8C%BA%E5%88%AB">7.1 量化 ML 与 Kaggle 的区别</a></li><li><a href="m7.html#7.2%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%E4%B8%8E%E9%87%8D%E8%A6%81%E6%80%A7%E8%A7%A3%E8%AF%BB">7.2 特征工程与重要性解读</a></li><li><a href="m7.html#7.3Walk-forward%E4%B8%8E%E6%BB%9A%E5%8A%A8%E9%AA%8C%E8%AF%81">7.3 Walk-forward 与滚动验证</a></li><li><a href="m7.html#7.4ML%E5%B7%A5%E7%A8%8B%E5%9D%91">7.4 ML 工程坑</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m7">未完成</span><a class="enter" href="m7.html">进入模块 →</a></div>
+        </article><article class="card" data-mod="m8">
+          <div class="cardHead"><div class="no">08</div><div>
+            <h3><a href="m8.html">模块 8｜研究工程化</a></h3>
+            <p class="desc">把研究变成流水线：循环、预注册、复盘与退役</p>
+          </div></div>
+          <details class="chsWrap"><summary>4 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m8.html#8.1%E5%AE%8C%E6%95%B4%E7%A0%94%E7%A9%B6%E5%BE%AA%E7%8E%AF">8.1 完整研究循环</a></li><li><a href="m8.html#8.2%E9%A2%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0">8.2 预注册与可复现</a></li><li><a href="m8.html#8.3%E4%B8%80%E4%B8%AA%E7%9C%9F%E5%AE%9E%E5%A4%8D%E7%9B%98">8.3 一个真实复盘</a></li><li><a href="m8.html#8.4%E9%80%80%E5%BD%B9%E6%9C%BA%E5%88%B6">8.4 退役机制</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m8">未完成</span><a class="enter" href="m8.html">进入模块 →</a></div>
+        </article><article class="card" data-mod="m9">
+          <div class="cardHead"><div class="no">09</div><div>
+            <h3><a href="m9.html">模块 9｜微观结构与 A 股</a></h3>
+            <p class="desc">订单簿、T+1、涨跌停、龙虎榜证伪与合规边界</p>
+          </div></div>
+          <details class="chsWrap"><summary>4 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m9.html#9.1%E8%AE%A2%E5%8D%95%E7%B0%BF%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%EF%BC%9Aspread%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E4%BB%B7%E6%A0%BC">9.1 订单簿与流动性：spread 是流动性的价格</a></li><li><a href="m9.html#9.2A%E8%82%A1%E5%88%B6%E5%BA%A6%E7%BA%A6%E6%9D%9F%EF%BC%9AT%2B1%E3%80%81%E6%B6%A8%E8%B7%8C%E5%81%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E9%87%8C%E7%9A%84%E6%AD%BB%E9%93%BE%E8%B7%AF">9.2 A 股制度约束：T+1、涨跌停与数据管道里的死链路</a></li><li><a href="m9.html#9.3%E4%B8%80%E4%B8%AA%E5%9B%A0%E5%AD%90%E7%9A%84%E8%AF%81%E4%BC%AA%EF%BC%9A%E9%BE%99%E8%99%8E%E6%A6%9C%E4%BA%94%E7%BB%B4%E8%AF%84%E5%88%86%E8%A7%A3%E5%89%96">9.3 一个因子的证伪：龙虎榜五维评分解剖</a></li><li><a href="m9.html#9.4%E5%90%88%E8%A7%84%E8%BE%B9%E7%95%8C%EF%BC%9A%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E3%80%81%E4%B8%8D%E7%A2%B0%E5%86%85%E5%B9%95%E3%80%81%E5%BC%80%E6%BA%90%E6%97%B6%E6%9C%BA">9.4 合规边界：公开数据、不碰内幕、开源时机</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m9">未完成</span><a class="enter" href="m9.html">进入模块 →</a></div>
+        </article><article class="card" data-mod="m10">
+          <div class="cardHead"><div class="no">10</div><div>
+            <h3><a href="m10.html">模块 10｜心态预期与路线</a></h3>
+            <p class="desc">现实标尺、进化路线图与三层书单</p>
+          </div></div>
+          <details class="chsWrap"><summary>3 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="m10.html#10.1%E4%B8%AA%E4%BA%BA%E9%87%8F%E5%8C%96%E7%9A%84%E7%8E%B0%E5%AE%9E%E9%A2%84%E6%9C%9F%EF%BC%9A%E5%85%88%E6%A0%A1%E5%87%86%E6%A0%87%E5%B0%BA%E5%86%8D%E8%B0%88%E5%8A%AA%E5%8A%9B">10.1 个人量化的现实预期：先校准标尺再谈努力</a></li><li><a href="m10.html#10.2%E4%BB%8E%E9%A1%B9%E7%9B%AE%E5%88%B0%E4%BD%93%E7%B3%BB%EF%BC%9A%E6%8C%89%E6%9D%A0%E6%9D%86%E7%82%B9%E6%8E%92%E5%BA%8F%E7%9A%84%E8%BF%9B%E5%8C%96%E8%B7%AF%E7%BA%BF">10.2 从项目到体系：按杠杆点排序的进化路线</a></li><li><a href="m10.html#10.3%E4%B8%89%E5%B1%82%E4%B9%A6%E5%8D%95%E4%B8%8E%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%EF%BC%9A%E6%8A%8A%E8%AF%BE%E7%A8%8B%E8%A3%85%E8%BF%9B%E4%BD%A0%E7%9A%84%E7%B3%BB%E7%BB%9F">10.3 三层书单与毕业设计：把课程装进你的系统</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="m10">未完成</span><a class="enter" href="m10.html">进入模块 →</a></div>
+        </article></div>
+    </section>
+  <section class="stage">
+    <div class="stageHead"><h2>贯穿实战线</h2><span class="stageDeliv">5 次交付 · 1 次迁移考核</span></div>
+    <p class="stageEv">同一份离线研究案例，四次交付，一次迁移考核</p>
+    <article class="threadCard">
+      <h2><a href="lab.html">贯穿实战线</a></h2>
+      <p class="desc">同一份离线研究案例，从数据检查一路做到组合、回测与迁移；每节都有交付物和验收标准。</p>
+      <ul class="threadSteps"><li><a href="lab.html#lab.1%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%A0%B7%E4%BE%8B%E6%95%B0%E6%8D%AE"><span class="no">01</span><span>lab.1 使用说明与样例数据</span></a></li><li><a href="lab.html#lab.2%E9%98%B6%E6%AE%B5%E4%B8%80%E4%BA%A4%E4%BB%98%EF%BC%9A%E7%A0%94%E7%A9%B6%E5%81%87%E8%AE%BE%E5%8D%A1%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%AE%A1%E8%AE%A1"><span class="no">02</span><span>lab.2 阶段一交付：研究假设卡与数据审计</span></a></li><li><a href="lab.html#lab.3%E9%98%B6%E6%AE%B5%E4%BA%8C%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BF%A1%E5%8F%B7%E6%A3%80%E9%AA%8C%E6%8A%A5%E5%91%8A"><span class="no">03</span><span>lab.3 阶段二交付：信号检验报告</span></a></li><li><a href="lab.html#lab.4%E9%98%B6%E6%AE%B5%E4%B8%89%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BB%8E%E4%BF%A1%E5%8F%B7%E5%88%B0%E6%88%90%E4%BA%A4"><span class="no">04</span><span>lab.4 阶段三交付：从信号到成交</span></a></li><li><a href="lab.html#lab.5%E9%98%B6%E6%AE%B5%E5%9B%9B%E4%BA%A4%E4%BB%98%EF%BC%9A%E8%BF%81%E7%A7%BB%E8%80%83%E6%A0%B8"><span class="no">05</span><span>lab.5 阶段四交付：迁移考核</span></a></li><li><a href="lab.html#lab.6%E8%AF%84%E5%88%86%E8%A1%A8%E4%B8%8E%E5%9B%9E%E7%BB%83%E7%B4%A2%E5%BC%95"><span class="no">06</span><span>lab.6 评分表与回练索引</span></a></li></ul>
+      <div class="cardFoot"><span class="tag" data-tag-id="lab">未完成</span><a class="enter" href="lab.html">进入实战线 →</a></div>
+    </article>
+  </section></main>
 </div>
-<main id="content" style="display:none"></main>
-<script>
-const CIPHER = {"salt":"ITzHjMGzV1dPSQQJOjFnDA==","iv":"1WZdgrQEGWwmLjTf","ct":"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","iter":300000};
-const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-async function decrypt(pass){
-  const km = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-  const aes = await crypto.subtle.deriveKey(
-    {name:"PBKDF2", salt:b64(CIPHER.salt), iterations:CIPHER.iter, hash:"SHA-256"},
-    km, {name:"AES-GCM", length:256}, false, ["decrypt"]);
-  const buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64(CIPHER.iv)}, aes, b64(CIPHER.ct));
-  return JSON.parse(new TextDecoder().decode(buf));
-}
-function savePass(p, remember){
-  try{ sessionStorage.setItem("qc_pass", p); }catch(e){}
-  if (remember){ try{ localStorage.setItem("qc_pass", p); }catch(e){} }
-}
-function cachedPass(){
-  return sessionStorage.getItem("qc_pass") || localStorage.getItem("qc_pass");
-}
-function loadDone(){
-  // 进度记录损坏（非 JSON、非数组）时按“无进度”处理，而不是让解锁后的页面空白
-  try{
-    const v = JSON.parse(localStorage.getItem("qc_done") || "[]");
-    if (Array.isArray(v)) return new Set(v.filter(x => typeof x === "string"));
-  }catch(e){}
-  try{ localStorage.removeItem("qc_done"); }catch(e){}
-  return new Set();
-}
-async function unlock(pass, remember){
-  let payload;
-  try{
-    payload = await decrypt(pass);
-  }catch(e){
-    document.getElementById("gateMsg").textContent = "密码不正确，请重试";
-    try{ localStorage.removeItem("qc_pass"); sessionStorage.removeItem("qc_pass"); }catch(e2){}
-    return;
-  }
-  savePass(pass, remember);
-  try{
-    renderOutline(payload);
-  }catch(e){
-    // 解密已成功，密码没问题：渲染失败时保留门禁并给出真实原因
-    document.getElementById("gateMsg").textContent = "目录渲染出错，已清除本地进度记录，请刷新重试";
-    try{ localStorage.removeItem("qc_done"); localStorage.removeItem("qc_last"); }catch(e2){}
-    return;
-  }
-  document.getElementById("gate").style.display = "none";
-}
-function esc(s){
-  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-}
-function renderOutline(payload){
-  document.title = payload.title;
-  const done = loadDone();
-  const total = payload.modules.length;
-  let finished = 0;
-  payload.modules.forEach(m => { if (done.has(m.id)) finished++; });
-  const pct = total ? Math.round(finished / total * 100) : 0;
-  let html = "";
-  html += '<header class="topbar"><button id="menuBtn" aria-label="打开目录" aria-expanded="false">☰</button><span class="topTitle">' + esc(payload.title) + '</span><span class="topProg">' + finished + '/' + total + ' 模块</span><button class="themeBtn" type="button" aria-label="切换主题">🌙</button></header>';
-  html += '<div class="backdrop" id="backdrop"></div>';
-  html += '<div class="layout">';
-  html += '<aside id="treewrap"><p class="treeRoot">' + esc(payload.title) + '</p>';
-  html += '<nav id="tree" aria-label="课程目录">' + treeHtml(payload, done) + '</nav>';
-  html += '<div class="treeFoot"><p class="treeProg">已完成 ' + finished + ' / ' + total + '（' + pct + '%）</p><button class="themeBtn" type="button" aria-label="切换主题">🌙</button></div>';
-  html += '</aside>';
-  html += '<main class="mainCol"><div class="mainInner">';
-  html += '<div class="hero">';
-  html += '<h1>' + esc(payload.title) + '</h1>';
-  html += '<p class="sub">' + esc(payload.subtitle) + '</p>';
-  html += '<p class="upd">更新于 ' + esc(payload.updated) + ' · 共 ' + total + ' 个模块' + (payload.thread ? ' · 1 条贯穿实战线' : '') + '</p>';
-  html += '<div class="pbar"><div class="pfill" style="width:' + pct + '%"></div></div>';
-  html += '<p class="pdone">已完成 ' + finished + ' / ' + total + ' 个模块（' + pct + '%）</p>';
-  html += '</div>';
-  html += '<div class="cards">';
-  html += entryBtnHtml(done, finished, payload.modules.concat(payload.thread ? [payload.thread] : []));
-  html += stageCardsHtml(payload, done);
-  html += threadCardHtml(payload, done);
-  html += '</div>';
-  html += '</div></main></div>';
-  document.getElementById("content").innerHTML = html;
-  document.getElementById("content").style.display = "block";
-  wireDrawer();
-  wireThemeAll();
-  window.scrollTo(0, 0);
-}
-const inp = document.getElementById("pw");
-document.getElementById("go").onclick = () => {
-  const v = inp.value.trim();
-  if (v) unlock(v, document.getElementById("remember").checked);
-};
-inp.addEventListener("keydown", e => { if (e.key === "Enter") document.getElementById("go").click(); });
-const chSlug = s => encodeURIComponent(String(s).replace(/\s+/g, ""));
-function readLS(k){
-  try{ return JSON.parse(localStorage.getItem(k) || "null"); }catch(e){ return null; }
-}
-function entryBtnHtml(done, finished, modules){
-  const last = readLS("qc_last");
-  // 续读记录只在"指向已知页面且字段类型正确"时采用，损坏的记录回落到默认入口
-  const known = (last && typeof last.href === "string" && typeof last.label === "string"
-                 && modules.some(m => m.href === last.href)) ? last : null;
-  let label, href;
-  if (known){
-    label = "继续阅读：" + known.label;
-    href = known.href + (typeof known.hash === "string" ? known.hash : "");
-  } else if (finished === 0){
-    label = "开始学习"; href = modules[0].href;
-  } else {
-    const first = modules.find(m => !done.has(m.id));
-    label = "查看未完成模块"; href = (first || modules[0]).href;
-  }
-  return '<a class="entryBtn" href="' + esc(href) + '">' + esc(label) + ' →</a>';
-}
-function stageCardsHtml(payload, done){
-  const byId = {};
-  payload.modules.forEach(m => { byId[m.id] = m; });
-  const stages = (Array.isArray(payload.stages) && payload.stages.length)
-    ? payload.stages
-    : [{ name: "全部模块", modules: payload.modules.map(m => m.id), deliverable: "", evidence: "" }];
-  const ordered = [];
-  stages.forEach(s => {
-    (s.modules || []).forEach(id => {
-      if (byId[id] && !byId[id]._used){ byId[id]._used = true; ordered.push({ s: s, m: byId[id] }); }
-    });
-  });
-  let html = "", cur = null;
-  ordered.forEach((it, gi) => {
-    if (!cur || cur.name !== it.s.name){
-      if (cur) html += '</div></section>';
-      html += '<section class="stage">';
-      html += '<div class="stageHead"><h2>' + esc(it.s.name) + '</h2><span class="stageDeliv">阶段产出：' + esc(it.s.deliverable || "") + '</span>' + labLink(payload.thread, it.s.lab) + '</div>';
-      if (it.s.evidence) html += '<p class="stageEv">合格证据：' + esc(it.s.evidence) + '</p>';
-      html += '<div class="cards">';
-      cur = it.s;
-    }
-    const m = it.m;
-    html += '<div class="card">';
-    html += '<div class="cardHead"><span class="no">' + String(gi + 1).padStart(2, "0") + '</span>';
-    html += '<div><h2>' + esc(m.title) + '</h2><p class="desc">' + esc(m.desc) + '</p></div></div>';
-    if (m.chapters && m.chapters.length){
-      html += '<details class="chsWrap"><summary>章节目录（' + m.chapters.length + ' 章）</summary><ul class="chs">';
-      m.chapters.forEach(ch => {
-        html += '<li><a href="' + esc(m.href) + '#' + chSlug(ch) + '">' + esc(ch) + '</a></li>';
-      });
-      html += '</ul></details>';
-    }
-    html += '<div class="cardFoot"><span class="tag' + (done.has(m.id) ? ' done' : '') + '">' + (done.has(m.id) ? '已完成' : '未完成') + '</span>';
-    html += '<a class="enter" href="' + esc(m.href) + '">进入 →</a></div>';
-    html += '</div>';
-  });
-  if (cur) html += '</div></section>';
-  return html;
-}
-function labLink(thread, lab){
-  // 阶段 → 实战线章节：manifest 的 stages[i].lab 形如 "lab.3"，按章号在实战线章名里找
-  const ch = thread && lab && Array.isArray(thread.chapters) ? thread.chapters.find(c => c.indexOf(lab) === 0) : null;
-  return ch ? '<a class="stageLab" href="' + esc(thread.href) + '#' + chSlug(ch) + '">主线任务 →</a>' : "";
-}
-function threadCardHtml(payload, done){
-  const t = payload.thread;
-  if (!t) return "";
-  const isDone = done.has(t.id);
-  let html = '<section class="thread">';
-  html += '<div class="threadHead"><h2>' + esc(t.title) + '</h2><span class="stageDeliv">学习主线</span></div>';
-  html += '<p class="desc">' + esc(t.desc) + '</p>';
-  if (t.chapters && t.chapters.length){
-    html += '<ol class="threadSteps">';
-    t.chapters.forEach(function(ch){
-      const m = ch.match(/^lab\.(\d+)\s*(.*)$/);
-      const label = m ? ('<span class="no">' + m[1] + '</span><span>' + esc(m[2]) + '</span>') : esc(ch);
-      html += '<li><a href="' + esc(t.href) + '#' + chSlug(ch) + '">' + label + '</a></li>';
-    });
-    html += '</ol>';
-  }
-  html += '<div class="cardFoot"><span class="tag' + (isDone ? ' done' : '') + '">' + (isDone ? '已完成' : '未完成') + '</span>';
-  html += '<a class="enter" href="' + esc(t.href) + '">进入实战线 →</a></div>';
-  html += '</section>';
-  return html;
-}
-function treeHtml(payload, done){
-  // 左目录树：按学习顺序（阶段一 → 阶段四），贯穿实战线作为收尾放在最后；模块标题是链接（点击跳转），摘要行其他区域负责展开/收起章节
-  const byId = {};
-  payload.modules.forEach(m => { byId[m.id] = m; });
-  const stages = (Array.isArray(payload.stages) && payload.stages.length)
-    ? payload.stages
-    : [{ name: "全部模块", modules: payload.modules.map(m => m.id), deliverable: "", evidence: "" }];
-  let html = "";
-  stages.forEach(s => {
-    const mods = (s.modules || []).map(id => byId[id]).filter(Boolean);
-    if (!mods.length) return;
-    const d = mods.filter(m => done.has(m.id)).length;
-    html += '<details class="tStage" open><summary><span class="car" aria-hidden="true"></span><span>' + esc(s.name) + '</span><span class="tCnt">' + d + '/' + mods.length + '</span></summary>';
-    mods.forEach(m => {
-      html += '<details class="tMod"><summary><span class="car" aria-hidden="true"></span><a class="tModTitle" href="' + esc(m.href) + '" title="' + esc(m.title) + '">' + esc(m.title) + '</a>' + (done.has(m.id) ? '<span class="tDone">✓</span>' : '') + '</summary>';
-      if (m.chapters && m.chapters.length){
-        html += '<ul class="tChs">';
-        m.chapters.forEach(ch => { html += '<li><a href="' + esc(m.href) + '#' + chSlug(ch) + '">' + esc(ch) + '</a></li>'; });
-        html += '</ul>';
-      }
-      html += '</details>';
-    });
-    html += '</details>';
-  });
-  const t = payload.thread;
-  if (t){
-    html += '<details class="tStage tThread" open><summary><span class="car" aria-hidden="true"></span><a class="tModTitle" href="' + esc(t.href) + '">' + esc(t.title) + '</a><span class="tCnt">' + (done.has(t.id) ? '✓' : (Array.isArray(t.chapters) ? t.chapters.length + ' 节' : '')) + '</span></summary>';
-    if (Array.isArray(t.chapters) && t.chapters.length){
-      html += '<ul class="tChs">';
-      t.chapters.forEach(ch => { html += '<li><a href="' + esc(t.href) + '#' + chSlug(ch) + '">' + esc(ch) + '</a></li>'; });
-      html += '</ul>';
-    }
-    html += '</details>';
-  }
-  return html;
-}
-function wireDrawer(){
-  const btn = document.getElementById("menuBtn");
-  const bd = document.getElementById("backdrop");
-  if (!btn || !bd) return;
-  const set = (open) => {
-    document.body.classList.toggle("drawer", open);
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-    btn.setAttribute("aria-label", open ? "收起目录" : "打开目录");
-    btn.textContent = open ? "✕" : "☰";
-  };
-  btn.addEventListener("click", () => set(!document.body.classList.contains("drawer")));
-  bd.addEventListener("click", () => set(false));
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && document.body.classList.contains("drawer")) set(false);
-  });
-}
-function wireThemeAll(){
-  // 主题切换：未手动选过时跟随系统；点按后写 localStorage，所有页面共享（含密码门禁界面）
-  const cur = () => document.documentElement.dataset.theme
-    || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  document.querySelectorAll(".themeBtn").forEach(b => {
-    if (b.dataset.wired) return;
-    b.dataset.wired = "1";
-    const icon = () => {
-      const dark = cur() === "dark";
-      b.textContent = dark ? "☀️" : "🌙";
-      const label = dark ? "切换浅色主题" : "切换深色主题";
-      b.setAttribute("aria-label", label);
-      b.title = label;
-    };
-    icon();
-    b.addEventListener("click", () => {
-      const next = cur() === "dark" ? "light" : "dark";
-      try{ localStorage.setItem("qc_theme", next); }catch(e){}
-      document.documentElement.dataset.theme = next;
-      icon();
-      document.querySelectorAll(".themeBtn").forEach(x => {
-        if (x !== b && x.dataset.wired){ x.textContent = b.textContent; x.setAttribute("aria-label", b.getAttribute("aria-label")); x.title = b.title; }
-      });
-    });
-  });
-}
-wireThemeAll();
-(async () => {
-  const c = cachedPass();
-  if (c){ await unlock(c, !!localStorage.getItem("qc_pass")); }
-  else inp.focus();
-})();
-</script>
+<script src="./assets/site.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Quant Research Handbook
+# Quant Handbook
 
 LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
 

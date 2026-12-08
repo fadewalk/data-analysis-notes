@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>Course on Quant Research Handbook</title>
+    <title>Course on Quant Handbook</title>
     <link>https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/</link>
-    <description>Recent content in Course on Quant Research Handbook</description>
+    <description>Recent content in Course on Quant Handbook</description>
     <generator>Hugo</generator>
     <language>en-US</language>
     
     
     
-      
+      <lastBuildDate>Wed, 09 Dec 2026 03:10:15 +0800</lastBuildDate>
     
     
       <atom:link href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/index.xml" rel="self" type="application/rss+xml" />

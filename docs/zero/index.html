@@ -1,0 +1,1219 @@
+<!doctype html>
+<html dir="ltr" lang="zh-CN" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/zh/docs/zero" data-td-version-html="/data-analysis-notes/docs/zero/" data-td-theme-init>
+  <head>
+    <meta charset="utf-8">
+<meta name="oink-compare-page" content="/data-analysis-notes/docs/zero/">
+<script>
+  (function () {
+    try {
+      var frame = window.frameElement;
+      if (new URL(location.href).searchParams.get('oink_compare_pane') === '1' &&
+          frame && frame.hasAttribute('data-td-compare-frame') &&
+          frame.closest('dialog[data-td-compare][open]')) {
+        window.OinkComparePane = true;
+        var hostPreset = window.parent.document.documentElement.getAttribute('data-td-preset');
+        if (hostPreset) document.documentElement.setAttribute('data-td-preset', hostPreset);
+        document.documentElement.setAttribute('data-td-compare-pane', '');
+        
+        document.addEventListener('DOMContentLoaded', function () {
+          try { frame.dispatchEvent(new Event('td:compare-pane-ready')); } catch (_) {}
+        });
+      }
+    } catch (_) {}
+  })();
+</script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f6f3" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513">
+
+<style>
+  html { background: #f7f6f3; color: #21201c; }
+  html[data-bs-theme='dark'] { background: #161513; color: #ece9e3; }
+  html[data-td-preset='slate'] { background: #f1f4f8; color: #16222e; }
+  html[data-td-preset='slate'][data-bs-theme='dark'] { background: #0b1119; color: #e8eef6; }
+  html[data-td-preset='github'] { background: #ffffff; color: #1f2328; }
+  html[data-td-preset='github'][data-bs-theme='dark'] { background: #0d1117; color: #f0f6fc; }
+  html[data-td-preset='ink'] { background: #f3ead7; color: #241a10; }
+  html[data-td-preset='ink'][data-bs-theme='dark'] { background: #1b1730; color: #e3ddd0; }
+  html[data-td-preset='news'] { background: #f0eee8; color: #161616; }
+  html[data-td-preset='news'][data-bs-theme='dark'] { background: #0f0f0f; color: #d8d6d1; }
+  html[data-td-preset='terminal'] { background: #f4f5f2; color: #1d211f; }
+  html[data-td-preset='terminal'][data-bs-theme='dark'] { background: #050806; color: #c9d2cc; }
+  html[data-td-theme-init] * { transition: none !important; }
+  [data-td-theme-toggle] > .td-shell-icon--moon { display: none !important; }
+  [data-td-theme-toggle] > [hidden] { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--sun { display: none !important; }
+  html[data-bs-theme='dark'] [data-td-theme-toggle] > .td-shell-icon--moon { display: inline-block !important; }
+  [data-td-theme-icon] > .td-shell-icon { display: none !important; }
+  html:not([data-td-color-mode='light'], [data-td-color-mode='dark']) [data-td-theme-icon] > .td-shell-icon--contrast,
+  html[data-td-color-mode='light'] [data-td-theme-icon] > .td-shell-icon--sun,
+  html[data-td-color-mode='dark'] [data-td-theme-icon] > .td-shell-icon--moon { display: inline-block !important; }
+</style>
+
+<script>
+  (function() {
+    if (window.OinkComparePane) return;
+    var root = document.documentElement;
+    var allowed = ["paper","slate","github","ink","news","terminal"];
+    var canvases = {"github":{"dark":"#0d1117","darkInk":"#f0f6fc","light":"#ffffff","lightInk":"#1f2328"},"ink":{"dark":"#1b1730","darkInk":"#e3ddd0","light":"#f3ead7","lightInk":"#241a10"},"news":{"dark":"#0f0f0f","darkInk":"#d8d6d1","light":"#f0eee8","lightInk":"#161616"},"paper":{"dark":"#161513","darkInk":"#ece9e3","light":"#f7f6f3","lightInk":"#21201c"},"slate":{"dark":"#0b1119","darkInk":"#e8eef6","light":"#f1f4f8","lightInk":"#16222e"},"terminal":{"dark":"#050806","darkInk":"#c9d2cc","light":"#f4f5f2","lightInk":"#1d211f"}};
+    var preset = null;
+    try {
+      preset = localStorage.getItem('td-preset');
+      if (preset !== null && allowed.indexOf(preset) < 0) {
+        if (!Object.hasOwn(canvases, preset)) localStorage.removeItem('td-preset');
+        preset = null;
+      }
+    } catch (_) {
+      
+    }
+    if (preset) root.setAttribute('data-td-preset', preset);
+    var c = canvases[root.getAttribute('data-td-preset')];
+    if (!c) return;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('data-td-canvas-light', c.light);
+      meta.setAttribute('data-td-canvas-dark', c.dark);
+      meta.setAttribute('content', c.light);
+    });
+  })();
+</script>
+<script>
+  (function() {
+    const themeKey = 'td-color-theme';
+    let storedTheme = null;
+    try {
+      storedTheme = localStorage.getItem(themeKey);
+      if (storedTheme !== null && !['light', 'dark', 'auto'].includes(storedTheme)) {
+        storedTheme = null;
+        localStorage.removeItem(themeKey);
+      }
+    } catch (_) {
+      
+      
+    }
+    let theme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    if (theme === 'auto') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    document.documentElement.setAttribute('data-bs-theme', theme);
+    document.documentElement.setAttribute('data-td-color-mode', storedTheme || 'auto');
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(meta) {
+      meta.setAttribute('content', meta.getAttribute('data-td-canvas-' + theme));
+    });
+    document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+<link rel="alternate" type="text/markdown" href="https://fadewalk.github.io/data-analysis-notes/docs/zero/index.md">
+
+<link rel="prev" href="/data-analysis-notes/docs/">
+<link rel="next" href="/data-analysis-notes/docs/m00/"><meta name="robots" content="index, follow">
+
+
+<title>零基础起步｜先懂这 10 件事 | 量化研究手册</title>
+<meta name="description" content="用 10 个问题，把股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统变成直觉。">
+<link rel="canonical" href="https://fadewalk.github.io/data-analysis-notes/docs/zero/">
+<link rel="alternate" hreflang="zh-CN" href="https://fadewalk.github.io/data-analysis-notes/docs/zero/">
+<link rel="alternate" hreflang="en-US" href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/">
+<link rel="alternate" hreflang="x-default" href="https://fadewalk.github.io/data-analysis-notes/docs/zero/">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://fadewalk.github.io/data-analysis-notes/docs/zero/">
+	<meta property="og:site_name" content="量化研究手册">
+	<meta property="og:title" content="零基础起步｜先懂这 10 件事">
+	<meta property="og:description" content="用 10 个问题，把股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统变成直觉。">
+	<meta property="og:locale" content="zh_CN">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="docs">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","description":"用 10 个问题，把股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统变成直觉。","headline":"零基础起步｜先懂这 10 件事","inLanguage":"zh-CN","isPartOf":{"@type":"WebSite","name":"量化研究手册","url":"https://fadewalk.github.io/data-analysis-notes/"},"url":"https://fadewalk.github.io/data-analysis-notes/docs/zero/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/docs/","name":"阅读路线","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/docs/zero/","name":"零基础起步","position":2}]}]}</script>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="零基础起步｜先懂这 10 件事">
+	<meta name="twitter:description" content="用 10 个问题，把股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统变成直觉。">
+<link rel="preload" href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
+<link href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
+    <template data-td-compare-style><link href="/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
+    </template>
+    <script>
+      if (window.OinkComparePane) {
+        const slot = document.currentScript.previousElementSibling;
+        const sheet = slot.content.firstElementChild.cloneNode(false);
+        sheet.setAttribute('blocking', 'render');
+        slot.before(sheet);
+      }
+    </script>
+    <link href="/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
+<script>
+  (function () {
+    if (window.OinkComparePane) return;
+    var html = document.documentElement;
+    html.setAttribute('data-td-shell-no-anim', '');
+    try {
+      if (localStorage.getItem('td-shell-sidebar-collapsed') === '1'
+          && window.matchMedia('(min-width: 768px)').matches) {
+        html.setAttribute('data-td-shell-sidebar', 'collapsed');
+      }
+      var width = parseInt(localStorage.getItem('td-shell-sidebar-w'), 10);
+      if (width > 0) html.style.setProperty('--td-shell-sidebar-w', width + 'px');
+      if (localStorage.getItem('td-shell-toc-collapsed') === '1'
+          && window.matchMedia('(min-width: 1200px)').matches) {
+        html.setAttribute('data-td-shell-toc', 'collapsed');
+      }
+      var blogIndex = localStorage.getItem('td-blog-index');
+      if (blogIndex === 'cards' || blogIndex === 'list' || blogIndex === 'table' || blogIndex === 'gallery') {
+        html.setAttribute('data-td-blog-index', blogIndex);
+      }
+      if (sessionStorage.getItem('td-kbd-zen') === '1') {
+        html.setAttribute('data-td-kbd-zen', '');
+      }
+      var articleWidth = localStorage.getItem('td-shell-article-w');
+      var articlePixels = /^\d+$/.test(articleWidth || '') ? parseInt(articleWidth, 10) : 0;
+      if (articleWidth === 'none' || articlePixels >= 600) {
+        html.setAttribute('data-td-shell-article-w', '');
+        html.style.setProperty('--td-shell-article-w', articleWidth === 'none' ? 'none' : articlePixels + 'px');
+      }
+    } catch (_) {}
+  })();
+</script>
+  </head>
+  <body class="td-page td-shell-chrome td-shell-chrome--navbar">
+    <a class="td-skip-link d-print-none" href="#td-main-content">跳转到主要内容</a>
+
+    
+<header class="td-site-header d-print-none" data-td-header>
+  <div class="td-site-container">
+    <nav class="td-site-nav" aria-label="主导航">
+      <a href="/data-analysis-notes/" class="td-nav-brand" data-td-navbar-route
+         aria-label="量化研究手册 — 首页">
+        <img src="/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">量化研究手册</span>
+      </a><div class="td-nav-links td-nav-menu-zone">
+        <div class="td-nav-overflow" data-td-nav-overflow hidden>
+          <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
+            aria-haspopup="true" aria-expanded="false" aria-controls="td-nav-overflow-panel"
+            title="更多导航" aria-label="更多导航"><i class="td-shell-icon td-shell-icon--ellipsis fa-solid fa-ellipsis" aria-hidden="true"></i></button>
+          <div class="td-nav-menu__panel td-nav-overflow__panel" id="td-nav-overflow-panel" data-td-nav-overflow-panel hidden></div>
+        </div>
+      </div><div class="td-nav-links td-nav-util-zone">
+        <button type="button" class="td-nav-search-box" data-td-shell-search-open
+          title="搜索…" aria-label="搜索…"
+          aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="td-nav-search-box__hint">搜索…</span>
+          <kbd class="td-nav-search-box__kbd" aria-hidden="true">/</kbd>
+        </button>
+        
+          <div class="td-language-selector td-language-selector--menu td-nav-util td-site-nav__language">
+  <a class="td-language-selector__trigger" href="/data-analysis-notes/en/docs/zero/"
+    hreflang="en-US"
+    title="切换语言: English" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
+    <span class="td-language-selector__name"><span class="visually-hidden">切换语言: </span><bdi lang="en-US" dir="ltr">English</bdi></span>
+  </a>
+  <ul aria-label="选择语言">
+    <li>
+      <span class="td-language-selector__item active" lang="zh-CN" dir="ltr" aria-current="page">简体中文</span>
+    </li>
+    <li>
+      <a class="td-language-selector__item" href="/data-analysis-notes/en/docs/zero/" lang="en-US" hreflang="en-US" dir="ltr">English</a>
+    </li>
+  </ul>
+</div>
+        <div class="td-nav-hover-menu td-nav-version-menu" data-td-nav-hover>
+          <button type="button" class="td-nav-util" data-td-nav-hover-trigger data-td-nav-hover-open
+            title="版本" aria-label="版本" aria-expanded="false"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i></button>
+          <div class="td-nav-hover-menu__pop" role="group" aria-label="版本">
+            <div class="td-nav-hover-menu__scroll">
+              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="/data-analysis-notes/docs/zero/">v1.1</a>
+              <a class="td-nav-hover-menu__option" href="/data-analysis-notes/v1.0/docs/zero/">v1.0</a>
+            </div>
+          </div>
+        </div><div class="td-appearance td-nav-appearance" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-nav-util" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-navbar" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel td-appearance__panel--wide" id="td-appearance-navbar" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="T">
+      <legend class="td-appearance__legend">风格 <span class="td-appearance__key" aria-hidden="true">(T)</span></legend>
+      <div class="td-appearance__presets td-appearance__presets--3">
+        <label class="td-appearance__preset" title="默认">
+          <input class="td-appearance__input" type="radio" name="td-preset-navbar" value="paper"
+            data-td-preset-value="paper" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513" checked>
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--paper" aria-hidden="true"><i class="td-shell-icon td-shell-icon--file-lines fa-solid fa-file-lines" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>Paper</span><span class="visually-hidden"> (默认)</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-navbar" value="slate"
+            data-td-preset-value="slate" data-td-canvas-light="#f1f4f8" data-td-canvas-dark="#0b1119">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--slate" aria-hidden="true"><i class="td-shell-icon td-shell-icon--layers fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>Slate</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-navbar" value="github"
+            data-td-preset-value="github" data-td-canvas-light="#ffffff" data-td-canvas-dark="#0d1117">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--github" aria-hidden="true"><i class="td-shell-icon td-shell-icon--github fa-brands fa-github" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>GitHub</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-navbar" value="ink"
+            data-td-preset-value="ink" data-td-canvas-light="#f3ead7" data-td-canvas-dark="#1b1730">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--ink" aria-hidden="true"><i class="td-shell-icon td-shell-icon--pen-nib fa-solid fa-pen-nib" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>Ink</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-navbar" value="news"
+            data-td-preset-value="news" data-td-canvas-light="#f0eee8" data-td-canvas-dark="#0f0f0f">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--news" aria-hidden="true"><i class="td-shell-icon td-shell-icon--newspaper fa-solid fa-newspaper" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>News</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-navbar" value="terminal"
+            data-td-preset-value="terminal" data-td-canvas-light="#f4f5f2" data-td-canvas-dark="#050806">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--terminal" aria-hidden="true"><i class="td-shell-icon td-shell-icon--terminal fa-solid fa-terminal" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>Terminal</span></span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-navbar" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+        <a href="https://github.com/fadewalk/quant-course-src" class="td-nav-github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="td-shell-icon td-shell-icon--github fa-brands fa-github" aria-hidden="true"></i></a><button class="td-nav-util td-site-nav__menu-toggle" type="button" data-td-shell-drawer-open
+          title="打开导航" aria-label="打开导航"
+          aria-controls="td-shell-sidebar" aria-expanded="false"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+    <div class="container-fluid td-outer">
+      <div class="td-main td-shell-layout td-shell-layout--w-normal"
+           style="--td-shell-sidebar-min: 220px; --td-shell-sidebar-max: 480px;">
+        <aside id="td-shell-sidebar" class="td-shell-sidebar d-print-none">
+  <div class="td-shell-sidebar__panel">
+  <div class="td-shell-sidebar__header">
+    <div class="td-shell-sidebar__brand-row">
+      <a class="td-shell-sidebar__brand" href="/data-analysis-notes/" aria-label="量化研究手册 — 首页">
+        <img src="/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">量化研究手册</span>
+      </a>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
+        title="搜索…" aria-label="搜索…"
+        aria-controls="td-shell-search" aria-expanded="false"><i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__collapse" data-td-shell-sidebar-toggle
+        title="收起侧栏" aria-label="收起侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-sidebar__header-row td-shell-sidebar__header-row--drawer-only">
+      <button type="button" class="td-shell-search-btn td-shell-search-btn--drawer" data-td-shell-search-open
+        aria-controls="td-shell-search" aria-expanded="false">
+        <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <span class="td-shell-search-btn__label">搜索…</span>
+        <span class="td-shell-search-btn__keys" aria-hidden="true"><kbd>/</kbd></span>
+      </button>
+      <button type="button" class="td-shell-iconbtn td-shell-sidebar__close" data-td-shell-drawer-close
+        aria-label="关闭导航" aria-controls="td-shell-sidebar"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <div class="td-shell-root td-shell-root--static">
+  <a class="td-shell-root__trigger" href="/data-analysis-notes/docs/"><span class="td-shell-root__title">阅读路线</span>
+  </a>
+</div>
+  </div>
+  <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
+    <div id="td-sidebar-menu" class="td-shell-tree-wrap">
+  <nav class="td-shell-tree" id="td-section-nav" aria-label="章节导航"
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/data-analysis-notes/docs/">
+    <ul class="td-shell-tree__list td-shell-tree__list--0">
+      <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
+      id="m-data-analysis-notesdocs-li">
+    <div class="td-shell-tree__row td-shell-tree__row--root">
+      <a href="/data-analysis-notes/docs/" title="课程"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocs"><span>阅读路线</span></a>
+      
+    </div><div id="m-data-analysis-notesdocs-children" class="td-shell-tree__children td-shell-tree__children--static">
+        <div class="td-shell-tree__children-inner">
+          <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-leaf td-active-path"
+      id="m-data-analysis-notesdocszero-li">
+    <div class="td-shell-tree__row td-shell-active">
+      <a href="/data-analysis-notes/docs/zero/" aria-current="page" title="零基础起步｜先懂这 10 件事"
+        class="td-shell-tree__link active"
+        id="m-data-analysis-notesdocszero"><span>零基础起步</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm00-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m00/" title="开始之前｜术语背景与功能地图"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm00"><span>术语与功能地图</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm0-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m0/" title="模块 0｜导论：Alpha 从哪里来"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm0"><span>00 导论</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm1-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m1/" title="模块 1｜统计地基：量化研究的三块基石"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm1"><span>01 统计地基</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm2-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m2/" title="模块 2｜因子研究：从想法到可检验的 Alpha"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm2"><span>02 因子研究</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm3-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m3/" title="模块 3｜回测科学"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm3"><span>03 回测科学</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm4-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m4/" title="模块 4｜绩效评估"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm4"><span>04 绩效评估</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm5-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m5/" title="模块 5｜组合与仓位"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm5"><span>05 组合与仓位</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm6-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m6/" title="模块 6｜交易系统架构"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm6"><span>06 交易系统</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm7-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m7/" title="模块 7｜机器学习"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm7"><span>07 机器学习</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm8-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m8/" title="模块 8｜研究工程化"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm8"><span>08 研究工程</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm9-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m9/" title="模块 9｜微观结构与 A 股"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm9"><span>09 微观结构</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocsm10-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/m10/" title="模块 10｜心态预期与路线"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocsm10"><span>10 心态与路线</span></a>
+      
+    </div>
+  </li><li class="td-shell-tree__item td-leaf"
+      id="m-data-analysis-notesdocslab-li">
+    <div class="td-shell-tree__row">
+      <a href="/data-analysis-notes/docs/lab/" title="贯穿实战线｜一份研究档案的四次交付"
+        class="td-shell-tree__link"
+        id="m-data-analysis-notesdocslab"><span>实战线</span></a>
+      
+    </div>
+  </li></ul>
+        </div>
+      </div>
+  </li>
+    </ul>
+  </nav>
+</div>
+    <div class="td-shell-sidebar__aside" data-td-shell-aside-slot hidden></div>
+  </div>
+  <div class="td-shell-sidebar__resizer" data-td-shell-resizer aria-hidden="true"></div>
+</div>
+
+</aside>
+<div class="td-shell-drawer-backdrop d-md-none d-print-none" data-td-shell-drawer-close></div>
+<div class="td-shell-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-sidebar-toggle
+    title="展开侧栏" aria-label="展开侧栏"><i class="td-shell-icon td-shell-icon--panel-left fa-solid fa-table-columns" aria-hidden="true"></i></button>
+</div>
+
+        <main id="td-main-content" class="td-shell-main" tabindex="-1">
+          <article class="td-shell-article">
+            <template data-td-language-suggest="en-US"><aside class="td-page-notice td-language-suggest" lang="en-US" dir="ltr" aria-label="Language suggestion">
+  <i class="fa-solid fa-language" aria-hidden="true"></i>
+  <div data-nosnippet><span>This page is also available in English.</span>
+    <a href="/data-analysis-notes/en/docs/zero/" hreflang="en-US" data-td-language-action>Read in English</a></div>
+  <button type="button" data-td-language-close aria-label="Close language suggestion"><span aria-hidden="true">×</span></button>
+</aside></template><script>(function(e){"use strict";const t=e.document;if(e.OinkLanguagePreference||e.top!==e||t.documentElement.hasAttribute("data-td-compare-pane"))return;const s="td-language-suggest",u=365*24*60*60*1e3,n=new Map;function i(e){if(typeof e!="string"||!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(e))return"";try{const n=typeof Intl!="undefined"&&Intl.getCanonicalLocales?Intl.getCanonicalLocales(e)[0]:e,t=n.toLowerCase().split(/-[a-z0-9]-/)[0];return t.split("-")[0]==="und"?"":t}catch{return""}}function r(t){return n.has(t)?n.get(t):e.localStorage.getItem(t)}function o(t,s){try{s===null?e.localStorage.removeItem(t):e.localStorage.setItem(t,s),n.delete(t)}catch{n.set(t,s)}}function c(e){const t=Date.now()-e;return Number.isFinite(e)&&e>0&&t>=0&&t<u}function h(){const e=r(s);if(!e)return"";try{const t=JSON.parse(e);return t&&c(t.at)?i(t.lang):""}catch{return""}}function a(e){return s+".dismissed."+e}function m(e){return c(Number(r(a(e))))}function l(e){const n=i(e);if(!n)return;o(a(n),null),o(s,JSON.stringify({lang:n,at:Date.now()})),t.dispatchEvent(new Event("td:language-choice"))}function f(e){o(a(e),String(Date.now()))}e.OinkLanguagePreference={tag:i,choice:h,dismissed:m,choose:l,dismiss:f,key:s},t.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;const t=e.target.closest&&e.target.closest("[data-td-language-action], .td-language-selector a[hreflang], button[data-td-language-current]");t&&!t.closest(".td-compare__menu")&&l(t.hreflang||t.lang)});function d(){for(const n of t.querySelectorAll('.td-language-selector span.td-language-selector__item[aria-current="page"]')){const e=t.createElement("button");e.type="button",e.className=n.className,e.lang=n.lang,e.dir=n.dir,e.setAttribute("aria-current","page"),e.setAttribute("data-td-language-current",""),e.textContent=n.textContent,n.replaceWith(e)}}t.readyState==="loading"?t.addEventListener("DOMContentLoaded",d,{once:!0}):d()})(window),function(e){"use strict";const t=e.OinkLanguagePreference;if(!t)return;const o=e.document,u=o.currentScript,r=Array.from(u.parentElement.querySelectorAll(":scope > template[data-td-language-suggest]"));function d(e){const n=t.tag(e);if(!n)return null;let s="";return typeof Intl!="undefined"&&Intl.Locale&&Intl.Locale.prototype.maximize&&(s=new Intl.Locale(n).maximize().script||""),{tag:n,primary:n.split("-")[0],script:s}}const a=[o.documentElement.lang,...r.map(e=>e.dataset.tdLanguageSuggest)].map(d),l=a[0];if(!l)return;function h(e){let t=null;for(const i of e){const n=d(i);if(!n)continue;const s=a.filter(e=>e&&e.primary===n.primary),r=s.find(e=>e.tag===n.tag),o=r||n.script&&s.find(e=>e.script===n.script);if(o)return o;!t&&s.length&&(t=s[0])}return t}function c(){try{const n=e.navigator,o=n.languages&&n.languages.length?n.languages:[n.language],s=h([t.choice(),...o]);if(s&&s!==l&&!t.dismissed(s.tag))return s}catch{}return null}const s=c();if(!s)return;const m=r[a.indexOf(s)-1],n=m.content.firstElementChild.cloneNode(!0);n.querySelector("[data-td-language-close]").addEventListener("click",function(e){t.dismiss(s.tag),n.remove(),e.detail===0&&o.getElementById("td-main-content")?.focus({preventScroll:!0})}),u.before(n);function i(){n.isConnected&&c()!==s&&n.remove()}o.addEventListener("td:language-choice",i),e.addEventListener("pageshow",e=>{e.persisted&&i()}),e.addEventListener("storage",e=>{(e.key===null||e.key===t.key||e.key.startsWith(t.key+".dismissed."))&&i()})}(window)</script>
+            
+            <div class="td-shell-topline">
+  <nav aria-label="面包屑导航" class="td-breadcrumbs">
+  <ol class="breadcrumb">
+      <li class="breadcrumb-item">
+        <a href="/data-analysis-notes/docs/">阅读路线</a></li>
+      <li class="breadcrumb-item active" aria-current="page">
+        零基础起步</li>
+  </ol>
+</nav>
+
+  <span class="td-shell-topline__spacer"></span>
+  <button type="button" class="td-compare-entry d-print-none" data-td-compare-open data-td-compare-translation data-td-compare-version hidden
+  title="打开双列视图" aria-label="打开双列视图" data-td-page-shortcut aria-keyshortcuts="B" aria-haspopup="dialog">
+  <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
+</button>
+<span class="visually-hidden" role="status" data-td-compare-error></span><div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
+  data-td-t-copied="已复制 Markdown" data-td-t-copy-error="无法复制 Markdown">
+  <div class="td-page-actions__group">
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/docs/zero/index.md"
+      title="复制 Markdown" aria-label="复制 Markdown">
+      <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
+      <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
+    </button>
+    <button type="button" class="td-page-actions__toggle"
+      data-td-page-actions-toggle aria-expanded="false" aria-controls="td-page-actions-menu"
+      title="操作" aria-label="操作"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i>
+    </button>
+  </div>
+  <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
+    aria-label="操作">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/docs/zero/index.md">
+      <i class="fa-regular fa-copy" aria-hidden="true"></i><span>复制 Markdown</span>
+    </button></li>
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_version_link" data-td-url="https://fadewalk.github.io/data-analysis-notes/v1.1/docs/zero/"
+      data-td-t-copied="已复制链接" data-td-t-copy-error="无法复制链接">
+      <i class="fa-solid fa-link" aria-hidden="true"></i><span data-td-page-copy-label>复制 v1.1 链接</span>
+    </button></li>
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/data-analysis-notes/docs/zero/index.md" target="_blank" rel="noopener">
+      <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>查看 Markdown 源码</span>
+    </a></li>
+    <li><a class="td-page-actions__item" data-td-action="view_history" href="https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/zero.md" target="_blank" rel="noopener">
+      <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>查看编辑历史</span>
+    </a></li>
+    <li class="td-page-actions__separator" role="separator"></li>
+    <li><a class="td-page-actions__item" data-td-action="edit_page" href="https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/zero.md" target="_blank" rel="noopener">
+      <i class="fa-solid fa-pencil" aria-hidden="true"></i><span>编辑当前页面</span>
+    </a></li>
+    <li><a class="td-page-actions__item" data-td-action="create_child_page" href="https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md&amp;value=---%0Atitle%3A&#43;%22Long&#43;Page&#43;Title%22%0AlinkTitle%3A&#43;%22Short&#43;Nav&#43;Title%22%0Aweight%3A&#43;100%0Adescription%3A&#43;%3E-%0A&#43;&#43;&#43;&#43;&#43;Page&#43;description&#43;for&#43;heading&#43;and&#43;indexes.%0A---%0A%0A%23%23&#43;Heading%0A%0AEdit&#43;this&#43;template&#43;to&#43;create&#43;your&#43;new&#43;page.%0A%0A%2A&#43;Give&#43;it&#43;a&#43;good&#43;name%2C&#43;ending&#43;in&#43;%60.md%60&#43;-&#43;e.g.&#43;%60get-started.md%60%0A%2A&#43;Edit&#43;the&#43;%22front&#43;matter%22&#43;section&#43;at&#43;the&#43;top&#43;of&#43;the&#43;page&#43;%28weight&#43;controls&#43;how&#43;its&#43;ordered&#43;amongst&#43;other&#43;pages&#43;in&#43;the&#43;same&#43;directory%3B&#43;lowest&#43;number&#43;first%29.%0A%2A&#43;Add&#43;a&#43;good&#43;commit&#43;message&#43;at&#43;the&#43;bottom&#43;of&#43;the&#43;page&#43;%28%3C80&#43;characters%3B&#43;use&#43;the&#43;extended&#43;description&#43;field&#43;for&#43;more&#43;detail%29.%0A%2A&#43;Create&#43;a&#43;new&#43;branch&#43;so&#43;you&#43;can&#43;preview&#43;your&#43;new&#43;file&#43;and&#43;request&#43;a&#43;review&#43;via&#43;Pull&#43;Request.%0A" target="_blank" rel="noopener">
+      <i class="fa-solid fa-file-circle-plus" aria-hidden="true"></i><span>添加子页面</span>
+    </a></li>
+    <li><a class="td-page-actions__item" data-td-action="create_issue" href="https://github.com/fadewalk/quant-course-src/issues/new?title=%E9%9B%B6%E5%9F%BA%E7%A1%80%E8%B5%B7%E6%AD%A5%EF%BD%9C%E5%85%88%E6%87%82%E8%BF%99&#43;10&#43;%E4%BB%B6%E4%BA%8B" target="_blank" rel="noopener">
+      <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>提交文档议题</span>
+    </a></li>
+    <li><a class="td-page-actions__item" data-td-action="print_section" href="/data-analysis-notes/_print/docs/">
+      <i class="fa-solid fa-print" aria-hidden="true"></i><span>打印完整章节</span>
+    </a></li>
+  </ul>
+  <span class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" data-td-page-context-status></span>
+</div>
+
+</div>
+            
+<div class="td-content">
+	<div class="td-page-heading">
+  <h1>零基础起步｜先懂这 10 件事</h1>
+</div>
+
+	<div class="lead">用 10 个问题，把股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统变成直觉。</div>
+	<header class="td-article-meta">
+		
+<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; 7 分钟阅读 &nbsp;</p>
+</header>
+	<blockquote>
+<p>这一页是整门课的前置背景。你不需要金融学位，也不需要会写代码；只要跟着 10 个问题，把“股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统”这些词变成直觉。</p>
+<p>读法：每个小节只记一句“它在回答什么问题”；公式看不懂先跳过，后面模块会展开。读完再进 <a href="/data-analysis-notes/docs/m00/#%e6%9c%af%e8%af%ad%e4%b8%8e%e8%83%8c%e6%99%af">术语表</a> 和模块 0。</p>
+</blockquote>
+<h2 id="从零开始的一条主线">从零开始的一条主线<a class="td-heading-self-link" href="#%e4%bb%8e%e9%9b%b6%e5%bc%80%e5%a7%8b%e7%9a%84%e4%b8%80%e6%9d%a1%e4%b8%bb%e7%ba%bf" aria-label="链接到此标题"></a>
+</h2>
+<h3 id="01-股票指数市场你买的到底是什么">01 股票、指数、市场：你买的到底是什么<a class="td-heading-self-link" href="#01-%e8%82%a1%e7%a5%a8%e6%8c%87%e6%95%b0%e5%b8%82%e5%9c%ba%e4%bd%a0%e4%b9%b0%e7%9a%84%e5%88%b0%e5%ba%95%e6%98%af%e4%bb%80%e4%b9%88" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>股票</strong>是公司所有权的一小份。你买一手某公司的股票，就是买了这家公司很小很小的一部分；价格涨跌，来自买卖双方对公司未来的不同判断。</p>
+<p><strong>指数</strong>是一篮子股票按规则加权算出来的数字，用来代表某一块市场。常听到的沪深 300，选的是 A 股里规模大、流动性好的一批公司；中证 500 更偏中盘。指数不是一家公司，它是市场的“温度计”。</p>
+<p><strong>市场</strong>是所有参与者交易的总和。我们说“今天大盘涨了”，通常说的是某个指数涨了，不是所有股票都涨。</p>
+<p>一句话：<strong>买股票是买公司的一部分；指数是看市场的温度计，不是公司本身。</strong></p>
+<h3 id="02-收益与复利为什么先涨-50-再跌-50-不是打平">02 收益与复利：为什么先涨 50% 再跌 50% 不是打平<a class="td-heading-self-link" href="#02-%e6%94%b6%e7%9b%8a%e4%b8%8e%e5%a4%8d%e5%88%a9%e4%b8%ba%e4%bb%80%e4%b9%88%e5%85%88%e6%b6%a8-50-%e5%86%8d%e8%b7%8c-50-%e4%b8%8d%e6%98%af%e6%89%93%e5%b9%b3" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>收益</strong>衡量你赚了或亏了多少。最简单算法：</p>
+<p><code>收益率 =（期末价格 − 期初价格）÷ 期初价格</code></p>
+<p>100 元涨到 110 元，收益 10%；110 元跌回 100 元，亏损约 9.09%，不是 10%。因为第二次的“分母”变了。</p>
+<p><strong>复利</strong>是把赚到的钱继续投进去，让下一轮的基数变大。先涨 50%、再跌 50%，账户变成 <code>1.5 × 0.5 = 0.75</code>，实际亏 25%。涨得越多、跌得越深，要回本越难：亏 50% 需要涨 100% 才回本。</p>
+<p><strong>年化</strong>是把不同长度的收益换算成“一年大概多少”。三年翻倍不等于每年都赚 30%；短样本的年化数字很虚，不能直接当未来收益。</p>
+<p>一句话：<strong>看复合后的钱，不要只看单期百分比；波动本身会吃掉复利。</strong></p>
+<h3 id="03-风险不是会不会跌是跌了以后有多疼多久能回来">03 风险：不是“会不会跌”，是“跌了以后有多疼、多久能回来”<a class="td-heading-self-link" href="#03-%e9%a3%8e%e9%99%a9%e4%b8%8d%e6%98%af%e4%bc%9a%e4%b8%8d%e4%bc%9a%e8%b7%8c%e6%98%af%e8%b7%8c%e4%ba%86%e4%bb%a5%e5%90%8e%e6%9c%89%e5%a4%9a%e7%96%bc%e5%a4%9a%e4%b9%85%e8%83%bd%e5%9b%9e%e6%9d%a5" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>波动率</strong>衡量收益上上下下的程度。它不区分上涨还是下跌，只衡量“晃得厉害不厉害”。</p>
+<p><strong>最大回撤</strong>衡量从历史最高点跌到最低点，最多亏了多少。比如净值从 1.0 跌到 0.7，最大回撤就是 30%。</p>
+<p><strong>恢复天数</strong>衡量从最低点涨回前高需要多久。跌 30% 但三个月回来，和跌 25% 但两年不回来，体验完全不同。</p>
+<p><strong>肥尾</strong>是说：极端事件比“正态分布”预言的更频繁。书上的正态模型说 10σ 事件几乎不可能发生，但真实市场里发生过多次。</p>
+<p>一句话：<strong>风险不只是“跌一次”，而是“跌下去后你能不能扛住、多久能回来”。</strong></p>
+<h3 id="04-基准与超额赚了钱不等于跑赢">04 基准与超额：赚了钱，不等于跑赢<a class="td-heading-self-link" href="#04-%e5%9f%ba%e5%87%86%e4%b8%8e%e8%b6%85%e9%a2%9d%e8%b5%9a%e4%ba%86%e9%92%b1%e4%b8%8d%e7%ad%89%e4%ba%8e%e8%b7%91%e8%b5%a2" aria-label="链接到此标题"></a>
+</h3>
+<p>假设今年市场涨了 20%，你的账户涨了 15%。你确实赚钱了，但<strong>跑输基准 5 个百分点</strong>。如果只看“我赚了 15%”，就会误判自己的能力。</p>
+<p><strong>基准</strong>是“什么都不做”也能拿到的收益。常用宽基指数、等权组合或某个固定策略代替。<strong>超额收益</strong>是你的收益减去基准收益。</p>
+<p>再往下一层，<strong>alpha</strong> 是扣掉市场风险（β）和风格暴露之后，仍然剩下的平均超额收益。它不是“总收益”，而是“别人解释不掉的那部分”。</p>
+<p>一句话：<strong>不谈基准的收益，都是自说自话；先跑赢基准，再谈 alpha。</strong></p>
+<h3 id="05-策略信号仓位不是看涨两个字">05 策略、信号、仓位：不是“看涨”两个字<a class="td-heading-self-link" href="#05-%e7%ad%96%e7%95%a5%e4%bf%a1%e5%8f%b7%e4%bb%93%e4%bd%8d%e4%b8%8d%e6%98%af%e7%9c%8b%e6%b6%a8%e4%b8%a4%e4%b8%aa%e5%ad%97" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>策略</strong>是一套可以重复执行的买卖规则。它至少要回答四件事：什么条件买、什么条件卖、每次买多少、什么时候不买。</p>
+<p><strong>信号</strong>是“什么时候动手”的触发条件，比如“20 日均线上穿 60 日均线”。<strong>仓位</strong>是“这次拿多少钱下注”。同一个信号，有人满仓、有人 10% 仓位，结果完全不同。</p>
+<p><strong>交易成本</strong>包括手续费、滑点（信号价和成交价的差）和冲击成本（大单把价格推走）。回测里忽略成本，就像开车不算油钱。</p>
+<p>一句话：<strong>策略不是“我看涨”，而是“什么条件、买多少、什么时候卖、成本多少”。</strong></p>
+<h3 id="06-回测用历史模拟但历史会骗人">06 回测：用历史模拟，但历史会骗人<a class="td-heading-self-link" href="#06-%e5%9b%9e%e6%b5%8b%e7%94%a8%e5%8e%86%e5%8f%b2%e6%a8%a1%e6%8b%9f%e4%bd%86%e5%8e%86%e5%8f%b2%e4%bc%9a%e9%aa%97%e4%ba%ba" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>回测</strong>是拿历史数据模拟一套策略：如果当时按规则交易，今天会是什么结果。它是量化研究的实验室，用来低成本地淘汰坏想法。</p>
+<p>回测最容易骗人的三件事：</p>
+<ul>
+<li><strong>前视偏差</strong>：用了当时还不知道的信息。比如用当天收盘价生成的信号，却在当天收盘成交。</li>
+<li><strong>过拟合</strong>：反复调参数，直到历史曲线漂亮；换一段数据就失效。</li>
+<li><strong>忽略成本</strong>：回测里按理想价格全额成交，现实里可能买不到、卖不掉、滑点很大。</li>
+</ul>
+<p>一句话：<strong>回测是用来杀死坏想法的，不是用来证明自己厉害的；回测赚钱，只是拿到实盘考试的准考证。</strong></p>
+<h3 id="07-因子一组股票的共同特征">07 因子：一组股票的共同特征<a class="td-heading-self-link" href="#07-%e5%9b%a0%e5%ad%90%e4%b8%80%e7%bb%84%e8%82%a1%e7%a5%a8%e7%9a%84%e5%85%b1%e5%90%8c%e7%89%b9%e5%be%81" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>因子</strong>是一组股票共同暴露的某种特征。常见的有：小市值（市值小的股票）、价值（估值低的股票）、动量（过去涨得好的股票）、质量（盈利稳定的公司）。</p>
+<p><strong>因子模型</strong>用这些公共特征解释股票收益：某只股票涨，可能不是因为它“有本事”，而是因为它刚好属于小市值/价值/动量这一类。CAPM 只用一个市场因子；Fama-French 三因子再加规模 SMB 和价值 HML。</p>
+<p>因子不是因果，也不是“买了就涨”。它只是说：<strong>这一类股票在历史上倾向一起涨跌；先把这类公共收益扣掉，剩下的才可能是 alpha。</strong></p>
+<p>一句话：<strong>因子是解释收益的“公共说明书”；alpha 是说明书没写到的部分。</strong></p>
+<h3 id="08-alpha-与-beta市场给的和自己赚的">08 alpha 与 beta：市场给的和自己赚的<a class="td-heading-self-link" href="#08-alpha-%e4%b8%8e-beta%e5%b8%82%e5%9c%ba%e7%bb%99%e7%9a%84%e5%92%8c%e8%87%aa%e5%b7%b1%e8%b5%9a%e7%9a%84" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>beta</strong> 衡量一只股票或一条策略对市场的敏感度。β=1.2 的意思是：市场涨 1%，它倾向涨 1.2%；市场跌 1%，它也倾向跌 1.2%。β 不是“总风险”，只是“跟大盘一起动的程度”。</p>
+<p><strong>alpha</strong> 是扣掉市场补偿后剩下的平均收益。CAPM 的公式是：</p>
+<p><code>r_i − r_f = α + β·(r_m − r_f) + ε</code></p>
+<ul>
+<li><code>r_i</code> 是股票或策略收益，<code>r_f</code> 是无风险利率；</li>
+<li><code>r_m</code> 是市场收益，<code>r_m − r_f</code> 是市场风险溢价；</li>
+<li><code>β</code> 是对市场的敏感度；</li>
+<li><code>α</code> 是市场解释不掉的平均收益；</li>
+<li><code>ε</code> 是残差，具体某一天的随机波动。</li>
+</ul>
+<p>例子：无风险利率 2%，市场预期收益 10%，β=1.2，CAPM 说应该给你 <code>2% + 1.2×(10%−2%) = 11.6%</code>。如果实际年化 14%，多出的 2.4% 才是 alpha 的候选；还要看 t 值、样本长度和风格暴露。</p>
+<p>一句话：<strong>beta 是市场给的，alpha 才是你要证明的；β 高只代表涨跌都被放大，不代表更会赚钱。</strong></p>
+<h3 id="09-组合与仓位先想亏了怎么办">09 组合与仓位：先想“亏了怎么办”<a class="td-heading-self-link" href="#09-%e7%bb%84%e5%90%88%e4%b8%8e%e4%bb%93%e4%bd%8d%e5%85%88%e6%83%b3%e4%ba%8f%e4%ba%86%e6%80%8e%e4%b9%88%e5%8a%9e" aria-label="链接到此标题"></a>
+</h3>
+<p><strong>组合</strong>是把你的一笔钱分到多个资产/策略上。<strong>分散化</strong>不是“买很多只”，而是“买很多只<strong>且它们不一起跌</strong>”。如果十只股票在同一个行业、同涨同跌，那不叫分散。</p>
+<p><strong>相关性</strong>衡量两个资产一起动的程度。相关性越低，分散效果越好；但危机时相关性会一起升高，平时算出来的分散可能失效。</p>
+<p><strong>仓位</strong>是每个策略/资产占多少钱。<strong>Kelly 公式</strong>回答“理论上押多少能让长期增长最快”，但实务只用 1/4~1/2 Kelly，因为收益和波动都是估计出来的，估计错了全押会爆仓。<strong>vol targeting</strong> 则按市场波动反向调仓位：波动大就少拿，波动小就多拿。</p>
+<p>一句话：<strong>先想“最坏能亏多少、扛不扛得住”，再想“能赚多少”；仓位决定你能不能活到策略生效的那天。</strong></p>
+<h3 id="10-交易系统策略只是冰山一角">10 交易系统：策略只是冰山一角<a class="td-heading-self-link" href="#10-%e4%ba%a4%e6%98%93%e7%b3%bb%e7%bb%9f%e7%ad%96%e7%95%a5%e5%8f%aa%e6%98%af%e5%86%b0%e5%b1%b1%e4%b8%80%e8%a7%92" aria-label="链接到此标题"></a>
+</h3>
+<p>一条信号从想法到成交，要经过很多层：</p>
+<p><strong>数据 → 研究 → 组合 → 执行 → 风控 → 运维</strong></p>
+<ul>
+<li>数据层：行情、财报、公告，必须按“当时可知”整理；</li>
+<li>研究层：因子、回测、验证；</li>
+<li>组合层：买哪些、各买多少；</li>
+<li>执行层：下单、成交、滑点；</li>
+<li>风控层：仓位上限、止损、熔断；</li>
+<li>运维层：定时任务、监控、告警、复盘。</li>
+</ul>
+<p>参考项目的功能地图就是按这条链路组织的；你不需要读数据库，但要知道每个原理落在哪个菜单、打开后看什么。</p>
+<p>一句话：<strong>策略只是冰山一角；水面下是数据、执行、风控和运维。不会这些，策略再好也落不了地。</strong></p>
+<figure>
+<svg viewBox="0 0 680 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从想法到交易：数据、研究、组合、执行、风控、复盘">
+  <title>从想法到交易的主链路</title>
+  <desc>一条量化策略从数据开始，经过研究、组合、执行、风控，最后回到复盘；任何一层缺失，策略都无法稳定落地。</desc>
+  <defs>
+    <marker id="zeroarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--fg)">一条策略从想法到交易，要过六道关</text>
+  <rect x="24" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="72" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">数据</text>
+  <text x="72" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">行情 / 财报</text>
+  <text x="72" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">当时可知</text>
+  <rect x="136" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="184" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">研究</text>
+  <text x="184" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">因子 / 回测</text>
+  <text x="184" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">验证</text>
+  <rect x="248" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="296" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">组合</text>
+  <text x="296" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">买什么</text>
+  <text x="296" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">买多少</text>
+  <rect x="360" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="408" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">执行</text>
+  <text x="408" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">下单 / 成交</text>
+  <text x="408" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">滑点</text>
+  <rect x="472" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="520" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">风控</text>
+  <text x="520" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">仓位 / 止损</text>
+  <text x="520" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">熔断</text>
+  <rect x="584" y="56" width="72" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="620" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">复盘</text>
+  <text x="620" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">归因</text>
+  <text x="620" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">退役</text>
+  <line x1="120" y1="99" x2="132" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <line x1="232" y1="99" x2="244" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <line x1="344" y1="99" x2="356" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <line x1="456" y1="99" x2="468" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <line x1="568" y1="99" x2="580" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <rect x="24" y="176" width="632" height="52" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="340" y="198" text-anchor="middle" font-size="12" fill="var(--fg)">任何一层缺失，策略都落不了地：数据错 → 研究白做；执行差 → 回测收益吃光；风控缺 → 一次事故出局</text>
+  <text x="340" y="217" text-anchor="middle" font-size="11" fill="var(--fg2)">先按这条链路建立地图，再进模块看每一层的原理和对应菜单</text>
+</svg>
+<figcaption>图 0-1 从想法到交易的主链路：数据 → 研究 → 组合 → 执行 → 风控 → 复盘</figcaption>
+</figure>
+<h3 id="建议学习顺序不要一上来读最难的">建议学习顺序：不要一上来读最难的<a class="td-heading-self-link" href="#%e5%bb%ba%e8%ae%ae%e5%ad%a6%e4%b9%a0%e9%a1%ba%e5%ba%8f%e4%b8%8d%e8%a6%81%e4%b8%80%e4%b8%8a%e6%9d%a5%e8%af%bb%e6%9c%80%e9%9a%be%e7%9a%84" aria-label="链接到此标题"></a>
+</h3>
+<p>如果你完全零基础，按这个顺序走，不要从模块 7 机器学习开始：</p>
+<ol>
+<li><strong>第 0 步（1 天）</strong>：这一页 + <a href="/data-analysis-notes/docs/m00/#%e6%9c%af%e8%af%ad%e4%b8%8e%e8%83%8c%e6%99%af">术语表</a>。只求知道每个词在说什么，不背定义。</li>
+<li><strong>第 1 周</strong>：模块 0 导论 + 模块 1 的 1.1~1.2。先建立“收益、复利、波动、回撤”的直觉。</li>
+<li><strong>第 2 周</strong>：模块 1 的 1.3~1.4 + 模块 2 因子研究。先懂“什么叫显著、什么叫 alpha”。</li>
+<li><strong>第 3 周</strong>：模块 3 回测科学 + 模块 4 绩效评估。先懂“回测为什么会骗人、怎么读净值”。</li>
+<li><strong>第 4 周</strong>：模块 5 组合与仓位 + 模块 6 交易系统架构。先懂“怎么不爆仓、系统怎么跑”。</li>
+<li><strong>之后</strong>：模块 7 机器学习、模块 8 研究工程化、模块 9 微观结构、模块 10 心态与路线。<code>lab</code> 实战线放到最后，想动手再读。</li>
+</ol>
+<p><strong>如果今天只有 30 分钟</strong>：先读 02（收益与复利）、04（基准与超额）、06（回测）、08（alpha 与 beta）。这四节最能防止你被“年化 50%”这类话忽悠。</p>
+<p><strong>每章按四步读</strong>：先读开头的“先讲人话”，知道这一章在解决什么具体问题；再看定义、公式和符号；然后在功能地图里找到对应菜单；最后做一次自测。课程不要求你读数据库、写代码；先把判断力建起来。</p>
+
+	<div class="td-page-end">
+  
+  
+  
+  <nav class="td-pager d-print-none" data-td-pager
+  aria-label="上一页 / 下一页">
+  <a class="td-pager__link td-pager__link--prev" href="/data-analysis-notes/docs/"
+    aria-label="上一页 - 阅读路线" title="阅读路线" data-td-pager-prev>
+    <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">阅读路线</span>
+  </a>
+  <a class="td-pager__link td-pager__link--next" href="/data-analysis-notes/docs/m00/"
+    aria-label="下一页 - 术语与功能地图" title="术语与功能地图" data-td-pager-next>
+    <span class="td-pager__title" dir="auto">术语与功能地图</span><span class="td-pager__arrow" aria-hidden="true">→</span>
+  </a>
+</nav>
+  
+</div>
+
+</div>
+
+
+          </article>
+        </main>
+        <aside class="td-shell-toc d-print-none" aria-label="目录">
+  <div class="td-shell-toc__panel">
+    
+    <div class="td-shell-aside" data-td-shell-aside>
+      <div class="td-shell-aside-group td-shell-aside-group--toc">
+        <div class="td-shell-aside-group__row"><button type="button" class="td-shell-aside-group__rail-toggle" data-td-shell-right-toggle
+            title="隐藏目录" aria-label="隐藏目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+          <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+            data-td-shell-tree-toggle data-td-shell-aside-keep-open
+            aria-expanded="true" aria-controls="td-shell-aside-toc"
+            aria-label="收起章节: 目录"
+            data-td-label-expand="展开章节: 目录"
+            data-td-label-collapse="收起章节: 目录"><span class="td-shell-aside-group__icon td-shell-aside-group__icon--toc" aria-hidden="true"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></span>
+            <span class="td-shell-aside-group__title">目录</span>
+            <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+          </button>
+        </div>
+        <div id="td-shell-aside-toc" class="td-shell-tree__children td-is-open">
+          <div class="td-shell-tree__children-inner">
+            <div class="td-shell-toc__inner" data-proofer-ignore>
+  <div class="td-shell-toc__body" id="td-shell-toc-body">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#从零开始的一条主线">从零开始的一条主线</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      <div class="td-shell-aside-group td-shell-backlinks">
+  <button type="button" class="td-shell-tree__row td-shell-aside-group__head"
+    data-td-shell-tree-toggle data-td-shell-aside-keep-open
+    aria-expanded="true" aria-controls="td-shell-backlinks-children"
+    aria-label="收起章节: 反链"
+    data-td-label-expand="展开章节: 反链"
+    data-td-label-collapse="收起章节: 反链">
+    <span class="td-shell-aside-group__icon" aria-hidden="true"><i class="td-shell-icon td-shell-icon--link fa-solid fa-link" aria-hidden="true"></i></span>
+    <span class="td-shell-aside-group__title">反链</span>
+    <span class="td-shell-tree__chevron" aria-hidden="true"><i class="td-shell-icon td-shell-icon--chevron-down fa-solid fa-angle-down" aria-hidden="true"></i></span>
+  </button>
+  <div id="td-shell-backlinks-children" class="td-shell-tree__children td-is-open">
+    <div class="td-shell-tree__children-inner">
+      <ul class="td-shell-backlinks__list">
+        <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/" title="从零基础到交易系统：13 个模块、44 章，按顺序读完。">阅读路线</a></li>
+        <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m0/" title="Alpha 的理论来源、机构玩家的完整管道、参考项目覆盖了哪一段，以及这门课怎么读。">00 导论</a></li>
+        <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m00/" title="CAPM、α、β、IC、PBO 的人话解释，以及课程每个原理对应的菜单和页面。">术语与功能地图</a></li>
+        <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m1/" title="对数收益与波动拖累、收益分布的真实形状、显著性检验与多重检验。">01 统计地基</a></li>
+        <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m10/" title="校准现实预期、找到从当前项目到成熟体系的杠杆点，以及按深度分层的书单和毕业设计。">10 心态与路线</a></li>
+        <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m2/" title="从 CAPM 到因子动物园、IC 与分层检验、标准研究流程，以及一个真实工程事故。">02 因子研究</a></li>
+        <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m3/" title="向量化与事件驱动两条轨道，以及前视偏差、数据陷阱、成本摩擦和过拟合四个敌人。">03 回测科学</a></li>
+        <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m4/" title="指标体系与现实标尺、年化口径的坑、收益归因、尾部风险度量。">04 绩效评估</a></li>
+      </ul>
+      <details class="td-shell-backlinks__more">
+        <summary>再显示 5 条</summary>
+        <ul class="td-shell-backlinks__list">
+          <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m5/" title="分散化的数学、仓位与优势的乘法、波动率目标，以及把仓位变成代码闸门。">05 组合与仓位</a></li>
+          <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m6/" title="机构分层与参考项目的 9 模块、时点数据与幂等键、调度守护、执行漏斗、风控三道闸。">06 交易系统</a></li>
+          <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m7/" title="量化 ML 与 Kaggle 的差异、特征工程、Walk-forward 验证与 ML 工程坑。">07 机器学习</a></li>
+          <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m8/" title="完整研究循环、预注册与可复现、一个真实复盘，以及策略的退役机制。">08 研究工程</a></li>
+          <li class="td-shell-backlinks__item"><a href="/data-analysis-notes/docs/m9/" title="订单簿与流动性、A 股制度约束、一个因子的完整证伪过程，以及个人量化的合规红线。">09 微观结构</a></li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</div>
+      
+    </div>
+  </div>
+</aside>
+<div class="td-shell-toc-float d-print-none">
+  <button type="button" class="td-shell-iconbtn" data-td-shell-right-toggle
+    title="显示目录" aria-label="显示目录"><i class="td-shell-icon td-shell-icon--menu fa-solid fa-bars" aria-hidden="true"></i></button>
+</div>
+      </div>
+      <footer class="td-shell-footline d-print-none" data-td-shell-footer>
+  <div class="td-shell-footline__copy"><span class="td-footer__copyright">&copy; 2026
+    <span class="td-footer__authors">文渝乐</span>
+  </span><span class="td-footer__all_rights_reserved">保留所有权利</span></div>
+  <div class="td-shell-footline__right">
+    <div class="td-language-selector td-language-selector--menu td-shell-footline__language">
+  <a class="td-language-selector__trigger" href="/data-analysis-notes/en/docs/zero/"
+    hreflang="en-US"
+    title="切换语言: English" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
+    <span class="td-language-selector__name"><span class="visually-hidden">切换语言: </span><bdi lang="en-US" dir="ltr">English</bdi></span>
+  </a>
+  <ul aria-label="选择语言">
+    <li>
+      <span class="td-language-selector__item active" lang="zh-CN" dir="ltr" aria-current="page">简体中文</span>
+    </li>
+    <li>
+      <a class="td-language-selector__item" href="/data-analysis-notes/en/docs/zero/" lang="en-US" hreflang="en-US" dir="ltr">English</a>
+    </li>
+  </ul>
+</div>
+    <div class="td-shell-footline__version">
+      <div class="td-version-menu td-version-menu--up td-version-menu--icon-only" data-td-version-menu data-td-nav-hover>
+  <button class="td-version-menu__title" type="button" data-td-nav-hover-trigger data-td-nav-hover-open
+    aria-expanded="false" aria-label="版本"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i>
+  </button>
+  <ul class="td-version-menu__list"><li>
+          <a class="dropdown-item active" aria-current="page"
+            href="/data-analysis-notes/docs/zero/">v1.1</a></li><li>
+          <a class="dropdown-item"
+            href="/data-analysis-notes/v1.0/docs/zero/">v1.0</a></li>
+  </ul>
+</div>
+
+    </div>
+    <div class="td-appearance td-shell-footline__theme td-appearance--up" data-td-appearance>
+  <button type="button" class="td-appearance__trigger td-shell-iconbtn" data-td-appearance-trigger
+    aria-haspopup="dialog" aria-expanded="false" aria-controls="td-appearance-footer" title="外观" aria-label="外观"><span class="td-appearance__icon" data-td-theme-icon><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i></span></button>
+  <dialog class="td-appearance__panel td-appearance__panel--wide" id="td-appearance-footer" aria-label="外观">
+    <div class="td-appearance__head">
+      <span class="td-appearance__title" aria-hidden="true">外观</span>
+      <button type="button" class="td-appearance__close" data-td-appearance-close
+        title="关闭外观设置" aria-label="关闭外观设置"><i class="td-shell-icon td-shell-icon--x fa-solid fa-xmark" aria-hidden="true"></i></button>
+    </div>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="T">
+      <legend class="td-appearance__legend">风格 <span class="td-appearance__key" aria-hidden="true">(T)</span></legend>
+      <div class="td-appearance__presets td-appearance__presets--3">
+        <label class="td-appearance__preset" title="默认">
+          <input class="td-appearance__input" type="radio" name="td-preset-footer" value="paper"
+            data-td-preset-value="paper" data-td-canvas-light="#f7f6f3" data-td-canvas-dark="#161513" checked>
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--paper" aria-hidden="true"><i class="td-shell-icon td-shell-icon--file-lines fa-solid fa-file-lines" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>Paper</span><span class="visually-hidden"> (默认)</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-footer" value="slate"
+            data-td-preset-value="slate" data-td-canvas-light="#f1f4f8" data-td-canvas-dark="#0b1119">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--slate" aria-hidden="true"><i class="td-shell-icon td-shell-icon--layers fa-solid fa-layer-group" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>Slate</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-footer" value="github"
+            data-td-preset-value="github" data-td-canvas-light="#ffffff" data-td-canvas-dark="#0d1117">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--github" aria-hidden="true"><i class="td-shell-icon td-shell-icon--github fa-brands fa-github" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>GitHub</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-footer" value="ink"
+            data-td-preset-value="ink" data-td-canvas-light="#f3ead7" data-td-canvas-dark="#1b1730">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--ink" aria-hidden="true"><i class="td-shell-icon td-shell-icon--pen-nib fa-solid fa-pen-nib" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>Ink</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-footer" value="news"
+            data-td-preset-value="news" data-td-canvas-light="#f0eee8" data-td-canvas-dark="#0f0f0f">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--news" aria-hidden="true"><i class="td-shell-icon td-shell-icon--newspaper fa-solid fa-newspaper" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>News</span></span>
+          </span>
+        </label>
+        <label class="td-appearance__preset">
+          <input class="td-appearance__input" type="radio" name="td-preset-footer" value="terminal"
+            data-td-preset-value="terminal" data-td-canvas-light="#f4f5f2" data-td-canvas-dark="#050806">
+          <span class="td-appearance__card">
+            <span class="td-appearance__preset-icon td-appearance__preset-icon--terminal" aria-hidden="true"><i class="td-shell-icon td-shell-icon--terminal fa-solid fa-terminal" aria-hidden="true"></i></span>
+            <span class="td-appearance__name">
+              <span>Terminal</span></span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <fieldset class="td-appearance__group" data-td-page-shortcut aria-keyshortcuts="Y">
+      <legend class="td-appearance__legend">明暗 <span class="td-appearance__key" aria-hidden="true">(Y)</span></legend>
+      <div class="td-appearance__modes">
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="light"
+            data-bs-theme-value="light">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--sun fa-solid fa-sun" aria-hidden="true"></i><span>浅色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="dark"
+            data-bs-theme-value="dark">
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--moon fa-solid fa-moon" aria-hidden="true"></i><span>深色</span>
+          </span>
+        </label>
+        <label class="td-appearance__mode">
+          <input class="td-appearance__input" type="radio" name="td-mode-footer" value="auto"
+            data-bs-theme-value="auto" checked>
+          <span class="td-appearance__segment"><i class="td-shell-icon td-shell-icon--contrast fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span>系统</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+    <p class="td-appearance__note" data-td-appearance-note hidden>浏览器未保存设置，此选择仅在当前页面有效。</p>
+  </dialog>
+</div>
+    <div class="td-shell-keyboard td-nav-hover-menu" data-td-nav-hover>
+  <button type="button" class="td-shell-iconbtn td-shell-keyboard__trigger"
+    data-td-nav-hover-trigger data-td-nav-hover-open
+    title="热键说明" aria-label="热键说明" data-td-page-shortcut aria-keyshortcuts="'" aria-haspopup="dialog"
+    aria-expanded="false"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i></button><div class="td-nav-hover-menu__pop td-shell-keyboard-help" role="group" aria-label="热键说明"
+  data-td-close-label="关闭" data-td-unavailable-label="暂不可用">
+  <div class="td-shell-keyboard-help__header"><i class="td-shell-icon td-shell-icon--circle-question fa-solid fa-circle-question" aria-hidden="true"></i><strong>热键说明</strong>
+  </div>
+  <div class="td-shell-keyboard-help__body">
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-navigation">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-navigation">导航</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-move">
+          <dt><span class="td-kbd-sequence"><kbd>W</kbd><kbd>S</kbd><kbd>↑</kbd><kbd>↓</kbd></span></dt>
+          <dd>在侧栏中移动</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-toggle">
+          <dt><span class="td-kbd-sequence"><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd></span></dt>
+          <dd>收起/展开章节</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="tree-open">
+          <dt><span class="td-kbd-sequence"><kbd>Enter</kbd><kbd>Space</kbd></span></dt>
+          <dd>打开当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-move">
+          <dt><span class="td-kbd-sequence"><kbd>Q</kbd><kbd>E</kbd></span></dt>
+          <dd>上一页/下一页</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="heading-move">
+          <dt><span class="td-kbd-sequence"><kbd>K</kbd><kbd>J</kbd></span></dt>
+          <dd>上一个/下一个锚点</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="language">
+          <dt><span class="td-kbd-sequence"><kbd>X</kbd></span></dt>
+          <dd>切换语言</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="role">
+          <dt><span class="td-kbd-sequence"><kbd>C</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>切换空间</span><span data-td-shortcut-fallback hidden>命令面板</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="route">
+          <dt><span class="td-kbd-sequence"><kbd>R</kbd></span></dt>
+          <dd>切换栏目</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="history">
+          <dt><span class="td-kbd-sequence"><kbd>H</kbd></span></dt>
+          <dd>浏览历史</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="home">
+          <dt><span class="td-kbd-sequence"><kbd>G</kbd></span></dt>
+          <dd>回到首页</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-actions">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-actions">操作</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="search">
+          <dt><span class="td-kbd-sequence"><kbd>/</kbd><kbd>F</kbd></span></dt>
+          <dd>搜索</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="commands">
+          <dt><span class="td-kbd-sequence"><kbd>\</kbd></span></dt>
+          <dd>命令面板</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="edit">
+          <dt><span class="td-kbd-sequence"><kbd>U</kbd></span></dt>
+          <dd>编辑当前页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="new-page">
+          <dt><span class="td-kbd-sequence"><kbd>N</kbd></span></dt>
+          <dd>添加子页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="issue">
+          <dt><span class="td-kbd-sequence"><kbd>I</kbd></span></dt>
+          <dd>提交文档议题</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="expand-all">
+          <dt><span class="td-kbd-sequence"><kbd>O</kbd></span></dt>
+          <dd>展开/折叠全部</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="print">
+          <dt><span class="td-kbd-sequence"><kbd>P</kbd></span></dt>
+          <dd>打印此页面</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="chatgpt">
+          <dt><span class="td-kbd-sequence"><kbd>[</kbd></span></dt>
+          <dd>在 ChatGPT 中打开</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="claude">
+          <dt><span class="td-kbd-sequence"><kbd>]</kbd></span></dt>
+          <dd>在 Claude 中打开</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="td-shell-keyboard-help__section" aria-labelledby="td-shell-shortcuts-view">
+      <p class="td-shell-keyboard-help__section-title" id="td-shell-shortcuts-view">样式</p>
+      <dl>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo">
+          <dt><span class="td-kbd-sequence"><kbd>B</kbd></span></dt>
+          <dd>双列视图</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="duo-version">
+          <dt><span class="td-kbd-sequence"><kbd>V</kbd></span></dt>
+          <dd><span data-td-shortcut-primary>对照版本</span><span data-td-shortcut-fallback hidden>切换版本</span></dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="zen">
+          <dt><span class="td-kbd-sequence"><kbd>Z</kbd></span></dt>
+          <dd>禅意模式</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="markdown">
+          <dt><span class="td-kbd-sequence"><kbd>M</kbd></span></dt>
+          <dd>查看 Markdown 源码</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="style">
+          <dt><span class="td-kbd-sequence"><kbd>T</kbd></span></dt>
+          <dd>切换风格</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="theme">
+          <dt><span class="td-kbd-sequence"><kbd>Y</kbd></span></dt>
+          <dd>切换明暗</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="layout">
+          <dt><span class="td-kbd-sequence"><kbd>L</kbd></span></dt>
+          <dd>切换布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="gallery">
+          <dt><span class="td-kbd-sequence"><kbd>;</kbd></span></dt>
+          <dd>图片布局</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="image-size">
+          <dt><span class="td-kbd-sequence"><kbd>,</kbd><kbd>.</kbd></span></dt>
+          <dd>图片大小</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="page-width">
+          <dt><span class="td-kbd-sequence"><kbd>-</kbd><kbd>=</kbd></span></dt>
+          <dd>页面宽度</dd>
+        </div>
+        <div class="td-shell-keyboard-help__row" data-td-shortcut="help">
+          <dt><span class="td-kbd-sequence"><kbd>&#39;</kbd></span></dt>
+          <dd>热键说明</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</div>
+</div>
+  </div>
+</footer>
+    </div>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"复制 Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["复制 Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 Markdown","url":"/data-analysis-notes/docs/zero/index.md"},{"available":true,"description":"复制链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["复制链接","分享","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"复制链接","url":"https://fadewalk.github.io/data-analysis-notes/docs/zero/"},{"available":false,"description":"在 ChatGPT 中打开","disabledReason":"在 ChatGPT 中打开: 暂不可用","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["在 ChatGPT 中打开","就本页提问","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 ChatGPT 中打开","url":""},{"available":false,"description":"在 Claude 中打开","disabledReason":"在 Claude 中打开: 暂不可用","icon":"fa-brands fa-claude","id":"open_claude","keywords":["在 Claude 中打开","就本页提问","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"请阅读 %s 的内容，以便我就此向你提问。","target":"blank","title":"在 Claude 中打开","url":""},{"available":true,"description":"查看 Markdown 源码","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["查看 Markdown 源码","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看 Markdown 源码","url":"/data-analysis-notes/docs/zero/index.md"},{"available":true,"description":"查看编辑历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["查看编辑历史","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"查看编辑历史","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/zero.md"},{"available":true,"description":"编辑当前页面","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["编辑当前页面","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"编辑当前页面","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/zero.md"},{"available":true,"description":"添加子页面","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["添加子页面","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"添加子页面","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"提交文档议题","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["提交文档议题","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交文档议题","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=%E9%9B%B6%E5%9F%BA%E7%A1%80%E8%B5%B7%E6%AD%A5%EF%BD%9C%E5%85%88%E6%87%82%E8%BF%99+10+%E4%BB%B6%E4%BA%8B"},{"available":false,"description":"提交项目议题","disabledReason":"提交项目议题: 暂不可用","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["提交项目议题","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"提交项目议题","url":""},{"available":true,"description":"打印完整章节","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["打印完整章节","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"打印完整章节","url":"/data-analysis-notes/_print/docs/"},{"available":true,"description":"打印此页面","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["打印此页面","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"打印此页面","url":""},{"available":false,"description":"空间","disabledReason":"空间: 暂不可用","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["空间","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"空间","url":""},{"available":true,"description":"切换语言","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["切换语言","language"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/data-analysis-notes/docs/zero/"},{"active":false,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/data-analysis-notes/en/docs/zero/"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换语言","url":""},{"available":true,"description":"版本","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["版本","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/data-analysis-notes/docs/zero/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/data-analysis-notes/v1.0/docs/zero/"}],"placements":{"page":false,"palette":true},"target":"self","title":"版本","url":""},{"available":true,"description":"外观","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","风格"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"风格","url":""},{"available":true,"description":"切换主题","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["切换主题","浅色","深色"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"系统","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"浅色","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"深色","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"切换主题","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"浏览历史","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["浏览历史","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"浏览历史","url":""},{"available":true,"description":"打开双列视图","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["双列视图","打开双列视图","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"双列视图","url":""},{"available":true,"description":"对照版本","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["对照版本","双列视图","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"对照版本","url":""},{"available":true,"description":"复制 v1.1 链接","disabledReason":"","icon":"fa-solid fa-link","id":"copy_version_link","keywords":["复制 v1.1 链接","复制链接","v1.1","version","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"复制 v1.1 链接","url":"https://fadewalk.github.io/data-analysis-notes/v1.1/docs/zero/"}],"commands":[],"home":"/data-analysis-notes/","language":"zh","quickLinks":[],"rootOrder":[],"version":1}</script>
+
+<script src="/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/data-analysis-notes/" hidden><input type="checkbox" checked> 启用快捷键</label>
+  <script src="/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
+  <div id="td-shell-search" class="td-shell-search" hidden
+     data-td-index-src="/data-analysis-notes/offline-search-index.zh.14cc3cadf130e4950f3a2170ca23efe4.json"
+     data-td-max-results="10"
+     data-td-t-empty="未找到结果"
+     data-td-t-loading="正在加载搜索索引…"
+     data-td-t-partial="部分匹配：{matched}/{total} 个关键词"
+     data-td-t-partial-results="没有页面包含全部关键词，以下为部分匹配"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-actions="操作"
+     data-td-t-page-actions="页面操作"
+     data-td-t-preferences="偏好设置"
+     data-td-t-commands="命令"
+     data-td-t-quick-links="快速链接"
+     data-td-t-no-commands="未找到匹配命令"
+     data-td-t-choice="请选择一项"
+     data-td-t-action-failed="无法完成此操作"
+     data-td-t-index-unavailable="页面索引暂不可用，操作仍可使用"
+     data-td-t-pages="页面">
+  <div class="td-shell-search__backdrop" data-td-shell-search-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="搜索…">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--search fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索…"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-search-results" aria-expanded="false"
+             aria-label="搜索…" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-shell-search-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    
+    <div class="td-shell-search__scope" data-td-search-scope-row>
+      <span id="td-search-scope-label" class="td-shell-search__scope-label">搜索范围</span>
+      <div id="td-search-scope" class="td-shell-search__scope-options" role="radiogroup"
+        aria-labelledby="td-search-scope-label">
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="" tabindex="0" data-td-search-scope checked>
+          <span>全部栏目</span>
+        </label>
+        <label class="td-shell-search__scope-option">
+          <input type="radio" name="td-search-scope" value="docs" tabindex="-1" data-td-search-scope>
+          <span>阅读路线</span>
+        </label>
+      </div>
+    </div>
+    
+    <div id="td-shell-search-results" class="td-shell-search__list" role="listbox"
+      aria-label="搜索…"></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-shell-search-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+</div><div id="td-shell-history" class="td-shell-search td-shell-history" hidden data-td-history
+     data-td-history-scope="/data-analysis-notes/"
+     data-td-t-empty="暂无浏览历史"
+     data-td-t-no-results="未找到结果"
+     data-td-t-results="找到 {count} 条结果"
+     data-td-t-removed="已从浏览历史中删除"
+     data-td-t-cleared="浏览历史已清除">
+  <div class="td-shell-search__backdrop" data-td-history-close></div>
+  <div class="td-shell-search__panel" role="dialog" aria-modal="true" aria-label="浏览历史">
+    <div class="td-shell-search__head">
+      <i class="td-shell-icon td-shell-icon--history fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+      <input type="search" class="td-shell-search__input" placeholder="搜索浏览历史"
+             autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             role="combobox" aria-autocomplete="list" aria-haspopup="listbox"
+             aria-controls="td-shell-history-results" aria-expanded="false"
+             aria-label="搜索浏览历史" enterkeyhint="go">
+      <button type="button" class="td-shell-search__esc" data-td-history-close
+        aria-label="Esc: 关闭" aria-keyshortcuts="Escape">
+        <kbd>esc</kbd>
+      </button>
+    </div>
+    <div id="td-shell-history-results" class="td-shell-search__list" role="listbox"
+      aria-label="浏览历史"></div>
+    <div class="td-shell-search__empty" data-td-history-empty hidden></div>
+    <div class="td-shell-search__footer">
+      <div class="td-shell-search__status" role="status" aria-live="polite" aria-atomic="true"
+        data-td-history-status></div>
+      <div class="td-shell-search__foot" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>↵</kbd> 打开</span>
+        <span><kbd>⇧</kbd><kbd>Del</kbd> 删除</span>
+      </div>
+      <button type="button" class="td-shell-history__clear" data-td-history-clear>清除历史</button>
+    </div>
+  </div>
+</div>
+<script src="/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/data-analysis-notes/docs/zero/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"两页的部分标题不同，匹配标题之间的位置为估算结果。","close":"关闭","error":"无法加载此页面。","language":"选择语言","loading":"正在加载…","open":"打开","progress":"没有可用于对齐两页的共同标题，将按全文阅读进度同步。","retry":"重试","sync":"同步滚动","title":"双列视图","unavailable":"标题重复或顺序不一致，无法同步。","version":"选择版本"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/data-analysis-notes/en/docs/zero/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/data-analysis-notes/v1.0/docs/zero/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/data-analysis-notes/v1.0/en/docs/zero/","version":"v1.0"}]}</script><script src="/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
+  </body>
+</html>

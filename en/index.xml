@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Quant Research Handbook</title>
+    <link>https://fadewalk.github.io/data-analysis-notes/en/</link>
+    <description>Recent content on Quant Research Handbook</description>
+    <generator>Hugo</generator>
+    <language>en-US</language>
+    
+    
+    
+      
+    
+    
+      <atom:link href="https://fadewalk.github.io/data-analysis-notes/en/index.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+        <title>Capstone Lab — Four Deliverables</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/lab/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/lab/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The lab is optional and does not require a database. It takes one research hypothesis and one offline CSV through four deliverables: a hypothesis card, a signal test report, an execution-flow check, and a transfer exam on unseen data.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;The four deliverables and their acceptance criteria.&lt;/li&gt;&#xA;&lt;li&gt;The offline dataset and field conventions.&lt;/li&gt;&#xA;&lt;li&gt;A reproducible research workflow.&lt;/li&gt;&#xA;&lt;li&gt;A scoring rubric that maps weaknesses back to chapters.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/lab/&#34;&gt;贯穿实战线&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 10 — Expectations and Roadmap</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m10/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m10/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The last module is not about code; it is about expectations. It calibrates realistic returns and drawdowns, ranks the leverage points from a current project to a mature system, and gives a layered reading list and graduation project.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Realistic return and drawdown expectations for personal quant.&lt;/li&gt;&#xA;&lt;li&gt;The highest-leverage improvements, in order.&lt;/li&gt;&#xA;&lt;li&gt;A layered reading list and a graduation project.&lt;/li&gt;&#xA;&lt;li&gt;How to keep the process sustainable for years.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m10/&#34;&gt;模块 10｜心态预期与路线&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 9 — Market Microstructure and A-shares</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m9/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m9/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The first eight modules assume a smooth market: if a signal exists, it can be filled at the close. This module adds the real layer — order books, spreads, liquidity, T+1, price limits, and the compliance rules that constrain personal quant research in China.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Order books, bid-ask spread, and market impact.&lt;/li&gt;&#xA;&lt;li&gt;T+1, lot sizes, price limits, and short-sale constraints.&lt;/li&gt;&#xA;&lt;li&gt;A complete factor falsification in A-shares.&lt;/li&gt;&#xA;&lt;li&gt;Compliance red lines for personal researchers.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m9/&#34;&gt;模块 9｜微观结构与 A 股&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 8 — Research Engineering</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m8/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m8/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The scarcest resource in personal quant is not ideas; it is a process that carries an idea through its full life reliably. This module turns research from a craft into an engineering loop: register the hypothesis, test it, review it, deploy it, and retire it.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;The complete research loop and its artifacts.&lt;/li&gt;&#xA;&lt;li&gt;Pre-registration, versioned data, and reproducibility.&lt;/li&gt;&#xA;&lt;li&gt;A real retrospective: what failed and why.&lt;/li&gt;&#xA;&lt;li&gt;Retirement criteria and decommissioning.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m8/&#34;&gt;模块 8｜研究工程化&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 7 — Machine Learning</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m7/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m7/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Machine learning in quant finance is neither magic nor nonsense. It is a way to amplify a weak but real signal, and it fails loudly when a complex model meets low signal-to-noise data. This module explains where it works and what engineering discipline it requires.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Why Kaggle habits break in markets.&lt;/li&gt;&#xA;&lt;li&gt;Feature engineering, labels, and leakage.&lt;/li&gt;&#xA;&lt;li&gt;Walk-forward and rolling validation.&lt;/li&gt;&#xA;&lt;li&gt;Training-serving skew and model monitoring.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m7/&#34;&gt;模块 7｜机器学习&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 6 — Trading System Architecture</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m6/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m6/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;A strategy is only the tip of the iceberg. Below the waterline sit data pipelines, schedulers, execution, and risk gates. This module uses institutional layers as a coordinate system and compares them with the nine modules of the reference project.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Data ingestion, point-in-time storage, and idempotency keys.&lt;/li&gt;&#xA;&lt;li&gt;Scheduling, monitoring, and recovery.&lt;/li&gt;&#xA;&lt;li&gt;The execution funnel from signal to fill.&lt;/li&gt;&#xA;&lt;li&gt;Three risk gates: pre-trade, in-trade, and post-trade.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m6/&#34;&gt;模块 6｜交易系统架构&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 5 — Portfolio and Position Sizing</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m5/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m5/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;A good strategy can still be destroyed by a bad position. This module is about the math that keeps alpha alive: diversification, the relationship between edge and bet size, volatility targeting, and the engineering guards that enforce both.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Portfolio variance, correlation, and why many stocks are not diversification.&lt;/li&gt;&#xA;&lt;li&gt;Kelly intuition and fractional Kelly in practice.&lt;/li&gt;&#xA;&lt;li&gt;Volatility targeting and position limits.&lt;/li&gt;&#xA;&lt;li&gt;Turning sizing rules into code-level checks.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m5/&#34;&gt;模块 5｜组合与仓位&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 4 — Performance Evaluation</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m4/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m4/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Performance evaluation is how a backtest is graded. The same equity curve can look brilliant or mediocre depending on the metric and the convention. This module covers the metric system, the annualization traps, return attribution, and tail risk.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Sharpe, Sortino, Calmar, drawdown, and their assumptions.&lt;/li&gt;&#xA;&lt;li&gt;Annualization: arithmetic versus geometric, and the effect of frequency.&lt;/li&gt;&#xA;&lt;li&gt;Attribution: how much came from market, sector, factor, and timing.&lt;/li&gt;&#xA;&lt;li&gt;VaR, CVaR, and why tail risk needs more than a standard deviation.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m4/&#34;&gt;模块 4｜绩效评估&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 3 — Backtesting Science</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m3/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m3/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;A backtest is a laboratory, not a marketing chart. Its job is to let bad ideas die cheaply and credibly. This module organizes the subject around four enemies of honesty: look-ahead bias, data traps, cost friction, and overfitting, plus the two engine designs that carry them.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Vectorized versus event-driven backtests, and when each is appropriate.&lt;/li&gt;&#xA;&lt;li&gt;Point-in-time data, survivorship bias, and corporate actions.&lt;/li&gt;&#xA;&lt;li&gt;Fees, slippage, market impact, and capacity.&lt;/li&gt;&#xA;&lt;li&gt;In-sample versus out-of-sample discipline.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m3/&#34;&gt;模块 3｜回测科学&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 2 — Factor Research</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m2/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m2/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Factor research is the craft of turning an idea into a testable claim about cross-sectional returns. This module covers the family tree from CAPM to the factor zoo, the metrics used to judge a factor, the standard workflow, and one real incident where a plausible factor failed under scrutiny.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;CAPM, multi-factor models, and the economics behind common factors.&lt;/li&gt;&#xA;&lt;li&gt;IC, rank IC, layered backtests, and turnover.&lt;/li&gt;&#xA;&lt;li&gt;Pre-registration, falsification, and the cost of trying too many variants.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m2/&#34;&gt;模块 2｜因子研究&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 1 — Statistical Foundations</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m1/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m1/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Quantitative research inherits its quality ceiling from statistics. This module builds three foundations: measuring returns correctly, describing the actual shape of return distributions, and deciding when a result is significant after accounting for how many tests were tried.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Log returns, compounding, and volatility drag.&lt;/li&gt;&#xA;&lt;li&gt;Fat tails, skew, and why a mean and a standard deviation are not enough.&lt;/li&gt;&#xA;&lt;li&gt;Confidence intervals, hypothesis tests, and multiple-testing discipline.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m1/&#34;&gt;模块 1｜统计地基&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Module 0 — Introduction: Where Alpha Comes From</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m0/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m0/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;Alpha has to come from somewhere: a risk premium, a behavioral bias, a structural constraint, or better information. This module turns that sentence into a map. It then shows the full institutional pipeline — data, research, portfolio construction, execution, risk, and review — and marks which parts the reference project actually implements.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;Why markets are not perfectly efficient, and what that does and does not promise.&lt;/li&gt;&#xA;&lt;li&gt;The institutional pipeline versus a personal research stack.&lt;/li&gt;&#xA;&lt;li&gt;A reading order that works without a database or production code.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m0/&#34;&gt;模块 0｜导论&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Before You Start — Terms and Map</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m00/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m00/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;A glossary is not a dictionary of symbols. Each term here gets one plain-language sentence first, then the chapter where the formal definition appears. The page also maps each idea to a menu or screen in the reference project, so a reader can see where the theory lands in practice.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;CAPM, market portfolio, risk premium, beta, and alpha.&lt;/li&gt;&#xA;&lt;li&gt;IC, layered tests, PBO, and multiple testing.&lt;/li&gt;&#xA;&lt;li&gt;A function map from course concepts to project screens.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m00/&#34;&gt;术语与功能地图&lt;/a&gt;.&lt;/p&gt;</description>
+      </item>
+    <item>
+        <title>Start from Zero — Ten Ideas</title>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/zero/</link>
+        
+        
+        
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/zero/</guid>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;This page is the on-ramp for readers with no finance degree and no coding background. It answers ten questions in plain language: what a stock is, what a return really measures, why volatility is a cost, what a benchmark does, how a strategy becomes a backtest, what a factor is, what alpha and beta separate, why many stocks are not diversification, and what a trading system must do before an order reaches the market.&lt;/p&gt;</description>
+      </item>
+    
+  </channel>
+</rss>

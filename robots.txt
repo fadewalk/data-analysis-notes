@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fadewalk.github.io/data-analysis-notes/sitemap.xml

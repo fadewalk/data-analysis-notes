@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="620" viewBox="0 0 760 620" fill="none">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="shadow2" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+    <linearGradient id="area" x1="60" y1="160" x2="560" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f59e0b" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="line" x1="60" y1="300" x2="560" y2="180" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#343a44" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <g transform="translate(38 42)" filter="url(#shadow)">
+    <rect x="0" y="0" width="560" height="392" rx="28" fill="#171a1f" stroke="#2c313a"/>
+    <rect x="1" y="1" width="558" height="390" rx="27" stroke="#fff" stroke-opacity="0.04"/>
+    <text x="34" y="48" font-family="Inter, PingFang SC, sans-serif" font-size="13" letter-spacing="2" fill="#b8a07a">RESEARCH PIPELINE</text>
+    <text x="34" y="86" font-family="Inter, PingFang SC, sans-serif" font-size="28" font-weight="700" fill="#f3f4f6">从问题到成交</text>
+    <text x="34" y="112" font-family="Inter, PingFang SC, sans-serif" font-size="13" fill="#9ca3af">一条信号要走完的 5 个环节</text>
+
+    <rect x="34" y="134" width="492" height="186" rx="16" fill="#111318"/>
+    <rect x="34" y="134" width="492" height="186" rx="16" fill="url(#grid)" opacity="0.7"/>
+    <path d="M58 286C92 278 108 254 138 258C168 262 180 226 210 232C240 238 252 208 284 214C316 220 326 184 358 190C390 196 402 166 434 172C466 178 486 148 512 142V304H58V286Z" fill="url(#area)"/>
+    <path d="M58 286C92 278 108 254 138 258C168 262 180 226 210 232C240 238 252 208 284 214C316 220 326 184 358 190C390 196 402 166 434 172C466 178 486 148 512 142" stroke="url(#line)" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="512" cy="142" r="6" fill="#f59e0b"/>
+    <circle cx="512" cy="142" r="12" fill="#f59e0b" fill-opacity="0.18"/>
+
+    <g font-family="Inter, PingFang SC, sans-serif" font-size="12" fill="#d6d3d1">
+      <g transform="translate(34 340)">
+        <rect width="88" height="28" rx="14" fill="#242830"/>
+        <text x="44" y="18" text-anchor="middle">统计地基</text>
+      </g>
+      <g transform="translate(132 340)">
+        <rect width="88" height="28" rx="14" fill="#242830"/>
+        <text x="44" y="18" text-anchor="middle">因子研究</text>
+      </g>
+      <g transform="translate(230 340)">
+        <rect width="88" height="28" rx="14" fill="#242830"/>
+        <text x="44" y="18" text-anchor="middle">回测科学</text>
+      </g>
+      <g transform="translate(328 340)">
+        <rect width="88" height="28" rx="14" fill="#242830"/>
+        <text x="44" y="18" text-anchor="middle">组合风控</text>
+      </g>
+      <g transform="translate(426 340)">
+        <rect width="100" height="28" rx="14" fill="#f3f4f6"/>
+        <text x="50" y="18" text-anchor="middle" fill="#111318">交易系统</text>
+      </g>
+    </g>
+  </g>
+
+  <g transform="translate(430 70)" filter="url(#shadow2)">
+    <rect x="0" y="0" width="236" height="230" rx="22" fill="#f3f4f6"/>
+    <text x="24" y="36" font-family="Inter, PingFang SC, sans-serif" font-size="12" letter-spacing="2" fill="#78716c">44 CHAPTERS</text>
+    <text x="24" y="86" font-family="Inter, PingFang SC, sans-serif" font-size="44" font-weight="700" fill="#111318">44</text>
+    <text x="24" y="110" font-family="Inter, PingFang SC, sans-serif" font-size="12" fill="#57534e">章，按依赖顺序排好</text>
+    <g transform="translate(24 134)">
+      <g fill="#d97706">
+        <rect width="10" height="10" rx="2"/><rect x="18" width="10" height="10" rx="2"/><rect x="36" width="10" height="10" rx="2"/><rect x="54" width="10" height="10" rx="2"/><rect x="72" width="10" height="10" rx="2"/><rect x="90" width="10" height="10" rx="2"/><rect x="108" width="10" height="10" rx="2"/><rect x="126" width="10" height="10" rx="2"/><rect x="144" width="10" height="10" rx="2"/><rect x="162" width="10" height="10" rx="2"/>
+      </g>
+      <g fill="#d6d3d1">
+        <rect y="18" width="10" height="10" rx="2"/><rect x="18" y="18" width="10" height="10" rx="2"/><rect x="36" y="18" width="10" height="10" rx="2"/><rect x="54" y="18" width="10" height="10" rx="2"/><rect x="72" y="18" width="10" height="10" rx="2"/><rect x="90" y="18" width="10" height="10" rx="2"/><rect x="108" y="18" width="10" height="10" rx="2"/><rect x="126" y="18" width="10" height="10" rx="2"/><rect x="144" y="18" width="10" height="10" rx="2"/><rect x="162" y="18" width="10" height="10" rx="2"/>
+        <rect y="36" width="10" height="10" rx="2"/><rect x="18" y="36" width="10" height="10" rx="2"/><rect x="36" y="36" width="10" height="10" rx="2"/><rect x="54" y="36" width="10" height="10" rx="2"/><rect x="72" y="36" width="10" height="10" rx="2"/><rect x="90" y="36" width="10" height="10" rx="2"/><rect x="108" y="36" width="10" height="10" rx="2"/><rect x="126" y="36" width="10" height="10" rx="2"/><rect x="144" y="36" width="10" height="10" rx="2"/><rect x="162" y="36" width="10" height="10" rx="2"/>
+        <rect y="54" width="10" height="10" rx="2"/><rect x="18" y="54" width="10" height="10" rx="2"/><rect x="36" y="54" width="10" height="10" rx="2"/><rect x="54" y="54" width="10" height="10" rx="2"/><rect x="72" y="54" width="10" height="10" rx="2"/><rect x="90" y="54" width="10" height="10" rx="2"/><rect x="108" y="54" width="10" height="10" rx="2"/><rect x="126" y="54" width="10" height="10" rx="2"/><rect x="144" y="54" width="10" height="10" rx="2"/><rect x="162" y="54" width="10" height="10" rx="2"/>
+      </g>
+    </g>
+    <text x="24" y="214" font-family="Inter, PingFang SC, sans-serif" font-size="12" fill="#78716c">13 模块 · 53 节 · 26 图</text>
+  </g>
+
+  <g transform="translate(250 452)" filter="url(#shadow2)">
+    <rect width="290" height="76" rx="18" fill="#171a1f" stroke="#2c313a"/>
+    <text x="20" y="30" font-family="Inter, PingFang SC, sans-serif" font-size="12" fill="#b8a07a">波动拖累</text>
+    <text x="20" y="58" font-family="Georgia, serif" font-size="24" fill="#f3f4f6">g ≈ a − σ²/2</text>
+  </g>
+</svg>

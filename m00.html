@@ -26,8 +26,11 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
-      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
-      <details class="navMod current" data-id="m00" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod " data-id="zero" >
+          <summary><span class="car"></span><a class="navModTitle" href="zero.html">零基础起步｜先懂这 10 件事</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="zero.html#%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%80%E6%9D%A1%E4%B8%BB%E7%BA%BF">从零开始的一条主线</a></li></ul>
+        </details><details class="navMod current" data-id="m00" open>
           <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜术语背景与功能地图</a><span class="navDone">✓</span></summary>
           <ul class="navChs"><li><a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">术语与背景</a></li><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
         </details>
@@ -90,7 +93,7 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/14</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
@@ -105,7 +108,7 @@
     <main class="article" id="content"><h1>开始之前｜术语背景与功能地图</h1>
 <blockquote>
 <p>这套课程不要求你读数据库，也不要求你写代码。它首先是一本理论教材：<strong>先补背景，再讲原理，最后告诉你这个原理在参考项目里落在哪个菜单、哪个页面。</strong></p>
-<p>读法很简单：遇到 CAPM、α、β、IC、PBO 这些词，先在这一页查一句人话解释；再回章节看公式和推导；最后按功能地图打开页面看一眼。不要一上来就背符号，也不要假装自己已经懂了。</p>
+<p>完全零基础的话，先读 <a href="zero.html">零基础起步</a>；再回到这一页查术语。遇到 CAPM、α、β、IC、PBO 这些词，先在这一页查一句人话解释；再回章节看公式和推导；最后按功能地图打开页面看一眼。不要一上来就背符号，也不要假装自己已经懂了。</p>
 </blockquote>
 <h2 id="术语与背景">术语与背景<a class="anchor" href="#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF" aria-label="直达本段">#</a></h2>
 <h3 id="为什么先读这一页">为什么先读这一页<a class="anchor" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E8%AF%BB%E8%BF%99%E4%B8%80%E9%A1%B5" aria-label="直达本段">#</a></h3>
@@ -778,7 +781,7 @@
 </main>
     <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">术语与背景</a><ol class="tocSub"><li><a href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E8%AF%BB%E8%BF%99%E4%B8%80%E9%A1%B5">为什么先读这一页</a></li><li><a href="#%E4%B8%89%E4%B8%AA%E6%9C%80%E5%B0%8F%E7%9B%B4%E8%A7%89">三个最小直觉</a></li><li><a href="#CAPM%EF%BC%9A%E5%85%88%E6%8A%8A%E5%AE%83%E5%BD%93%E6%88%90%E4%B8%80%E6%8A%8A%E2%80%9C%E5%9F%BA%E5%87%86%E5%B0%BA%E2%80%9D">CAPM：先把它当成一把“基准尺”</a></li><li><a href="#%E5%9B%A0%E5%AD%90%E6%A8%A1%E5%9E%8B%E7%BC%A9%E5%86%99%E5%AF%B9%E7%85%A7%E8%A1%A8">因子模型缩写对照表</a></li><li><a href="#%E9%80%9A%E7%94%A8%E6%9C%AF%E8%AF%AD%E9%80%9F%E6%9F%A5">通用术语速查</a></li><li><a href="#%E5%85%AC%E5%BC%8F%E9%87%8C%E7%9A%84%E5%B8%8C%E8%85%8A%E5%AD%97%E6%AF%8D%E6%80%8E%E4%B9%88%E8%AF%BB">公式里的希腊字母怎么读</a></li></ol></li><li><a href="#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a><ol class="tocSub"><li><a href="#%E6%80%8E%E4%B9%88%E7%94%A8%E8%BF%99%E5%BC%A0%E5%9C%B0%E5%9B%BE">怎么用这张地图</a></li><li><a href="#%E6%A8%A1%E5%9D%970%EF%BD%9C%E5%AF%BC%E8%AE%BA">模块 0｜导论</a></li><li><a href="#%E6%A8%A1%E5%9D%971%EF%BD%9C%E7%BB%9F%E8%AE%A1%E5%9C%B0%E5%9F%BA">模块 1｜统计地基</a></li><li><a href="#%E6%A8%A1%E5%9D%972%EF%BD%9C%E5%9B%A0%E5%AD%90%E7%A0%94%E7%A9%B6">模块 2｜因子研究</a></li><li><a href="#%E6%A8%A1%E5%9D%973%EF%BD%9C%E5%9B%9E%E6%B5%8B%E7%A7%91%E5%AD%A6">模块 3｜回测科学</a></li><li><a href="#%E6%A8%A1%E5%9D%974%EF%BD%9C%E7%BB%A9%E6%95%88%E8%AF%84%E4%BC%B0">模块 4｜绩效评估</a></li><li><a href="#%E6%A8%A1%E5%9D%975%EF%BD%9C%E7%BB%84%E5%90%88%E4%B8%8E%E4%BB%93%E4%BD%8D">模块 5｜组合与仓位</a></li><li><a href="#%E6%A8%A1%E5%9D%976%EF%BD%9C%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%E6%9E%B6%E6%9E%84">模块 6｜交易系统架构</a></li><li><a href="#%E6%A8%A1%E5%9D%977%EF%BD%9C%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0">模块 7｜机器学习</a></li><li><a href="#%E6%A8%A1%E5%9D%978%EF%BD%9C%E7%A0%94%E7%A9%B6%E5%B7%A5%E7%A8%8B%E5%8C%96">模块 8｜研究工程化</a></li><li><a href="#%E6%A8%A1%E5%9D%979%EF%BD%9C%E5%BE%AE%E8%A7%82%E7%BB%93%E6%9E%84%E4%B8%8EA%E8%82%A1">模块 9｜微观结构与 A 股</a></li><li><a href="#%E6%A8%A1%E5%9D%9710%EF%BD%9C%E5%BF%83%E6%80%81%E9%A2%84%E6%9C%9F%E4%B8%8E%E8%B7%AF%E7%BA%BF">模块 10｜心态预期与路线</a></li><li><a href="#%E6%9C%80%E5%90%8E%E4%B8%80%E5%8F%A5">最后一句</a></li></ol></li></ol></aside>
   </div>
-  <footer class="pager"><span class="ph"></span> <a class="next" href="m0.html"><span>下一篇</span>模块 0｜导论</a></footer>
+  <footer class="pager"><a class="prev" href="zero.html"><span>上一篇</span>零基础起步｜先懂这 10 件事</a> <a class="next" href="m0.html"><span>下一篇</span>模块 0｜导论</a></footer>
 </div>
 <button class="tocFab" id="tocFab" type="button" aria-label="打开本章目录" aria-expanded="false">☰</button>
 <nav class="tocPanel" id="tocPanel" aria-label="本章目录"></nav>

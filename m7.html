@@ -26,8 +26,11 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
-      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
-      <details class="navMod " data-id="m00" >
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod " data-id="zero" >
+          <summary><span class="car"></span><a class="navModTitle" href="zero.html">零基础起步｜先懂这 10 件事</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="zero.html#%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%80%E6%9D%A1%E4%B8%BB%E7%BA%BF">从零开始的一条主线</a></li></ul>
+        </details><details class="navMod " data-id="m00" >
           <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜术语背景与功能地图</a><span class="navDone">✓</span></summary>
           <ul class="navChs"><li><a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">术语与背景</a></li><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
         </details>
@@ -90,19 +93,22 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/14</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 7｜机器学习</div>
     <a class="termLink" href="./m00.html#术语与背景" title="查 CAPM、α、β、IC 等术语的背景解释">术语表</a>
-    <span class="readMeta">约 24 分钟</span>
+    <span class="readMeta">约 25 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
   <div class="pageWrap">
     <main class="article" id="content"><h1>模块7｜机器学习</h1>
+<blockquote>
+<p><strong>读前背景（零基础）</strong>：这一章会用到“特征、标签、过拟合”。如果还不熟，先读 <a href="zero.html">零基础起步</a> 的 06、07 节。本章先回答一个问题：<strong>机器学习在量化里到底放大什么？</strong></p>
+</blockquote>
 <p>机器学习在量化里的名声两极：要么被吹成点石成金，要么被贬为高级过拟合器。本模块要你站在中间——知道它在哪里有效（放大微弱的真实信号）、在哪里失效（低信噪比数据上的高复杂度模型），以及把它安全接到参考项目上需要哪些工程纪律。四章：认知差异（7.1）、特征工程与重要性解读（7.2）、Walk-forward 与滚动验证（7.3）、ML 工程坑（7.4）。核心立场：量化 ML 的成败一半在方法论（克制），一半在工程（训练与推理分离）。</p>
 <h2 id="7.1量化ML与Kaggle的区别">7.1 量化 ML 与 Kaggle 的区别<a class="anchor" href="#7.1%E9%87%8F%E5%8C%96ML%E4%B8%8EKaggle%E7%9A%84%E5%8C%BA%E5%88%AB" aria-label="直达本段">#</a></h2>
 <h3 id="学习目标">学习目标<a class="anchor" href="#%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87" aria-label="直达本段">#</a></h3>

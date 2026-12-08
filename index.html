@@ -26,8 +26,11 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
-      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
-      <details class="navMod " data-id="m00" >
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod " data-id="zero" >
+          <summary><span class="car"></span><a class="navModTitle" href="zero.html">零基础起步｜先懂这 10 件事</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="zero.html#%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%80%E6%9D%A1%E4%B8%BB%E7%BA%BF">从零开始的一条主线</a></li></ul>
+        </details><details class="navMod " data-id="m00" >
           <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜术语背景与功能地图</a><span class="navDone">✓</span></summary>
           <ul class="navChs"><li><a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">术语与背景</a></li><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
         </details>
@@ -90,7 +93,7 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/14</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
@@ -102,15 +105,24 @@
     <p class="eyebrow">PERSONAL QUANT · 个人量化研究课程</p>
     <h1>数据分析笔记</h1>
     <p class="sub">数据分析与交易系统实战教程 · 参考案例</p>
-    <p class="upd">更新于 2026-12-08 · 13 个学习单元 · 术语 + 原理 + 功能地图，不要求读库/写代码</p>
+    <p class="upd">更新于 2026-12-08 · 14 个学习单元 · 术语 + 原理 + 功能地图，不要求读库/写代码</p>
     <div class="progressBar"><i id="heroFill"></i></div>
-    <p class="pdone">已完成 <strong id="heroDone">0</strong> / <span id="heroTotal">13</span> 个学习单元</p>
-    <a class="entryBtn" id="startBtn" href="m00.html">开始学习 →</a>
+    <p class="pdone">已完成 <strong id="heroDone">0</strong> / <span id="heroTotal">14</span> 个学习单元</p>
+    <a class="entryBtn" id="startBtn" href="zero.html">开始学习 →</a>
   </section>
   <section class="stage">
-      <div class="stageHead"><h2>阶段 1 · 开始之前</h2><span class="stageDeliv">先补术语背景，再找到每个原理对应的产品入口</span></div>
-      <p class="stageEv">能说出这一章在哪个菜单、哪个页面、打开后看什么；找不到页面时知道它落在哪条流程里</p>
-      <div class="cards"><article class="card" data-mod="m00">
+      <div class="stageHead"><h2>阶段 1 · 开始之前</h2><span class="stageDeliv">先建立十个基础直觉，再找到每个原理对应的产品入口</span></div>
+      <p class="stageEv">能用自己的话解释收益、风险、基准、策略、回测、因子、alpha 与仓位；能说出这一章在哪个菜单、哪个页面、打开后看什么</p>
+      <div class="cards"><article class="card" data-mod="zero">
+          <div class="cardHead"><div class="no">零</div><div>
+            <h3><a href="zero.html">零基础起步｜先懂这 10 件事</a></h3>
+            <p class="desc">股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统；不要求公式和代码</p>
+          </div></div>
+          <details class="chsWrap"><summary>1 章 · 展开目录</summary>
+            <ul class="chs"><li><a href="zero.html#%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%80%E6%9D%A1%E4%B8%BB%E7%BA%BF">从零开始的一条主线</a></li></ul>
+          </details>
+          <div class="cardFoot"><span class="tag" data-tag-id="zero">未完成</span><a class="enter" href="zero.html">进入模块 →</a></div>
+        </article><article class="card" data-mod="m00">
           <div class="cardHead"><div class="no">导</div><div>
             <h3><a href="m00.html">开始之前｜术语背景与功能地图</a></h3>
             <p class="desc">先补 CAPM、α、β、IC 等术语背景，再按功能地图找菜单和页面；不读数据库也能学</p>

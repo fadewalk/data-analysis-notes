@@ -26,8 +26,11 @@
     <nav class="tree" id="tree" aria-label="课程目录">
       <p class="treeRoot">课程模块</p>
       <details class="navStage" open>
-      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/1</span></summary>
-      <details class="navMod " data-id="m00" >
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod " data-id="zero" >
+          <summary><span class="car"></span><a class="navModTitle" href="zero.html">零基础起步｜先懂这 10 件事</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="zero.html#%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%80%E6%9D%A1%E4%B8%BB%E7%BA%BF">从零开始的一条主线</a></li></ul>
+        </details><details class="navMod " data-id="m00" >
           <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜术语背景与功能地图</a><span class="navDone">✓</span></summary>
           <ul class="navChs"><li><a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">术语与背景</a></li><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
         </details>
@@ -90,7 +93,7 @@
       </details>
     </details>
     </nav>
-    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/13</span><a href="./index.html">课程首页</a></div></aside>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/14</span><a href="./index.html">课程首页</a></div></aside>
 <div class="main">
   <header class="topbar">
     <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
@@ -103,6 +106,9 @@
   </header>
   <div class="pageWrap">
     <main class="article" id="content"><h1>模块9｜微观结构与 A 股：在真实市场的约束里做量化</h1>
+<blockquote>
+<p><strong>读前背景（零基础）</strong>：这一章会用到“订单簿、价差、T+1”。如果还不熟，先读 <a href="zero.html">零基础起步</a> 的 05、10 节。本章先回答一个问题：<strong>为什么回测里按收盘价成交，现实里可能做不到？</strong></p>
+</blockquote>
 <p>前八个模块默认&quot;市场是光滑的&quot;：信号成立就能成交，成交价就是收盘价。本模块补上最后的现实层——订单簿与流动性如何给你的进出定价（9.1）、A 股制度约束如何改写策略结论与数据管道（9.2）、一个真实因子的完整证伪过程（9.3）、以及个人量化的合规红线（9.4）。</p>
 <h2 id="9.1订单簿与流动性：spread是流动性的价格">9.1 订单簿与流动性：spread 是流动性的价格<a class="anchor" href="#9.1%E8%AE%A2%E5%8D%95%E7%B0%BF%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%EF%BC%9Aspread%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E4%BB%B7%E6%A0%BC" aria-label="直达本段">#</a></h2>
 <h3 id="学习目标">学习目标<a class="anchor" href="#%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87" aria-label="直达本段">#</a></h3>

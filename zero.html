@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>零基础起步｜先懂这 10 件事 · 数据分析笔记</title>
+<meta name="description" content="股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统；不要求公式和代码">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="零基础起步｜先懂这 10 件事">
+<meta property="og:description" content="股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统；不要求公式和代码">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body data-page-id="zero" data-page-title="零基础起步｜先懂这 10 件事">
+<div class="progress"><i id="progressBar"></i></div>
+<a class="skip" href="#content">跳到正文</a>
+<div class="navBackdrop" id="navBackdrop"></div>
+<aside class="sidebar" id="courseNav" aria-label="课程目录"><div class="sidebarHead">
+      <a class="brand" href="./index.html">数据分析笔记<small>数据分析与交易系统实战教程 · 参考案例</small></a>
+      <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
+    </div>
+    <div class="searchBox">
+      <input id="searchInput" type="search" placeholder="搜索章节 / 概念（按 /）" autocomplete="off" aria-label="搜索课程">
+      <div class="searchResults" id="searchResults"></div>
+    </div>
+    <nav class="tree" id="tree" aria-label="课程目录">
+      <p class="treeRoot">课程模块</p>
+      <details class="navStage" open>
+      <summary><span class="car"></span><span>开始之前</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod current" data-id="zero" open>
+          <summary><span class="car"></span><a class="navModTitle" href="zero.html">零基础起步｜先懂这 10 件事</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="zero.html#%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%80%E6%9D%A1%E4%B8%BB%E7%BA%BF">从零开始的一条主线</a></li></ul>
+        </details><details class="navMod " data-id="m00" >
+          <summary><span class="car"></span><a class="navModTitle" href="m00.html">开始之前｜术语背景与功能地图</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">术语与背景</a></li><li><a href="m00.html#%E5%8A%9F%E8%83%BD%E5%9C%B0%E5%9B%BE%EF%BC%9A%E5%8E%9F%E7%90%86%E2%86%92%E8%8F%9C%E5%8D%95%E2%86%92%E6%93%8D%E4%BD%9C">功能地图：原理 → 菜单 → 操作</a></li></ul>
+        </details>
+      
+    </details><details class="navStage" open>
+      <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod " data-id="m0" >
+          <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E5%8F%82%E8%80%83%E9%A1%B9%E7%9B%AE">0.2 机构怎么做 vs 参考项目</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
+        </details><details class="navMod " data-id="m1" >
+          <summary><span class="car"></span><a class="navModTitle" href="m1.html">模块 1｜统计地基</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m1.html#1.1%E5%AF%B9%E6%95%B0%E6%94%B6%E7%9B%8A%E4%B8%8E%E6%B3%A2%E5%8A%A8%E6%8B%96%E7%B4%AF">1.1 对数收益与波动拖累</a></li><li><a href="m1.html#1.2%E5%88%86%E5%B8%83%E4%B8%8E%E7%9F%A9%EF%BC%9A%E4%BD%A0%E7%9A%84%E6%94%B6%E7%9B%8A%E4%B8%8D%E6%98%AF%E6%AD%A3%E6%80%81%E7%9A%84">1.2 分布与矩：你的收益不是正态的</a></li><li><a href="m1.html#1.3%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%EF%BC%9A%E5%A4%9A%E5%B0%91%E6%A0%B7%E6%9C%AC%E6%89%8D%E6%95%A2%E4%B8%8B%E7%BB%93%E8%AE%BA">1.3 假设检验与置信区间：多少样本才敢下结论</a></li><li><a href="m1.html#1.4%E5%A4%9A%E9%87%8D%E6%A3%80%E9%AA%8C%EF%BC%9A262%E4%B8%AA%E5%80%99%E9%80%89%E9%87%8C%E6%B2%A1%E6%9C%89%E5%AE%9D%E8%97%8F%E4%B8%8D%E6%98%AF%E5%9D%8F%E6%B6%88%E6%81%AF">1.4 多重检验：262 个候选里没有宝藏不是坏消息</a></li></ul>
+        </details>
+      <a class="stageLab" href="lab.html#lab.2%E9%98%B6%E6%AE%B5%E4%B8%80%E4%BA%A4%E4%BB%98%EF%BC%9A%E7%A0%94%E7%A9%B6%E5%81%87%E8%AE%BE%E5%8D%A1%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%AE%A1%E8%AE%A1">阶段实战 →</a>
+    </details><details class="navStage" open>
+      <summary><span class="car"></span><span>验证信号</span><span class="navCnt">0/3</span></summary>
+      <details class="navMod " data-id="m2" >
+          <summary><span class="car"></span><a class="navModTitle" href="m2.html">模块 2｜因子研究</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m2.html#2.1%E5%9B%A0%E5%AD%90%E6%A8%A1%E5%9E%8B%E8%B0%B1%E7%B3%BB%EF%BC%9A%E4%BB%8ECAPM%E5%88%B0%E5%9B%A0%E5%AD%90%E5%8A%A8%E7%89%A9%E5%9B%AD">2.1 因子模型谱系：从 CAPM 到因子动物园</a></li><li><a href="m2.html#2.2%E5%9B%A0%E5%AD%90%E5%88%86%E7%B1%BB%E4%B8%8E%E6%A3%80%E9%AA%8C%E6%8C%87%E6%A0%87%EF%BC%9AIC%E3%80%81%E5%88%86%E5%B1%82%E3%80%81%E6%8D%A2%E6%89%8B">2.2 因子分类与检验指标：IC、分层、换手</a></li><li><a href="m2.html#2.3%E6%A0%87%E5%87%86%E5%85%AB%E6%AD%A5%E6%B5%81%E7%A8%8B%EF%BC%9A%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%83%B3%E6%B3%95%E5%88%B0%E5%8F%AF%E4%B8%8A%E8%B5%84%E9%87%91">2.3 标准八步流程：从一个想法到可上资金</a></li><li><a href="m2.html#2.4%E6%96%B9%E5%90%91%E5%9D%91%EF%BC%9A%E4%B8%80%E8%A1%8C%E7%BC%BA%E5%A4%B1%E7%9A%84%E5%85%83%E6%95%B0%E6%8D%AE%E5%A6%82%E4%BD%95%E6%8A%8A%E5%9B%A0%E5%AD%90%E5%8F%8D%E7%9D%80%E7%94%A8">2.4 方向坑：一行缺失的元数据如何把因子反着用</a></li></ul>
+        </details><details class="navMod " data-id="m3" >
+          <summary><span class="car"></span><a class="navModTitle" href="m3.html">模块 3｜回测科学</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m3.html#3.1%E5%90%91%E9%87%8F%E5%8C%96vs%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E4%B8%A4%E6%9D%A1%E8%BD%A8%E9%81%93">3.1 向量化 vs 事件驱动：回测的两条轨道</a></li><li><a href="m3.html#3.2%E5%89%8D%E8%A7%86%E5%81%8F%E5%B7%AE%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E7%AC%AC%E4%B8%80%E6%9D%80%E6%89%8B">3.2 前视偏差：回测的第一杀手</a></li><li><a href="m3.html#3.3%E6%95%B0%E6%8D%AE%E9%99%B7%E9%98%B1%EF%BC%9A%E5%9B%9E%E6%B5%8B%E7%9A%84%E5%9C%B0%E5%9F%BA%E9%AA%8C%E6%94%B6">3.3 数据陷阱：回测的地基验收</a></li><li><a href="m3.html#3.4%E6%88%90%E6%9C%AC%E6%91%A9%E6%93%A6%EF%BC%9A%E7%A1%AE%E5%AE%9A%E6%80%A7%E6%8B%96%E7%B4%AF%E4%B8%8E%E6%BB%91%E7%82%B9%E9%98%B2%E7%BA%BF">3.4 成本摩擦：确定性拖累与滑点防线</a></li><li><a href="m3.html#3.5%E8%BF%87%E6%8B%9F%E5%90%88%E6%A0%A1%E6%AD%A3%EF%BC%9APBO%E4%B8%8EDeflatedSharpe">3.5 过拟合校正：PBO 与 Deflated Sharpe</a></li></ul>
+        </details><details class="navMod " data-id="m4" >
+          <summary><span class="car"></span><a class="navModTitle" href="m4.html">模块 4｜绩效评估</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m4.html#4.1%E6%8C%87%E6%A0%87%E4%BD%93%E7%B3%BB%E4%B8%8E%E7%8E%B0%E5%AE%9E%E6%A0%87%E5%B0%BA">4.1 指标体系与现实标尺</a></li><li><a href="m4.html#4.2%E5%B9%B4%E5%8C%96%E7%9A%84%E5%9D%91%EF%BC%9A%E4%B8%80%E4%B8%AA%E5%B8%B8%E9%87%8F%E5%BC%95%E5%8F%91%E7%9A%84%C2%B13">4.2 年化的坑：一个常量引发的 ±3%</a></li><li><a href="m4.html#4.3%E5%BD%92%E5%9B%A0%E5%88%86%E6%9E%90%EF%BC%9A%E6%94%B6%E7%9B%8A%E4%BB%8E%E5%93%AA%E6%9D%A5">4.3 归因分析：收益从哪来</a></li><li><a href="m4.html#4.4%E5%B0%BE%E9%83%A8%E9%A3%8E%E9%99%A9%EF%BC%9AVaR%E7%9A%84%E4%B8%89%E7%A7%8D%E5%81%9A%E6%B3%95%E4%B8%8ECVaR">4.4 尾部风险：VaR 的三种做法与 CVaR</a></li></ul>
+        </details>
+      <a class="stageLab" href="lab.html#lab.3%E9%98%B6%E6%AE%B5%E4%BA%8C%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BF%A1%E5%8F%B7%E6%A3%80%E9%AA%8C%E6%8A%A5%E5%91%8A">阶段实战 →</a>
+    </details><details class="navStage" open>
+      <summary><span class="car"></span><span>接入交易系统</span><span class="navCnt">0/2</span></summary>
+      <details class="navMod " data-id="m5" >
+          <summary><span class="car"></span><a class="navModTitle" href="m5.html">模块 5｜组合与仓位</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m5.html#5.1MPT%E4%B8%8E%E5%88%86%E6%95%A3%E5%8C%96">5.1 MPT 与分散化</a></li><li><a href="m5.html#5.2Kelly%E5%85%AC%E5%BC%8F%E4%B8%8E%E4%BB%93%E4%BD%8D%E7%BA%AA%E5%BE%8B">5.2 Kelly 公式与仓位纪律</a></li><li><a href="m5.html#5.3%E6%B3%A2%E5%8A%A8%E7%8E%87%E7%9B%AE%E6%A0%87%E5%8C%96%EF%BC%88voltargeting%EF%BC%89">5.3 波动率目标化（vol targeting）</a></li><li><a href="m5.html#5.4%E4%BB%93%E4%BD%8D%E9%97%B8%E9%97%A8%E5%B7%A5%E7%A8%8B">5.4 仓位闸门工程</a></li></ul>
+        </details><details class="navMod " data-id="m6" >
+          <summary><span class="car"></span><a class="navModTitle" href="m6.html">模块 6｜交易系统架构</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m6.html#6.1%E6%9C%BA%E6%9E%84%E5%88%86%E5%B1%82vs%E5%8F%82%E8%80%83%E9%A1%B9%E7%9B%AE%E7%9A%849%E6%A8%A1%E5%9D%97">6.1 机构分层 vs 参考项目的 9 模块</a></li><li><a href="m6.html#6.2%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E4%B8%8E%E6%97%B6%E7%82%B9%E6%95%B0%E6%8D%AE">6.2 数据管道与时点数据</a></li><li><a href="m6.html#6.3%E8%B0%83%E5%BA%A6%E4%B8%8E%E5%AE%88%E6%8A%A4">6.3 调度与守护</a></li><li><a href="m6.html#6.4%E6%89%A7%E8%A1%8C%E7%B3%BB%E7%BB%9F">6.4 执行系统</a></li><li><a href="m6.html#6.5%E9%A3%8E%E6%8E%A7%E7%B3%BB%E7%BB%9F%E4%B8%89%E9%81%93%E9%97%B8">6.5 风控系统三道闸</a></li></ul>
+        </details>
+      <a class="stageLab" href="lab.html#lab.4%E9%98%B6%E6%AE%B5%E4%B8%89%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BB%8E%E4%BF%A1%E5%8F%B7%E5%88%B0%E6%88%90%E4%BA%A4">阶段实战 →</a>
+    </details><details class="navStage" open>
+      <summary><span class="car"></span><span>扩展并完成实战</span><span class="navCnt">0/4</span></summary>
+      <details class="navMod " data-id="m7" >
+          <summary><span class="car"></span><a class="navModTitle" href="m7.html">模块 7｜机器学习</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m7.html#7.1%E9%87%8F%E5%8C%96ML%E4%B8%8EKaggle%E7%9A%84%E5%8C%BA%E5%88%AB">7.1 量化 ML 与 Kaggle 的区别</a></li><li><a href="m7.html#7.2%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B%E4%B8%8E%E9%87%8D%E8%A6%81%E6%80%A7%E8%A7%A3%E8%AF%BB">7.2 特征工程与重要性解读</a></li><li><a href="m7.html#7.3Walk-forward%E4%B8%8E%E6%BB%9A%E5%8A%A8%E9%AA%8C%E8%AF%81">7.3 Walk-forward 与滚动验证</a></li><li><a href="m7.html#7.4ML%E5%B7%A5%E7%A8%8B%E5%9D%91">7.4 ML 工程坑</a></li></ul>
+        </details><details class="navMod " data-id="m8" >
+          <summary><span class="car"></span><a class="navModTitle" href="m8.html">模块 8｜研究工程化</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m8.html#8.1%E5%AE%8C%E6%95%B4%E7%A0%94%E7%A9%B6%E5%BE%AA%E7%8E%AF">8.1 完整研究循环</a></li><li><a href="m8.html#8.2%E9%A2%84%E6%B3%A8%E5%86%8C%E4%B8%8E%E5%8F%AF%E5%A4%8D%E7%8E%B0">8.2 预注册与可复现</a></li><li><a href="m8.html#8.3%E4%B8%80%E4%B8%AA%E7%9C%9F%E5%AE%9E%E5%A4%8D%E7%9B%98">8.3 一个真实复盘</a></li><li><a href="m8.html#8.4%E9%80%80%E5%BD%B9%E6%9C%BA%E5%88%B6">8.4 退役机制</a></li></ul>
+        </details><details class="navMod " data-id="m9" >
+          <summary><span class="car"></span><a class="navModTitle" href="m9.html">模块 9｜微观结构与 A 股</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m9.html#9.1%E8%AE%A2%E5%8D%95%E7%B0%BF%E4%B8%8E%E6%B5%81%E5%8A%A8%E6%80%A7%EF%BC%9Aspread%E6%98%AF%E6%B5%81%E5%8A%A8%E6%80%A7%E7%9A%84%E4%BB%B7%E6%A0%BC">9.1 订单簿与流动性：spread 是流动性的价格</a></li><li><a href="m9.html#9.2A%E8%82%A1%E5%88%B6%E5%BA%A6%E7%BA%A6%E6%9D%9F%EF%BC%9AT%2B1%E3%80%81%E6%B6%A8%E8%B7%8C%E5%81%9C%E4%B8%8E%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E9%87%8C%E7%9A%84%E6%AD%BB%E9%93%BE%E8%B7%AF">9.2 A 股制度约束：T+1、涨跌停与数据管道里的死链路</a></li><li><a href="m9.html#9.3%E4%B8%80%E4%B8%AA%E5%9B%A0%E5%AD%90%E7%9A%84%E8%AF%81%E4%BC%AA%EF%BC%9A%E9%BE%99%E8%99%8E%E6%A6%9C%E4%BA%94%E7%BB%B4%E8%AF%84%E5%88%86%E8%A7%A3%E5%89%96">9.3 一个因子的证伪：龙虎榜五维评分解剖</a></li><li><a href="m9.html#9.4%E5%90%88%E8%A7%84%E8%BE%B9%E7%95%8C%EF%BC%9A%E5%85%AC%E5%BC%80%E6%95%B0%E6%8D%AE%E3%80%81%E4%B8%8D%E7%A2%B0%E5%86%85%E5%B9%95%E3%80%81%E5%BC%80%E6%BA%90%E6%97%B6%E6%9C%BA">9.4 合规边界：公开数据、不碰内幕、开源时机</a></li></ul>
+        </details><details class="navMod " data-id="m10" >
+          <summary><span class="car"></span><a class="navModTitle" href="m10.html">模块 10｜心态预期与路线</a><span class="navDone">✓</span></summary>
+          <ul class="navChs"><li><a href="m10.html#10.1%E4%B8%AA%E4%BA%BA%E9%87%8F%E5%8C%96%E7%9A%84%E7%8E%B0%E5%AE%9E%E9%A2%84%E6%9C%9F%EF%BC%9A%E5%85%88%E6%A0%A1%E5%87%86%E6%A0%87%E5%B0%BA%E5%86%8D%E8%B0%88%E5%8A%AA%E5%8A%9B">10.1 个人量化的现实预期：先校准标尺再谈努力</a></li><li><a href="m10.html#10.2%E4%BB%8E%E9%A1%B9%E7%9B%AE%E5%88%B0%E4%BD%93%E7%B3%BB%EF%BC%9A%E6%8C%89%E6%9D%A0%E6%9D%86%E7%82%B9%E6%8E%92%E5%BA%8F%E7%9A%84%E8%BF%9B%E5%8C%96%E8%B7%AF%E7%BA%BF">10.2 从项目到体系：按杠杆点排序的进化路线</a></li><li><a href="m10.html#10.3%E4%B8%89%E5%B1%82%E4%B9%A6%E5%8D%95%E4%B8%8E%E6%AF%95%E4%B8%9A%E8%AE%BE%E8%AE%A1%EF%BC%9A%E6%8A%8A%E8%AF%BE%E7%A8%8B%E8%A3%85%E8%BF%9B%E4%BD%A0%E7%9A%84%E7%B3%BB%E7%BB%9F">10.3 三层书单与毕业设计：把课程装进你的系统</a></li></ul>
+        </details>
+      <a class="stageLab" href="lab.html#lab.5%E9%98%B6%E6%AE%B5%E5%9B%9B%E4%BA%A4%E4%BB%98%EF%BC%9A%E8%BF%81%E7%A7%BB%E8%80%83%E6%A0%B8">阶段实战 →</a>
+    </details>
+      <details class="navStage" open>
+      <summary><span class="car"></span><span>贯穿实战线</span><span class="navCnt">1</span></summary>
+      <details class="navMod " data-id="lab" >
+        <summary><span class="car"></span><a class="navModTitle" href="lab.html">贯穿实战线</a><span class="navDone">✓</span></summary>
+        <ul class="navChs"><li><a href="lab.html#lab.1%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B8%8E%E6%A0%B7%E4%BE%8B%E6%95%B0%E6%8D%AE">lab.1 使用说明与样例数据</a></li><li><a href="lab.html#lab.2%E9%98%B6%E6%AE%B5%E4%B8%80%E4%BA%A4%E4%BB%98%EF%BC%9A%E7%A0%94%E7%A9%B6%E5%81%87%E8%AE%BE%E5%8D%A1%E4%B8%8E%E6%95%B0%E6%8D%AE%E5%AE%A1%E8%AE%A1">lab.2 阶段一交付：研究假设卡与数据审计</a></li><li><a href="lab.html#lab.3%E9%98%B6%E6%AE%B5%E4%BA%8C%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BF%A1%E5%8F%B7%E6%A3%80%E9%AA%8C%E6%8A%A5%E5%91%8A">lab.3 阶段二交付：信号检验报告</a></li><li><a href="lab.html#lab.4%E9%98%B6%E6%AE%B5%E4%B8%89%E4%BA%A4%E4%BB%98%EF%BC%9A%E4%BB%8E%E4%BF%A1%E5%8F%B7%E5%88%B0%E6%88%90%E4%BA%A4">lab.4 阶段三交付：从信号到成交</a></li><li><a href="lab.html#lab.5%E9%98%B6%E6%AE%B5%E5%9B%9B%E4%BA%A4%E4%BB%98%EF%BC%9A%E8%BF%81%E7%A7%BB%E8%80%83%E6%A0%B8">lab.5 阶段四交付：迁移考核</a></li><li><a href="lab.html#lab.6%E8%AF%84%E5%88%86%E8%A1%A8%E4%B8%8E%E5%9B%9E%E7%BB%83%E7%B4%A2%E5%BC%95">lab.6 评分表与回练索引</a></li></ul>
+      </details>
+    </details>
+    </nav>
+    <div class="navFoot"><span class="navProg" id="navProg">已完成 0/14</span><a href="./index.html">课程首页</a></div></aside>
+<div class="main">
+  <header class="topbar">
+    <button class="menuBtn" id="navBtn" type="button" aria-label="打开课程目录" aria-expanded="false">☰</button>
+    <a class="crumb" href="./index.html">← 课程</a>
+    <div class="docTitle">零基础起步｜先懂这 10 件事</div>
+    <a class="termLink" href="./m00.html#术语与背景" title="查 CAPM、α、β、IC 等术语的背景解释">术语表</a>
+    <span class="readMeta">约 8 分钟</span>
+    <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
+    <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
+  </header>
+  <div class="pageWrap">
+    <main class="article" id="content"><h1>零基础起步｜先懂这 10 件事</h1>
+<blockquote>
+<p>这一页是整门课的前置背景。你不需要金融学位，也不需要会写代码；只要跟着 10 个问题，把“股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统”这些词变成直觉。</p>
+<p>读法：每个小节只记一句“它在回答什么问题”；公式看不懂先跳过，后面模块会展开。读完再进 <a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">术语表</a> 和模块 0。</p>
+</blockquote>
+<h2 id="从零开始的一条主线">从零开始的一条主线<a class="anchor" href="#%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%80%E6%9D%A1%E4%B8%BB%E7%BA%BF" aria-label="直达本段">#</a></h2>
+<h3 id="01股票、指数、市场：你买的到底是什么">01 股票、指数、市场：你买的到底是什么<a class="anchor" href="#01%E8%82%A1%E7%A5%A8%E3%80%81%E6%8C%87%E6%95%B0%E3%80%81%E5%B8%82%E5%9C%BA%EF%BC%9A%E4%BD%A0%E4%B9%B0%E7%9A%84%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88" aria-label="直达本段">#</a></h3>
+<p><strong>股票</strong>是公司所有权的一小份。你买一手某公司的股票，就是买了这家公司很小很小的一部分；价格涨跌，来自买卖双方对公司未来的不同判断。</p>
+<p><strong>指数</strong>是一篮子股票按规则加权算出来的数字，用来代表某一块市场。常听到的沪深 300，选的是 A 股里规模大、流动性好的一批公司；中证 500 更偏中盘。指数不是一家公司，它是市场的“温度计”。</p>
+<p><strong>市场</strong>是所有参与者交易的总和。我们说“今天大盘涨了”，通常说的是某个指数涨了，不是所有股票都涨。</p>
+<p>一句话：<strong>买股票是买公司的一部分；指数是看市场的温度计，不是公司本身。</strong></p>
+<h3 id="02收益与复利：为什么先涨50再跌50不是打平">02 收益与复利：为什么先涨 50% 再跌 50% 不是打平<a class="anchor" href="#02%E6%94%B6%E7%9B%8A%E4%B8%8E%E5%A4%8D%E5%88%A9%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E6%B6%A850%E5%86%8D%E8%B7%8C50%E4%B8%8D%E6%98%AF%E6%89%93%E5%B9%B3" aria-label="直达本段">#</a></h3>
+<p><strong>收益</strong>衡量你赚了或亏了多少。最简单算法：</p>
+<p><code>收益率 =（期末价格 − 期初价格）÷ 期初价格</code></p>
+<p>100 元涨到 110 元，收益 10%；110 元跌回 100 元，亏损约 9.09%，不是 10%。因为第二次的“分母”变了。</p>
+<p><strong>复利</strong>是把赚到的钱继续投进去，让下一轮的基数变大。先涨 50%、再跌 50%，账户变成 <code>1.5 × 0.5 = 0.75</code>，实际亏 25%。涨得越多、跌得越深，要回本越难：亏 50% 需要涨 100% 才回本。</p>
+<p><strong>年化</strong>是把不同长度的收益换算成“一年大概多少”。三年翻倍不等于每年都赚 30%；短样本的年化数字很虚，不能直接当未来收益。</p>
+<p>一句话：<strong>看复合后的钱，不要只看单期百分比；波动本身会吃掉复利。</strong></p>
+<h3 id="03风险：不是“会不会跌”，是“跌了以后有多疼、多久能回来”">03 风险：不是“会不会跌”，是“跌了以后有多疼、多久能回来”<a class="anchor" href="#03%E9%A3%8E%E9%99%A9%EF%BC%9A%E4%B8%8D%E6%98%AF%E2%80%9C%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%B7%8C%E2%80%9D%EF%BC%8C%E6%98%AF%E2%80%9C%E8%B7%8C%E4%BA%86%E4%BB%A5%E5%90%8E%E6%9C%89%E5%A4%9A%E7%96%BC%E3%80%81%E5%A4%9A%E4%B9%85%E8%83%BD%E5%9B%9E%E6%9D%A5%E2%80%9D" aria-label="直达本段">#</a></h3>
+<p><strong>波动率</strong>衡量收益上上下下的程度。它不区分上涨还是下跌，只衡量“晃得厉害不厉害”。</p>
+<p><strong>最大回撤</strong>衡量从历史最高点跌到最低点，最多亏了多少。比如净值从 1.0 跌到 0.7，最大回撤就是 30%。</p>
+<p><strong>恢复天数</strong>衡量从最低点涨回前高需要多久。跌 30% 但三个月回来，和跌 25% 但两年不回来，体验完全不同。</p>
+<p><strong>肥尾</strong>是说：极端事件比“正态分布”预言的更频繁。书上的正态模型说 10σ 事件几乎不可能发生，但真实市场里发生过多次。</p>
+<p>一句话：<strong>风险不只是“跌一次”，而是“跌下去后你能不能扛住、多久能回来”。</strong></p>
+<h3 id="04基准与超额：赚了钱，不等于跑赢">04 基准与超额：赚了钱，不等于跑赢<a class="anchor" href="#04%E5%9F%BA%E5%87%86%E4%B8%8E%E8%B6%85%E9%A2%9D%EF%BC%9A%E8%B5%9A%E4%BA%86%E9%92%B1%EF%BC%8C%E4%B8%8D%E7%AD%89%E4%BA%8E%E8%B7%91%E8%B5%A2" aria-label="直达本段">#</a></h3>
+<p>假设今年市场涨了 20%，你的账户涨了 15%。你确实赚钱了，但<strong>跑输基准 5 个百分点</strong>。如果只看“我赚了 15%”，就会误判自己的能力。</p>
+<p><strong>基准</strong>是“什么都不做”也能拿到的收益。常用宽基指数、等权组合或某个固定策略代替。<strong>超额收益</strong>是你的收益减去基准收益。</p>
+<p>再往下一层，<strong>alpha</strong> 是扣掉市场风险（β）和风格暴露之后，仍然剩下的平均超额收益。它不是“总收益”，而是“别人解释不掉的那部分”。</p>
+<p>一句话：<strong>不谈基准的收益，都是自说自话；先跑赢基准，再谈 alpha。</strong></p>
+<h3 id="05策略、信号、仓位：不是“看涨”两个字">05 策略、信号、仓位：不是“看涨”两个字<a class="anchor" href="#05%E7%AD%96%E7%95%A5%E3%80%81%E4%BF%A1%E5%8F%B7%E3%80%81%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%8D%E6%98%AF%E2%80%9C%E7%9C%8B%E6%B6%A8%E2%80%9D%E4%B8%A4%E4%B8%AA%E5%AD%97" aria-label="直达本段">#</a></h3>
+<p><strong>策略</strong>是一套可以重复执行的买卖规则。它至少要回答四件事：什么条件买、什么条件卖、每次买多少、什么时候不买。</p>
+<p><strong>信号</strong>是“什么时候动手”的触发条件，比如“20 日均线上穿 60 日均线”。<strong>仓位</strong>是“这次拿多少钱下注”。同一个信号，有人满仓、有人 10% 仓位，结果完全不同。</p>
+<p><strong>交易成本</strong>包括手续费、滑点（信号价和成交价的差）和冲击成本（大单把价格推走）。回测里忽略成本，就像开车不算油钱。</p>
+<p>一句话：<strong>策略不是“我看涨”，而是“什么条件、买多少、什么时候卖、成本多少”。</strong></p>
+<h3 id="06回测：用历史模拟，但历史会骗人">06 回测：用历史模拟，但历史会骗人<a class="anchor" href="#06%E5%9B%9E%E6%B5%8B%EF%BC%9A%E7%94%A8%E5%8E%86%E5%8F%B2%E6%A8%A1%E6%8B%9F%EF%BC%8C%E4%BD%86%E5%8E%86%E5%8F%B2%E4%BC%9A%E9%AA%97%E4%BA%BA" aria-label="直达本段">#</a></h3>
+<p><strong>回测</strong>是拿历史数据模拟一套策略：如果当时按规则交易，今天会是什么结果。它是量化研究的实验室，用来低成本地淘汰坏想法。</p>
+<p>回测最容易骗人的三件事：</p>
+<ul>
+<li><strong>前视偏差</strong>：用了当时还不知道的信息。比如用当天收盘价生成的信号，却在当天收盘成交。</li>
+<li><strong>过拟合</strong>：反复调参数，直到历史曲线漂亮；换一段数据就失效。</li>
+<li><strong>忽略成本</strong>：回测里按理想价格全额成交，现实里可能买不到、卖不掉、滑点很大。</li>
+</ul>
+<p>一句话：<strong>回测是用来杀死坏想法的，不是用来证明自己厉害的；回测赚钱，只是拿到实盘考试的准考证。</strong></p>
+<h3 id="07因子：一组股票的共同特征">07 因子：一组股票的共同特征<a class="anchor" href="#07%E5%9B%A0%E5%AD%90%EF%BC%9A%E4%B8%80%E7%BB%84%E8%82%A1%E7%A5%A8%E7%9A%84%E5%85%B1%E5%90%8C%E7%89%B9%E5%BE%81" aria-label="直达本段">#</a></h3>
+<p><strong>因子</strong>是一组股票共同暴露的某种特征。常见的有：小市值（市值小的股票）、价值（估值低的股票）、动量（过去涨得好的股票）、质量（盈利稳定的公司）。</p>
+<p><strong>因子模型</strong>用这些公共特征解释股票收益：某只股票涨，可能不是因为它“有本事”，而是因为它刚好属于小市值/价值/动量这一类。CAPM 只用一个市场因子；Fama-French 三因子再加规模 SMB 和价值 HML。</p>
+<p>因子不是因果，也不是“买了就涨”。它只是说：<strong>这一类股票在历史上倾向一起涨跌；先把这类公共收益扣掉，剩下的才可能是 alpha。</strong></p>
+<p>一句话：<strong>因子是解释收益的“公共说明书”；alpha 是说明书没写到的部分。</strong></p>
+<h3 id="08alpha与beta：市场给的和自己赚的">08 alpha 与 beta：市场给的和自己赚的<a class="anchor" href="#08alpha%E4%B8%8Ebeta%EF%BC%9A%E5%B8%82%E5%9C%BA%E7%BB%99%E7%9A%84%E5%92%8C%E8%87%AA%E5%B7%B1%E8%B5%9A%E7%9A%84" aria-label="直达本段">#</a></h3>
+<p><strong>beta</strong> 衡量一只股票或一条策略对市场的敏感度。β=1.2 的意思是：市场涨 1%，它倾向涨 1.2%；市场跌 1%，它也倾向跌 1.2%。β 不是“总风险”，只是“跟大盘一起动的程度”。</p>
+<p><strong>alpha</strong> 是扣掉市场补偿后剩下的平均收益。CAPM 的公式是：</p>
+<p><code>r_i − r_f = α + β·(r_m − r_f) + ε</code></p>
+<ul>
+<li><code>r_i</code> 是股票或策略收益，<code>r_f</code> 是无风险利率；</li>
+<li><code>r_m</code> 是市场收益，<code>r_m − r_f</code> 是市场风险溢价；</li>
+<li><code>β</code> 是对市场的敏感度；</li>
+<li><code>α</code> 是市场解释不掉的平均收益；</li>
+<li><code>ε</code> 是残差，具体某一天的随机波动。</li>
+</ul>
+<p>例子：无风险利率 2%，市场预期收益 10%，β=1.2，CAPM 说应该给你 <code>2% + 1.2×(10%−2%) = 11.6%</code>。如果实际年化 14%，多出的 2.4% 才是 alpha 的候选；还要看 t 值、样本长度和风格暴露。</p>
+<p>一句话：<strong>beta 是市场给的，alpha 才是你要证明的；β 高只代表涨跌都被放大，不代表更会赚钱。</strong></p>
+<h3 id="09组合与仓位：先想“亏了怎么办”">09 组合与仓位：先想“亏了怎么办”<a class="anchor" href="#09%E7%BB%84%E5%90%88%E4%B8%8E%E4%BB%93%E4%BD%8D%EF%BC%9A%E5%85%88%E6%83%B3%E2%80%9C%E4%BA%8F%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E%E2%80%9D" aria-label="直达本段">#</a></h3>
+<p><strong>组合</strong>是把你的一笔钱分到多个资产/策略上。<strong>分散化</strong>不是“买很多只”，而是“买很多只<strong>且它们不一起跌</strong>”。如果十只股票在同一个行业、同涨同跌，那不叫分散。</p>
+<p><strong>相关性</strong>衡量两个资产一起动的程度。相关性越低，分散效果越好；但危机时相关性会一起升高，平时算出来的分散可能失效。</p>
+<p><strong>仓位</strong>是每个策略/资产占多少钱。<strong>Kelly 公式</strong>回答“理论上押多少能让长期增长最快”，但实务只用 1/4~1/2 Kelly，因为收益和波动都是估计出来的，估计错了全押会爆仓。<strong>vol targeting</strong> 则按市场波动反向调仓位：波动大就少拿，波动小就多拿。</p>
+<p>一句话：<strong>先想“最坏能亏多少、扛不扛得住”，再想“能赚多少”；仓位决定你能不能活到策略生效的那天。</strong></p>
+<h3 id="10交易系统：策略只是冰山一角">10 交易系统：策略只是冰山一角<a class="anchor" href="#10%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%EF%BC%9A%E7%AD%96%E7%95%A5%E5%8F%AA%E6%98%AF%E5%86%B0%E5%B1%B1%E4%B8%80%E8%A7%92" aria-label="直达本段">#</a></h3>
+<p>一条信号从想法到成交，要经过很多层：</p>
+<p><strong>数据 → 研究 → 组合 → 执行 → 风控 → 运维</strong></p>
+<ul>
+<li>数据层：行情、财报、公告，必须按“当时可知”整理；</li>
+<li>研究层：因子、回测、验证；</li>
+<li>组合层：买哪些、各买多少；</li>
+<li>执行层：下单、成交、滑点；</li>
+<li>风控层：仓位上限、止损、熔断；</li>
+<li>运维层：定时任务、监控、告警、复盘。</li>
+</ul>
+<p>参考项目的功能地图就是按这条链路组织的；你不需要读数据库，但要知道每个原理落在哪个菜单、打开后看什么。</p>
+<p>一句话：<strong>策略只是冰山一角；水面下是数据、执行、风控和运维。不会这些，策略再好也落不了地。</strong></p>
+<figure>
+<svg viewBox="0 0 680 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从想法到交易：数据、研究、组合、执行、风控、复盘">
+  <title>从想法到交易的主链路</title>
+  <desc>一条量化策略从数据开始，经过研究、组合、执行、风控，最后回到复盘；任何一层缺失，策略都无法稳定落地。</desc>
+  <defs>
+    <marker id="zeroarrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--fg)">一条策略从想法到交易，要过六道关</text>
+  <rect x="24" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="72" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">数据</text>
+  <text x="72" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">行情 / 财报</text>
+  <text x="72" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">当时可知</text>
+  <rect x="136" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="184" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">研究</text>
+  <text x="184" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">因子 / 回测</text>
+  <text x="184" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">验证</text>
+  <rect x="248" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="296" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">组合</text>
+  <text x="296" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">买什么</text>
+  <text x="296" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">买多少</text>
+  <rect x="360" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="408" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">执行</text>
+  <text x="408" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">下单 / 成交</text>
+  <text x="408" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">滑点</text>
+  <rect x="472" y="56" width="96" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="520" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">风控</text>
+  <text x="520" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">仓位 / 止损</text>
+  <text x="520" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">熔断</text>
+  <rect x="584" y="56" width="72" height="86" rx="8" fill="var(--bg2)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="620" y="84" text-anchor="middle" font-size="13" font-weight="bold" fill="var(--fg)">复盘</text>
+  <text x="620" y="106" text-anchor="middle" font-size="11" fill="var(--fg2)">归因</text>
+  <text x="620" y="124" text-anchor="middle" font-size="11" fill="var(--fg2)">退役</text>
+  <line x1="120" y1="99" x2="132" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <line x1="232" y1="99" x2="244" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <line x1="344" y1="99" x2="356" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <line x1="456" y1="99" x2="468" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <line x1="568" y1="99" x2="580" y2="99" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#zeroarrow)"/>
+  <rect x="24" y="176" width="632" height="52" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="340" y="198" text-anchor="middle" font-size="12" fill="var(--fg)">任何一层缺失，策略都落不了地：数据错 → 研究白做；执行差 → 回测收益吃光；风控缺 → 一次事故出局</text>
+  <text x="340" y="217" text-anchor="middle" font-size="11" fill="var(--fg2)">先按这条链路建立地图，再进模块看每一层的原理和对应菜单</text>
+</svg>
+<figcaption>图 0-1 从想法到交易的主链路：数据 → 研究 → 组合 → 执行 → 风控 → 复盘</figcaption>
+</figure>
+
+<h3 id="建议学习顺序：不要一上来读最难的">建议学习顺序：不要一上来读最难的<a class="anchor" href="#%E5%BB%BA%E8%AE%AE%E5%AD%A6%E4%B9%A0%E9%A1%BA%E5%BA%8F%EF%BC%9A%E4%B8%8D%E8%A6%81%E4%B8%80%E4%B8%8A%E6%9D%A5%E8%AF%BB%E6%9C%80%E9%9A%BE%E7%9A%84" aria-label="直达本段">#</a></h3>
+<p>如果你完全零基础，按这个顺序走，不要从模块 7 机器学习开始：</p>
+<ol>
+<li><strong>第 0 步（1 天）</strong>：这一页 + <a href="m00.html#%E6%9C%AF%E8%AF%AD%E4%B8%8E%E8%83%8C%E6%99%AF">术语表</a>。只求知道每个词在说什么，不背定义。</li>
+<li><strong>第 1 周</strong>：模块 0 导论 + 模块 1 的 1.1~1.2。先建立“收益、复利、波动、回撤”的直觉。</li>
+<li><strong>第 2 周</strong>：模块 1 的 1.3~1.4 + 模块 2 因子研究。先懂“什么叫显著、什么叫 alpha”。</li>
+<li><strong>第 3 周</strong>：模块 3 回测科学 + 模块 4 绩效评估。先懂“回测为什么会骗人、怎么读净值”。</li>
+<li><strong>第 4 周</strong>：模块 5 组合与仓位 + 模块 6 交易系统架构。先懂“怎么不爆仓、系统怎么跑”。</li>
+<li><strong>之后</strong>：模块 7 机器学习、模块 8 研究工程化、模块 9 微观结构、模块 10 心态与路线。<code>lab</code> 实战线放到最后，想动手再读。</li>
+</ol>
+<p><strong>如果今天只有 30 分钟</strong>：先读 02（收益与复利）、04（基准与超额）、06（回测）、08（alpha 与 beta）。这四节最能防止你被“年化 50%”这类话忽悠。</p>
+<p><strong>每章只做三件事</strong>：读懂一个概念 → 在功能地图里找到对应菜单 → 做一次自测。课程不要求你读数据库、写代码；先把判断力建起来。</p>
+</main>
+    <aside class="pageToc" id="pageToc" aria-label="本章目录"><p class="tocTitle">本章</p><ol><li><a href="#%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%9A%84%E4%B8%80%E6%9D%A1%E4%B8%BB%E7%BA%BF">从零开始的一条主线</a><ol class="tocSub"><li><a href="#01%E8%82%A1%E7%A5%A8%E3%80%81%E6%8C%87%E6%95%B0%E3%80%81%E5%B8%82%E5%9C%BA%EF%BC%9A%E4%BD%A0%E4%B9%B0%E7%9A%84%E5%88%B0%E5%BA%95%E6%98%AF%E4%BB%80%E4%B9%88">01 股票、指数、市场：你买的到底是什么</a></li><li><a href="#02%E6%94%B6%E7%9B%8A%E4%B8%8E%E5%A4%8D%E5%88%A9%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%88%E6%B6%A850%E5%86%8D%E8%B7%8C50%E4%B8%8D%E6%98%AF%E6%89%93%E5%B9%B3">02 收益与复利：为什么先涨 50% 再跌 50% 不是打平</a></li><li><a href="#03%E9%A3%8E%E9%99%A9%EF%BC%9A%E4%B8%8D%E6%98%AF%E2%80%9C%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%B7%8C%E2%80%9D%EF%BC%8C%E6%98%AF%E2%80%9C%E8%B7%8C%E4%BA%86%E4%BB%A5%E5%90%8E%E6%9C%89%E5%A4%9A%E7%96%BC%E3%80%81%E5%A4%9A%E4%B9%85%E8%83%BD%E5%9B%9E%E6%9D%A5%E2%80%9D">03 风险：不是“会不会跌”，是“跌了以后有多疼、多久能回来”</a></li><li><a href="#04%E5%9F%BA%E5%87%86%E4%B8%8E%E8%B6%85%E9%A2%9D%EF%BC%9A%E8%B5%9A%E4%BA%86%E9%92%B1%EF%BC%8C%E4%B8%8D%E7%AD%89%E4%BA%8E%E8%B7%91%E8%B5%A2">04 基准与超额：赚了钱，不等于跑赢</a></li><li><a href="#05%E7%AD%96%E7%95%A5%E3%80%81%E4%BF%A1%E5%8F%B7%E3%80%81%E4%BB%93%E4%BD%8D%EF%BC%9A%E4%B8%8D%E6%98%AF%E2%80%9C%E7%9C%8B%E6%B6%A8%E2%80%9D%E4%B8%A4%E4%B8%AA%E5%AD%97">05 策略、信号、仓位：不是“看涨”两个字</a></li><li><a href="#06%E5%9B%9E%E6%B5%8B%EF%BC%9A%E7%94%A8%E5%8E%86%E5%8F%B2%E6%A8%A1%E6%8B%9F%EF%BC%8C%E4%BD%86%E5%8E%86%E5%8F%B2%E4%BC%9A%E9%AA%97%E4%BA%BA">06 回测：用历史模拟，但历史会骗人</a></li><li><a href="#07%E5%9B%A0%E5%AD%90%EF%BC%9A%E4%B8%80%E7%BB%84%E8%82%A1%E7%A5%A8%E7%9A%84%E5%85%B1%E5%90%8C%E7%89%B9%E5%BE%81">07 因子：一组股票的共同特征</a></li><li><a href="#08alpha%E4%B8%8Ebeta%EF%BC%9A%E5%B8%82%E5%9C%BA%E7%BB%99%E7%9A%84%E5%92%8C%E8%87%AA%E5%B7%B1%E8%B5%9A%E7%9A%84">08 alpha 与 beta：市场给的和自己赚的</a></li><li><a href="#09%E7%BB%84%E5%90%88%E4%B8%8E%E4%BB%93%E4%BD%8D%EF%BC%9A%E5%85%88%E6%83%B3%E2%80%9C%E4%BA%8F%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E%E2%80%9D">09 组合与仓位：先想“亏了怎么办”</a></li><li><a href="#10%E4%BA%A4%E6%98%93%E7%B3%BB%E7%BB%9F%EF%BC%9A%E7%AD%96%E7%95%A5%E5%8F%AA%E6%98%AF%E5%86%B0%E5%B1%B1%E4%B8%80%E8%A7%92">10 交易系统：策略只是冰山一角</a></li><li><a href="#%E5%BB%BA%E8%AE%AE%E5%AD%A6%E4%B9%A0%E9%A1%BA%E5%BA%8F%EF%BC%9A%E4%B8%8D%E8%A6%81%E4%B8%80%E4%B8%8A%E6%9D%A5%E8%AF%BB%E6%9C%80%E9%9A%BE%E7%9A%84">建议学习顺序：不要一上来读最难的</a></li></ol></li></ol></aside>
+  </div>
+  <footer class="pager"><span class="ph"></span> <a class="next" href="m00.html"><span>下一篇</span>开始之前｜术语背景与功能地图</a></footer>
+</div>
+<button class="tocFab" id="tocFab" type="button" aria-label="打开本章目录" aria-expanded="false">☰</button>
+<nav class="tocPanel" id="tocPanel" aria-label="本章目录"></nav>
+<script src="./assets/site.js"></script>
+</body>
+</html>

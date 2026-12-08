@@ -16,7 +16,7 @@
 <a class="skip" href="#content">跳到正文</a>
 <div class="navBackdrop" id="navBackdrop"></div>
 <aside class="sidebar" id="courseNav" aria-label="课程目录"><div class="sidebarHead">
-      <a class="brand" href="./index.html">数据分析笔记<small>数据分析与交易系统实战教程 · 基于 AlphaPilot</small></a>
+      <a class="brand" href="./index.html">数据分析笔记<small>数据分析与交易系统实战教程 · 参考案例</small></a>
       <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
     </div>
     <div class="searchBox">
@@ -29,7 +29,7 @@
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
-          <ul class="navChs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E4%BD%A0%E7%9A%84AlphaPilot">0.2 机构怎么做 vs 你的 AlphaPilot</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
+          <ul class="navChs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E5%8F%82%E8%80%83%E9%A1%B9%E7%9B%AE">0.2 机构怎么做 vs 参考项目</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
         </details><details class="navMod " data-id="m1" >
           <summary><span class="car"></span><a class="navModTitle" href="m1.html">模块 1｜统计地基</a><span class="navDone">✓</span></summary>
           <ul class="navChs"><li><a href="m1.html#1.1%E5%AF%B9%E6%95%B0%E6%94%B6%E7%9B%8A%E4%B8%8E%E6%B3%A2%E5%8A%A8%E6%8B%96%E7%B4%AF">1.1 对数收益与波动拖累</a></li><li><a href="m1.html#1.2%E5%88%86%E5%B8%83%E4%B8%8E%E7%9F%A9%EF%BC%9A%E4%BD%A0%E7%9A%84%E6%94%B6%E7%9B%8A%E4%B8%8D%E6%98%AF%E6%AD%A3%E6%80%81%E7%9A%84">1.2 分布与矩：你的收益不是正态的</a></li><li><a href="m1.html#1.3%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%EF%BC%9A%E5%A4%9A%E5%B0%91%E6%A0%B7%E6%9C%AC%E6%89%8D%E6%95%A2%E4%B8%8B%E7%BB%93%E8%AE%BA">1.3 假设检验与置信区间：多少样本才敢下结论</a></li><li><a href="m1.html#1.4%E5%A4%9A%E9%87%8D%E6%A3%80%E9%AA%8C%EF%BC%9A262%E4%B8%AA%E5%80%99%E9%80%89%E9%87%8C%E6%B2%A1%E6%9C%89%E5%AE%9D%E8%97%8F%E4%B8%8D%E6%98%AF%E5%9D%8F%E6%B6%88%E6%81%AF">1.4 多重检验：262 个候选里没有宝藏不是坏消息</a></li></ul>
@@ -226,8 +226,8 @@
 <p><strong>能力阶梯。</strong> 阶段一、二给带解释的完整示范，验收标准是会复现：你复算出同样的关键数字，并能解释每一步。阶段三只给规格和检查点，代码自己写，验收标准是能独立：只给问题、输入和限制，你交出能通过对账的回放。阶段四换数据、换条件，验收标准是能迁移：事先写明预期，事后用新结果解释原结论能不能保留。没通过的评分项不要跳过，按回练章节补完再复测。</p>
 <h3 id="项目印证">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-这条线的顺序就是 AlphaPilot 把&quot;能跑但说不清质量&quot;推进到&quot;科学产出&quot;的顺序：先补研究纪律（0/262 那次筛查，见 m1.4），再补执行层的账（执行漏斗 94% 的计划条目过期，见 m6.4）。你的档案目录可以直接建在项目仓库里，和 <code>src/backend/app/services/rs/playbook/</code> 的研究产物放在一处，等真实数据上的检验流程跑顺了，再把它换成你自己的假设。</p>
+<p><strong>参考项目印证</strong>
+这条线的顺序就是参考项目把&quot;能跑但说不清质量&quot;推进到&quot;科学产出&quot;的顺序：先补研究纪律（0/262 那次筛查，见 m1.4），再补执行层的账（执行漏斗 94% 的计划条目过期，见 m6.4）。你的档案目录可以直接建在项目仓库里，和 <code>src/backend/app/services/rs/playbook/</code> 的研究产物放在一处，等真实数据上的检验流程跑顺了，再把它换成你自己的假设。</p>
 </blockquote>
 <h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>：环境能不能跑？数据集 A 的规模、标的数和起止日期是否与说明一致？</p>
@@ -304,8 +304,8 @@ print(df.ts_code.nunique(), df.trade_date.min().date(), df.trade_date.max().date
 <p><strong>标签对齐。</strong> 本线的时间顺序是：收盘后决策（只用截至 t 日收盘的数据），t+1 日开盘成交，收益从 t+1 日开盘量到 t+6 日开盘。写成代码就是两句话：信号只准向后看（正的 <code>shift</code>），标签才允许向前取（负的 <code>shift</code>）。把这三行的注释抄进你的脚本，后面每次对不上账，先回来核对它们（m3.2）。</p>
 <h3 id="项目印证-2">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-2" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-审计三问里的前两问，AlphaPilot 各踩过一次：list_date 全 NULL，暴露了 as_of 时点过滤没有可用的上市时点锚；2023-09~2026-09 一段共 114.8 万行 volume 单位是&quot;股&quot;不是&quot;手&quot;，靠判别式 <code>amount/(volume×100)/close ≤ 0.15</code> 才定位出来。两处的共同教训是：数据接进来不等于能用，每条管道都要有自己的体检判别式。样例数据里埋的是同一类问题，只是量级小到一眼看不出来。</p>
+<p><strong>参考项目印证</strong>
+审计三问里的前两问，参考项目各踩过一次：list_date 全 NULL，暴露了 as_of 时点过滤没有可用的上市时点锚；2023-09~2026-09 一段共 114.8 万行 volume 单位是&quot;股&quot;不是&quot;手&quot;，靠判别式 <code>amount/(volume×100)/close ≤ 0.15</code> 才定位出来。两处的共同教训是：数据接进来不等于能用，每条管道都要有自己的体检判别式。样例数据里埋的是同一类问题，只是量级小到一眼看不出来。</p>
 </blockquote>
 <h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>：这句直觉能不能被推翻？样例数据能不能直接用——哪里要先处理？</p>
@@ -462,8 +462,8 @@ print(&quot;开盘即涨停:&quot;, int((df.open &gt;= up - 1e-9).sum()), &quot;
 <p><strong>这一版有一个已知的局限。</strong> 示范里的研究线只要求&quot;次日有开盘价&quot;就当作买得进，没有考虑开盘封在涨停上的情况。先带着这个局限把报告写完，阶段三用回放把它兑现成数字。</p>
 <h3 id="项目印证-3">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-3" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-AlphaPilot 的研究引擎对 262 个打法候选（24 种引擎变体+238 候选）做了带校正的批量检验：0 个过线，最好的候选全程夏普只有 0.63。它的闸门和这份报告是同一套三件套——IC 序列 t≥2、分层单调、成本后检验——外加多重检验校正。0 过线不是引擎失败，是候选确实弱。你在样例上得到的结论是&quot;支持&quot;，在真实数据上更常见的结论会是&quot;驳回&quot;或&quot;证据不足&quot;，三种结论对报告的要求完全一样。</p>
+<p><strong>参考项目印证</strong>
+参考项目的研究引擎对 262 个打法候选（24 种引擎变体+238 候选）做了带校正的批量检验：0 个过线，最好的候选全程夏普只有 0.63。它的闸门和这份报告是同一套三件套——IC 序列 t≥2、分层单调、成本后检验——外加多重检验校正。0 过线不是引擎失败，是候选确实弱。你在样例上得到的结论是&quot;支持&quot;，在真实数据上更常见的结论会是&quot;驳回&quot;或&quot;证据不足&quot;，三种结论对报告的要求完全一样。</p>
 </blockquote>
 <h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>：这条 5 日反转信号有没有预测力？成本后还剩多少？样本外还在吗？</p>
@@ -715,8 +715,8 @@ print(np.allclose(sig_fn(close).iloc[:n], sig_fn(close.iloc[:n]), equal_nan=True
 <p><strong>风控规则要有自己的测试。</strong> 一条规则在样本期里一次都没触发，不等于它是对的。给熔断造一个用例：把某一天的净值手工改成亏损 4%，确认第二天的买单全被拦下、卖单照常执行。给波动率目标做冻结测试：改掉今天的未来数据，今天的仓位系数不能变。</p>
 <h3 id="项目印证-4">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-4" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-AlphaPilot 的执行漏斗成交率只有 4.6%，其中 94% 的计划条目过期，是全链路最大的堵点——研究线里看起来能成交的单子，到了执行层大多数没有成。风控侧也交过学费：日亏熔断的误报，根因是每次重启都重新锚定 daily_start_nav。所以回放里的熔断只认账本里连续的净值序列，不允许在重启时重新锚定；被拦下的订单要留日志，否则你连&quot;没成交&quot;这件事都看不见。</p>
+<p><strong>参考项目印证</strong>
+参考项目的执行漏斗成交率只有 4.6%，其中 94% 的计划条目过期，是全链路最大的堵点——研究线里看起来能成交的单子，到了执行层大多数没有成。风控侧也交过学费：日亏熔断的误报，根因是每次重启都重新锚定 daily_start_nav。所以回放里的熔断只认账本里连续的净值序列，不允许在重启时重新锚定；被拦下的订单要留日志，否则你连&quot;没成交&quot;这件事都看不见。</p>
 </blockquote>
 <h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>：阶段二研究线里的收益，有多少能在真实成交约束下兑现？兑现不了的部分是什么？</p>
@@ -937,8 +937,8 @@ if __name__ == &quot;__main__&quot;:
 </code></pre>
 <h3 id="项目印证-5">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-5" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-AlphaPilot 退役 bias_revert 靠的是数据拍板：n=39、T+10 胜率 3%。样本很小，结论照样明确，因为判据在看结果之前就定了。提名官的审计方法论同理：先算战绩，再谈优化。迁移考核要练的就是这种不迁就——新数据说不支持，就写不支持；写下拒绝依据之后，回放和组合验证照常做完，它们验证的是系统行为，不依赖策略成立。</p>
+<p><strong>参考项目印证</strong>
+参考项目退役 bias_revert 靠的是数据拍板：n=39、T+10 胜率 3%。样本很小，结论照样明确，因为判据在看结果之前就定了。提名官的审计方法论同理：先算战绩，再谈优化。迁移考核要练的就是这种不迁就——新数据说不支持，就写不支持；写下拒绝依据之后，回放和组合验证照常做完，它们验证的是系统行为，不依赖策略成立。</p>
 </blockquote>
 <h3 id="动手实验-5">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-5" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>：同一套流程在新数据上还成立吗？换一个条件之后，原来的结论能不能保留？</p>
@@ -1142,8 +1142,8 @@ AlphaPilot 退役 bias_revert 靠的是数据拍板：n=39、T+10 胜率 3%。�
 <p><strong>没通过怎么办。</strong> 按回练章节重读，用一道变式复测，而不是把原题再做一遍：假设卡不过，换一句直觉，十分钟内写出一张新卡；IC 与 t 不过，对&quot;过去 10 日收益取负&quot;重新算一遍两种 t；对账不过，把整手改成 50 股，看恒等式是否仍然成立；换条件不过，换另一个条件，先交预期再领结果。复测还不过，就停在这条线上，先别带着同一个漏洞去真实数据。</p>
 <h3 id="项目印证-6">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-6" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-AlphaPilot 的研究循环里，复核纪律曾收紧为&quot;重试一次再拦&quot;：一次不过可以回练后重来，第二次不过就拦下归档。评分表沿用这条纪律——每个不通过的评分项给一次回练后复测的机会，复测还不过就停下。它比&quot;多试几次总会过&quot;慢，但每一步的证据都是干净的。</p>
+<p><strong>参考项目印证</strong>
+参考项目的研究循环里，复核纪律曾收紧为&quot;重试一次再拦&quot;：一次不过可以回练后重来，第二次不过就拦下归档。评分表沿用这条纪律——每个不通过的评分项给一次回练后复测的机会，复测还不过就停下。它比&quot;多试几次总会过&quot;慢，但每一步的证据都是干净的。</p>
 </blockquote>
 <h3 id="动手实验-6">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-6" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>：四份交付物各自到了哪一级？下一个该回哪一章？</p>

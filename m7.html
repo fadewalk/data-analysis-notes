@@ -16,7 +16,7 @@
 <a class="skip" href="#content">跳到正文</a>
 <div class="navBackdrop" id="navBackdrop"></div>
 <aside class="sidebar" id="courseNav" aria-label="课程目录"><div class="sidebarHead">
-      <a class="brand" href="./index.html">数据分析笔记<small>数据分析与交易系统实战教程 · 基于 AlphaPilot</small></a>
+      <a class="brand" href="./index.html">数据分析笔记<small>数据分析与交易系统实战教程 · 参考案例</small></a>
       <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
     </div>
     <div class="searchBox">
@@ -29,7 +29,7 @@
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
-          <ul class="navChs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E4%BD%A0%E7%9A%84AlphaPilot">0.2 机构怎么做 vs 你的 AlphaPilot</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
+          <ul class="navChs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E5%8F%82%E8%80%83%E9%A1%B9%E7%9B%AE">0.2 机构怎么做 vs 参考项目</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
         </details><details class="navMod " data-id="m1" >
           <summary><span class="car"></span><a class="navModTitle" href="m1.html">模块 1｜统计地基</a><span class="navDone">✓</span></summary>
           <ul class="navChs"><li><a href="m1.html#1.1%E5%AF%B9%E6%95%B0%E6%94%B6%E7%9B%8A%E4%B8%8E%E6%B3%A2%E5%8A%A8%E6%8B%96%E7%B4%AF">1.1 对数收益与波动拖累</a></li><li><a href="m1.html#1.2%E5%88%86%E5%B8%83%E4%B8%8E%E7%9F%A9%EF%BC%9A%E4%BD%A0%E7%9A%84%E6%94%B6%E7%9B%8A%E4%B8%8D%E6%98%AF%E6%AD%A3%E6%80%81%E7%9A%84">1.2 分布与矩：你的收益不是正态的</a></li><li><a href="m1.html#1.3%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%EF%BC%9A%E5%A4%9A%E5%B0%91%E6%A0%B7%E6%9C%AC%E6%89%8D%E6%95%A2%E4%B8%8B%E7%BB%93%E8%AE%BA">1.3 假设检验与置信区间：多少样本才敢下结论</a></li><li><a href="m1.html#1.4%E5%A4%9A%E9%87%8D%E6%A3%80%E9%AA%8C%EF%BC%9A262%E4%B8%AA%E5%80%99%E9%80%89%E9%87%8C%E6%B2%A1%E6%9C%89%E5%AE%9D%E8%97%8F%E4%B8%8D%E6%98%AF%E5%9D%8F%E6%B6%88%E6%81%AF">1.4 多重检验：262 个候选里没有宝藏不是坏消息</a></li></ul>
@@ -95,7 +95,7 @@
   </header>
   <div class="pageWrap">
     <main class="article" id="content"><h1>模块7｜机器学习</h1>
-<p>机器学习在量化里的名声两极：要么被吹成点石成金，要么被贬为高级过拟合器。本模块要你站在中间——知道它在哪里有效（放大微弱的真实信号）、在哪里失效（低信噪比数据上的高复杂度模型），以及把它安全接到 AlphaPilot 上需要哪些工程纪律。四章：认知差异（7.1）、特征工程与重要性解读（7.2）、Walk-forward 与滚动验证（7.3）、ML 工程坑（7.4）。核心立场：量化 ML 的成败一半在方法论（克制），一半在工程（训练与推理分离）。</p>
+<p>机器学习在量化里的名声两极：要么被吹成点石成金，要么被贬为高级过拟合器。本模块要你站在中间——知道它在哪里有效（放大微弱的真实信号）、在哪里失效（低信噪比数据上的高复杂度模型），以及把它安全接到参考项目上需要哪些工程纪律。四章：认知差异（7.1）、特征工程与重要性解读（7.2）、Walk-forward 与滚动验证（7.3）、ML 工程坑（7.4）。核心立场：量化 ML 的成败一半在方法论（克制），一半在工程（训练与推理分离）。</p>
 <h2 id="7.1量化ML与Kaggle的区别">7.1 量化 ML 与 Kaggle 的区别<a class="anchor" href="#7.1%E9%87%8F%E5%8C%96ML%E4%B8%8EKaggle%E7%9A%84%E5%8C%BA%E5%88%AB" aria-label="直达本段">#</a></h2>
 <h3 id="学习目标">学习目标<a class="anchor" href="#%E5%AD%A6%E4%B9%A0%E7%9B%AE%E6%A0%87" aria-label="直达本段">#</a></h3>
 <ul>
@@ -145,8 +145,8 @@
 <p><strong>为什么重要。</strong> 这三条差异决定了量化 ML 的三个必然选择：模型族选浅的（线性回归、浅层梯度提升树），验证协议选时序的（walk-forward，不是 K 折），期望管理选保守的（IC 0.03 就是成功，别拿 Kaggle 的 0.9 AUC 想象量化）。</p>
 <h3 id="项目印证">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-AlphaPilot 的 <code>stock_history</code> 表有约 613 万行日线，看着很&quot;大数据&quot;，但对单一信号的时序检验，你能用的独立时间截面就是 12 年日线 ≈ 2900 个交易日——数据多不等于样本多，这是我在给 pred 层扩 ML 线之前反复提醒自己的第一课。研究线上跑过的候选打法，在严格时序闸门下几乎无一存活，同样印证了低信噪比环境的残酷：问题不在模型不够强，而在信号本身微弱到需要极其克制的方法，才不会被噪声淹没。</p>
+<p><strong>参考项目印证</strong>
+参考项目的 <code>stock_history</code> 表有约 613 万行日线，看着很&quot;大数据&quot;，但对单一信号的时序检验，你能用的独立时间截面就是 12 年日线 ≈ 2900 个交易日——数据多不等于样本多，这是给 pred 层扩 ML 线之前反复提醒的第一课。研究线上跑过的候选打法，在严格时序闸门下几乎无一存活，同样印证了低信噪比环境的残酷：问题不在模型不够强，而在信号本身微弱到需要极其克制的方法，才不会被噪声淹没。</p>
 </blockquote>
 <h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>
@@ -196,7 +196,7 @@ print(ic.mean(), ic.mean() / ic.std()) # mean IC 与 ICIR
 </ul>
 <p>模型复杂度上升，偏差下降、方差上升，总误差是一条 U 形曲线。最优复杂度在“偏差下降的收益”刚好被“方差上升的代价”抵消的位置。</p>
 <p><strong>量化里的特殊性。</strong> 日收益的信噪比极低（R² 常常不到 1%），方差项天然占主导。深度模型有百万级参数，在几千个独立样本上几乎必然过拟合；即使 walk-forward 也只能缓解，不能消除。所以量化 ML 的默认选择是：浅模型、强正则、少特征、滚动验证、集成平均。</p>
-<p><strong>对 AlphaPilot 的含义。</strong> 13 个因子、浅层 GBDT、walk-forward、purge/embargo，这些不是“技术不够新”，而是对低信噪比的尊重。模型的价值不在于拟合得多好，而在于样本外是否稳定；一个 R²=0.5% 但稳定的模型，可能比 R²=5% 但每月变脸的模型更值钱。</p>
+<p><strong>对参考项目的含义。</strong> 13 个因子、浅层 GBDT、walk-forward、purge/embargo，这些不是“技术不够新”，而是对低信噪比的尊重。模型的价值不在于拟合得多好，而在于样本外是否稳定；一个 R²=0.5% 但稳定的模型，可能比 R²=5% 但每月变脸的模型更值钱。</p>
 <figure>
 <svg viewBox="0 0 680 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="偏差方差权衡曲线">
 <title>偏差-方差权衡</title>
@@ -276,11 +276,11 @@ rank_{i,t} = rank(x_{i,t}) / N_t - 0.5                # 截面 rank，落在 [-0
 <pre><code>PSI = Σ_i (p_train_i - p_oot_i) * ln(p_train_i / p_oot_i)
 </code></pre>
 <p>符号：<code>i</code> 是分箱编号，<code>p_train_i</code> 是训练期第 i 箱的样本占比，<code>p_oot_i</code> 是观察期（out-of-time）同一箱的占比，<code>Σ_i</code> 对所有箱求和。直观理解：两期占比越接近，<code>p_train − p_oot</code> 与 <code>ln(p_train/p_oot)</code> 都趋近 0，PSI 就小；某一箱占比从 50% 掉到 30%，这一箱就会贡献明显的正值。算例：两箱占比从 (0.5, 0.5) 变成 (0.7, 0.3)，第一箱贡献 <code>(0.5−0.7)×ln(0.5/0.7) ≈ 0.067</code>，第二箱 <code>(0.5−0.3)×ln(0.5/0.3) ≈ 0.102</code>，PSI ≈ 0.17——落在&quot;警惕&quot;区间。按分位分箱后逐箱比较。经验阈值：PSI &lt; 0.1 稳定；0.1~0.25 警惕；&gt; 0.25 该特征在实盘不可信——分布已经换了人间，模型学到的是旧世界的规律。</p>
-<p><strong>为什么重要。</strong> AlphaPilot 的 ML 线现行为 13 因子 ML 线——只用 13 个因子做特征。这不是算力限制，是选择：低信噪比环境下，几百个弱特征会让模型把噪声当规律，13 个稳定特征让模型没有作弊空间。特征工程的本质是给模型&quot;划定可以学的范围&quot;。</p>
+<p><strong>为什么重要。</strong> 参考项目的 ML 线现行为 13 因子 ML 线——只用 13 个因子做特征。这不是算力限制，是选择：低信噪比环境下，几百个弱特征会让模型把噪声当规律，13 个稳定特征让模型没有作弊空间。特征工程的本质是给模型&quot;划定可以学的范围&quot;。</p>
 <h3 id="项目印证-2">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-2" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-AlphaPilot 的 13 因子 ML 线，候选因子先在研究平台沉淀为 <code>factor_value</code> 的逐日截面，再精选出 13 个跨期稳定、无前视的因子作为特征集。13 这个数字本身就是克制的产物——多加一个特征之前先问三件事：它 12 年里的 PSI 稳不稳？重要性在滚动窗口上复现吗？方向与已知经济学直觉一致吗？三问过不了就不进特征集。在研究线上反复看过候选打法的存活率之后，我更加确信：特征集做减法，比模型做加法更有价值。</p>
+<p><strong>参考项目印证</strong>
+参考项目的 13 因子 ML 线，候选因子先在研究平台沉淀为 <code>factor_value</code> 的逐日截面，再精选出 13 个跨期稳定、无前视的因子作为特征集。13 这个数字本身就是克制的产物——多加一个特征之前先问三件事：它 12 年里的 PSI 稳不稳？重要性在滚动窗口上复现吗？方向与已知经济学直觉一致吗？三问过不了就不进特征集。在研究线上反复看过候选打法的存活率之后，我更加确信：特征集做减法，比模型做加法更有价值。</p>
 </blockquote>
 <h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>
@@ -332,7 +332,7 @@ Python 环境（numpy / LightGBM / SHAP）；特征面板取自 <code>factor_val
 <li><p>PSI 的三个区间阈值分别意味着什么？超阈值怎么办？</p>
 <details><summary>查看答案</summary>PSI<0.1 分布稳定；0.1~0.25 警惕、加强监控；>0.25 特征分布已严重漂移，实盘不可信——从特征集中剔除或改造（如改截面 rank）后再评估。</details>
 </li>
-<li><p>AlphaPilot 的 ML 线为什么只选 13 个因子当特征？</p>
+<li><p>参考项目的 ML 线为什么只选 13 个因子当特征？</p>
 <details><summary>查看答案</summary>低信噪比环境下特征越多，模型越容易把噪声当规律；13 个跨期稳定、无前视的因子构成"小而稳"的特征集，压缩模型的作弊空间，也让重要性解读更可靠。</details>
 </li>
 <li><p><strong>变式迁移</strong>：把特征集从&quot;13 个跨期稳定因子&quot;换成&quot;换市场后新挑的 200 个因子&quot;，上线前你该怎么把关？</p>
@@ -376,8 +376,8 @@ early stopping    用时序后一段做验证集（不是随机验证集）
 <p><strong>为什么重要。</strong> 验证协议是量化 ML 与&quot;曲线好看&quot;之间唯一的防线。协议错了，后面所有指标都是在自欺的基础上精化——越精致的错误越难发现。</p>
 <h3 id="项目印证-3">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-3" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-AlphaPilot 研究线的打法验证坚持时序滚动窗口而不是随机切分：训练窗只吃过去、预测窗只看未来，标签重叠段做 purge，滚动 IC 序列过闸门才叫验证通过。LightGBM 在这条线上只用克制的超参组合——小样本下复杂度就是风险本身。任何一次&quot;调参让 IC 更好看&quot;都值得先问一句：这是信号变强了，还是过拟合变精致了？这句话是我在看过太多漂亮曲线之后给自己立的行为准则。</p>
+<p><strong>参考项目印证</strong>
+参考项目研究线的打法验证坚持时序滚动窗口而不是随机切分：训练窗只吃过去、预测窗只看未来，标签重叠段做 purge，滚动 IC 序列过闸门才叫验证通过。LightGBM 在这条线上只用克制的超参组合——小样本下复杂度就是风险本身。任何一次&quot;调参让 IC 更好看&quot;都值得先问一句：这是信号变强了，还是过拟合变精致了？这句话是看过太多漂亮曲线之后立下的行为准则。</p>
 </blockquote>
 <figure><svg viewBox="0 0 640 280" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -500,8 +500,8 @@ print(ics.mean(), ics.mean() / ics.std())
 <p><strong>为什么重要。</strong> ML 的研究部分（7.1~7.3）决定模型有没有用，工程部分决定它能不能安全地活着。一个会烧穿 CPU 的模型再准也上不了生产——它是平台的地雷，不是资产。</p>
 <h3 id="项目印证-4">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-4" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-AlphaPilot 的 <code>/pred/gate-status</code> 接口曾踩过完整的坑：每个请求都现场训练一遍 LightGBM，而且是 32 线程并发跑，一有流量就烧掉 4~6 核，后端的邻居进程跟着遭殃。修复方式是把训练移出请求路径——预训练落盘、服务启动加载、请求只做推理，修复后 CPU 归零（commit <code>5f933a72</code>）。这次事故沉淀成硬规则：模型必须缓存预训练，训练永远属于离线 job，不属于热路径。</p>
+<p><strong>参考项目印证</strong>
+参考项目的 <code>/pred/gate-status</code> 接口曾踩过完整的坑：每个请求都现场训练一遍 LightGBM，而且是 32 线程并发跑，一有流量就烧掉 4~6 核，后端的邻居进程跟着遭殃。修复方式是把训练移出请求路径——预训练落盘、服务启动加载、请求只做推理，修复后 CPU 归零（commit <code>5f933a72</code>）。这次事故沉淀成硬规则：模型必须缓存预训练，训练永远属于离线 job，不属于热路径。</p>
 </blockquote>
 <h3 id="动手实验-4">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-4" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>

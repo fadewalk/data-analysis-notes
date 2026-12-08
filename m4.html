@@ -16,7 +16,7 @@
 <a class="skip" href="#content">跳到正文</a>
 <div class="navBackdrop" id="navBackdrop"></div>
 <aside class="sidebar" id="courseNav" aria-label="课程目录"><div class="sidebarHead">
-      <a class="brand" href="./index.html">数据分析笔记<small>数据分析与交易系统实战教程 · 基于 AlphaPilot</small></a>
+      <a class="brand" href="./index.html">数据分析笔记<small>数据分析与交易系统实战教程 · 参考案例</small></a>
       <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
     </div>
     <div class="searchBox">
@@ -29,7 +29,7 @@
       <summary><span class="car"></span><span>建立研究基础</span><span class="navCnt">0/2</span></summary>
       <details class="navMod " data-id="m0" >
           <summary><span class="car"></span><a class="navModTitle" href="m0.html">模块 0｜导论</a><span class="navDone">✓</span></summary>
-          <ul class="navChs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E4%BD%A0%E7%9A%84AlphaPilot">0.2 机构怎么做 vs 你的 AlphaPilot</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
+          <ul class="navChs"><li><a href="m0.html#0.1Alpha%E4%BB%8E%E5%93%AA%E6%9D%A5%EF%BC%9A%E6%9C%89%E6%95%88%E5%B8%82%E5%9C%BA%E3%80%81%E6%82%96%E8%AE%BA%E4%B8%8E%E4%B8%89%E7%B1%BB%E4%BC%98%E5%8A%BF">0.1 Alpha 从哪来：有效市场、悖论与三类优势</a></li><li><a href="m0.html#0.2%E6%9C%BA%E6%9E%84%E6%80%8E%E4%B9%88%E5%81%9Avs%E5%8F%82%E8%80%83%E9%A1%B9%E7%9B%AE">0.2 机构怎么做 vs 参考项目</a></li><li><a href="m0.html#0.3%E5%AD%A6%E4%B9%A0%E5%9C%B0%E5%9B%BE%E4%B8%8E%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E">0.3 学习地图与使用说明</a></li></ul>
         </details><details class="navMod " data-id="m1" >
           <summary><span class="car"></span><a class="navModTitle" href="m1.html">模块 1｜统计地基</a><span class="navDone">✓</span></summary>
           <ul class="navChs"><li><a href="m1.html#1.1%E5%AF%B9%E6%95%B0%E6%94%B6%E7%9B%8A%E4%B8%8E%E6%B3%A2%E5%8A%A8%E6%8B%96%E7%B4%AF">1.1 对数收益与波动拖累</a></li><li><a href="m1.html#1.2%E5%88%86%E5%B8%83%E4%B8%8E%E7%9F%A9%EF%BC%9A%E4%BD%A0%E7%9A%84%E6%94%B6%E7%9B%8A%E4%B8%8D%E6%98%AF%E6%AD%A3%E6%80%81%E7%9A%84">1.2 分布与矩：你的收益不是正态的</a></li><li><a href="m1.html#1.3%E5%81%87%E8%AE%BE%E6%A3%80%E9%AA%8C%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%8C%BA%E9%97%B4%EF%BC%9A%E5%A4%9A%E5%B0%91%E6%A0%B7%E6%9C%AC%E6%89%8D%E6%95%A2%E4%B8%8B%E7%BB%93%E8%AE%BA">1.3 假设检验与置信区间：多少样本才敢下结论</a></li><li><a href="m1.html#1.4%E5%A4%9A%E9%87%8D%E6%A3%80%E9%AA%8C%EF%BC%9A262%E4%B8%AA%E5%80%99%E9%80%89%E9%87%8C%E6%B2%A1%E6%9C%89%E5%AE%9D%E8%97%8F%E4%B8%8D%E6%98%AF%E5%9D%8F%E6%B6%88%E6%81%AF">1.4 多重检验：262 个候选里没有宝藏不是坏消息</a></li></ul>
@@ -120,7 +120,7 @@
 <p>95% 置信区间约为 <code>1.0 ± 1.96×1.0</code>，即 <code>[−1.0, 3.0]</code>——跨过 0，你无法说它真的为正。样本拉到 4 年（<code>T天=976</code>），<code>SE ≈ sqrt(244.5/976) ≈ 0.50</code>，区间收窄到 <code>[0.02, 1.98]</code>，才刚够显著。10 年（<code>T天=2440</code>）<code>SE ≈ 0.32</code>，区间约 <code>[0.38, 1.62]</code>。如果真实夏普只有 0.5，1 年的区间约 <code>[−1.46, 2.46]</code>，要把 0 排除掉大约需要 15 年——这就是“个人量化别用一年夏普排名”的数学原因。</p>
 <p><strong>成立条件。</strong> 日收益独立、同分布、方差有限、策略不换、参数不调。任何一条不成立，真实不确定都比公式更大：肥尾让极端日主导估计，波动聚集让有效样本变少，自相关让 <code>T天</code> 虚高，策略筛选和参数搜索则直接引入选择偏差。所以上式是<strong>最乐观的下界</strong>，不是精确置信区间。</p>
 <p><strong>什么时候不适用。</strong> 样本少于 2~3 年、策略中途改过参数、收益有强自相关、或你已经从 N 个候选里挑过冠军时，不要用这个公式给夏普“发证书”。这时应改用 block bootstrap、Deflated Sharpe（m3.5）或直接报告滚动窗口的分布，而不是一个点估计。</p>
-<p><strong>对 AlphaPilot 的含义。</strong> 项目的“最好全程夏普 0.63”不能当成真实能力：若只有一年样本，0.63 的标准误约 1.0；即使按 3 年算，<code>SE ≈ sqrt(244.2/732) ≈ 0.58</code>，95% 区间仍跨 0。它最多说明“这批策略没有明显为正”，和 262 个候选 0 过线的结论一致。所以项目把“样本长度、成本、PBO、Deflated Sharpe”写进闸门，而不是拿一年夏普排名——这不是保守，是估计量本身的性质。</p>
+<p><strong>对参考项目的含义。</strong> 项目的“最好全程夏普 0.63”不能当成真实能力：若只有一年样本，0.63 的标准误约 1.0；即使按 3 年算，<code>SE ≈ sqrt(244.2/732) ≈ 0.58</code>，95% 区间仍跨 0。它最多说明“这批策略没有明显为正”，和 262 个候选 0 过线的结论一致。所以项目把“样本长度、成本、PBO、Deflated Sharpe”写进闸门，而不是拿一年夏普排名——这不是保守，是估计量本身的性质。</p>
 <figure>
 <svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="夏普估计的 95% 置信带随样本年数收窄">
 <title>夏普估计的 95% 置信带</title>
@@ -153,8 +153,8 @@
 
 <h3 id="项目印证">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
-这套指标体系与标尺在 AlphaPilot 里贯穿两条线：研究线的 playbook 批量回测按风险调整口径给候选排名，模拟盘绩效报表按同一套指标出数，夏普标尺（1 可接受 / 1.5 不错 / 2 很强 / 3+ 先怀疑过拟合）是审视自己结果时的默认直觉。这个标尺在项目实战中反复起到&quot;降温&quot;作用——一个候选回测曲线再漂亮，先问三件事：样本多长、成本扣了没、校正后夏普还剩多少。指标体系的用途不是庆祝，是防止自己被自己的曲线骗。</p>
+<p><strong>参考项目印证</strong>
+这套指标体系与标尺在参考项目里贯穿两条线：研究线的 playbook 批量回测按风险调整口径给候选排名，模拟盘绩效报表按同一套指标出数，夏普标尺（1 可接受 / 1.5 不错 / 2 很强 / 3+ 先怀疑过拟合）是审视自己结果时的默认直觉。这个标尺在项目实战中反复起到&quot;降温&quot;作用——一个候选回测曲线再漂亮，先问三件事：样本多长、成本扣了没、校正后夏普还剩多少。指标体系的用途不是庆祝，是防止自己被自己的曲线骗。</p>
 </blockquote>
 <h3 id="动手实验">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C" aria-label="直达本段">#</a></h3>
 <p><strong>我们要回答的问题</strong>：同一份净值序列，四个核心指标（夏普、Sortino、Calmar、最大回撤+恢复天数）各自给出什么数？切成上涨年/下跌年后，Sortino 与 Sharpe 的排序会不会反转？</p>
@@ -229,7 +229,7 @@ calmar  = ann_return / abs(max_dd)     # Calmar
 <p>白话直觉：年化是&quot;翻译&quot;，把不同长度的收益翻成同一种语言来比较。翻译汇率错了（基数不对），所有翻译结果一起错——而且错得很整齐，单份报表里根本看不出来。</p>
 <h3 id="项目印证-2">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-2" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
+<p><strong>参考项目印证</strong>
 项目曾混用 244/252/250 三种年化基数，历史数字差 ±3%；现已统一 CML 常量 244，并禁止在业务代码里写本地字面量。这个案例的价值在于它不是数学错误而是工程错误：每个人单看自己的报表都对，拼到一起就互相矛盾。口径类 bug（年化基数、复权口径、单位口径——见 m3.3）的共同特征是&quot;局部正确、全局失真&quot;，修法都是收敛到唯一定义点并禁止散写——靠自觉不靠机制的约定，最终都会被某次赶工破坏。</p>
 </blockquote>
 <h3 id="动手实验-2">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-2" aria-label="直达本段">#</a></h3>
@@ -303,7 +303,7 @@ calmar  = ann_return / abs(max_dd)     # Calmar
 <p>为什么重要：夏普 1.5 且 α 显著的策略可以放大；夏普 1.5 但全部来自某一次押注或单一风格暴露的策略，风格反转时原形毕露。归因决定的是&quot;敢不敢加钱&quot;，而不只是报表&quot;好不好看&quot;。</p>
 <h3 id="项目印证-3">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-3" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
+<p><strong>参考项目印证</strong>
 项目已落地 style_attribution 三视角，把组合收益沿风格维度拆解评估，充当 pms 组合层与研究层之间的桥梁：研究线回答&quot;这个信号有 α 吗&quot;（m2 的 IC 与分层回测），归因层回答&quot;实盘组合的收益里有多少真是 α&quot;。两层的分工恰好对应本节两个公式——分层看的是因子对横截面的解释力，归因看的是单条净值对风格面的暴露。口径打通之后，&quot;策略排名靠前&quot;才第一次能翻译成&quot;组合里该给多少权重&quot;。</p>
 </blockquote>
 <h3 id="动手实验-3">动手实验<a class="anchor" href="#%E5%8A%A8%E6%89%8B%E5%AE%9E%E9%AA%8C-3" aria-label="直达本段">#</a></h3>
@@ -378,7 +378,7 @@ print(model.summary())        # α 的 t 值 &gt; 2 才谈得上“有 α”
 <p>为什么重要：夏普与回撤都建立在&quot;平均&quot;上，尾部是平均看不见的维度。参数法在肥尾下的低估不是精度问题而是方向性错误——你以为的百年一遇，实际十年一遇。</p>
 <h3 id="项目印证-4">项目印证<a class="anchor" href="#%E9%A1%B9%E7%9B%AE%E5%8D%B0%E8%AF%81-4" aria-label="直达本段">#</a></h3>
 <blockquote>
-<p><strong>我的项目印证</strong>
+<p><strong>参考项目印证</strong>
 项目已在报表口径落地 EWMA VaR（λ=0.94），当前状态是 wired=False——度量口径已实现并出数，但尚未接线进主链路（如风控闸门）的强制流程。这是一个值得学习的工程姿势：先把度量口径做对、挂在报表上观察一段时间，确认口径稳定后再决定接不接线；直接把新风险度量接到风控闸门上，一旦口径有 bug 就会误伤交易（m6.5 风控三道闸会讲闸门的严肃性）。&quot;报表先行、接线后置&quot;是风险类功能的安全上线路径。</p>
 </blockquote>
 <figure><svg viewBox="0 0 640 320" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
@@ -456,7 +456,7 @@ cvar_hist  = r[r &lt;= var_hist].mean()             # 历史法 CVaR
 <p><code>CVaR_p = E[L | L &gt; VaR_p]</code></p>
 <p>即“超过 VaR 的那条线右边的平均损失”。它满足次可加性，是一致风险度量；同时它告诉你的不是一个点，而是尾部有多重。离散分布下要用积分/加权平均处理 VaR 处的概率质量，不能简单取平均。</p>
 <p><strong>估计方法。</strong> 历史模拟（用经验分位）、参数法（假设正态，最省事也最容易被肥尾打脸）、EWMA（让近期波动权重更高）、EVT（拟合尾部 GPD）、蒙特卡洛（模拟非线性组合）。方法没有绝对优劣，关键是与持仓期限、流动性、数据长度匹配，并做回测（Kupiec/Christoffersen 检验例外次数是否合理）。</p>
-<p><strong>对 AlphaPilot 的含义。</strong> 日报用历史 VaR 给一个直观标尺，EWMA 跟踪波动状态；事中熔断用绝对亏损额，避免“模型说没事”的盲区；CVaR 用来回答“真出事时平均疼多少”。三者不是重复，是三个不同问题：分位线、状态变化、尾部平均。</p>
+<p><strong>对参考项目的含义。</strong> 日报用历史 VaR 给一个直观标尺，EWMA 跟踪波动状态；事中熔断用绝对亏损额，避免“模型说没事”的盲区；CVaR 用来回答“真出事时平均疼多少”。三者不是重复，是三个不同问题：分位线、状态变化、尾部平均。</p>
 <figure>
 <svg viewBox="0 0 680 330" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两个组合 VaR 相同但 CVaR 不同">
 <title>VaR 相同，CVaR 不同</title>

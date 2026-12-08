@@ -100,7 +100,7 @@
     <a class="crumb" href="./index.html">← 课程</a>
     <div class="docTitle">模块 4｜绩效评估</div>
     <a class="termLink" href="./m00.html#术语与背景" title="查 CAPM、α、β、IC 等术语的背景解释">术语表</a>
-    <span class="readMeta">约 22 分钟</span>
+    <span class="readMeta">约 23 分钟</span>
     <button class="doneBtn" id="doneBtn" type="button" aria-pressed="false">标记完成</button>
     <button class="themeBtn" type="button" aria-label="切换主题">🌙</button>
   </header>
@@ -118,6 +118,7 @@
 <li>理解为什么单一指标都会说谎，必须成组读</li>
 </ul>
 <h3 id="正文">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87" aria-label="直达本段">#</a></h3>
+<p><strong>先讲人话。</strong> 两条净值曲线，一条涨得猛、一条回撤小，哪条更好？这一章给你四个指标：夏普、Sortino、Calmar、最大回撤加恢复天数，并告诉你每个指标会在什么情况下骗人。</p>
 <p><strong>夏普比率</strong>：单位波动换来的超额收益，<code>Sharpe = mean(r_excess) / std(r) × sqrt(244)</code>。<code>r_excess = r − r_f</code> 是每期超过无风险利率的部分，<code>mean()</code> 是均值，<code>std(r)</code> 是收益的总波动（上涨、下跌都算风险），<code>sqrt(244)</code> 把日频比率年化成年度口径。算例：日超额均值 0.03%、日波动 1%，日夏普 = 0.03，年化 ≈ 0.03 × √244 ≈ 0.47。它是最通用的&quot;风险调整收益&quot;语言，但把上行波动也当风险惩罚，且会被肥尾欺骗（m1.2）。</p>
 <p><strong>Sortino</strong>：只惩罚下行波动，<code>Sortino = mean(r_excess) / std(r_excess | r_excess &lt; MAR) × sqrt(244)</code>。<code>MAR</code> 是最低可接受收益（minimum acceptable return），单策略通常取 0；<code>std(· | ·)</code> 是条件标准差，只统计&quot;跌破 MAR&quot;的那些日子。对&quot;上涨猛、下跌缓&quot;的策略更公平。注意它与夏普同频年化，否则两者不可比。</p>
 <p><strong>Calmar</strong>：<code>年化收益 / |最大回撤|</code>。<code>|·|</code> 是绝对值；最大回撤通常记成负数（如 −30%），分母取 30%。它把&quot;赚多少&quot;直接挂到&quot;最疼那次有多疼&quot;上，特别适合评估趋势、持仓型策略。</p>
@@ -212,6 +213,7 @@
 <li>警惕&quot;短期样本年化&quot;的噪声放大</li>
 </ul>
 <h3 id="正文-2">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-2" aria-label="直达本段">#</a></h3>
+<p><strong>先讲人话。</strong> 同一份收益，按 244 天、250 天、252 天年化，数字能差 3%。3% 听起来不大，但候选之间的真实差异常常只有 1~2 个点——基数不统一，排行榜直接翻车。这一章讲这个最不起眼的坑。</p>
 <p>年化公式两个：收益按 <code>(1 + R_total)^(244/T) − 1</code> 复利年化；波动按 <code>σ_daily × sqrt(244)</code> 年化（日收益近似独立同分布的假设下）。符号：<code>R_total</code> 是区间累计收益（期末净值 / 期初净值 − 1），<code>T</code> 是区间内的交易日数，<code>σ_daily</code> 是日收益的标准差，<code>244</code> 是 A 股年均交易日数。两个公式里都藏着一个数：<strong>年化基数</strong>。</p>
 <p>基数不统一的危害是系统性的：同一份净值，按 244、252、250 三种基数年化，历史数字差 ±3%。3% 听着不大，但量化研究的常态是候选间真实差异就 1~2 个点——基数不统一，你的排行榜排序直接被翻转，跨模块、跨时间的对比全部失去可比性。更麻烦的是它极难被发现：每份单独的报表都&quot;正确&quot;，只有拼到一起才矛盾。</p>
 <p>工程上的修法不是&quot;大家记住都用 244&quot;，而是<strong>让别处写不了别的数</strong>：基数收敛到常量层的唯一定义，业务代码里禁止写字面量。这是口径类 bug 的通用解法——与 m3.3 的复权口径、单位口径同构。</p>
@@ -264,6 +266,7 @@
 <li>知道项目 style_attribution 三视角的分工与用途</li>
 </ul>
 <h3 id="正文-3">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-3" aria-label="直达本段">#</a></h3>
+<p><strong>先讲人话。</strong> 你的组合赚了 15%，有多少是押对板块，有多少是选对股票，有多少只是市场普涨？这一章讲归因：把收益拆成可解释的来源，而不是只看一个总数。</p>
 <p>Brinson 归因针对&quot;组合 vs 基准&quot;的超额收益，拆成两半：</p>
 <ul>
 <li><strong>配置效应</strong>：你在某板块的权重 w_i 偏离基准权重 w_b_i，乘上该板块基准收益 <code>Σ (w_i − w_b_i) × R_b_i</code>——这是&quot;押对方向&quot;的钱。</li>
@@ -323,6 +326,7 @@
 <li>理解&quot;wired=False&quot;的工程含义：口径先落地，接线是独立决策</li>
 </ul>
 <h3 id="正文-4">正文<a class="anchor" href="#%E6%AD%A3%E6%96%87-4" aria-label="直达本段">#</a></h3>
+<p><strong>先讲人话。</strong> VaR 说“95% 的日子最多亏 3%”，那剩下的 5% 呢？这一章讲尾部风险：VaR 只看一条线，CVaR 看线右边的平均亏损；三种估计方法各有各的盲区。</p>
 <p><strong>VaR（在险价值）</strong>：在置信水平 p（如 95%）下，给定持有期内损失不会超过的水平。三种估计方法：</p>
 <ol>
 <li><strong>参数法</strong>：假设正态分布，<code>VaR_p = μ − z_p × σ</code>。<code>μ</code> 是日收益均值，<code>σ</code> 是日波动，<code>z_p</code> 是标准正态分布在置信水平 p 处的分位数（95% 用 1.65，99% 用 2.33）。VaR 习惯报成负收益或损失额：<code>μ=0</code>、<code>σ=2%</code> 时，95% 日 VaR = <code>0 − 1.65×2% = −3.3%</code>，意思是&quot;约 95% 的交易日亏损不超过 3.3%&quot;。优点是公式一行；致命伤是金融收益肥尾——m1.2 已给过 10σ 级事件（1987 美股、A 股 2015），参数法在这些日子面前形同虚设，<strong>系统性低估尾部风险</strong>。</li>

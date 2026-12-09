@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -14,4 +14,4 @@ This page is the on-ramp for readers with no finance degree and no coding backgr
 
 ## How to read it {#how-to-read}
 
-Read one section at a time and keep only one sentence per section: “what question is this answering?” Skip any formula on the first pass. The Chinese full text is the authoritative version: [零基础起步](/data-analysis-notes/v1.0/docs/zero/).
+Read one section at a time and keep only one sentence per section: “what question is this answering?” Skip any formula on the first pass. The Chinese full text is the authoritative version: [零基础起步](/v1.0/docs/zero/).

@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -18,4 +18,4 @@ Alpha has to come from somewhere: a risk premium, a behavioral bias, a structura
 - The institutional pipeline versus a personal research stack.
 - A reading order that works without a database or production code.
 
-The Chinese full text is authoritative: [模块 0｜导论](/data-analysis-notes/v1.0/docs/m0/).
+The Chinese full text is authoritative: [模块 0｜导论](/v1.0/docs/m0/).

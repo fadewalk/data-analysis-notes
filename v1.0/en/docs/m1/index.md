@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -18,4 +18,4 @@ Quantitative research inherits its quality ceiling from statistics. This module 
 - Fat tails, skew, and why a mean and a standard deviation are not enough.
 - Confidence intervals, hypothesis tests, and multiple-testing discipline.
 
-The Chinese full text is authoritative: [模块 1｜统计地基](/data-analysis-notes/v1.0/docs/m1/).
+The Chinese full text is authoritative: [模块 1｜统计地基](/v1.0/docs/m1/).

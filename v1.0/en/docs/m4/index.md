@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ Performance evaluation is how a backtest is graded. The same equity curve can lo
 - Attribution: how much came from market, sector, factor, and timing.
 - VaR, CVaR, and why tail risk needs more than a standard deviation.
 
-The Chinese full text is authoritative: [模块 4｜绩效评估](/data-analysis-notes/v1.0/docs/m4/).
+The Chinese full text is authoritative: [模块 4｜绩效评估](/v1.0/docs/m4/).

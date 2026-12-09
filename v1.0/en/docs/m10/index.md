@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ The last module is not about code; it is about expectations. It calibrates reali
 - A layered reading list and a graduation project.
 - How to keep the process sustainable for years.
 
-The Chinese full text is authoritative: [模块 10｜心态预期与路线](/data-analysis-notes/v1.0/docs/m10/).
+The Chinese full text is authoritative: [模块 10｜心态预期与路线](/v1.0/docs/m10/).

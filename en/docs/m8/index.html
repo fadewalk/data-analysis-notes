@@ -1,8 +1,8 @@
 <!doctype html>
-<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m8" data-td-version-html="/data-analysis-notes/en/docs/m8/" data-td-theme-init>
+<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m8" data-td-version-html="/en/docs/m8/" data-td-theme-init>
   <head>
     <meta charset="utf-8">
-<meta name="oink-compare-page" content="/data-analysis-notes/en/docs/m8/">
+<meta name="oink-compare-page" content="/en/docs/m8/">
 <script>
   (function () {
     try {
@@ -107,11 +107,11 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/index.md">
 
-<link rel="prev" href="/data-analysis-notes/en/docs/m7/">
-<link rel="next" href="/data-analysis-notes/en/docs/m9/"><meta name="robots" content="index, follow">
+<link rel="prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/">
+<link rel="next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/"><meta name="robots" content="index, follow">
 
 
-<title>Module 8 — Research Engineering | Quant Handbook</title>
+<title>Module 8 — Research Engineering | Data Analysis Handbook</title>
 <meta name="description" content="The full research loop, pre-registration and reproducibility, a real retrospective, and the retirement mechanism.">
 <link rel="canonical" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/">
 <link rel="alternate" hreflang="zh-CN" href="https://fadewalk.github.io/data-analysis-notes/docs/m8/">
@@ -119,23 +119,23 @@
 <link rel="alternate" hreflang="x-default" href="https://fadewalk.github.io/data-analysis-notes/docs/m8/">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/">
-	<meta property="og:site_name" content="Quant Handbook">
+	<meta property="og:site_name" content="Data Analysis Handbook">
 	<meta property="og:title" content="Module 8 — Research Engineering">
 	<meta property="og:description" content="The full research loop, pre-registration and reproducibility, a real retrospective, and the retirement mechanism.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
 		<meta property="article:modified_time" content="2026-12-09T03:10:15+08:00">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"The full research loop, pre-registration and reproducibility, a real retrospective, and the retirement mechanism.","headline":"Module 8 — Research Engineering","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Quant Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m8/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m8/","name":"08 Research Engineering","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"The full research loop, pre-registration and reproducibility, a real retrospective, and the retirement mechanism.","headline":"Module 8 — Research Engineering","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Data Analysis Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m8/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m8/","name":"08 Research Engineering","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Module 8 — Research Engineering">
 	<meta name="twitter:description" content="The full research loop, pre-registration and reproducibility, a real retrospective, and the retirement mechanism.">
-<link rel="preload" href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
-    <template data-td-compare-style><link href="/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
+<link rel="preload" href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
+    <template data-td-compare-style><link href="https://fadewalk.github.io/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
     </template>
     <script>
       if (window.OinkComparePane) {
@@ -145,7 +145,7 @@
         slot.before(sheet);
       }
     </script>
-    <link href="/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
+    <link href="https://fadewalk.github.io/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
 <script>
   (function () {
     if (window.OinkComparePane) return;
@@ -186,10 +186,10 @@
 <header class="td-site-header d-print-none" data-td-header>
   <div class="td-site-container">
     <nav class="td-site-nav" aria-label="Main navigation">
-      <a href="/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
-         aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
-        <span class="td-nav-title">Quant Handbook</span>
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
+         aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">Data Analysis Handbook</span>
       </a><div class="td-nav-links td-nav-menu-zone">
         <div class="td-nav-overflow" data-td-nav-overflow hidden>
           <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
@@ -205,14 +205,14 @@
         </button>
         
           <div class="td-language-selector td-language-selector--menu td-nav-util td-site-nav__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m8/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m8/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m8/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m8/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -224,8 +224,8 @@
             title="Version" aria-label="Version" aria-expanded="false"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i></button>
           <div class="td-nav-hover-menu__pop" role="group" aria-label="Version">
             <div class="td-nav-hover-menu__scroll">
-              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="/data-analysis-notes/en/docs/m8/">v1.1</a>
-              <a class="td-nav-hover-menu__option" href="/data-analysis-notes/v1.0/en/docs/m8/">v1.0</a>
+              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/">v1.1</a>
+              <a class="td-nav-hover-menu__option" href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m8/">v1.0</a>
             </div>
           </div>
         </div><div class="td-appearance td-nav-appearance" data-td-appearance>
@@ -337,9 +337,9 @@
   <div class="td-shell-sidebar__panel">
   <div class="td-shell-sidebar__header">
     <div class="td-shell-sidebar__brand-row">
-      <a class="td-shell-sidebar__brand" href="/data-analysis-notes/en/" aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
-        <span class="td-shell-wordmark">Quant Handbook</span>
+      <a class="td-shell-sidebar__brand" href="https://fadewalk.github.io/data-analysis-notes/en/" aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">Data Analysis Handbook</span>
       </a>
       <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
         title="Search…" aria-label="Search…"
@@ -362,127 +362,127 @@
   <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
     <div id="td-sidebar-menu" class="td-shell-tree-wrap">
   <nav class="td-shell-tree" id="td-section-nav" aria-label="Section navigation"
-      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/data-analysis-notes/en/docs/">
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/en/docs/">
     <ul class="td-shell-tree__list td-shell-tree__list--0">
       <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
-      id="m-data-analysis-notesendocs-li">
+      id="m-endocs-li">
     <div class="td-shell-tree__row td-shell-tree__row--root">
-      <a href="/data-analysis-notes/en/docs/" title="Course"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/" title="Course"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocs"><span>Course</span></a>
+        id="m-endocs"><span>Course</span></a>
       
-    </div><div id="m-data-analysis-notesendocs-children" class="td-shell-tree__children td-shell-tree__children--static">
+    </div><div id="m-endocs-children" class="td-shell-tree__children td-shell-tree__children--static">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocszero-li">
+      id="m-endocszero-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocszero"><span>Start from Zero</span></a>
+        id="m-endocszero"><span>Start from Zero</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm00-li">
+      id="m-endocsm00-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm00"><span>Terms and Map</span></a>
+        id="m-endocsm00"><span>Terms and Map</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm0-li">
+      id="m-endocsm0-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm0"><span>00 Introduction</span></a>
+        id="m-endocsm0"><span>00 Introduction</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm1-li">
+      id="m-endocsm1-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm1"><span>01 Statistical Foundations</span></a>
+        id="m-endocsm1"><span>01 Statistical Foundations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm2-li">
+      id="m-endocsm2-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm2"><span>02 Factor Research</span></a>
+        id="m-endocsm2"><span>02 Factor Research</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm3-li">
+      id="m-endocsm3-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm3"><span>03 Backtesting</span></a>
+        id="m-endocsm3"><span>03 Backtesting</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm4-li">
+      id="m-endocsm4-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm4"><span>04 Performance</span></a>
+        id="m-endocsm4"><span>04 Performance</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm5-li">
+      id="m-endocsm5-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm5"><span>05 Portfolio</span></a>
+        id="m-endocsm5"><span>05 Portfolio</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm6-li">
+      id="m-endocsm6-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm6"><span>06 Trading Systems</span></a>
+        id="m-endocsm6"><span>06 Trading Systems</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm7-li">
+      id="m-endocsm7-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm7"><span>07 Machine Learning</span></a>
+        id="m-endocsm7"><span>07 Machine Learning</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-data-analysis-notesendocsm8-li">
+      id="m-endocsm8-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/data-analysis-notes/en/docs/m8/" aria-current="page" title="Module 8 — Research Engineering"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/" aria-current="page" title="Module 8 — Research Engineering"
         class="td-shell-tree__link active"
-        id="m-data-analysis-notesendocsm8"><span>08 Research Engineering</span></a>
+        id="m-endocsm8"><span>08 Research Engineering</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm9-li">
+      id="m-endocsm9-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm9"><span>09 Microstructure</span></a>
+        id="m-endocsm9"><span>09 Microstructure</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm10-li">
+      id="m-endocsm10-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm10"><span>10 Expectations</span></a>
+        id="m-endocsm10"><span>10 Expectations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocslab-li">
+      id="m-endocslab-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocslab"><span>Capstone Lab</span></a>
+        id="m-endocslab"><span>Capstone Lab</span></a>
       
     </div>
   </li></ul>
@@ -509,7 +509,7 @@
             <template data-td-language-suggest="zh-CN"><aside class="td-page-notice td-language-suggest" lang="zh-CN" dir="ltr" aria-label="语言建议">
   <i class="fa-solid fa-language" aria-hidden="true"></i>
   <div data-nosnippet><span>此页面也有简体中文版本。</span>
-    <a href="/data-analysis-notes/docs/m8/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
+    <a href="https://fadewalk.github.io/data-analysis-notes/docs/m8/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
   <button type="button" data-td-language-close aria-label="关闭语言建议"><span aria-hidden="true">×</span></button>
 </aside></template><script>(function(e){"use strict";const t=e.document;if(e.OinkLanguagePreference||e.top!==e||t.documentElement.hasAttribute("data-td-compare-pane"))return;const s="td-language-suggest",u=365*24*60*60*1e3,n=new Map;function i(e){if(typeof e!="string"||!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(e))return"";try{const n=typeof Intl!="undefined"&&Intl.getCanonicalLocales?Intl.getCanonicalLocales(e)[0]:e,t=n.toLowerCase().split(/-[a-z0-9]-/)[0];return t.split("-")[0]==="und"?"":t}catch{return""}}function r(t){return n.has(t)?n.get(t):e.localStorage.getItem(t)}function o(t,s){try{s===null?e.localStorage.removeItem(t):e.localStorage.setItem(t,s),n.delete(t)}catch{n.set(t,s)}}function c(e){const t=Date.now()-e;return Number.isFinite(e)&&e>0&&t>=0&&t<u}function h(){const e=r(s);if(!e)return"";try{const t=JSON.parse(e);return t&&c(t.at)?i(t.lang):""}catch{return""}}function a(e){return s+".dismissed."+e}function m(e){return c(Number(r(a(e))))}function l(e){const n=i(e);if(!n)return;o(a(n),null),o(s,JSON.stringify({lang:n,at:Date.now()})),t.dispatchEvent(new Event("td:language-choice"))}function f(e){o(a(e),String(Date.now()))}e.OinkLanguagePreference={tag:i,choice:h,dismissed:m,choose:l,dismiss:f,key:s},t.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;const t=e.target.closest&&e.target.closest("[data-td-language-action], .td-language-selector a[hreflang], button[data-td-language-current]");t&&!t.closest(".td-compare__menu")&&l(t.hreflang||t.lang)});function d(){for(const n of t.querySelectorAll('.td-language-selector span.td-language-selector__item[aria-current="page"]')){const e=t.createElement("button");e.type="button",e.className=n.className,e.lang=n.lang,e.dir=n.dir,e.setAttribute("aria-current","page"),e.setAttribute("data-td-language-current",""),e.textContent=n.textContent,n.replaceWith(e)}}t.readyState==="loading"?t.addEventListener("DOMContentLoaded",d,{once:!0}):d()})(window),function(e){"use strict";const t=e.OinkLanguagePreference;if(!t)return;const o=e.document,u=o.currentScript,r=Array.from(u.parentElement.querySelectorAll(":scope > template[data-td-language-suggest]"));function d(e){const n=t.tag(e);if(!n)return null;let s="";return typeof Intl!="undefined"&&Intl.Locale&&Intl.Locale.prototype.maximize&&(s=new Intl.Locale(n).maximize().script||""),{tag:n,primary:n.split("-")[0],script:s}}const a=[o.documentElement.lang,...r.map(e=>e.dataset.tdLanguageSuggest)].map(d),l=a[0];if(!l)return;function h(e){let t=null;for(const i of e){const n=d(i);if(!n)continue;const s=a.filter(e=>e&&e.primary===n.primary),r=s.find(e=>e.tag===n.tag),o=r||n.script&&s.find(e=>e.script===n.script);if(o)return o;!t&&s.length&&(t=s[0])}return t}function c(){try{const n=e.navigator,o=n.languages&&n.languages.length?n.languages:[n.language],s=h([t.choice(),...o]);if(s&&s!==l&&!t.dismissed(s.tag))return s}catch{}return null}const s=c();if(!s)return;const m=r[a.indexOf(s)-1],n=m.content.firstElementChild.cloneNode(!0);n.querySelector("[data-td-language-close]").addEventListener("click",function(e){t.dismiss(s.tag),n.remove(),e.detail===0&&o.getElementById("td-main-content")?.focus({preventScroll:!0})}),u.before(n);function i(){n.isConnected&&c()!==s&&n.remove()}o.addEventListener("td:language-choice",i),e.addEventListener("pageshow",e=>{e.persisted&&i()}),e.addEventListener("storage",e=>{(e.key===null||e.key===t.key||e.key.startsWith(t.key+".dismissed."))&&i()})}(window)</script>
             
@@ -517,7 +517,7 @@
   <nav aria-label="Breadcrumb" class="td-breadcrumbs">
   <ol class="breadcrumb">
       <li class="breadcrumb-item">
-        <a href="/data-analysis-notes/en/docs/">Course</a></li>
+        <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/">Course</a></li>
       <li class="breadcrumb-item active" aria-current="page">
         08 Research Engineering</li>
   </ol>
@@ -531,7 +531,7 @@
 <span class="visually-hidden" role="status" data-td-compare-error></span><div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
   data-td-t-copied="Markdown copied" data-td-t-copy-error="Could not copy Markdown">
   <div class="td-page-actions__group">
-    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m8/index.md"
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/index.md"
       title="Copy Markdown" aria-label="Copy Markdown">
       <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
       <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
@@ -543,14 +543,10 @@
   </div>
   <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
     aria-label="Actions">
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m8/index.md">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/index.md">
       <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy Markdown</span>
     </button></li>
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_version_link" data-td-url="https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m8/"
-      data-td-t-copied="Link copied" data-td-t-copy-error="Could not copy the link">
-      <i class="fa-solid fa-link" aria-hidden="true"></i><span data-td-page-copy-label>Copy v1.1 link</span>
-    </button></li>
-    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/data-analysis-notes/en/docs/m8/index.md" target="_blank" rel="noopener">
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/index.md" target="_blank" rel="noopener">
       <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>View markdown</span>
     </a></li>
     <li><a class="td-page-actions__item" data-td-action="view_history" href="https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m8.en.md" target="_blank" rel="noopener">
@@ -566,7 +562,7 @@
     <li><a class="td-page-actions__item" data-td-action="create_issue" href="https://github.com/fadewalk/quant-course-src/issues/new?title=Module&#43;8&#43;%E2%80%94&#43;Research&#43;Engineering" target="_blank" rel="noopener">
       <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>Create docs issue</span>
     </a></li>
-    <li><a class="td-page-actions__item" data-td-action="print_section" href="/data-analysis-notes/en/_print/docs/">
+    <li><a class="td-page-actions__item" data-td-action="print_section" href="https://fadewalk.github.io/data-analysis-notes/en/_print/docs/">
       <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print entire section</span>
     </a></li>
   </ul>
@@ -583,20 +579,356 @@
 	<div class="lead">The full research loop, pre-registration and reproducibility, a real retrospective, and the retirement mechanism.</div>
 	<header class="td-article-meta">
 		
-<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; less than a minute &nbsp;</p>
+<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; 26 minute read &nbsp;</p>
 </header>
-	<h2 id="overview">English overview<a class="td-heading-self-link" href="#overview" aria-label="Link to this heading"></a>
+	<blockquote>
+<p><strong>English edition.</strong> This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.</p>
+</blockquote>
+<blockquote>
+<p><strong>Pre-reading background (zero basis)</strong>: This chapter will use &ldquo;hypothesis, review, shadow period&rdquo;. If you are not familiar with it yet, first read Sections 06 and 10 of <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/">Starting from Zero</a>. This chapter first answers a question:<strong>How ​​can an idea truly complete a lifetime?</strong></p>
+</blockquote>
+<p>The most scarce thing in personal quantification is not the idea, but the process of reliably carrying the idea through a lifetime. The barriers to institutional research are not in a certain model, but in the assembly line of &ldquo;how to register a hypothesis, how to review the test, how to increase the volume when it goes online, and how to retire if it fails.&rdquo; Four chapters in this module: complete research cycle (8.1), pre-registration and reproducibility (8.2), a real review (8.3), and decommissioning mechanism (8.4). Core position: Transform research from &ldquo;craft&rdquo; to &ldquo;engineering&rdquo; - any step that cannot be repeated, audited, or withdrawn will eventually turn into a loss on the books.</p>
+<h2 id="81-complete-research-cycle">8.1 Complete research cycle<a class="td-heading-self-link" href="#81-complete-research-cycle" aria-label="Link to this heading"></a>
 </h2>
-<p>The scarcest resource in personal quant is not ideas; it is a process that carries an idea through its full life reliably. This module turns research from a craft into an engineering loop: register the hypothesis, test it, review it, deploy it, and retire it.</p>
-<h2 id="coverage">What it covers<a class="td-heading-self-link" href="#coverage" aria-label="Link to this heading"></a>
-</h2>
+<h3 id="learning-objectives">learning objectives<a class="td-heading-self-link" href="#learning-objectives" aria-label="Link to this heading"></a>
+</h3>
 <ul>
-<li>The complete research loop and its artifacts.</li>
-<li>Pre-registration, versioned data, and reproducibility.</li>
-<li>A real retrospective: what failed and why.</li>
-<li>Retirement criteria and decommissioning.</li>
+<li>Recite the eight stages of the research cycle and their order, and be able to clearly explain the questions answered at each stage</li>
+<li>Explain the risk control significance of shadow period and stepped volume increase</li>
+<li>Understand the decision-making logic of the review discipline &ldquo;try again and then block&rdquo;</li>
+<li>Ability to compare reference projects to find the project placement points at each stage</li>
 </ul>
-<p>The Chinese full text is authoritative: <a href="/data-analysis-notes/docs/m8/">模块 8｜研究工程化</a>.</p>
+<h3 id="text">text<a class="td-heading-self-link" href="#text" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> An idea goes from hypothesis to retirement, like an assembly line: hypothesis, data audit, test, review, shadow, volume, monitoring, retirement. This chapter talks about the complete research cycle and how each step contributes to answering &ldquo;If it were noise, where would I find it?&rdquo;</p>
+<p><strong>Eight-stage chain</strong>, each stage is answering &ldquo;If it is actually noise, at which step will I find out&rdquo;:</p>
+<div class="td-code td-code--untitled" id="td-code-6e25bf3c-fence-0" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-6e25bf3c-fence-0" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-6e25bf3c-fence-0-viewport" data-td-code-viewport><pre tabindex="0"><code>Hypothesis → Data audit → Test → Review → Shadow → Increase → Monitor → Retire</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<ol>
+<li><strong>Hypothesis</strong>: Have economic logic first before taking action. Why should this signal exist? Who&rsquo;s losing money on the other end? Hypotheses that cannot be answered will be killed directly (pre-registration of 8.2 occurs here).</li>
+<li><strong>Data audit</strong>: point-in-time integrity, unit caliber, restoration caliber, as_of gap - all pitfalls of m3 are prevented in this step. If the data is not audited, there will be no need to discuss it later.</li>
+<li><strong>Test</strong>: The standard eight-step process of m2 (definition → point calculation → IC sequence → stratified monotonicity → post-cost test → orthogonalization → out-of-sample → shadow period).</li>
+<li><strong>Recheck</strong>: Independently rerun the inspection process to confirm that the results are reproducible. The review discipline has been tightened to &ldquo;retry once and then block&rdquo; - if you fail the first time, you are allowed to try again, and if you still fail after the retry, you will be blocked and eliminated. Reasons for tightening: Review is sometimes due to occasional jitters on the data side (such as delayed arrival of data on a certain day), and one-size-fits-all will kill by mistake; but infinite retry is equivalent to multiple inspections (m1) in disguise, and &ldquo;review until the end&rdquo; will pollute the gate itself. A retry combines fault tolerance and discipline.</li>
+<li><strong>Shadow period</strong>: Candidate signals are calculated in parallel in the real time stream, only recorded but not traded, and real out-of-sample evidence is accumulated. No matter how good the backtest is, it is &ldquo;archaeology&rdquo;, and the shadow period is &ldquo;internship&rdquo;.</li>
+<li><strong>Volume increase</strong>: Increase the real capital exposure in a step-by-step manner. Each level has a preset dwell time and observation indicators.</li>
+<li><strong>Monitoring</strong>: Continuous IC, attenuation detection, alarms. Signals have a life cycle, and going online is just the beginning.</li>
+<li><strong>Retirement</strong>: Clarify exit conditions and procedures (8.4 Expand decommissioning mechanism).</li>
+</ol>
+<p><strong>Vernacular intuition.</strong> The essence of this chain is to break down the impulse of &ldquo;wanting to make quick money&rdquo; into eight levels. Each level gives noise a chance to expose itself: auditing exposes data problems, testing exposes statistical coincidences, reviewing exposures that are not reproducible, shadow exposures out-of-sample failures, and monitoring exposure attenuation. It&rsquo;s hard to get through eight levels of noise - that&rsquo;s exactly what it was designed to do.</p>
+<p><strong>Why it matters.</strong> Research without loops equals infinite free testing, and unlimited free testing will inevitably produce overfitting (N/20 false positives of m1). The loop itself is a fortification of multiple tests - it limits not your intelligence, but your freedom.</p>
+<h3 id="project-confirmation">Project confirmation<a class="td-heading-self-link" href="#project-confirmation" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The reference project places this cycle in the rs research line: Assume that the registration and inspection gates are in <code>src/backend/app/services/rs/playbook/</code>, the review process has experienced a tightening of discipline - from a looser retry standard to &ldquo;retry once and then block&rdquo;. The motivation is the risk of self-contamination of the &ldquo;review until it passes&rdquo; type: the reason for failure in review is sometimes an incidental problem with the data, which should be given fault tolerance; but once the freedom of retry is released, the gate will be repeatedly tested until it is released, and the statistical significance will return to zero. One retry is the balance between fault tolerance and discipline. This trade-off is worth thinking about in your own process before deciding.</p>
+</blockquote>
+<figure><svg viewBox="0 0 640 380" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="lcArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="var(--fg2)"/>
+    </marker>
+    <marker id="lcArrA" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <line x1="356.2" y1="55" x2="389.9" y2="68.9" stroke="var(--fg2)" stroke-width="1.5" marker-end="url(#lcArr)"/>
+  <line x1="432.3" y1="98.9" x2="463.8" y2="175" stroke="var(--fg2)" stroke-width="1.5" marker-end="url(#lcArr)"/>
+  <line x1="463.8" y1="205" x2="432.3" y2="281.1" stroke="var(--fg2)" stroke-width="1.5" marker-end="url(#lcArr)"/>
+  <line x1="389.9" y1="311.1" x2="356.2" y2="325" stroke="var(--fg2)" stroke-width="1.5" marker-end="url(#lcArr)"/>
+  <line x1="283.8" y1="325" x2="250.1" y2="311.1" stroke="var(--fg2)" stroke-width="1.5" marker-end="url(#lcArr)"/>
+  <line x1="207.7" y1="281.1" x2="176.2" y2="205" stroke="var(--fg2)" stroke-width="1.5" marker-end="url(#lcArr)"/>
+  <line x1="176.2" y1="175" x2="207.7" y2="98.9" stroke="var(--fg2)" stroke-width="1.5" marker-end="url(#lcArr)"/>
+  <line x1="250.1" y1="68.9" x2="283.8" y2="55" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#lcArrA)"/>
+  <text x="238" y="52" font-size="12" fill="var(--accent)" text-anchor="middle">回到假设</text>
+  <rect x="274" y="25" width="92" height="30" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="320" y="45" font-size="13" fill="var(--fg)" text-anchor="middle">1 假设</text>
+  <rect x="380" y="68.9" width="92" height="30" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="426" y="88.9" font-size="13" fill="var(--fg)" text-anchor="middle">2 数据审计</text>
+  <rect x="424" y="175" width="92" height="30" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="470" y="195" font-size="13" fill="var(--fg)" text-anchor="middle">3 检验</text>
+  <rect x="380" y="281.1" width="92" height="30" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="426" y="301.1" font-size="13" fill="var(--fg)" text-anchor="middle">4 复核</text>
+  <rect x="274" y="325" width="92" height="30" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="320" y="345" font-size="13" fill="var(--fg)" text-anchor="middle">5 影子</text>
+  <rect x="168" y="281.1" width="92" height="30" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="214" y="301.1" font-size="13" fill="var(--fg)" text-anchor="middle">6 放量</text>
+  <rect x="124" y="175" width="92" height="30" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="170" y="195" font-size="13" fill="var(--fg)" text-anchor="middle">7 监控</text>
+  <rect x="168" y="68.9" width="92" height="30" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="214" y="88.9" font-size="13" fill="var(--fg)" text-anchor="middle">8 退役</text>
+  <text x="320" y="180" font-size="14" fill="var(--fg)" text-anchor="middle">八道关卡</text>
+  <text x="320" y="202" font-size="12" fill="var(--fg2)" text-anchor="middle">噪声很难连闯八关</text>
+</svg><figcaption>图 8.1-1 研究循环八阶段闭环：每道关卡都给噪声一次自我暴露的机会；退役后证据归档，回到假设开启下一轮</figcaption></figure>
+<h3 id="functional-verification">Functional verification<a class="td-heading-self-link" href="#functional-verification" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Walk through the complete research cycle along the four views of the research platform</p>
+<p><strong>Entrance</strong>: Investment Research → Research Desk → Today’s Conclusion / Research Ledger / Experiment / Evolution</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open today&rsquo;s summary and see what the system asks you to see and do today.</li>
+<li>Go to the research ledger to see the project status and rulings, and then go to the experiment to see the hands-on entrance.</li>
+<li>Finally, let’s go to evolution to see who really makes money; the four steps are connected to form a research cycle.</li>
+</ol>
+<p><strong>What to look at</strong>: Today’s conclusion, project status, experimental records, and evolutionary results; research is not a one-time backtest.</p>
+<p><strong>Boundary</strong>: The research station is the entrance, not the automatic researcher; each view requires your own judgment.</p>
+<h3 id="references">References<a class="td-heading-self-link" href="#references" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo; (López de Prado, Wiley, 2018) — An engineering perspective on studying process organization and hypothesis management</li>
+<li>Harvey &amp; Liu 2018 &ldquo;Detecting Repeatable Performance&rdquo; (Review of Financial Studies) - &ldquo;Repeatable&rdquo; statistical judgment framework</li>
+<li>Within the project: <code>src/backend/app/services/rs/playbook/</code>, <code>docs/04-架构决策记录/</code> (ADR-046 / ADR-049 / ADR-051 / ADR-052)</li>
+</ul>
+<h3 id="self-test">Self-test<a class="td-heading-self-link" href="#self-test" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>The eight stages of the research cycle are stated in order, and each is accompanied by a sentence &ldquo;What question does it answer?&rdquo;</li>
+</ol>
+<details><summary>View answer</summary>Hypothesis (why it exists) → Data audit (is the data credible) → Test (is it statistically true) → Review (is it reproducible) → Shadow (is it true out-of-sample) → Increase volume (is it true under real cost) → Monitor (is it still true) → Retirement (when to exit).</details>
+<ol start="2">
+<li>Which two ends does the review discipline &ldquo;try again and then block&rdquo; take into account?</li>
+</ol>
+<details><summary>View answer</summary>One end is fault tolerance for occasional jitter on the data side (one size fits all will kill by mistake), and the other end is to prevent infinite retries from polluting the gate itself (multiple tests in disguise); one retry is the balance point.</details>
+<ol start="3">
+<li>What is the difference between shadow period and backtesting? What does it protect against?</li>
+</ol>
+<details><summary>View answer</summary>Backtesting is historical archaeology, and the shadow period is a forward-looking accumulation of out-of-sample evidence in the real time flow; it prevents hidden failures such as changes in market structure that "historical laws have failed but cannot be seen through backtesting."</details>
+<ol start="4">
+<li>Why is it said that &ldquo;the research cycle itself is a fortification of multiple tests&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>Each level of the cycle reduces the researcher's degree of freedom (opportunities for changing data caliber, window, threshold, and infinite review are locked step by step). Only by limiting the degree of freedom can the false positive rate be controlled.</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the review discipline from &ldquo;retry once and then block&rdquo; to &ldquo;allow unlimited retries until passed&rdquo;. How do you judge whether this change should be made?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: infinite retry is equivalent to disguised multiple testing (N/20 false positives of m1) - "checking until it is passed" will pollute the gate and return the statistical significance to zero; the legal reason for retrying is the occasional jitter on the data side (such as the delayed arrival of data on a certain day). The solution to this type of problem is to repair the data instead of running the review repeatedly. One retry is the balance point between fault tolerance and discipline. Judgment action: Before letting go of degrees of freedom, ask whether these retries are modifying data or picking results. The most common mistake: Treating "the more you run, the better you'll get" as improving your testing ability. Recommended practice: m8.1.
+</details>
+<h2 id="82-pre-registration-and-reproducibility">8.2 Pre-registration and reproducibility<a class="td-heading-self-link" href="#82-pre-registration-and-reproducibility" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-1">learning objectives<a class="td-heading-self-link" href="#learning-objectives-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Explain two things about pre-registration prevention: HARKing and degree of freedom expansion</li>
+<li>List the four elements of reproducible research</li>
+<li>Understand the daily rhythm of the flywheel of thoughts and the closed loop of observation point self-examination</li>
+<li>Remember a classic breakpoint when studying product persistence: NaN in JSON</li>
+</ul>
+<h3 id="text-1">text<a class="td-heading-self-link" href="#text-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Making up a hypothesis after seeing the results is called HARKing; secretly changing parameters midway is called degree of freedom expansion. This chapter talks about pre-registration: write down the assumptions, samples, and criteria before taking action to avoid changing the caliber afterwards.</p>
+<p><strong>Pre-registration</strong>: Before starting the test, write the hypothesis, data window, evaluation criteria, and elimination threshold into immutable documents. It protects against two things:</p>
+<ul>
+<li><strong>HARKing</strong> (Hypothesis After Results are Known): After seeing the results, you can then make up a hypothesis, packaging the wisdom after the fact into insight beforehand.</li>
+<li><strong>Degree of freedom expansion</strong>: secretly change the window, change the caliber, and change the threshold during the test. Each fine-tuning is a new test - after N fine-tuning, N/20 false positives (m1) are expected.</li>
+</ul>
+<p>After pre-registration, the study concluded that there are only two legal exits: through the gate, or not through the gate. The intermediate state (&ldquo;try again with another window&rdquo;) does not exist.</p>
+<p><strong>Four elements can be reproduced</strong>: data snapshot (time point and version), code version (commit), random seed, parameter and configuration hash. If one of the four is missing, you will be a stranger three months later - you will be faced with a historical conclusion that cannot be escaped, and you will never be able to distinguish whether it is a real signal or a bug at the time.</p>
+<p><strong>Three-piece project landing set (refer to project status)</strong>:</p>
+<ol>
+<li><strong>Daily Frequency of Idea Flywheel</strong>: Automatically mine candidate hypotheses at 20:30 every trading day, and conduct manual review on Saturdays. The research rhythm has changed from &ldquo;inspiration-driven&rdquo; to &ldquo;calendar-driven&rdquo; - candidate hypotheses are first registered (pre-registration is automatically completed by the system), and then tested, the order is irreversible.</li>
+<li><strong>Observation point self-checking mechanism</strong>: AI registers observation point → system job expires at 21:30 → results are dropped (database, log, daily report). The meaning of closed loop is &ldquo;if you register something to be verified, there will be results when it expires&rdquo; - pre-registration has changed from a slogan to a mechanism, and any missed verifications can be traced.</li>
+<li><strong>The bottom line of product persistence</strong>: When studying the product delivery path, you must assume that the worst case scenario will lead to a drop in line.</li>
+</ol>
+<p><strong>Why it matters.</strong> Pre-register the control freedom, and the control time can be reproduced. The combination of the two can transform research from a &ldquo;one-time craft&rdquo; into an &ldquo;auditable asset&rdquo; - your gate rejection rate and your historical conclusions can be quoted by your future self.</p>
+<h3 id="project-confirmation-1">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-1" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The daily frequency of the idea flywheel (mining at 20:30 every trading day + Saturday review) allows the registration of candidate hypotheses to occur before any manual testing, and the pre-registration is guaranteed by system behavior rather than consciously. But the chain was also broken once: research_cycle had JSON broken updates. The reason was that NaN was mixed into the JSON serialization path - Python&rsquo;s <code>json.dumps</code> does not reject NaN by default, and the dropped products have been silently stopped since then. Repair <code>5cd3b7db</code>: Add <code>_json_safe</code> to recursively clean the disinfection function, and cover the failed row to ensure that the worst case scenario is recorded in one row. Lesson: The first enemy of reproducibility is not method error, but &ldquo;one day the product fails and no one notices it&rdquo;; the observation point self-checking mechanism (AI registration → system job due execution at 21:30 → result three drops) makes up for the link of &ldquo;must be inspected when due, missing inspections are visible&rdquo;.</p>
+</blockquote>
+<h3 id="functional-verification-1">Functional verification<a class="td-heading-self-link" href="#functional-verification-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Check whether the assumptions, samples, and criteria are registered before taking action</p>
+<p><strong>Entrance</strong>: Investment Research → Research Bench → Research Ledger/Experiment; Investment Research → Strategy Workbench → Online Physical Examination</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Find a topic in the research ledger and see if the hypotheses, samples, criteria, and rejection conditions are complete.</li>
+<li>Go to the online physical examination and look at the seven-step evidence chain to confirm that it is not an afterthought.</li>
+<li>If there are missing pre-registered topics, please fill them in before continuing; do not use the results to infer hypotheses.</li>
+</ol>
+<p><strong>What to look for</strong>: Hypothesis, sample, criteria, rejection conditions, seven-step evidence; pre-registration is to prevent subsequent changes in caliber.</p>
+<p><strong>Boundary</strong>: The page will not prevent you from changing parameters afterwards; discipline relies on recording and review, not buttons.</p>
+<h3 id="references-1">References<a class="td-heading-self-link" href="#references-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Harvey &amp; Liu 2018 &ldquo;Detecting Repeatable Performance&rdquo; (Review of Financial Studies) — Statistical determination of repeatability</li>
+<li><a href="https://clinicaltrials.gov">clinicaltrials.gov</a> — Mature practice of clinical trial pre-registration, isomorphic reference for quantitative research</li>
+<li>Peng 2011 &ldquo;Reproducible Research in Computational Science&rdquo; (Science) - a classic discussion of reproducible research</li>
+<li>Within the project: <code>src/backend/app/services/rs/</code> — where the idea flywheel, research_cycle and observation point self-check are located</li>
+</ul>
+<h3 id="self-test-1">Self-test<a class="td-heading-self-link" href="#self-test-1" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What two things should pre-registration prevent? Give a specific behavior in each case.</li>
+</ol>
+<details><summary>View answer</summary>HARKing: Make up hypotheses after seeing the results, packaging the wisdom after the fact into insights beforehand; Degree of freedom expansion: changing the window/caliber/threshold midway through the test, each fine-tuning is a new test, and N/20 false positives are expected for N fine-tuning.</details>
+<ol start="2">
+<li>What are the four reproducible elements? What will happen if it is missing?</li>
+</ol>
+<details><summary>View answer</summary>Data snapshot (time point/version), code commit, random seed, parameter and configuration hash. Without any one of them, the historical conclusion cannot be rerun, and it is impossible to distinguish whether it is a real signal or a bug at the time.</details>
+<ol start="3">
+<li>What are the root causes and repair points of research_cycle JSON outage?</li>
+</ol>
+<details><summary>View answer</summary>Root cause: NaN entered the JSON serialization path (`json.dumps` does not reject NaN by default), and the product dropout stopped silently. Fix `5cd3b7db`: `_json_safe` Disinfection + Digging failed row (the worst case scenario is one row).</details>
+<ol start="4">
+<li>What are the three links of the observation point self-checking mechanism? What does it change pre-registration from?</li>
+</ol>
+<details><summary>View answer</summary>AI registration → System job expires at 21:30 → Results are dropped (database, log, daily report). It turns pre-registration from a slogan into a mechanism: if you register something that needs to be verified, there will be results when it expires, and any missed inspections will be traceable.</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the condition of discontinuous inspections from &ldquo;Products must be available on every trading day&rdquo; to &ldquo;Products will naturally not be produced on holidays according to the calendar&rdquo;. How to change the inspection criteria?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The gap criterion must be calculated based on the trading calendar - it is only asserted for trading days that "there must be products on that day". Holidays are due to the calendar and are not counted as breaks. The criterion is written by taking the difference between the product table date sequence and the trading calendar. After excluding non-trading days, the remaining trading days are the break dates. Without calendar awareness, empty market days will be mistakenly reported as faults, or conversely, "normal with gaps" will be used to cover up real updates. The most common mistake: Inspection inspections directly judge continuity based on natural days, and mistakenly report holidays as broken updates. Recommended training: m8.2.
+</details>
+<h2 id="83-a-real-review">8.3 A real review<a class="td-heading-self-link" href="#83-a-real-review" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-2">learning objectives<a class="td-heading-self-link" href="#learning-objectives-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Ability to distinguish between &ldquo;engine problems&rdquo; and &ldquo;hypothetical source problems&rdquo; failures</li>
+<li>Remember the correct response chain for 0/262 review: search engine → conclusion → change hypothesis source</li>
+<li>Understand why &ldquo;lowering the threshold&rdquo; is the most dangerous option in review</li>
+<li>Master the iron law of the order of &ldquo;establish outcome first and then adjust the weight&rdquo; in LHB scoring</li>
+</ul>
+<h3 id="text-2">text<a class="td-heading-self-link" href="#text-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> All 262 candidates failed to pass the line. Does the problem lie in the engine or in the hypothesis itself? This chapter reviews a real &ldquo;annihilation&rdquo; and talks about the order of checking the engine first, then checking the source of the hypothesis, and that the review should produce a list rather than emotions.</p>
+<p><strong>Review framework: When all candidates are rejected, ask the engine first and then the source of the hypothesis.</strong> The order cannot be reversed - when there is a bug in the engine, the &ldquo;annihilation&rdquo; may only be caused by reverse writing, cost deduction, and data drift (m2 direction pit and m3 data trap are all historical records); only after the engine is confirmed to be fine, it is the turn to judge the source of the hypothesis.</p>
+<p><strong>0/262 review.</strong> The playbook engine crossed the line at 0 out of 262 playbook candidates, with the best overall SHARP of only 0.63. The first step is to diagnose the engine: check the direction metadata, cost caliber, and verification protocol one by one - the conclusion is that the engine is not broken. Then 0 crossing the line shows that the rule family is weak (inseparable from luck): it is not that the threshold is too strict, but that the hypothesis of this family itself does not have a strong enough true signal. The correct response is to change the source of the hypothesis (the fundamentals/market capitalization/dividend fields have entered the search space), not to lower the threshold.</p>
+<p><strong>Why lowering the threshold is the most dangerous.</strong> Lowering the threshold = proactively putting false positives into the mix. m1 calculation: the gate already has a false positive rate of about 5% when t&gt;2, and relaxing to t&gt;1.5 means that half of the input may be noise. The engine rejects you because the engine is blocking the noise for you - remove the baffle and the noise goes directly into the ledger. The correct interpretation of 0 crossing the line is &ldquo;these assumptions are weak&rdquo;, not &ldquo;the standard is too high&rdquo;; the former changes the source of assumptions, and the latter starts the engine.</p>
+<p><strong>The order of LHB scoring is ironclad.</strong> If you want to optimize a scoring system (such as adjusting the five-dimensional weight), the first step is not to adjust the weight, but to establish the evaluation criteria: T+1/T+5 excess outcome column + backfill job (migration 146). Without the outcome column, any right adjustment is blind adjustment - you can&rsquo;t even measure &ldquo;this right weight is better than the previous version&rdquo;, and the &ldquo;optimal&rdquo; adjusted is just overfitting the current market situation. Having a ruler first and then adjusting the hand is an alternative to &ldquo;feel optimization&rdquo; through research and engineering.</p>
+<p><strong>Why it matters.</strong> The output of the review is not emotions (&ldquo;This direction doesn&rsquo;t work&rdquo;), but the next step in the structure: a list of hypothesis sources (where to find new hypotheses), and an outcome infrastructure list (first set up measurements). Emotional review produces self-blame, and engineering review produces a list.</p>
+<h3 id="project-confirmation-2">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-2" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+0/262 After crossing the line, my first reaction was to check the engine - the gate, direction, cost, and verification protocol one by one to confirm that the engine was not broken before I dared to conclude that &ldquo;the rule family is weak (inseparable from luck)&rdquo;; then I implemented the correct reaction to the end: changing the source of assumptions, the fundamentals/market value/dividend fields have entered the search space, instead of lowering the threshold and putting noise into the combination. What happened in LHB scoring during the same period supports the iron law of sequence: the first step of optimization = first establish T+1/T+5, excess outcome column + backfill job, and then talk about weight adjustment (migration 146) - before there is a ruler, any weight adjustment is a blind adjustment. These two things combined constitute my entire understanding of &ldquo;reviews should produce lists rather than emotions&rdquo;.</p>
+</blockquote>
+<h3 id="functional-verification-2">Functional verification<a class="td-heading-self-link" href="#functional-verification-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Select a transaction to do a complete review and leave a searchable record</p>
+<p><strong>Entrance</strong>: Trading → Simulated Trading → Review; Trading → Daily Trading Briefing → Review; AI Team → AI Attribution Engineer</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Select a closed transaction in the simulated trading review and write it in four paragraphs: plan, execution, result, and reason.</li>
+<li>Go to the daily trading briefing to see the day&rsquo;s portfolio profit and loss and cash out test.</li>
+<li>Open the AI ​​Attribution Manager to see the explanation, but you have to write the final conclusion yourself; attribution is not about making excuses for you.</li>
+</ol>
+<p><strong>What to look at</strong>: Single transaction review, portfolio profit and loss, and attribution explanation; the review must be able to point to the next action.</p>
+<p><strong>Boundary</strong>: Reviewing is not about writing feelings; without recording and comparison, you will make the same mistake next time.</p>
+<h3 id="references-2">References<a class="td-heading-self-link" href="#references-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo; - Chapter on the Value of Failed Experiments and Hypothesis Management</li>
+<li>Within the project: <code>src/backend/app/services/rs/playbook/</code> (play engine and gate), <code>docs/04-架构决策记录/</code> (ADR-046 / ADR-049 / ADR-051 / ADR-052)</li>
+</ul>
+<h3 id="self-test-2">Self-test<a class="td-heading-self-link" href="#self-test-2" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>0/262 What is the correct reaction chain for review? Why can&rsquo;t the order be reversed?</li>
+</ol>
+<details><summary>View answer</summary>First check the engine (direction, cost, verification protocol one by one), confirm that the engine is not broken, and then conclude that "the rule family is weak (inseparable from luck)", and then change the source of the hypothesis (the fundamentals/market value/dividend fields have entered the search space). If the order is reversed, the hypothesis will be misjudged as weak when the engine has bugs, and a round of hypothesis sources will be wasted.</details>
+<ol start="2">
+<li>Why is &ldquo;lowering the threshold&rdquo; the most dangerous option in review?</li>
+</ol>
+<details><summary>View answer</summary>Lowering the threshold = actively releasing false positives: the gate already has a false positive rate of about 5% at t>2, and half of what comes in after relaxation may be noise. The correct interpretation of 0 crossing the line is "these assumptions are weak" rather than "the standard is too high" - the engine rejects you to block the noise for you.</details>
+<ol start="3">
+<li>What is the order of LHB scoring? What happens if it is violated?</li>
+</ol>
+<details><summary>View answer</summary>The first step of optimization = first establish the T+1/T+5 excess outcome column + backfill the job and then discuss the rights adjustment (migration 146). If it is violated, any weight adjustment will be a blind adjustment - it is impossible to measure the advantages and disadvantages between versions, and the "optimal" adjusted will just overfit the current market situation.</details>
+<ol start="4">
+<li>What does &ldquo;inseparable from luck&rdquo; mean in this review?</li>
+</ol>
+<details><summary>View answer</summary>0 The direct cause of crossing the line is that this family of rule hypotheses itself lacks a strong enough true signal, but whether it can be discovered earlier and which candidate is closest to crossing the line is still affected by sampling luck - the conclusion (changing the source of the hypothesis) does not rely on luck, but the process interpretation must admit the existence of luck.</details>
+<ol start="5">
+<li><strong>Variation migration</strong>: Change the review scenario from &ldquo;0/262 annihilation&rdquo; to &ldquo;a few candidates passing the line but the sample size is very small&rdquo;. Is the order of checking the engine first and then judging the source of the hypothesis still applicable? What&rsquo;s next?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The order still applies - the soundness of the engine is the prerequisite for all conclusions, regardless of how much the line is crossed; but the interpretation of the second step needs to be changed: a few candidates have passed the line and the sample is extremely small. Neither the "hypothesis is weak" nor the "signal found" can be claimed. Small sample readings are treated as suspicious according to the m1 discipline. The correct action is to expand the sample or accumulate evidence over time, rather than lowering the threshold or directly increasing the volume. The most common mistake: Crossing the line in a small sample is regarded as a major discovery, and the shadow period is bypassed and directly entered into the combination. Recommended training: m8.3.
+</details>
+<h2 id="84-retirement-mechanism">8.4 Retirement mechanism<a class="td-heading-self-link" href="#84-retirement-mechanism" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-3">learning objectives<a class="td-heading-self-link" href="#learning-objectives-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Explain why decommissioning is as important as going online</li>
+<li>List three types of evidence for decommissioning triggers</li>
+<li>Retelling the data decision-making process of bias_revert deactivation</li>
+<li>Master the audit methodology of &ldquo;calculate performance first and then talk about optimization&rdquo;</li>
+</ul>
+<h3 id="text-3">text<a class="td-heading-self-link" href="#text-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Strategies age, become ineffective, and become zombies: they consume research budgets and distort attribution. This chapter talks about the retirement mechanism: when to retire, how to retire, how to archive and review after retirement.</p>
+<p><strong>Decommissioning is the end of the life cycle.</strong> Combinations that do not retire will accumulate zombie signals: it not only accounts for the research budget, but also distorts attribution - you don’t know which signal is alive when the money you make comes from, and you don’t know whether the money you lose is caused by zombies. There is a threshold for going online, and there must be a process for decommissioning. The two form a complete closed loop.</p>
+<p><strong>Five steps of decommissioning process</strong>: Trigger → Final decision → Archive → Clean up downstream → Review.</p>
+<p><strong>Three types of evidence for triggers</strong>:</p>
+<ol>
+<li><strong>Statistical Evidence</strong>: Consistently negative out-of-sample IC, collapsing win rate, falling below the lower bound of the decay curve - the most common, and the best to quantify.</li>
+<li><strong>Assumption failure</strong>: Changes in market structure make economic logic no longer tenable (changes in participants, changes in rules).</li>
+<li><strong>Substitution appears</strong>: The new signal is strictly superior to the old signal and capacity allows - the old signal giving way is not a failure, it is an iteration.</li>
+</ol>
+<p><strong>The decision-making principle: Data makes the decision, not feeling.</strong> The deactivation of bias_revert is based on the template: n=39, T+10, winning rate 3% - although the sample size is small, the winning rate is so low that there is no room for defense, so the data decides to deactivate it. The retirement decision based on feeling is an emotional transaction (cut if it falls), while the retirement decision based on data is an engineering decision (the indicator is triggered when it crosses the line).</p>
+<p><strong>Audit methodology: Calculate performance first and then talk about optimization.</strong> The nominating officer audit establishes this sequence: before operating on a machine, first use data to quantify its current record (win rate, overage, sample size). If the performance is good, optimization is the icing on the cake; if the performance is poor, optimization is to stop the bleeding - the priorities, investment, and acceptance criteria for the two optimizations are completely different. Skipping the performance audit and optimizing directly, the most common outcome is to renew the life of a mechanism that should have been retired.</p>
+<p><strong>Archiving and anti-zombie.</strong> After decommissioning: Hypotheses, data windows, conclusions, and reasons for deactivation are written into the file; combinations and reports that rely on the signal are cleaned up simultaneously; deactivated signals cannot be quietly reflowed (reflow must go through the complete cycle of 8.1). Another use of files is to prevent &ldquo;re-reader research&rdquo; - if you come up with the same idea three months later, the file will tell you that it died once and the cause of death.</p>
+<h3 id="project-confirmation-3">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-3" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The deactivation of bias_revert is a template for data decisions: n=39, T+10, winning rate 3%. Although the sample size is small, the record is so low that there is no room for defense, so it is deactivated directly without emotional discussion. The nominating officer audit demonstrates another direction: calculate the performance first and then talk about optimization - the mechanism is audited as a &ldquo;suspect&rdquo; first rather than a &ldquo;patient&rdquo; to rescue. The performance numbers (win rate, excess, sample size) determine whether it is an optimization object or a retirement object. The combination of these two things is my complete understanding of the &ldquo;retirement mechanism&rdquo;: retirement is not a sign of failure, but a sign of the self-metabolism of the research system - a system that refuses to retire will eventually be dragged into the quagmire by zombie signals.</p>
+</blockquote>
+<h3 id="functional-verification-3">Functional verification<a class="td-heading-self-link" href="#functional-verification-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at the policy level and status, and understand the retirement/downgrade mechanism</p>
+<p><strong>Entrance</strong>: Investment Research → Strategy Workbench → Strategy Catalog / Online Physical Examination / Strategy Evolution; Investment Research → Research Bench → Research Ledger</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the strategy directory to see the strategy level, status and last backtest.</li>
+<li>Go to the online physical examination to see the evidence chain, and go to the strategy evolution to see the promotion/relegation record.</li>
+<li>Strategies that fail to meet the standards for a long time should be dealt with according to the original retirement standards, and do not let them continue to consume funds.</li>
+</ol>
+<p><strong>What to look at</strong>: Level, status, last backtest, promotion/relegation record; retirement is not failure, it is stop loss.</p>
+<p><strong>Boundary</strong>: The page will not automatically retire for you; the mechanism gives the signal, and the decision-making is still made by humans.</p>
+<h3 id="references-3">References<a class="td-heading-self-link" href="#references-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo;—Strategy Life Cycle and Exit Strategy Chapters</li>
+<li>Within the project: <code>src/backend/app/services/rs/playbook/</code> (signal and play file location), <code>docs/04-架构决策记录/</code> (ADR-046 / ADR-049 / ADR-051 / ADR-052)</li>
+</ul>
+<h3 id="self-test-3">Self-test<a class="td-heading-self-link" href="#self-test-3" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the three types of evidence for decommissioning triggers?</li>
+</ol>
+<details><summary>View answer</summary>Statistical evidence (out-of-sample IC is consistently negative, win rate collapses), assumptions fail (market structure changes such that economic logic no longer holds), alternatives emerge (new signals are strictly better than old signals and capacity allows).</details>
+<ol start="2">
+<li>What is the data basis for bias_revert deactivation? What principles of decision-making are reflected?</li>
+</ol>
+<details><summary>View answer</summary>n=39, T+10 win rate 3% - the sample size is small but the win rate is so low that there is no room for defense, so it will be disabled directly. It embodies "the decision is made by data, not by feelings": the indicator is triggered when it crosses the line, regardless of emotions and feelings.</details>
+<ol start="3">
+<li>How does &ldquo;calculate results first and then talk about optimization&rdquo; change the priority and acceptance criteria of optimization?</li>
+</ol>
+<details><summary>View answer</summary>The optimization of a good record is the icing on the cake (low priority, can be delayed), the optimization of a poor record is to stop bleeding (high priority, as soon as possible); skip the record audit and directly optimize, the most common outcome is to extend the life of a mechanism that should be retired.</details>
+<ol start="4">
+<li>What are the two types of harm caused by unretired zombie signals?</li>
+</ol>
+<details><summary>View answer</summary>It takes up the research budget (computing power, attention, gate quota), and distorts attribution - you don’t know which living signal the money earned comes from, and whether the money lost is caused by zombies.</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the retirement trigger evidence from &ldquo;statistical evidence (out-of-sample IC continues to be negative)&rdquo; to &ldquo;alternative occurrence (new signal is strictly better than the old signal and capacity allows)&rdquo;. What is the difference between the decision-making method and the file writing method?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The three types of triggers (statistical evidence, hypothesis failure, substitution emergence) follow the same five-step process (trigger → decision → archive → clean up downstream → review). The difference lies in the basis for decision: statistical evidence decision depends on the indicator crossing the line (template for this chapter: n=39, T+10 winning rate 3% This type of number), the decision to replace it depends on comparative evidence (new is better than old and quantitative comparison of capacity allows); the "reason for deactivation" column of the file must indicate the trigger type, and replacement decommissioning will also leave traces on the comparison evidence of old and new signals, and the downstream cleanup of old signals will still be performed. The most common mistake: The replacement retirement is written with the sentence "the new signal is better" without comparative figures. It is impossible to judge three months later whether "strictly superior" is true at that time. Recommended training: m8.4.
+</details>
 
 	<div class="td-page-end">
   
@@ -613,11 +945,11 @@
 </section>
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="Previous / Next">
-  <a class="td-pager__link td-pager__link--prev" href="/data-analysis-notes/en/docs/m7/"
+  <a class="td-pager__link td-pager__link--prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/"
     aria-label="Previous - 07 Machine Learning" title="07 Machine Learning" data-td-pager-prev>
     <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">07 Machine Learning</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/data-analysis-notes/en/docs/m9/"
+  <a class="td-pager__link td-pager__link--next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/"
     aria-label="Next - 09 Microstructure" title="09 Microstructure" data-td-pager-next>
     <span class="td-pager__title" dir="auto">09 Microstructure</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
@@ -653,8 +985,10 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#overview">English overview</a></li>
-    <li><a href="#coverage">What it covers</a></li>
+    <li><a href="#81-complete-research-cycle">8.1 Complete research cycle</a></li>
+    <li><a href="#82-pre-registration-and-reproducibility">8.2 Pre-registration and reproducibility</a></li>
+    <li><a href="#83-a-real-review">8.3 A real review</a></li>
+    <li><a href="#84-retirement-mechanism">8.4 Retirement mechanism</a></li>
   </ul>
 </nav>
   </div>
@@ -679,14 +1013,14 @@
   </span><span class="td-footer__all_rights_reserved">All Rights Reserved</span></div>
   <div class="td-shell-footline__right">
     <div class="td-language-selector td-language-selector--menu td-shell-footline__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m8/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m8/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m8/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m8/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -700,9 +1034,9 @@
   </button>
   <ul class="td-version-menu__list"><li>
           <a class="dropdown-item active" aria-current="page"
-            href="/data-analysis-notes/en/docs/m8/">v1.1</a></li><li>
+            href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/">v1.1</a></li><li>
           <a class="dropdown-item"
-            href="/data-analysis-notes/v1.0/en/docs/m8/">v1.0</a></li>
+            href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m8/">v1.0</a></li>
   </ul>
 </div>
 
@@ -951,13 +1285,13 @@
   </div>
 </footer>
     </div>
-    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/data-analysis-notes/en/docs/m8/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m8/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/data-analysis-notes/en/docs/m8/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m8.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m8.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+8+%E2%80%94+Research+Engineering"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/data-analysis-notes/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/data-analysis-notes/docs/m8/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/data-analysis-notes/en/docs/m8/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/data-analysis-notes/en/docs/m8/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/data-analysis-notes/v1.0/en/docs/m8/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""},{"available":true,"description":"Copy v1.1 link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_version_link","keywords":["Copy v1.1 link","Copy link","v1.1","version","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy v1.1 link","url":"https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m8/"}],"commands":[],"home":"/data-analysis-notes/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/en/docs/m8/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m8/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/en/docs/m8/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m8.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m8.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+8+%E2%80%94+Research+Engineering"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/docs/m8/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/en/docs/m8/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/en/docs/m8/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/v1.0/en/docs/m8/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""}],"commands":[],"home":"/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
 
-<script src="/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/data-analysis-notes/" hidden><input type="checkbox" checked> Enable shortcuts</label>
-  <script src="/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
+  <script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
   <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/data-analysis-notes/offline-search-index.en.bb0231c91964b14a05b4a6ddba0b6a6a.json"
+     data-td-index-src="https://fadewalk.github.io/data-analysis-notes/offline-search-index.en.9d0f47a54d27c5b8d790b509e5b02508.json"
      data-td-max-results="10"
      data-td-t-empty="No results found"
      data-td-t-loading="Loading search index…"
@@ -1052,6 +1386,6 @@
     </div>
   </div>
 </div>
-<script src="/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/data-analysis-notes/en/docs/m8/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/data-analysis-notes/docs/m8/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/data-analysis-notes/v1.0/docs/m8/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/data-analysis-notes/v1.0/en/docs/m8/","version":"v1.0"}]}</script><script src="/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/code-block.min.c4b17aca4b8497e06a503f2ba642893fd2ab04c7d5c8581859129703f595fb11.js" integrity="sha256-xLF6ykuEl&#43;BqUD8rpkKJP9KrBMfVyFgYWRKXA/WV&#43;xE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/en/docs/m8/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/docs/m8/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/v1.0/docs/m8/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/v1.0/en/docs/m8/","version":"v1.0"}]}</script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
   </body>
 </html>

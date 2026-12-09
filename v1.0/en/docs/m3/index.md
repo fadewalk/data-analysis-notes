@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ A backtest is a laboratory, not a marketing chart. Its job is to let bad ideas d
 - Fees, slippage, market impact, and capacity.
 - In-sample versus out-of-sample discipline.
 
-The Chinese full text is authoritative: [模块 3｜回测科学](/data-analysis-notes/v1.0/docs/m3/).
+The Chinese full text is authoritative: [模块 3｜回测科学](/v1.0/docs/m3/).

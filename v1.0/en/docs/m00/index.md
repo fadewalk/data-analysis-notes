@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -18,4 +18,4 @@ A glossary is not a dictionary of symbols. Each term here gets one plain-languag
 - IC, layered tests, PBO, and multiple testing.
 - A function map from course concepts to project screens.
 
-The Chinese full text is authoritative: [术语与功能地图](/data-analysis-notes/v1.0/docs/m00/).
+The Chinese full text is authoritative: [术语与功能地图](/v1.0/docs/m00/).

@@ -1,8 +1,8 @@
 <!doctype html>
-<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m5" data-td-version-html="/data-analysis-notes/en/docs/m5/" data-td-theme-init>
+<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m5" data-td-version-html="/en/docs/m5/" data-td-theme-init>
   <head>
     <meta charset="utf-8">
-<meta name="oink-compare-page" content="/data-analysis-notes/en/docs/m5/">
+<meta name="oink-compare-page" content="/en/docs/m5/">
 <script>
   (function () {
     try {
@@ -107,11 +107,11 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/index.md">
 
-<link rel="prev" href="/data-analysis-notes/en/docs/m4/">
-<link rel="next" href="/data-analysis-notes/en/docs/m6/"><meta name="robots" content="index, follow">
+<link rel="prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/">
+<link rel="next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/"><meta name="robots" content="index, follow">
 
 
-<title>Module 5 — Portfolio and Position Sizing | Quant Handbook</title>
+<title>Module 5 — Portfolio and Position Sizing | Data Analysis Handbook</title>
 <meta name="description" content="The mathematics of diversification, position sizing as multiplication, volatility targeting, and code-level guards.">
 <link rel="canonical" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/">
 <link rel="alternate" hreflang="zh-CN" href="https://fadewalk.github.io/data-analysis-notes/docs/m5/">
@@ -119,23 +119,23 @@
 <link rel="alternate" hreflang="x-default" href="https://fadewalk.github.io/data-analysis-notes/docs/m5/">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/">
-	<meta property="og:site_name" content="Quant Handbook">
+	<meta property="og:site_name" content="Data Analysis Handbook">
 	<meta property="og:title" content="Module 5 — Portfolio and Position Sizing">
 	<meta property="og:description" content="The mathematics of diversification, position sizing as multiplication, volatility targeting, and code-level guards.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
 		<meta property="article:modified_time" content="2026-12-09T03:10:15+08:00">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"The mathematics of diversification, position sizing as multiplication, volatility targeting, and code-level guards.","headline":"Module 5 — Portfolio and Position Sizing","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Quant Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m5/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m5/","name":"05 Portfolio","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"The mathematics of diversification, position sizing as multiplication, volatility targeting, and code-level guards.","headline":"Module 5 — Portfolio and Position Sizing","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Data Analysis Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m5/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m5/","name":"05 Portfolio","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Module 5 — Portfolio and Position Sizing">
 	<meta name="twitter:description" content="The mathematics of diversification, position sizing as multiplication, volatility targeting, and code-level guards.">
-<link rel="preload" href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
-    <template data-td-compare-style><link href="/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
+<link rel="preload" href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
+    <template data-td-compare-style><link href="https://fadewalk.github.io/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
     </template>
     <script>
       if (window.OinkComparePane) {
@@ -145,7 +145,7 @@
         slot.before(sheet);
       }
     </script>
-    <link href="/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
+    <link href="https://fadewalk.github.io/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
 <script>
   (function () {
     if (window.OinkComparePane) return;
@@ -186,10 +186,10 @@
 <header class="td-site-header d-print-none" data-td-header>
   <div class="td-site-container">
     <nav class="td-site-nav" aria-label="Main navigation">
-      <a href="/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
-         aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
-        <span class="td-nav-title">Quant Handbook</span>
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
+         aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">Data Analysis Handbook</span>
       </a><div class="td-nav-links td-nav-menu-zone">
         <div class="td-nav-overflow" data-td-nav-overflow hidden>
           <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
@@ -205,14 +205,14 @@
         </button>
         
           <div class="td-language-selector td-language-selector--menu td-nav-util td-site-nav__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m5/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m5/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m5/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m5/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -224,8 +224,8 @@
             title="Version" aria-label="Version" aria-expanded="false"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i></button>
           <div class="td-nav-hover-menu__pop" role="group" aria-label="Version">
             <div class="td-nav-hover-menu__scroll">
-              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="/data-analysis-notes/en/docs/m5/">v1.1</a>
-              <a class="td-nav-hover-menu__option" href="/data-analysis-notes/v1.0/en/docs/m5/">v1.0</a>
+              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/">v1.1</a>
+              <a class="td-nav-hover-menu__option" href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m5/">v1.0</a>
             </div>
           </div>
         </div><div class="td-appearance td-nav-appearance" data-td-appearance>
@@ -337,9 +337,9 @@
   <div class="td-shell-sidebar__panel">
   <div class="td-shell-sidebar__header">
     <div class="td-shell-sidebar__brand-row">
-      <a class="td-shell-sidebar__brand" href="/data-analysis-notes/en/" aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
-        <span class="td-shell-wordmark">Quant Handbook</span>
+      <a class="td-shell-sidebar__brand" href="https://fadewalk.github.io/data-analysis-notes/en/" aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">Data Analysis Handbook</span>
       </a>
       <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
         title="Search…" aria-label="Search…"
@@ -362,127 +362,127 @@
   <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
     <div id="td-sidebar-menu" class="td-shell-tree-wrap">
   <nav class="td-shell-tree" id="td-section-nav" aria-label="Section navigation"
-      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/data-analysis-notes/en/docs/">
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/en/docs/">
     <ul class="td-shell-tree__list td-shell-tree__list--0">
       <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
-      id="m-data-analysis-notesendocs-li">
+      id="m-endocs-li">
     <div class="td-shell-tree__row td-shell-tree__row--root">
-      <a href="/data-analysis-notes/en/docs/" title="Course"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/" title="Course"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocs"><span>Course</span></a>
+        id="m-endocs"><span>Course</span></a>
       
-    </div><div id="m-data-analysis-notesendocs-children" class="td-shell-tree__children td-shell-tree__children--static">
+    </div><div id="m-endocs-children" class="td-shell-tree__children td-shell-tree__children--static">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocszero-li">
+      id="m-endocszero-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocszero"><span>Start from Zero</span></a>
+        id="m-endocszero"><span>Start from Zero</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm00-li">
+      id="m-endocsm00-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm00"><span>Terms and Map</span></a>
+        id="m-endocsm00"><span>Terms and Map</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm0-li">
+      id="m-endocsm0-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm0"><span>00 Introduction</span></a>
+        id="m-endocsm0"><span>00 Introduction</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm1-li">
+      id="m-endocsm1-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm1"><span>01 Statistical Foundations</span></a>
+        id="m-endocsm1"><span>01 Statistical Foundations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm2-li">
+      id="m-endocsm2-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm2"><span>02 Factor Research</span></a>
+        id="m-endocsm2"><span>02 Factor Research</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm3-li">
+      id="m-endocsm3-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm3"><span>03 Backtesting</span></a>
+        id="m-endocsm3"><span>03 Backtesting</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm4-li">
+      id="m-endocsm4-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm4"><span>04 Performance</span></a>
+        id="m-endocsm4"><span>04 Performance</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-data-analysis-notesendocsm5-li">
+      id="m-endocsm5-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/data-analysis-notes/en/docs/m5/" aria-current="page" title="Module 5 — Portfolio and Position Sizing"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/" aria-current="page" title="Module 5 — Portfolio and Position Sizing"
         class="td-shell-tree__link active"
-        id="m-data-analysis-notesendocsm5"><span>05 Portfolio</span></a>
+        id="m-endocsm5"><span>05 Portfolio</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm6-li">
+      id="m-endocsm6-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm6"><span>06 Trading Systems</span></a>
+        id="m-endocsm6"><span>06 Trading Systems</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm7-li">
+      id="m-endocsm7-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm7"><span>07 Machine Learning</span></a>
+        id="m-endocsm7"><span>07 Machine Learning</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm8-li">
+      id="m-endocsm8-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm8"><span>08 Research Engineering</span></a>
+        id="m-endocsm8"><span>08 Research Engineering</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm9-li">
+      id="m-endocsm9-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm9"><span>09 Microstructure</span></a>
+        id="m-endocsm9"><span>09 Microstructure</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm10-li">
+      id="m-endocsm10-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm10"><span>10 Expectations</span></a>
+        id="m-endocsm10"><span>10 Expectations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocslab-li">
+      id="m-endocslab-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocslab"><span>Capstone Lab</span></a>
+        id="m-endocslab"><span>Capstone Lab</span></a>
       
     </div>
   </li></ul>
@@ -509,7 +509,7 @@
             <template data-td-language-suggest="zh-CN"><aside class="td-page-notice td-language-suggest" lang="zh-CN" dir="ltr" aria-label="语言建议">
   <i class="fa-solid fa-language" aria-hidden="true"></i>
   <div data-nosnippet><span>此页面也有简体中文版本。</span>
-    <a href="/data-analysis-notes/docs/m5/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
+    <a href="https://fadewalk.github.io/data-analysis-notes/docs/m5/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
   <button type="button" data-td-language-close aria-label="关闭语言建议"><span aria-hidden="true">×</span></button>
 </aside></template><script>(function(e){"use strict";const t=e.document;if(e.OinkLanguagePreference||e.top!==e||t.documentElement.hasAttribute("data-td-compare-pane"))return;const s="td-language-suggest",u=365*24*60*60*1e3,n=new Map;function i(e){if(typeof e!="string"||!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(e))return"";try{const n=typeof Intl!="undefined"&&Intl.getCanonicalLocales?Intl.getCanonicalLocales(e)[0]:e,t=n.toLowerCase().split(/-[a-z0-9]-/)[0];return t.split("-")[0]==="und"?"":t}catch{return""}}function r(t){return n.has(t)?n.get(t):e.localStorage.getItem(t)}function o(t,s){try{s===null?e.localStorage.removeItem(t):e.localStorage.setItem(t,s),n.delete(t)}catch{n.set(t,s)}}function c(e){const t=Date.now()-e;return Number.isFinite(e)&&e>0&&t>=0&&t<u}function h(){const e=r(s);if(!e)return"";try{const t=JSON.parse(e);return t&&c(t.at)?i(t.lang):""}catch{return""}}function a(e){return s+".dismissed."+e}function m(e){return c(Number(r(a(e))))}function l(e){const n=i(e);if(!n)return;o(a(n),null),o(s,JSON.stringify({lang:n,at:Date.now()})),t.dispatchEvent(new Event("td:language-choice"))}function f(e){o(a(e),String(Date.now()))}e.OinkLanguagePreference={tag:i,choice:h,dismissed:m,choose:l,dismiss:f,key:s},t.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;const t=e.target.closest&&e.target.closest("[data-td-language-action], .td-language-selector a[hreflang], button[data-td-language-current]");t&&!t.closest(".td-compare__menu")&&l(t.hreflang||t.lang)});function d(){for(const n of t.querySelectorAll('.td-language-selector span.td-language-selector__item[aria-current="page"]')){const e=t.createElement("button");e.type="button",e.className=n.className,e.lang=n.lang,e.dir=n.dir,e.setAttribute("aria-current","page"),e.setAttribute("data-td-language-current",""),e.textContent=n.textContent,n.replaceWith(e)}}t.readyState==="loading"?t.addEventListener("DOMContentLoaded",d,{once:!0}):d()})(window),function(e){"use strict";const t=e.OinkLanguagePreference;if(!t)return;const o=e.document,u=o.currentScript,r=Array.from(u.parentElement.querySelectorAll(":scope > template[data-td-language-suggest]"));function d(e){const n=t.tag(e);if(!n)return null;let s="";return typeof Intl!="undefined"&&Intl.Locale&&Intl.Locale.prototype.maximize&&(s=new Intl.Locale(n).maximize().script||""),{tag:n,primary:n.split("-")[0],script:s}}const a=[o.documentElement.lang,...r.map(e=>e.dataset.tdLanguageSuggest)].map(d),l=a[0];if(!l)return;function h(e){let t=null;for(const i of e){const n=d(i);if(!n)continue;const s=a.filter(e=>e&&e.primary===n.primary),r=s.find(e=>e.tag===n.tag),o=r||n.script&&s.find(e=>e.script===n.script);if(o)return o;!t&&s.length&&(t=s[0])}return t}function c(){try{const n=e.navigator,o=n.languages&&n.languages.length?n.languages:[n.language],s=h([t.choice(),...o]);if(s&&s!==l&&!t.dismissed(s.tag))return s}catch{}return null}const s=c();if(!s)return;const m=r[a.indexOf(s)-1],n=m.content.firstElementChild.cloneNode(!0);n.querySelector("[data-td-language-close]").addEventListener("click",function(e){t.dismiss(s.tag),n.remove(),e.detail===0&&o.getElementById("td-main-content")?.focus({preventScroll:!0})}),u.before(n);function i(){n.isConnected&&c()!==s&&n.remove()}o.addEventListener("td:language-choice",i),e.addEventListener("pageshow",e=>{e.persisted&&i()}),e.addEventListener("storage",e=>{(e.key===null||e.key===t.key||e.key.startsWith(t.key+".dismissed."))&&i()})}(window)</script>
             
@@ -517,7 +517,7 @@
   <nav aria-label="Breadcrumb" class="td-breadcrumbs">
   <ol class="breadcrumb">
       <li class="breadcrumb-item">
-        <a href="/data-analysis-notes/en/docs/">Course</a></li>
+        <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/">Course</a></li>
       <li class="breadcrumb-item active" aria-current="page">
         05 Portfolio</li>
   </ol>
@@ -531,7 +531,7 @@
 <span class="visually-hidden" role="status" data-td-compare-error></span><div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
   data-td-t-copied="Markdown copied" data-td-t-copy-error="Could not copy Markdown">
   <div class="td-page-actions__group">
-    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m5/index.md"
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/index.md"
       title="Copy Markdown" aria-label="Copy Markdown">
       <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
       <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
@@ -543,14 +543,10 @@
   </div>
   <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
     aria-label="Actions">
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m5/index.md">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/index.md">
       <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy Markdown</span>
     </button></li>
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_version_link" data-td-url="https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m5/"
-      data-td-t-copied="Link copied" data-td-t-copy-error="Could not copy the link">
-      <i class="fa-solid fa-link" aria-hidden="true"></i><span data-td-page-copy-label>Copy v1.1 link</span>
-    </button></li>
-    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/data-analysis-notes/en/docs/m5/index.md" target="_blank" rel="noopener">
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/index.md" target="_blank" rel="noopener">
       <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>View markdown</span>
     </a></li>
     <li><a class="td-page-actions__item" data-td-action="view_history" href="https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m5.en.md" target="_blank" rel="noopener">
@@ -566,7 +562,7 @@
     <li><a class="td-page-actions__item" data-td-action="create_issue" href="https://github.com/fadewalk/quant-course-src/issues/new?title=Module&#43;5&#43;%E2%80%94&#43;Portfolio&#43;and&#43;Position&#43;Sizing" target="_blank" rel="noopener">
       <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>Create docs issue</span>
     </a></li>
-    <li><a class="td-page-actions__item" data-td-action="print_section" href="/data-analysis-notes/en/_print/docs/">
+    <li><a class="td-page-actions__item" data-td-action="print_section" href="https://fadewalk.github.io/data-analysis-notes/en/_print/docs/">
       <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print entire section</span>
     </a></li>
   </ul>
@@ -583,20 +579,392 @@
 	<div class="lead">The mathematics of diversification, position sizing as multiplication, volatility targeting, and code-level guards.</div>
 	<header class="td-article-meta">
 		
-<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; less than a minute &nbsp;</p>
+<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; 29 minute read &nbsp;</p>
 </header>
-	<h2 id="overview">English overview<a class="td-heading-self-link" href="#overview" aria-label="Link to this heading"></a>
+	<blockquote>
+<p><strong>English edition.</strong> This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.</p>
+</blockquote>
+<blockquote>
+<p><strong>Pre-reading background (zero basics)</strong>: This chapter will use &ldquo;combination, correlation, and position&rdquo;. If you are not familiar with it yet, please read Section 09 of <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/">Starting from Zero</a> first. This chapter first answers a question: Why does buying many stocks not mean diversification?**</p>
+</blockquote>
+<p>The first four modules all answer &ldquo;Is the strategy feasible?&rdquo;; this module answers &ldquo;How many positions should be given and how to place them so that a good strategy will not be ruined by bad positions.&rdquo; Position management does not generate Alpha, but it determines whether Alpha can survive until the end of the year. Four main lines: the mathematics of diversification (5.1), the multiplication of positions and advantages (5.2), handing over positions to volatility (5.3), and turning it all into code gates (5.4). Core position: Positioning is the link that is most likely to &ldquo;feel good but actually lose control&rdquo;, so it must be mathematicalized and then engineered.</p>
+<h2 id="51-mpt-and-decentralization">5.1 MPT and decentralization<a class="td-heading-self-link" href="#51-mpt-and-decentralization" aria-label="Link to this heading"></a>
 </h2>
-<p>A good strategy can still be destroyed by a bad position. This module is about the math that keeps alpha alive: diversification, the relationship between edge and bet size, volatility targeting, and the engineering guards that enforce both.</p>
-<h2 id="coverage">What it covers<a class="td-heading-self-link" href="#coverage" aria-label="Link to this heading"></a>
-</h2>
+<h3 id="learning-objectives">learning objectives<a class="td-heading-self-link" href="#learning-objectives" aria-label="Link to this heading"></a>
+</h3>
 <ul>
-<li>Portfolio variance, correlation, and why many stocks are not diversification.</li>
-<li>Kelly intuition and fractional Kelly in practice.</li>
-<li>Volatility targeting and position limits.</li>
-<li>Turning sizing rules into code-level checks.</li>
+<li>Understand the mathematical origin of &ldquo;diversification reduces portfolio variance&rdquo; in the mean-variance framework</li>
+<li>Master the strict inequality behind the sentence &ldquo;Relevance is the only free lunch&rdquo;</li>
+<li>Understand the problem of the instability of the correlation matrix in a crisis, and know that you cannot take the correlation calculated last year and use it directly for one year</li>
+<li>Able to conduct a rolling correlation experiment on the synchronized daily data of the reference project</li>
 </ul>
-<p>The Chinese full text is authoritative: <a href="/data-analysis-notes/docs/m5/">模块 5｜组合与仓位</a>.</p>
+<h3 id="text">text<a class="td-heading-self-link" href="#text" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> You buy ten stocks, thinking they are diversified; if they are all in the same industry, rising and falling at the same time, you actually only bought one risk. This chapter talks about combinations and correlation: why &ldquo;not falling together&rdquo; is called diversification.</p>
+<p>In 1952, Markowitz transformed &ldquo;portfolio&rdquo; from a list of positions into an optimization problem in &ldquo;Portfolio Selection&rdquo; - this is the starting point of Modern Portfolio Theory (MPT): given the expected return μ of each asset and the covariance matrix Σ, find the weight vector w to maximize the return under the variance constraint (or minimize the variance under the return constraint). The two-asset version is best remembered:</p>
+<div class="td-code td-code--untitled" id="td-code-02ecf40e-fence-0" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-02ecf40e-fence-0" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-02ecf40e-fence-0-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">σ_p² = w₁²σ₁² + w₂²σ₂² + 2·w₁·w₂·ρ·σ₁σ₂</span></span></code></pre></div></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>Symbol: <code>σ_p²</code> is the portfolio variance, <code>w₁</code>, <code>w₂</code> are the weights of the two assets (usually the sum is 1), <code>σ₁</code>, <code>σ₂</code> are their respective volatility, <code>ρ</code> is the correlation coefficient between the two (−1 to 1). Calculation example: Each pair is matched with 50%, volatility is 10% and 20%, ρ=0.3, then <code>σ_p² = 0.25×0.01 + 0.25×0.04 + 2×0.25×0.3×0.02 = 0.0155</code>, the square root gives a combined fluctuation of ≈ 12.5% ​​- lower than the simple average of the two volatility rates of 15%.</p>
+<p>Vernacular intuition: The benefits of diversification do not come from &ldquo;buying a lot of stocks&rdquo;, but from &ldquo;buying a lot of stocks without them falling together&rdquo;. Subtract the portfolio variance from the “weighted average of the variances” (w₁σ₁² + w₂σ₂²), and the difference is the diversification bonus:</p>
+<div class="td-code td-code--untitled" id="td-code-02ecf40e-fence-1" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-02ecf40e-fence-1" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-02ecf40e-fence-1-viewport" data-td-code-viewport><pre tabindex="0"><code>w₁σ₁² + w₂σ₂² − σ_p² = w₁w₂(σ₁−σ₂)² + 2·w₁w₂·(1−ρ)·σ₁σ₂</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>The left side is the &ldquo;weighted average of variance − portfolio variance&rdquo;, which is the risk saved by diversification; the two items on the right are<strong>volatility mixed bonus</strong> (<code>w₁w₂(σ₁−σ₂)²</code>, only related to the difference between two volatility rates) and<strong>correlation bonus</strong> (<code>2·w₁w₂·(1−ρ)·σ₁σ₂</code>, the smaller ρ is, the larger it is, and returns to zero when ρ=1). The second item is a strict version of &ldquo;correlation is the only free lunch&rdquo;: expected returns come at a cost, and risk reduction usually requires sacrificing returns. Only the fact that &ldquo;two things do not move completely in sync&rdquo; reduces risk at no cost. The first term is just the arithmetic result of &ldquo;not fully betting on the high-volatility one&rdquo; and has nothing to do with correlation.</p>
+<p>Following the above example: weighted average variance = <code>0.5×0.01 + 0.5×0.04 = 0.025</code>, portfolio variance 0.0155, total dividend 0.0095; among which correlation dividend <code>2×0.25×0.7×0.02 = 0.007</code>, volatility mixed dividend <code>0.25×(0.1−0.2)² = 0.0025</code>, the sum of the two items is exactly 0.0095. Both terms are non-negative, so as long as the weight is positive, the portfolio variance will not exceed the weighted average of the variance; only when &ldquo;the two volatility rates are equal and completely positively correlated&rdquo; are both zero at the same time, then &ldquo;buying ten tickets that fluctuate simultaneously is equivalent to buying one&rdquo;.</p>
+<p>When there are N assets, it is written in matrix form <code>σ_p² = wᵀΣw</code>: <code>w</code> is the column vector of the weight of each asset, <code>wᵀ</code> is its transpose (sideways), and <code>Σ</code> is the covariance matrix (the diagonal is the variance of each asset, and the off-diagonal is the pairwise covariance). When equally weighted, with the same volatility σ̄, and the average correlation coefficient ρ̄, it can be written as <code>σ_p² = σ̄²/N + (1 − 1/N)·ρ̄·σ̄²</code>: <code>N</code> is the number of assets, <code>σ̄</code> is the average volatility, and <code>ρ̄</code> is the pairwise average correlation coefficient. The first term <code>σ̄²/N</code> is the diagonal term (respective variance) reduced by 1/N, and the second term <code>(1−1/N)·ρ̄·σ̄²</code> is the contribution of the off-diagonal term (covariance), which stops at the average covariance level - this is the reason why &ldquo;when positions are dispersed enough, the portfolio fluctuation approaches the average market volatility&rdquo;: No matter how large N is, the first term approaches 0 and the second term approaches <code>ρ̄·σ̄²</code>, the unique risks of individual stocks can be broken up, but the systemic risks that rise and fall together cannot be eliminated.</p>
+<p>Why it’s important: A heavy position on a single ticket means that you bet on the sum of the four levels of risk of &ldquo;stock selection + industry + style + market&rdquo; at the same time. If any one level goes bad, you will be fully covered. Diversification is one of the few things that is &ldquo;mathematically guaranteed&rdquo; for individual investors.</p>
+<p>But MPT has a weakness: it assumes that Σ is stable, while in reality the correlation is time-varying. Assets that appear to be complementary in a bull market will quickly approach 1 in a sharp decline (the so-called correlation goes to one in crises) - diversification is weakest when you need it most. There are three engineering responses: rolling window estimation instead of full sample estimation; shrinkage estimation (such as Ledoit-Wolf shrinkage) to pull the sample covariance toward the structured target (diagonal matrix, constant correlation matrix), sacrificing a bit of fitting in exchange for stable estimation; and segmented estimation according to market status (regime). Remember the conclusion:<strong>For a portfolio optimized using historical Σ, the actual risk in a crisis is almost always higher than the backtest value</strong>, so leave a margin for the risk budget.</p>
+<h3 id="project-confirmation">Project confirmation<a class="td-heading-self-link" href="#project-confirmation" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+In the module division of the reference project, the factor/research layer (rs/pred/ins) answers &ldquo;what to buy&rdquo;, and the combination layer (pms) answers &ldquo;how much to buy and in what structure&rdquo;. The current most substantial implementation point at the portfolio level is the three-trend experiment on the ETF low-correlation basket (see 5.3), which is essentially the last rehearsal before moving the &ldquo;diversification dividend&rdquo; from the textbook to the actual market. Another available diagnostic surface is the correlation between factors: first check the pairwise correlation of each factor score in <code>factor_scores_daily</code>, and then perform orthogonalization - the highly correlated factor family will not contribute much increment at the combination level. This diagnosis is done before digging for new factors, which is much more economical than screening after digging.</p>
+</blockquote>
+<figure><svg viewBox="0 0 640 330" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <line x1="50" y1="280" x2="600" y2="280" stroke="var(--border)" stroke-width="1.5"/>
+  <polygon points="600,280 592,276 592,284" fill="var(--border)"/>
+  <line x1="50" y1="280" x2="50" y2="42" stroke="var(--border)" stroke-width="1.5"/>
+  <polygon points="50,42 46,50 54,50" fill="var(--border)"/>
+  <text x="62" y="38" font-size="13" fill="var(--fg)">预期收益</text>
+  <text x="350" y="308" font-size="13" fill="var(--fg)">风险（波动 σ）</text>
+  <text x="60" y="120" font-size="12" fill="var(--ok)">ρ&lt;1 → 曲线向左弯出免费午餐</text>
+  <line x1="340" y1="218" x2="560" y2="88" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <path d="M560 88 C470 64 350 84 285 136 C258 158 268 194 340 218" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="340" cy="218" r="4" fill="var(--fg2)"/>
+  <circle cx="560" cy="88" r="4" fill="var(--fg2)"/>
+  <circle cx="285" cy="136" r="4" fill="var(--accent)"/>
+  <circle cx="458" cy="78" r="4" fill="var(--ok)"/>
+  <text x="420" y="52" font-size="12" font-weight="bold" text-anchor="middle" fill="var(--ok)">组合 P</text>
+  <text x="410" y="68" font-size="12" text-anchor="middle" fill="var(--ok)">比 B 风险更低、收益更高</text>
+  <text x="550" y="64" font-size="12" text-anchor="middle" fill="var(--accent)">有效前沿</text>
+  <text x="270" y="132" font-size="12" text-anchor="end" fill="var(--accent)">最小方差组合</text>
+  <text x="280" y="230" font-size="12" text-anchor="middle" fill="var(--fg2)">无效前沿</text>
+  <text x="350" y="232" font-size="12" fill="var(--fg2)">单资产 A</text>
+  <text x="570" y="92" font-size="12" fill="var(--fg2)">单资产 B</text>
+  <text x="490" y="202" font-size="12" text-anchor="middle" fill="var(--fg2)">ρ = 1：相关性红利归零</text>
+</svg><figcaption>图 5.1-1 有效前沿示意：ρ&lt;1 时组合曲线向左弯出"免费午餐"——组合 P 风险低于单资产 B 而收益更高；ρ=1 时组合退化为 A、B 连线，相关性红利归零</figcaption></figure>
+<h3 id="functional-verification">Functional verification<a class="td-heading-self-link" href="#functional-verification" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at portfolio fluctuations and correlations to determine whether diversification is really working.</p>
+<p><strong>Entrance</strong>: Trading → Portfolio Management → Performance Comparison; Investment Research → Factor Workbench → Factor Verification (Correlation Diagnosis)</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the portfolio management performance comparison to see the differences in portfolio volatility, maximum drawdown, and equal weight/benchmark.</li>
+<li>Go to the correlation diagnosis of factor verification to see the correlation between positions or factors.</li>
+<li>If the correlation jumps to 1 during a sharp decline, diversification is discounted; record this period.</li>
+</ol>
+<p><strong>What to look for</strong>: Portfolio volatility, retracement, correlation; diversification is not about buying more, but low correlation.</p>
+<p><strong>Boundary</strong>: Correlation is time-varying; using last year&rsquo;s correlation to directly predict this year is a typical mistake mentioned in the text.</p>
+<h3 id="references">References<a class="td-heading-self-link" href="#references" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li><a href="https://www.jstor.org/stable/2975974">Markowitz, H. (1952). &ldquo;Portfolio Selection.&rdquo; Journal of Finance 7(1)</a> — The original paper on the mean-variance framework, explaining the free lunch in two pages.</li>
+<li>&ldquo;Active Portfolio Management&rdquo; (Grinold &amp; Kahn, 2000) - the industry standard textbook on active portfolio management, the basic rule IR = IC × √BR.</li>
+<li>Expected Returns (Ilmanen, 2011) — There is extensive cross-asset empirical evidence on correlation robustness and diversification failures.</li>
+</ul>
+<h3 id="self-test">Self-test<a class="td-heading-self-link" href="#self-test" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>Why is relevance the only free lunch?</li>
+<li>Does decentralization still make sense when ρ = 1?</li>
+<li>How do correlations change in crises? What does this mean for combinations optimized with historical Σ?</li>
+<li>What is the Ledoit-Wolf shrinkage estimate doing? Why not use naked sample covariance in small samples?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li>There is a price to pay for expected returns, and risk reduction usually involves sacrificing returns; only diversification has no cost: as long as the weight is positive, the portfolio variance will not exceed the weighted average of the variance, and will be strictly lower except for &ldquo;the two volatilities are equal and completely positively correlated.&rdquo;</li>
+<li>The correlation dividend is gone: σ_p is equal to the weighted average of the two volatilities, and the portfolio is just a scaling of the same source of risk. But the portfolio variance can still be lower than the weighted average of variances - the difference is <code>w₁w₂(σ₁−σ₂)²</code>, just looking at the volatility difference: 10% and 30% volatility assets are equally weighted, the portfolio volatility is 20%, the variance is 0.04, and the weighted average of variances is 0.05. It is a common clerical error to write &ldquo;volatility is equal to the weighted average&rdquo; instead of &ldquo;variance is also equal to the weighted average&rdquo;; only when the volatility of two stocks is also equal, buying ten tickets that fluctuate simultaneously is strictly equivalent to buying one.</li>
+<li>Correlation approaches 1 during sharp declines, and diversification fails when it is needed most; therefore, the real crisis drawdown of the historical Σ-optimized portfolio is almost always greater than the backtest, and the risk budget must leave margin.</li>
+<li>Shrink the sample covariance toward the structured prior (diagonal matrix/constant correlation matrix) to reduce the estimation error; the sample covariance is noisy under small samples, and the optimizer will &ldquo;use the noise&rdquo; to produce extreme weights.</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Replace [asset structure] with 20 stocks in the same industry with a pairwise correlation of about 0.9 - how much diversification dividend is left? How do you decide whether going from 5 to 20 is worth it?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The dividend is determined by the pairwise correlation - when `0 ≤ ρ < 1`, the portfolio variance is still strictly lower than the weighted average variance, but the closer ρ is to 1, the smaller the dividend is. The 20 stocks with ρ ≈ 0.9 are far inferior to several low-correlated assets. Judgment criteria: When adding positions, only look at the pairwise correlation of incremental assets. Only those with low correlation with existing positions will bring new dividends; continuing to pile up related assets after the positions are sufficiently diversified will have limited improvement in portfolio volatility. The most common mistake: only counting positions without looking at correlations, and taking "20" as "more dispersed". Recommended training: m5.1.
+</details>
+<h2 id="52-kellys-formula-and-position-discipline">5.2 Kelly’s formula and position discipline<a class="td-heading-self-link" href="#52-kellys-formula-and-position-discipline" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-1">learning objectives<a class="td-heading-self-link" href="#learning-objectives-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Master the binary and continuous forms of Kelly&rsquo;s formula and understand what it maximizes</li>
+<li>Remember the counter-intuitive fact that 2×Kelly’s long-term compound growth is zero</li>
+<li>Understand why only 1/4~1/2 Kelly is used in practice</li>
+<li>Ability to estimate fractional Kelly positions using your own backtested return series</li>
+</ul>
+<h3 id="text-1">text<a class="td-heading-self-link" href="#text-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Given a positive opportunity, how much should you bet? An all-in bet may result in zero losses, but an all-in bet may be a waste of opportunity. This chapter talks about the Kelly formula: theoretically, how much to bet on for the fastest long-term growth, and why in practice only 1/4~1/2 of the Kelly position is used.</p>
+<p>Kelly&rsquo;s formula answer: Given a positive expectation bet, what proportion should be bet each time to achieve the fastest long-term compound growth. Binary version (win rate p, odds b, win b times, loss 1 times):</p>
+<div class="td-code td-code--untitled" id="td-code-02ecf40e-fence-2" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-02ecf40e-fence-2" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-02ecf40e-fence-2-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">f* = (b·p − q) / b, where q = 1 − p</span></span></code></pre></div></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>f*</code> is the optimal betting ratio (proportion of total funds), <code>p</code> is the winning rate, <code>q = 1 − p</code> is the losing rate, and <code>b</code> is the odds (net profit of b times the principal when winning, and loss of 1 times the principal when losing). Calculation example: <code>p=0.55</code>, <code>b=1</code> (win and loss are doubled each), <code>f* = (1×0.55 − 0.45)/1 = 0.10</code>, that is, 10% of the funds are bet each time; if the odds are <code>b=2</code>, <code>f* = (2×0.55 − 0.45)/2 = 0.325</code>, that is, 32.5% - the advantage remains unchanged and the odds become better, the position should be increased.</p>
+<p>When the daily income is nearly continuous, it is more practical to use the continuous version:</p>
+<div class="td-code td-code--untitled" id="td-code-02ecf40e-fence-3" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-02ecf40e-fence-3" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-02ecf40e-fence-3-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">f* = μ / σ²</span></span></code></pre></div></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>μ</code> is the average return of the strategy in each period, and <code>σ²</code> is the variance of the return. Both must have the same frequency (both daily or annualized). What it maximizes is <code>E[ln(1 + f·r)]</code>—logarithmic growth, the expectation of compound growth. This equation is not a slap in the face: take the derivative of <code>E[ln(1+f·r)]</code> with respect to f and make it zero, and you can solve for <code>f* = μ/σ²</code>. Calculation example: annualized <code>μ=10%</code>, annualized <code>σ=20%</code> (<code>σ²=0.04</code>), <code>f* = 0.10/0.04 = 2.5</code> - Theoretically, the bet should be 2.5 times the capital; the Kelly position of the low-volatility strategy is often much greater than 1, and will actually be constrained by the leverage limit and drawdown tolerance.</p>
+<p>Vernacular intuition: Position is a multiplier of advantage. When the advantage is positive, a position that is too small will waste the advantage, and a position that is too large will destroy the advantage - the loss is asymmetrical under logarithmic utility (a loss of 50% requires an increase of 100% to recover the capital), and over betting will cause the compound growth to fall instead of rising. The most counter-intuitive fact: under continuous approximation, the growth rate <code>g(f) = f·μ − f²σ²/2</code> is a parabola opening downward (<code>g(f)</code> is the long-term compound growth rate under the position ratio f, μ, σ² are the same as above), the vertex is at <code>f* = μ/σ²</code>, substitute <code>f = 2f*</code>: <code>g(2f*) = 2μ²/σ² − 2μ²/σ² = 0</code>——<strong>Betting twice Kelly’s strategy has a long-term compound growth rate of zero</strong>, more than 2f* Then the growth is negative, which is equivalent to liquidation sooner or later.</p>
+<p>Why only 1/4~1/2 Kelly is used in practice: First, μ and σ² are estimated values, and backtested μ is usually systematically overestimated (overfitting). Going all-in based on estimates is equivalent to going all-in on the estimation error; second, the path of full Kelly fluctuates greatly, and the maximum retracement depth exceeds the psychological endurance of most people - Kelly maximizes long-term growth, but it doesn’t matter whether your hands shake or not; third, the return distribution has a fat tail (m1.2), and extreme losses will destroy the premise of logarithmic approximation. Half Kelly retains approximately 3/4 of the growth rate, with volatility and drawdowns significantly reduced, and this exchange is almost always a good deal for humans.</p>
+<p>Why it matters: Sharp describes &ldquo;output per unit of risk&rdquo;, and the position determines how many units of risk you actually carry. A positive expectation strategy without position discipline has the same long-term outcome as a gambler—it just dies a little slower. In turn, position discipline itself does not create an advantage, it only protects it.</p>
+<h3 id="project-confirmation-1">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-1" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The reference project does not directly connect Kelly&rsquo;s formula, but uses two of its engineered substitutes. One is the status position band + hard upper limit (see 5.4, the position band exceeding 30% is the deterministic prefix of the code rules): the spirit of Semi-Kelly is to &ldquo;scale the position according to the superior quality and leave a margin for the estimation error&rdquo;. The status position band replaces the &ldquo;advantage quality&rdquo; with the &ldquo;market status score&rdquo;, and the hard upper limit is the bottom line for the estimation error. The other is the vol targeting of 5.3: scaling the position according to the realized fluctuation, which is exactly the form after f ∝ 1/σ² fixes the molecule. Two clues lead to the same sentence:<strong>Positions are determined by discipline, not by emotions at the time</strong>.</p>
+</blockquote>
+<h3 id="functional-verification-1">Functional verification<a class="td-heading-self-link" href="#functional-verification-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at the position coefficient and upper limit, and understand the semi-Kelly engineering stand-in</p>
+<p><strong>Entrance</strong>: Trading → Risk Control Center → Dashboard (Position Coefficient); Trading → Simulated Trading → Settings/Day Plan</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the risk control center and find the position coefficient and single/total position limit.</li>
+<li>Go to the simulated trading settings and day plan to see how the target position is cut by the upper limit.</li>
+<li>Compare the Kelly formula in the text to determine whether the current position is more like full Kelly, half Kelly or quarter Kelly.</li>
+</ol>
+<p><strong>What to look at</strong>: Position coefficient, single limit, total position limit, target position; don&rsquo;t look for the &ldquo;Kelly input box&rdquo;, it is usually replaced by engineering rules.</p>
+<p><strong>Boundary</strong>: The positions on the page are a compromise between rules and estimation errors, not theoretical optimal; the estimation error of μ is much larger than σ.</p>
+<h3 id="references-1">References<a class="td-heading-self-link" href="#references-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Kelly, J. L. (1956). &ldquo;A New Interpretation of Information Rate.&rdquo; Bell System Technical Journal 35(4) — The original paper was based on information transmission rate, which was discovered in financial terms by casinos and Wall Street respectively.</li>
+<li>&ldquo;The Kelly Capital Growth Investment Criterion&rdquo; (edited by MacLean, Thorp, Ziemba) - A collection of essays on the Kelly Criterion, including the complete debate between full Kelly vs. half Kelly.</li>
+<li>&ldquo;Quantitative Trading&rdquo; (Ernest Chan, 2008) - a position and risk framework from an individual trader&rsquo;s perspective, which is more relevant to your scenario than institutional textbooks.</li>
+</ul>
+<h3 id="self-test-1">Self-test<a class="td-heading-self-link" href="#self-test-1" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>Write a continuous version of Kelly&rsquo;s formula. What does it maximize?</li>
+<li>Why is 2×Kelly’s long-term compound growth zero?</li>
+<li>Full Kelly What are three practical issues?</li>
+<li>For a strategy with a Sharpe of 1.5 and an annualized volatility of 20%, is the position limit given by Kelly binding on individuals?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li><code>f* = μ/σ²</code>, maximizing E[ln(1 + f·r)], which is the long-term compound growth rate.</li>
+<li>The growth rate g(f) = fμ − f²σ²/2 opens downward, the vertex is at f*, g(2f*) = 0; if it exceeds 2f*, the growth is negative, and the position will be liquidated sooner or later.</li>
+<li>μ/σ² is an estimate and μ is systematically overestimated; path fluctuations and retracements are beyond human psychology; fat tails destroy the premise of logarithmic approximation.</li>
+<li>f* = 20% / (20%)² = 5, far exceeding 1, Kelly does not constitute an actual constraint; for individuals, the real constraint comes from the maximum retracement tolerance and psychological endurance, and in engineering it falls to the position band and hard upper limit (see 5.4).</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variation migration</strong>: Change the [error source] from &ldquo;the backtest μ is overestimated&rdquo; to &ldquo;the sample happens to fall in the calm period and σ² is underestimated&rdquo; - will the score Kelly be overestimated or underestimated? How do you fix it?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: `f* = μ / σ²`, the denominator σ² is underestimated and directly raises f*; and the shape of `g(f) = fμ − f²σ²/2` is misestimated accordingly. According to the falsely high f*, going all-in may have exceeded the real 2f*, and the compound growth is pushed into the negative zone. The correction method is consistent with the text: the fraction Kelly (1/4~1/2) is the bottom line for estimation errors. For short samples σ̂, it is necessary to change to a longer window or shrink the estimate and re-estimate it before entering the formula. The most common mistakes: only worrying about μ overestimation, defaulting to "accurate calculation" of σ, and ignoring that volatility estimates are also dominated by the sample period. Recommended training: m5.2.
+</details>
+<h2 id="53-volatility-targeting-vol-targeting">5.3 Volatility targeting (vol targeting)<a class="td-heading-self-link" href="#53-volatility-targeting-vol-targeting" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-2">learning objectives<a class="td-heading-self-link" href="#learning-objectives-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Understand the meaning of the one-step formula &ldquo;Position = Target Volatility / Achieved Volatility&rdquo;</li>
+<li>Master the rolling estimates of volatility and the clipping boundaries of positions</li>
+<li>Understand the effect boundary of vol targeting: it stabilizes risks but does not guarantee increased returns</li>
+<li>Ability to replay a volatility-targeted position sequence on ETF/index data</li>
+</ul>
+<h3 id="text-2">text<a class="td-heading-self-link" href="#text-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Take less when the market is volatile and take more when the market is less volatile - this is volatility targeting. This chapter explains how to use volatility to adjust positions so that the volatility of the portfolio remains near a target level.</p>
+<p>Vol targeting pegs the annualized fluctuation of the portfolio layer at a target value. One line of core formula:</p>
+<div class="td-code td-code--untitled" id="td-code-02ecf40e-fence-4" data-td-code data-td-code-auto-id
+     data-td-language="text" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-02ecf40e-fence-4" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-02ecf40e-fence-4-viewport" data-td-code-viewport><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">Position = target volatility / realized volatility</span></span></code></pre></div></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>目标波动</code> is the annualized fluctuation that you want the portfolio to maintain in the long term (such as 15%), and <code>实现波动</code> is the current estimated annualized fluctuation (such as the past 20 days); both must have the same frequency and the same unit. Calculation example: target 15%, current realization 20%, position = 0.15/0.20 = 0.75, that is 75% position; current realization 10%, theoretical position 1.5, is cut to full position 1 by the upper limit. The realized volatility is estimated by the annualized standard deviation of daily returns in the past N days (N usually ranges from 20 to 60), and the position results are clipped to [0, upper limit](the upper limit is usually 1, that is, a full position). Positions are automatically enlarged when the market is quiet and automatically reduced when the market is manic. There are also two commonly used variants of the portfolio layer: inverse volatility weighting (<code>wᵢ ∝ 1/σᵢ</code>, <code>∝</code> pronounced as &ldquo;proportional to&rdquo;, so that each asset contributes approximately equal volatility) and minimum variance portfolio (directly minimizing <code>wᵀΣw</code>).</p>
+<p>Vernacular intuition: A large part of the fluctuations in your portfolio&rsquo;s income is not &ldquo;unstable advantages&rdquo; but &ldquo;increased overall noise in the market.&rdquo; Vol targeting smoothes out the noise, and the remaining fluctuations are more of the advantage itself. It is especially friendly to compound interest - the fluctuation drag of m1.1 <code>几何 ≈ 算术 − σ²/2</code> shows that under the same arithmetic mean, the smaller σ, the higher the long-term terminal value.</p>
+<p>Why it matters: Volatility is not neutral to compound returns. Vol targeting is a way for individuals to get this mathematical dividend at the lowest engineering cost - no prediction is required, only measurement: calculate a rolling σ, divide it, and crop it, three lines of code.</p>
+<p>The boundary conditions must be made clear: vol targeting improves the robustness of risk-adjusted performance and does not guarantee improved returns. The volatility management portfolio study of Moreira &amp; Muir (2017, JF) shows that in some markets, returns are not lower in low-volatility periods, and reducing positions in low-volatility periods actually increases returns; however, this conclusion does not hold true for some assets. Another pitfall: realized volatility is a lagging indicator. It has not risen on the first day of the sharp drop, and there is no time to reduce the position - vol targeting smoothes the mid-term fluctuations and cannot stop the first jump. Used with the 5.4 hard gate, it is a complete solution.</p>
+<h3 id="project-confirmation-2">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-2" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The largest real experiment at the portfolio level is the three-trend portfolio experiment: 10/15/200,000 × <code>etf_momentum</code> / <code>ma20_hold</code> / <code>turtle_donchian</code> × 6 ETFs each. The three sets of trend strategies have different capital levels, target baskets, and trigger engines. The design intention is to achieve three things at the same time: low correlation between strategies (the three sets of engines have different holding and trigger logics, and receive a diversification bonus of 5.1), diversification within a single strategy (each with 6 ETFs), and volatility at the portfolio level can be pinned (volume targeting smoothing on the synthetic net value). The value of this experiment is that it compresses the correlation of 5.1, the position discipline of 5.2 and the volatility targeting of this section into the same observable carrier - rather than three reading notes that reference each other.</p>
+</blockquote>
+<figure><svg viewBox="0 0 640 330" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <text x="16" y="24" font-size="13" font-weight="bold" fill="var(--fg)">实现波动率 σ̂（20 日滚动，年化）</text>
+  <line x1="40" y1="95" x2="600" y2="95" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="44" y="88" font-size="12" fill="var(--fg2)">目标波动 15%</text>
+  <path d="M40 132 L100 120 L160 72 L200 55 L240 80 L300 118 L360 130 L420 120 L480 95 L540 75 L600 85" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="200" cy="55" r="3" fill="var(--accent)"/>
+  <circle cx="360" cy="130" r="3" fill="var(--accent)"/>
+  <text x="16" y="192" font-size="13" font-weight="bold" fill="var(--fg)">仓位 = 目标波动 / 实现波动（裁剪到 [0, 1]）</text>
+  <line x1="40" y1="205" x2="600" y2="205" stroke="var(--ok)" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="606" y="209" font-size="12" fill="var(--ok)">1.0</text>
+  <text x="496" y="199" font-size="12" text-anchor="end" fill="var(--ok)">上限 1（满仓）</text>
+  <path d="M40 205 H140 V247 H220 V226 H300 V205 H500 V228 H600" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="40" y1="310" x2="600" y2="310" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="606" y="314" font-size="12" fill="var(--fg2)">0</text>
+  <line x1="200" y1="62" x2="200" y2="240" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="360" y1="136" x2="360" y2="199" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="200" y="264" font-size="12" text-anchor="middle" fill="var(--fg)">波动升 → 仓位降</text>
+  <text x="395" y="222" font-size="12" text-anchor="middle" fill="var(--fg)">波动降 → 仓位升（触及上限 1）</text>
+</svg><figcaption>图 5.3-1 vol targeting 双区图：上半为实现波动率（对照目标 15%），下半为仓位阶梯——波动抬升段仓位自动压缩，波动回落段仓位放大、触及上限 1 后被裁剪在满仓</figcaption></figure>
+<h3 id="functional-verification-2">Functional verification<a class="td-heading-self-link" href="#functional-verification-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: See how the volatility level affects the position coefficient</p>
+<p><strong>Entrance</strong>: Trading → Risk Control Center → Dashboard (QVIX Wave Index/Position Coefficient); Trading → Simulation Performance</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the QVIX index and see the current fluctuation level and position coefficient.</li>
+<li>Return to the simulation performance to see if the net value fluctuation is nailed near the target.</li>
+<li>If the page prompts &ldquo;The volatility profile is not in effect&rdquo;, record it truthfully: this constraint is not currently in the link.</li>
+</ol>
+<p><strong>What to look at</strong>: QVIX, position coefficient, net value fluctuation, and unvalidated prompts; do not regard the prompts as having taken effect.</p>
+<p><strong>Boundary</strong>: Volatility targeting is a position rule, not a return guarantee; it reduces volatility and may also reduce returns.</p>
+<h3 id="references-2">References<a class="td-heading-self-link" href="#references-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Moreira, A. &amp; Muir, T. (2017). &ldquo;Volatility-Managed Portfolios.&rdquo; Journal of Finance 72(4) — vol targeting The academic masterpiece, &ldquo;Returns in low volatility periods are not lower&rdquo; is the source of the boundary condition of this section.</li>
+<li>&ldquo;Expected Returns&rdquo; (Ilmanen, 2011) — A cross-asset empirical review of the relationship between volatility and returns.</li>
+<li>&ldquo;Systematic Trading&rdquo; (Robert Carver, 2015) — a set of volatility position rules for individual systematic traders with a high degree of engineering.</li>
+</ul>
+<h3 id="self-test-2">Self-test<a class="td-heading-self-link" href="#self-test-2" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>Write the position formula for vol targeting. How to estimate each part?</li>
+<li>Why is vol targeting friendly to compound interest? Which formula should be used to explain it?</li>
+<li>Is it guaranteed to improve earnings? What are the boundary conditions?</li>
+<li>Why can&rsquo;t vol targeting stop the sharp drop on the first day? What does this say it should be used with?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li><code>仓位 = 目标波动 / 实现波动</code>; The realized fluctuation is taken as the annualized standard deviation of daily returns for nearly N days (about 20~60 days), and the result is clipped to [0, upper limit].</li>
+<li>Under the same arithmetic mean, geometry ≈ arithmetic − σ²/2. After σ is pegged small, the fluctuation drag is reduced, and the long-term terminal value is higher.</li>
+<li>cannot. What stabilizes it is the risk-adjusted performance; &ldquo;returns are not lower during low volatility periods&rdquo; is only true for some assets and does not apply to all markets.</li>
+<li>Realization volatility is a lagging indicator, and σ̂ has not yet come up when the first jump occurs; therefore, it must be coordinated with a deterministic hard gate (ex-ante position upper limit, see 5.4).</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the [Estimation Window] from rolling 20 days to 60 days to recalculate σ̂ and then generate the position sequence - what is the difference between the two position curves? How to choose a window?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The realized fluctuation is a rolling estimate. A short window means it is sensitive to recent fluctuations - frequent position switching, quick response to sharp drops but high noise; a long window means smoothness, less switching but longer lag. The common range given in the text is N ≈ 20~60 days. Judgment criteria: Compare the degree of volatility of the two sequences to the target and the cost of position turnover. The goal is "the robustness of risk-adjusted performance", not maximization of returns. The most common mistake: Adjusting the window as a hyperparameter to maximize returns - vol targeting stabilizes risks and does not guarantee increased returns. Recommended training: m5.3.
+</details>
+<h2 id="54-warehouse-gate-project">5.4 Warehouse gate project<a class="td-heading-self-link" href="#54-warehouse-gate-project" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-3">learning objectives<a class="td-heading-self-link" href="#learning-objectives-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Understanding position gate positioning: a layer of deterministic rules between signals and orders</li>
+<li>Master the &ldquo;discipline card&rdquo; style position band design: status setting → position band mapping → hard upper limit</li>
+<li>Understand the distribution coverage verification discipline that must be done before the calibrator is put online</li>
+<li>Ability to write a gate function with hard cap and audit log</li>
+</ul>
+<h3 id="text-3">text<a class="td-heading-self-link" href="#text-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> It is useless to write the rules on paper. They must be written into the gate before the order is generated: the over-limit position should not be turned into an order at all. This chapter talks about the three properties of position gates: certainty, pre-positioning, and auditability.</p>
+<p>The first two sections talk about &ldquo;how many positions should be given&rdquo;, and this section talks about &ldquo;how to ensure that you always give according to the rules&rdquo;. The position gate is a layer of deterministic rules between signals and orders: the input is the market state (regime), target weight, and current position, and the output is the trimmed position plus an audit log. Three non-negotiable properties:</p>
+<p>First,<strong>certainty</strong>. The same input must produce the same output, and there is no model calling or probability judgment allowed inside the gate - the probability judgment is left to the calibrator, and the gate only does rule mapping. Second,<strong>pre-position</strong>. The gate is executed before the order is generated, and the over-limit position will not be turned into an order at all, instead of being remedied by post-event risk control and order cancellation. Third, it is<strong>auditable</strong>. Each cut is recorded: original weight, post-cut weight, and which rule was triggered.</p>
+<p>The most practical design pattern is the &ldquo;discipline card&rdquo;: compress the decision-making process into a few fixed steps - set the market status → check the status corresponding to the position band → scale within the band → hard upper limit cutting → log entry - every step is code, there is no manual discretion. The mapping table from status to position band is part of the strategy. Changing it requires code review, rather than casually changing parameters during the day.</p>
+<p>The calibrator needs to be discussed separately: when you want the position band to evolve from manual mapping to statistical calibration (for example, using conformal prediction to give the position interval with confidence based on historical distribution), you must first verify and then wire. The promise of a conformal calibrator is a coverage guarantee—the intervals it gives do cover the true results with the target probability on historical data. If the calibrator output is degraded (for example, outputting the same value for all inputs), the mechanism is broken, and the wiring is equivalent to hard-coding the bad mapping into production. First draw the coverage map (historical coverage of the prediction interval to the actual landing point). If the coverage does not exceed the line, the connection will be refused.</p>
+<p>Why it matters: The weakest link in position management is not math, it’s execution. People have states, emotions, and luck; there are no gates. Engineering position discipline is to outsource the &ldquo;unity of knowledge and action&rdquo; to the code - you only need to change the code when the market is not open, and there is no need to bet against yourself during the market.</p>
+<h3 id="project-confirmation-3">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-3" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+On the position side, I placed two pieces of engineering. One is a five-step discipline card: set the tone → position band, the mapping table is <code>_REGIME_POSITION_BAND</code>, and the position band exceeding 30% is the deterministic prefix of the code rules - if any weight wants to break through it, it will not be able to generate an order at all, instead of blocking it after it is generated. The other one is a brake: I once connected a set of conformal position calibrators. When re-testing, I found that the mechanism was degraded - 45/45 was fully 0.25 deep down, and all samples output the same value. This was because the calibrator was broken, not the market consensus, and I decided not to wire it. The common lessons from both times point to the same sentence:<strong>The calibrator must first verify the distribution coverage before applying</strong>. It is better not to have a calibrator with a coverage map that is not over the line; deterministic rules would rather be simple and not ambiguous.</p>
+</blockquote>
+<h3 id="functional-verification-3">Functional verification<a class="td-heading-self-link" href="#functional-verification-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: See how an over-limit is rejected by the position gate, rather than relying on people&rsquo;s conscious awareness</p>
+<p><strong>Entrance</strong>: Trading → Risk Control Center → Dashboard/Configuration Log; Trading → Simulated Trading → Order; Settings → Configuration Center</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the risk control center, check the rules and configuration logs, and confirm the single transaction/total position/industry upper limit.</li>
+<li>Go to the simulated trading order, find the rejected or trimmed record, and read the rejection reason.</li>
+<li>Compare the gate function in the text to confirm whether the same input will give the same output and whether it will be cut if it exceeds the limit.</li>
+</ol>
+<p><strong>What to look at</strong>: Rules, reasons for interception, clipping records, configuration logs; the key is not &ldquo;whether the order can be placed&rdquo;, but &ldquo;whether the order will be rejected if it exceeds the limit&rdquo;.</p>
+<p><strong>Boundary</strong>: Don’t place over-limit orders just for testing purposes; just use historical interception records and configuration logs to verify.</p>
+<h3 id="references-3">References<a class="td-heading-self-link" href="#references-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo; (López de Prado, 2018) — Boundary demarcation of deterministic rules and statistical models, and meta-tag ideas.</li>
+<li>&ldquo;Systematic Trading&rdquo; (Robert Carver, 2015) — A similar practice of disciplined card position rules, including complete code ideas for position size and fluctuation scaling.</li>
+<li>Quantitative Portfolio Management (Lehalle &amp; Zerhouni, eds., 2019) — A collection of institutional perspectives on the interface between portfolio construction and execution.</li>
+</ul>
+<h3 id="self-test-3">Self-test<a class="td-heading-self-link" href="#self-test-3" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the three non-negotiable properties of position gates?</li>
+<li>Why do hard caps have to be front-loaded rather than blocked after the fact?</li>
+<li>conformal What must be verified before wiring the position calibrator? What does degeneration look like?</li>
+<li>How should the mapping table from status to position band be changed?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li>Deterministic (same input, same output, no probabilistic component), proactive (executed before order is generated), auditable (leave logs for each cut).</li>
+<li>Front-loading means that no order will be generated at all if the over-limit weight is exceeded; post-event interception means that the order has been generated and may have been issued, and the cover cost and risk exposure are both greater.</li>
+<li>Distribution coverage: Whether the historical coverage of the prediction interval to the true landing point reaches the target confidence level. In the degraded form, if all inputs and outputs have the same value (actually measured in this project, 45/45 and all 0.25), wiring is refused at this time.</li>
+<li>The mapping table is part of the strategy. Changes are subject to code review and regression testing, and manual parameter changes during the day are prohibited.</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the [gate object] from &ldquo;position cutting before order&rdquo; to &ldquo;intraday emergency position reduction order&rdquo; - are the three properties (certainty, pre-positioning, and auditable) still valid? Which one is most likely to be broken by an &ldquo;emergency&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The definition of the three properties remains unchanged, but the preemptiveness is most easily destroyed by urgency - emergency reduction occurs after the order, which is naturally a post-event action. The preemptive semantics of "over-limit weight does not generate an order at all" no longer applies here, and can only be degenerated into post-event interception and auditing. Certainty and auditability must be retained: emergency paths also follow fixed rules and keep logs, and human discretion cannot be reintroduced into the gate in the name of "emergency". The most common mistakes: skipping rule mapping and audit logs on the grounds of urgency, and the gate returns to "betting against yourself in the market". Recommended training: m5.4.
+</details>
 
 	<div class="td-page-end">
   
@@ -613,11 +981,11 @@
 </section>
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="Previous / Next">
-  <a class="td-pager__link td-pager__link--prev" href="/data-analysis-notes/en/docs/m4/"
+  <a class="td-pager__link td-pager__link--prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/"
     aria-label="Previous - 04 Performance" title="04 Performance" data-td-pager-prev>
     <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">04 Performance</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/data-analysis-notes/en/docs/m6/"
+  <a class="td-pager__link td-pager__link--next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/"
     aria-label="Next - 06 Trading Systems" title="06 Trading Systems" data-td-pager-next>
     <span class="td-pager__title" dir="auto">06 Trading Systems</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
@@ -653,8 +1021,10 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#overview">English overview</a></li>
-    <li><a href="#coverage">What it covers</a></li>
+    <li><a href="#51-mpt-and-decentralization">5.1 MPT and decentralization</a></li>
+    <li><a href="#52-kellys-formula-and-position-discipline">5.2 Kelly’s formula and position discipline</a></li>
+    <li><a href="#53-volatility-targeting-vol-targeting">5.3 Volatility targeting (vol targeting)</a></li>
+    <li><a href="#54-warehouse-gate-project">5.4 Warehouse gate project</a></li>
   </ul>
 </nav>
   </div>
@@ -679,14 +1049,14 @@
   </span><span class="td-footer__all_rights_reserved">All Rights Reserved</span></div>
   <div class="td-shell-footline__right">
     <div class="td-language-selector td-language-selector--menu td-shell-footline__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m5/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m5/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m5/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m5/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -700,9 +1070,9 @@
   </button>
   <ul class="td-version-menu__list"><li>
           <a class="dropdown-item active" aria-current="page"
-            href="/data-analysis-notes/en/docs/m5/">v1.1</a></li><li>
+            href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/">v1.1</a></li><li>
           <a class="dropdown-item"
-            href="/data-analysis-notes/v1.0/en/docs/m5/">v1.0</a></li>
+            href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m5/">v1.0</a></li>
   </ul>
 </div>
 
@@ -951,13 +1321,13 @@
   </div>
 </footer>
     </div>
-    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/data-analysis-notes/en/docs/m5/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m5/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/data-analysis-notes/en/docs/m5/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m5.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m5.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+5+%E2%80%94+Portfolio+and+Position+Sizing"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/data-analysis-notes/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/data-analysis-notes/docs/m5/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/data-analysis-notes/en/docs/m5/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/data-analysis-notes/en/docs/m5/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/data-analysis-notes/v1.0/en/docs/m5/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""},{"available":true,"description":"Copy v1.1 link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_version_link","keywords":["Copy v1.1 link","Copy link","v1.1","version","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy v1.1 link","url":"https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m5/"}],"commands":[],"home":"/data-analysis-notes/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/en/docs/m5/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m5/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/en/docs/m5/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m5.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m5.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+5+%E2%80%94+Portfolio+and+Position+Sizing"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/docs/m5/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/en/docs/m5/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/en/docs/m5/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/v1.0/en/docs/m5/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""}],"commands":[],"home":"/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
 
-<script src="/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/data-analysis-notes/" hidden><input type="checkbox" checked> Enable shortcuts</label>
-  <script src="/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
+  <script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
   <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/data-analysis-notes/offline-search-index.en.bb0231c91964b14a05b4a6ddba0b6a6a.json"
+     data-td-index-src="https://fadewalk.github.io/data-analysis-notes/offline-search-index.en.9d0f47a54d27c5b8d790b509e5b02508.json"
      data-td-max-results="10"
      data-td-t-empty="No results found"
      data-td-t-loading="Loading search index…"
@@ -1052,6 +1422,6 @@
     </div>
   </div>
 </div>
-<script src="/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/data-analysis-notes/en/docs/m5/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/data-analysis-notes/docs/m5/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/data-analysis-notes/v1.0/docs/m5/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/data-analysis-notes/v1.0/en/docs/m5/","version":"v1.0"}]}</script><script src="/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/code-block.min.c4b17aca4b8497e06a503f2ba642893fd2ab04c7d5c8581859129703f595fb11.js" integrity="sha256-xLF6ykuEl&#43;BqUD8rpkKJP9KrBMfVyFgYWRKXA/WV&#43;xE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/en/docs/m5/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/docs/m5/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/v1.0/docs/m5/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/v1.0/en/docs/m5/","version":"v1.0"}]}</script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
   </body>
 </html>

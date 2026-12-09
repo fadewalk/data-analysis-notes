@@ -1,8 +1,8 @@
 <!doctype html>
-<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m7" data-td-version-html="/data-analysis-notes/en/docs/m7/" data-td-theme-init>
+<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m7" data-td-version-html="/en/docs/m7/" data-td-theme-init>
   <head>
     <meta charset="utf-8">
-<meta name="oink-compare-page" content="/data-analysis-notes/en/docs/m7/">
+<meta name="oink-compare-page" content="/en/docs/m7/">
 <script>
   (function () {
     try {
@@ -107,11 +107,11 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/index.md">
 
-<link rel="prev" href="/data-analysis-notes/en/docs/m6/">
-<link rel="next" href="/data-analysis-notes/en/docs/m8/"><meta name="robots" content="index, follow">
+<link rel="prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/">
+<link rel="next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/"><meta name="robots" content="index, follow">
 
 
-<title>Module 7 — Machine Learning | Quant Handbook</title>
+<title>Module 7 — Machine Learning | Data Analysis Handbook</title>
 <meta name="description" content="How quant ML differs from Kaggle, feature engineering, walk-forward validation, and ML engineering traps.">
 <link rel="canonical" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/">
 <link rel="alternate" hreflang="zh-CN" href="https://fadewalk.github.io/data-analysis-notes/docs/m7/">
@@ -119,23 +119,23 @@
 <link rel="alternate" hreflang="x-default" href="https://fadewalk.github.io/data-analysis-notes/docs/m7/">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/">
-	<meta property="og:site_name" content="Quant Handbook">
+	<meta property="og:site_name" content="Data Analysis Handbook">
 	<meta property="og:title" content="Module 7 — Machine Learning">
 	<meta property="og:description" content="How quant ML differs from Kaggle, feature engineering, walk-forward validation, and ML engineering traps.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
 		<meta property="article:modified_time" content="2026-12-09T03:10:15+08:00">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"How quant ML differs from Kaggle, feature engineering, walk-forward validation, and ML engineering traps.","headline":"Module 7 — Machine Learning","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Quant Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m7/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m7/","name":"07 Machine Learning","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"How quant ML differs from Kaggle, feature engineering, walk-forward validation, and ML engineering traps.","headline":"Module 7 — Machine Learning","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Data Analysis Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m7/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m7/","name":"07 Machine Learning","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Module 7 — Machine Learning">
 	<meta name="twitter:description" content="How quant ML differs from Kaggle, feature engineering, walk-forward validation, and ML engineering traps.">
-<link rel="preload" href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
-    <template data-td-compare-style><link href="/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
+<link rel="preload" href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
+    <template data-td-compare-style><link href="https://fadewalk.github.io/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
     </template>
     <script>
       if (window.OinkComparePane) {
@@ -145,7 +145,7 @@
         slot.before(sheet);
       }
     </script>
-    <link href="/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
+    <link href="https://fadewalk.github.io/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
 <script>
   (function () {
     if (window.OinkComparePane) return;
@@ -186,10 +186,10 @@
 <header class="td-site-header d-print-none" data-td-header>
   <div class="td-site-container">
     <nav class="td-site-nav" aria-label="Main navigation">
-      <a href="/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
-         aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
-        <span class="td-nav-title">Quant Handbook</span>
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
+         aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">Data Analysis Handbook</span>
       </a><div class="td-nav-links td-nav-menu-zone">
         <div class="td-nav-overflow" data-td-nav-overflow hidden>
           <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
@@ -205,14 +205,14 @@
         </button>
         
           <div class="td-language-selector td-language-selector--menu td-nav-util td-site-nav__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m7/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m7/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m7/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m7/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -224,8 +224,8 @@
             title="Version" aria-label="Version" aria-expanded="false"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i></button>
           <div class="td-nav-hover-menu__pop" role="group" aria-label="Version">
             <div class="td-nav-hover-menu__scroll">
-              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="/data-analysis-notes/en/docs/m7/">v1.1</a>
-              <a class="td-nav-hover-menu__option" href="/data-analysis-notes/v1.0/en/docs/m7/">v1.0</a>
+              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/">v1.1</a>
+              <a class="td-nav-hover-menu__option" href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m7/">v1.0</a>
             </div>
           </div>
         </div><div class="td-appearance td-nav-appearance" data-td-appearance>
@@ -337,9 +337,9 @@
   <div class="td-shell-sidebar__panel">
   <div class="td-shell-sidebar__header">
     <div class="td-shell-sidebar__brand-row">
-      <a class="td-shell-sidebar__brand" href="/data-analysis-notes/en/" aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
-        <span class="td-shell-wordmark">Quant Handbook</span>
+      <a class="td-shell-sidebar__brand" href="https://fadewalk.github.io/data-analysis-notes/en/" aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">Data Analysis Handbook</span>
       </a>
       <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
         title="Search…" aria-label="Search…"
@@ -362,127 +362,127 @@
   <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
     <div id="td-sidebar-menu" class="td-shell-tree-wrap">
   <nav class="td-shell-tree" id="td-section-nav" aria-label="Section navigation"
-      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/data-analysis-notes/en/docs/">
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/en/docs/">
     <ul class="td-shell-tree__list td-shell-tree__list--0">
       <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
-      id="m-data-analysis-notesendocs-li">
+      id="m-endocs-li">
     <div class="td-shell-tree__row td-shell-tree__row--root">
-      <a href="/data-analysis-notes/en/docs/" title="Course"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/" title="Course"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocs"><span>Course</span></a>
+        id="m-endocs"><span>Course</span></a>
       
-    </div><div id="m-data-analysis-notesendocs-children" class="td-shell-tree__children td-shell-tree__children--static">
+    </div><div id="m-endocs-children" class="td-shell-tree__children td-shell-tree__children--static">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocszero-li">
+      id="m-endocszero-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocszero"><span>Start from Zero</span></a>
+        id="m-endocszero"><span>Start from Zero</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm00-li">
+      id="m-endocsm00-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm00"><span>Terms and Map</span></a>
+        id="m-endocsm00"><span>Terms and Map</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm0-li">
+      id="m-endocsm0-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm0"><span>00 Introduction</span></a>
+        id="m-endocsm0"><span>00 Introduction</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm1-li">
+      id="m-endocsm1-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm1"><span>01 Statistical Foundations</span></a>
+        id="m-endocsm1"><span>01 Statistical Foundations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm2-li">
+      id="m-endocsm2-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm2"><span>02 Factor Research</span></a>
+        id="m-endocsm2"><span>02 Factor Research</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm3-li">
+      id="m-endocsm3-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm3"><span>03 Backtesting</span></a>
+        id="m-endocsm3"><span>03 Backtesting</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm4-li">
+      id="m-endocsm4-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm4"><span>04 Performance</span></a>
+        id="m-endocsm4"><span>04 Performance</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm5-li">
+      id="m-endocsm5-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm5"><span>05 Portfolio</span></a>
+        id="m-endocsm5"><span>05 Portfolio</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm6-li">
+      id="m-endocsm6-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm6"><span>06 Trading Systems</span></a>
+        id="m-endocsm6"><span>06 Trading Systems</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-data-analysis-notesendocsm7-li">
+      id="m-endocsm7-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/data-analysis-notes/en/docs/m7/" aria-current="page" title="Module 7 — Machine Learning"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/" aria-current="page" title="Module 7 — Machine Learning"
         class="td-shell-tree__link active"
-        id="m-data-analysis-notesendocsm7"><span>07 Machine Learning</span></a>
+        id="m-endocsm7"><span>07 Machine Learning</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm8-li">
+      id="m-endocsm8-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm8"><span>08 Research Engineering</span></a>
+        id="m-endocsm8"><span>08 Research Engineering</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm9-li">
+      id="m-endocsm9-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm9"><span>09 Microstructure</span></a>
+        id="m-endocsm9"><span>09 Microstructure</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm10-li">
+      id="m-endocsm10-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm10"><span>10 Expectations</span></a>
+        id="m-endocsm10"><span>10 Expectations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocslab-li">
+      id="m-endocslab-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocslab"><span>Capstone Lab</span></a>
+        id="m-endocslab"><span>Capstone Lab</span></a>
       
     </div>
   </li></ul>
@@ -509,7 +509,7 @@
             <template data-td-language-suggest="zh-CN"><aside class="td-page-notice td-language-suggest" lang="zh-CN" dir="ltr" aria-label="语言建议">
   <i class="fa-solid fa-language" aria-hidden="true"></i>
   <div data-nosnippet><span>此页面也有简体中文版本。</span>
-    <a href="/data-analysis-notes/docs/m7/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
+    <a href="https://fadewalk.github.io/data-analysis-notes/docs/m7/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
   <button type="button" data-td-language-close aria-label="关闭语言建议"><span aria-hidden="true">×</span></button>
 </aside></template><script>(function(e){"use strict";const t=e.document;if(e.OinkLanguagePreference||e.top!==e||t.documentElement.hasAttribute("data-td-compare-pane"))return;const s="td-language-suggest",u=365*24*60*60*1e3,n=new Map;function i(e){if(typeof e!="string"||!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(e))return"";try{const n=typeof Intl!="undefined"&&Intl.getCanonicalLocales?Intl.getCanonicalLocales(e)[0]:e,t=n.toLowerCase().split(/-[a-z0-9]-/)[0];return t.split("-")[0]==="und"?"":t}catch{return""}}function r(t){return n.has(t)?n.get(t):e.localStorage.getItem(t)}function o(t,s){try{s===null?e.localStorage.removeItem(t):e.localStorage.setItem(t,s),n.delete(t)}catch{n.set(t,s)}}function c(e){const t=Date.now()-e;return Number.isFinite(e)&&e>0&&t>=0&&t<u}function h(){const e=r(s);if(!e)return"";try{const t=JSON.parse(e);return t&&c(t.at)?i(t.lang):""}catch{return""}}function a(e){return s+".dismissed."+e}function m(e){return c(Number(r(a(e))))}function l(e){const n=i(e);if(!n)return;o(a(n),null),o(s,JSON.stringify({lang:n,at:Date.now()})),t.dispatchEvent(new Event("td:language-choice"))}function f(e){o(a(e),String(Date.now()))}e.OinkLanguagePreference={tag:i,choice:h,dismissed:m,choose:l,dismiss:f,key:s},t.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;const t=e.target.closest&&e.target.closest("[data-td-language-action], .td-language-selector a[hreflang], button[data-td-language-current]");t&&!t.closest(".td-compare__menu")&&l(t.hreflang||t.lang)});function d(){for(const n of t.querySelectorAll('.td-language-selector span.td-language-selector__item[aria-current="page"]')){const e=t.createElement("button");e.type="button",e.className=n.className,e.lang=n.lang,e.dir=n.dir,e.setAttribute("aria-current","page"),e.setAttribute("data-td-language-current",""),e.textContent=n.textContent,n.replaceWith(e)}}t.readyState==="loading"?t.addEventListener("DOMContentLoaded",d,{once:!0}):d()})(window),function(e){"use strict";const t=e.OinkLanguagePreference;if(!t)return;const o=e.document,u=o.currentScript,r=Array.from(u.parentElement.querySelectorAll(":scope > template[data-td-language-suggest]"));function d(e){const n=t.tag(e);if(!n)return null;let s="";return typeof Intl!="undefined"&&Intl.Locale&&Intl.Locale.prototype.maximize&&(s=new Intl.Locale(n).maximize().script||""),{tag:n,primary:n.split("-")[0],script:s}}const a=[o.documentElement.lang,...r.map(e=>e.dataset.tdLanguageSuggest)].map(d),l=a[0];if(!l)return;function h(e){let t=null;for(const i of e){const n=d(i);if(!n)continue;const s=a.filter(e=>e&&e.primary===n.primary),r=s.find(e=>e.tag===n.tag),o=r||n.script&&s.find(e=>e.script===n.script);if(o)return o;!t&&s.length&&(t=s[0])}return t}function c(){try{const n=e.navigator,o=n.languages&&n.languages.length?n.languages:[n.language],s=h([t.choice(),...o]);if(s&&s!==l&&!t.dismissed(s.tag))return s}catch{}return null}const s=c();if(!s)return;const m=r[a.indexOf(s)-1],n=m.content.firstElementChild.cloneNode(!0);n.querySelector("[data-td-language-close]").addEventListener("click",function(e){t.dismiss(s.tag),n.remove(),e.detail===0&&o.getElementById("td-main-content")?.focus({preventScroll:!0})}),u.before(n);function i(){n.isConnected&&c()!==s&&n.remove()}o.addEventListener("td:language-choice",i),e.addEventListener("pageshow",e=>{e.persisted&&i()}),e.addEventListener("storage",e=>{(e.key===null||e.key===t.key||e.key.startsWith(t.key+".dismissed."))&&i()})}(window)</script>
             
@@ -517,7 +517,7 @@
   <nav aria-label="Breadcrumb" class="td-breadcrumbs">
   <ol class="breadcrumb">
       <li class="breadcrumb-item">
-        <a href="/data-analysis-notes/en/docs/">Course</a></li>
+        <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/">Course</a></li>
       <li class="breadcrumb-item active" aria-current="page">
         07 Machine Learning</li>
   </ol>
@@ -531,7 +531,7 @@
 <span class="visually-hidden" role="status" data-td-compare-error></span><div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
   data-td-t-copied="Markdown copied" data-td-t-copy-error="Could not copy Markdown">
   <div class="td-page-actions__group">
-    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m7/index.md"
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/index.md"
       title="Copy Markdown" aria-label="Copy Markdown">
       <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
       <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
@@ -543,14 +543,10 @@
   </div>
   <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
     aria-label="Actions">
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m7/index.md">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/index.md">
       <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy Markdown</span>
     </button></li>
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_version_link" data-td-url="https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m7/"
-      data-td-t-copied="Link copied" data-td-t-copy-error="Could not copy the link">
-      <i class="fa-solid fa-link" aria-hidden="true"></i><span data-td-page-copy-label>Copy v1.1 link</span>
-    </button></li>
-    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/data-analysis-notes/en/docs/m7/index.md" target="_blank" rel="noopener">
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/index.md" target="_blank" rel="noopener">
       <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>View markdown</span>
     </a></li>
     <li><a class="td-page-actions__item" data-td-action="view_history" href="https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m7.en.md" target="_blank" rel="noopener">
@@ -566,7 +562,7 @@
     <li><a class="td-page-actions__item" data-td-action="create_issue" href="https://github.com/fadewalk/quant-course-src/issues/new?title=Module&#43;7&#43;%E2%80%94&#43;Machine&#43;Learning" target="_blank" rel="noopener">
       <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>Create docs issue</span>
     </a></li>
-    <li><a class="td-page-actions__item" data-td-action="print_section" href="/data-analysis-notes/en/_print/docs/">
+    <li><a class="td-page-actions__item" data-td-action="print_section" href="https://fadewalk.github.io/data-analysis-notes/en/_print/docs/">
       <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print entire section</span>
     </a></li>
   </ul>
@@ -583,20 +579,477 @@
 	<div class="lead">How quant ML differs from Kaggle, feature engineering, walk-forward validation, and ML engineering traps.</div>
 	<header class="td-article-meta">
 		
-<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; less than a minute &nbsp;</p>
+<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; 30 minute read &nbsp;</p>
 </header>
-	<h2 id="overview">English overview<a class="td-heading-self-link" href="#overview" aria-label="Link to this heading"></a>
+	<blockquote>
+<p><strong>English edition.</strong> This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.</p>
+</blockquote>
+<blockquote>
+<p><strong>Pre-reading background (zero foundation)</strong>: This chapter will use &ldquo;features, labels, and overfitting&rdquo;. If you are not familiar with it yet, first read Sections 06 and 07 of <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/">Starting from Zero</a>. This chapter first answers a question:<strong>What exactly does machine learning amplify in quantification?</strong></p>
+</blockquote>
+<p>Machine learning has a polarizing reputation in quantification: either it is praised as having the Midas touch, or it is dismissed as an advanced overfitter. This module wants you to stand in the middle - know where it works (amplifying weak real signals), where it fails (high complexity models on low signal-to-noise ratio data), and what engineering disciplines are required to safely connect it to a reference project. Chapter Four: Cognitive Differences (7.1), Feature Engineering and Importance Interpretation (7.2), Walk-forward and Rolling Verification (7.3), ML Engineering Pitfalls (7.4). Core position: The success or failure of quantitative ML lies half in methodology (restraint) and half in engineering (separation of training and inference).</p>
+<h2 id="71-the-difference-between-quantitative-ml-and-kaggle">7.1 The difference between quantitative ML and Kaggle<a class="td-heading-self-link" href="#71-the-difference-between-quantitative-ml-and-kaggle" aria-label="Link to this heading"></a>
 </h2>
-<p>Machine learning in quant finance is neither magic nor nonsense. It is a way to amplify a weak but real signal, and it fails loudly when a complex model meets low signal-to-noise data. This module explains where it works and what engineering discipline it requires.</p>
-<h2 id="coverage">What it covers<a class="td-heading-self-link" href="#coverage" aria-label="Link to this heading"></a>
-</h2>
+<h3 id="learning-objectives">learning objectives<a class="td-heading-self-link" href="#learning-objectives" aria-label="Link to this heading"></a>
+</h3>
 <ul>
-<li>Why Kaggle habits break in markets.</li>
-<li>Feature engineering, labels, and leakage.</li>
-<li>Walk-forward and rolling validation.</li>
-<li>Training-serving skew and model monitoring.</li>
+<li>Name the three core differences between quantitative ML and Kaggle competitions: signal-to-noise ratio, non-stationarity, and small samples</li>
+<li>Explain why financial time series do not use accuracy evaluation, but use IC</li>
+<li>Estimate the true sample size of 12-year daily data and constrain the model complexity accordingly</li>
+<li>Establish the expectation that &ldquo;ML is a signal amplifier, not something out of thin air&rdquo;</li>
 </ul>
-<p>The Chinese full text is authoritative: <a href="/data-analysis-notes/docs/m7/">模块 7｜机器学习</a>.</p>
+<h3 id="text">text<a class="td-heading-self-link" href="#text" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> In Kaggle competitions, high accuracy is king; in quantification, high accuracy may just be overfitting. This chapter talks about three fundamental differences between financial time series and Kaggle: low signal-to-noise ratio, non-stationarity, and small samples.</p>
+<p><strong>Look at a comparison table first.</strong> Almost every intuition you develop on Kaggle must be reversed in financial time series:</p>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Dimensions</th>
+      <th scope="col">Kaggle competition</th>
+      <th scope="col">Quantitative daily frequency prediction</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Signal-to-noise ratio</td>
+      <td>High (image label determined)</td>
+      <td>Very low, predictable components are often on the order of 1%~2% R²</td>
+    </tr>
+    <tr>
+      <td>Distribution</td>
+      <td>Training/testing is approximately identically distributed</td>
+      <td>Non-stationary, market style drifts over time</td>
+    </tr>
+    <tr>
+      <td>Sample size</td>
+      <td>One hundred thousand to one million level</td>
+      <td>12-year daily line ≈ 2900 trading day cross-section points</td>
+    </tr>
+    <tr>
+      <td>Evaluation</td>
+      <td>accuracy / AUC</td>
+      <td>IC / ICIR (ranking related, not classification right or wrong)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p><strong>Signal to noise ratio.</strong> Very little of the daily stock return can be predicted by yesterday&rsquo;s information - most of the explainable variance is occupied by noise (random fluctuations, news shocks, liquidity jitters). This means that even if the model learns true signals, its prediction accuracy is only in the single-digit percentage range. Vernacular intuition: Kaggle is like driving on a highway during the day, while quantitative ML is about finding a way in dense fog with a sense of contours - turning the steering wheel (high complexity model) will only cause a crash (overfitting), and small corrections (shallow model + strong regularization) are correct.</p>
+<p><strong>Non-stationary.</strong> The cat in the image will still be a cat five years from now, but the meaning of &ldquo;momentum&rdquo; in 2015 and 2020 may be completely different: the structure of participants has changed, supervision has changed, and styles have rotated. The inconsistency between the training distribution and the future distribution is a unique curse of quantized ML, which directly determines that the verification protocol must go in time series (walk-forward in 7.3) instead of randomly slicing.</p>
+<p><strong>Small sample size.</strong> The 12-year daily line ≈ 2900 trading days, and this is not 2900 independent samples - daily returns are autocorrelated, cross-sectional stocks rise and fall at the same time, and effective samples are discounted. The sample size directly limits the upper limit of model complexity: deep networks often have millions of parameters, which is a disaster for 2900 effective sample points. Adding stocks horizontally can expand the sample, but the amount of effective information is much smaller than the nominal sample number.</p>
+<p><strong>Evaluation indicators: Why not use accuracy.</strong> The true distribution of the ups and downs classification is close to 50/50, and accuracy ≈ 50% is an information-free baseline; and the contribution of weak true signals to accuracy is drowned by noise, and you cannot tell whether the model is good or bad at all. Related to switching from quantitative evaluation to ranking:</p>
+<div class="td-code td-code--untitled" id="td-code-108c09c3-fence-0" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-108c09c3-fence-0" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-108c09c3-fence-0-viewport" data-td-code-viewport><pre tabindex="0"><code>IC = corr(rank(f_t), r_{t+K})</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>f_t</code> is the cross-sectional prediction score (or factor value) on day t, <code>r_{t+K}</code> is the future K-day return, and the Spearman correlation is calculated after rank. Empirical scale: Daily average IC absolute value 0.02~0.05 is available. Above 0.05 is rare and overfitting should be suspected; stability is evaluated with <code>ICIR = mean(IC) / std(IC)</code>. Note that this is the same ruler as the factor test of m2 - the ML model only replaces factor scoring with machine scoring, and the evaluation language remains unchanged.</p>
+<p><strong>Why it matters.</strong> These three differences determine the three inevitable choices for quantitative ML: choose shallow models (linear regression, shallow gradient boosting trees), choose sequential verification protocols (walk-forward, not K-fold), and choose conservative expectations management (IC 0.03 is success, don’t use Kaggle’s 0.9 AUC to imagine quantification).</p>
+<h3 id="project-confirmation">Project confirmation<a class="td-heading-self-link" href="#project-confirmation" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The <code>stock_history</code> table of the reference project has about 6.13 million daily lines, which looks very &ldquo;big data&rdquo;, but for the timing test of a single signal, the independent time section you can use is the 12-year daily line ≈ 2900 trading days - more data does not mean more samples. This is the first lesson to be reminded repeatedly before expanding the ML line for the pred layer. After studying the candidate play styles that have been tested online, almost none of them survived under the strict timing gate, which also proves the cruelty of the low signal-to-noise ratio environment: the problem is not that the model is not strong enough, but that the signal itself is so weak that it requires extremely restrained methods to avoid being overwhelmed by the noise.</p>
+</blockquote>
+<h3 id="functional-verification">Functional verification<a class="td-heading-self-link" href="#functional-verification" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at how model training/verification is cut, and determine whether it is quantified ML rather than Kaggle</p>
+<p><strong>Entrance</strong>: Investment Research → Model Workbench → Model Training/Prediction Tracking/Physical Examination File</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open model training and first look at the training set, validation set and time segmentation.</li>
+<li>Go to prediction tracking to see out-of-sample performance, and then go to the physical examination file to see if you are qualified to go online.</li>
+<li>If the slicing is random rather than timed, stop first: this is more like Kaggle, not quantization.</li>
+</ol>
+<p><strong>What to look for</strong>: training/validation segmentation, out-of-sample performance, online status; high accuracy does not mean that it can be traded.</p>
+<p><strong>Boundary</strong>: Under low signal-to-noise ratio, complex models can easily remember the noise; look at walk-forward first, then model complexity.</p>
+<h3 id="references">References<a class="td-heading-self-link" href="#references" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo; (López de Prado, Wiley, 2018) — Chapter 1~2 systematically talks about the signal-to-noise ratio and sample issues of financial ML</li>
+<li><a href="https://github.com/stefan-jansen/machine-learning-for-trading">stefan-jansen/machine-learning-for-trading</a> — ML4T open source book warehouse, starting from the characteristics of transaction data and then moving on to the model</li>
+<li>Kelly &amp; Xiu 2023 Review &ldquo;Financial Machine Learning&rdquo; (SSRN working paper) - a panoramic review of the current status of financial ML in the academic community</li>
+<li>Within the project: <code>src/backend/app/services/pred/</code> (prediction and AI layer), <code>src/backend/app/services/rs/playbook/</code> (playing method verification)</li>
+</ul>
+<h3 id="self-test">Self-test<a class="td-heading-self-link" href="#self-test" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>Why can’t the 12-year daily line be regarded as 2900 independent samples?</li>
+</ol>
+<details><summary>View answer</summary>There is autocorrelation in daily returns, and cross-section stocks rise and fall at the same time, resulting in high correlation. The effective sample is much smaller than the nominal sample number; 2900 is only the upper limit of the time section, not the amount of independent information. Expanding the sample can only add stocks horizontally, but effective information must still be discounted based on cross-sectional correlation.</details>
+<ol start="2">
+<li>Why does accuracy have no information in the second financial classification?</li>
+</ol>
+<details><summary>View answer</summary>The distribution of ups and downs is close to a 50-50 split, and the accuracy of the uninformed baseline is about 50%; the contribution of the weak true signal (daily average IC 0.03 magnitude) to the classification is drowned by the noise, and no model difference can be seen. Ranking correlation (IC) reflects the model's ability to "rank the good ones first".</details>
+<ol start="3">
+<li>What is the average daily IC available? What indicators are used to measure stability?</li>
+</ol>
+<details><summary>View answer</summary>Absolute values ​​of 0.02~0.05 are available, and values ​​above 0.05 are rare and overfitting is suspected first; for stability, ICIR = mean(IC)/std(IC) is used, and is often combined with hierarchical monotonicity (m2) cross-validation.</details>
+<ol start="4">
+<li>What two types of errors will Kaggle&rsquo;s random K-fold make in financial timing?</li>
+</ol>
+<details><summary>View answer</summary>Autocorrelation leakage (samples from adjacent trading days are highly similar, and the training set has "seen" the test day twins) and label overlap leakage (K-day return labels cause the label windows of adjacent samples to overlap with each other). See purge and embargo in 7.3 for details.</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the sample from &ldquo;about 2900 trading days on the 12-year daily line&rdquo; to &ldquo;only look at the daily line in the past 3 years&rdquo;. How to adjust the upper limit of your model complexity and IC expectations?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The effective samples are reduced from about 2900 time section points to about 700, and they are still discounted according to autocorrelation and cross-section correlation - the sample size directly seals the upper limit of the model complexity. The fewer the samples, the lower the upper limit, the model family should be shallower and the regularity should be stronger; IC expects to maintain the conservative scale unchanged (the predictable components are still in the single-digit percentage level under low signal-to-noise ratio). Fewer samples will only make overfitting easier, and will not make the signal stronger. The most common mistake: when there are too few samples, the verification discipline is relaxed (using random segmentation to "save" the sample size instead), and leaks are used to make up for the samples. Recommended practice: m7.1.
+</details>
+<h2 id="72-feature-engineering-and-importance-interpretation">7.2 Feature Engineering and Importance Interpretation<a class="td-heading-self-link" href="#72-feature-engineering-and-importance-interpretation" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-1">learning objectives<a class="td-heading-self-link" href="#learning-objectives-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Master the three hard requirements for ML features: stability, no look-ahead, and intertemporal stability</li>
+<li>Ability to interpret the differences and biases between gain importance and SHAP importance</li>
+<li>Will use PSI to monitor feature distribution drift and provide disposal actions</li>
+<li>Understand the trade-off logic of Project 13 Factor ML Line &ldquo;Small and Stable&rdquo;</li>
+</ul>
+<h3 id="text-1">text<a class="td-heading-self-link" href="#text-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> If you feed the price and trading volume directly to the model, the model may learn the &ldquo;future function&rdquo;. This chapter first talks about the three hurdles that features must pass: don’t drift randomly in distribution, don’t peek at time points, and don’t fail across periods. Then we’ll talk about how to use two diagnostic tools to see if it drifts, and what exactly the model relies on to make predictions.</p>
+<p><strong>Three hard requirements for feature engineering.</strong> In quantification, features are factors (m2’s factor library directly becomes ML’s feature library), but ML has three additional thresholds for features:</p>
+<ol>
+<li><strong>Stationary</strong>: Non-stationary quantities such as original price and original trading volume cannot be directly entered into the model. Cross-sectional transformation must be performed - cross-sectional z-score or cross-sectional rank. Why use cross-section instead of time-series normalization? The cross-section transformation only relies on the information of the current day, naturally without looking ahead, and allows cross-sections on different dates to be compared.</li>
+<li><strong>No lookahead</strong>: The feature must be fully countable at the close of day t. Any use of information beyond day t is characterized by look-ahead bias - the lesson of m3 is equally fatal here.</li>
+<li><strong>Intertemporal Stability</strong>: The feature distribution cannot drift drastically over time. If the cross-sectional mean is 0 today and 3 next year, the rules learned by the model will be invalid.</li>
+</ol>
+<p><strong>Section normalization formula</strong> (rank version recommended, more robust to fat tails):</p>
+<div class="td-code td-code--untitled" id="td-code-108c09c3-fence-1" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="2"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-108c09c3-fence-1" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-108c09c3-fence-1-viewport" data-td-code-viewport><pre tabindex="0"><code>z_{i,t} = (x_{i,t} - median_t) / (1.4826 * MAD_t) # Section z-score
+rank_{i,t} = rank(x_{i,t}) / N_t - 0.5 # Section rank, falls in [-0.5, 0.5]</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>Symbol: <code>x_{i,t}</code> is the original eigenvalue of stock i on day t, <code>median_t</code> is the median of the full cross-section on that day, <code>MAD_t</code> is the<strong>median absolute deviation</strong> of the full cross-section on that day (median absolute deviation: each value minus the median takes the absolute value, and then takes the median of these absolute values), <code>N_t</code> is the number of stocks in the cross-section on that day. <code>1.4826</code> is a conversion constant: <code>1.4826 × MAD ≈ 标准差</code> under normal distribution. Multiply it and the result normalized by MAD is of the same order as the ordinary z-score. Calculation example: if the median of the day is 0, MAD = 1, and a certain stock is <code>x = 2</code>, then it is <code>z = 2/(1.4826×1) ≈ 1.35</code>; if the rank version ranks the stock at the 80th percentile of the day, then it is <code>rank = 0.8 − 0.5 = 0.3</code>. Neither MAD nor the median is dominated by extreme values, so this version is more resistant to fat tails than &ldquo;mean minus standard deviation&rdquo;.</p>
+<p><strong>Tag definition</strong> Aligned with IC: The tag takes the future K-day return <code>r_{t,t+K} = close_{t+K} / close_t - 1</code>, and K is consistent with the period you intend to hold. <code>close_t</code> is the closing price on day t, and <code>close_{t+K}</code> is the closing price K trading days later; this label is not yet known at the closing time on day t, and is just used to test the prediction on day t. When doing regression, it is recommended to perform cross-sectional rank or winsorize on the labels, otherwise the fat-tailed income will dominate the loss function, and the model will learn to &ldquo;predict extreme market conditions&rdquo; rather than &ldquo;predict ranking&rdquo;.</p>
+<p>**Importance interpretation: gain vs SHAP.**LightGBM&rsquo;s own gain importance (accumulation of gains by splits) has two known biases: favoring high-cardinality continuous features and favoring splits close to the root node. SHAP uses game theory to fairly allocate the contribution of each prediction to the features, and can also see the direction (whether a high value of a feature pushes up or pulls down the prediction). Practical caliber:</p>
+<ul>
+<li>In the first screening, look for gain (fast), and after careful reading, look for SHAP (accurate). When the two come to a conclusion, trust SHAP.</li>
+<li>High importance does not equate to causation: the feature may simply be a proxy for other true drivers</li>
+<li>Importance must be reproduced over multiple rolling windows, and the top features of a single window are often noise</li>
+</ul>
+<p><strong>Characteristic intertemporal stability: PSI.</strong> Population Stability Index measures the drift of feature distribution from training period to validation period:</p>
+<div class="td-code td-code--untitled" id="td-code-108c09c3-fence-2" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-108c09c3-fence-2" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-108c09c3-fence-2-viewport" data-td-code-viewport><pre tabindex="0"><code>PSI = Σ_i (p_train_i - p_oot_i) * ln(p_train_i / p_oot_i)</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>Symbol: <code>i</code> is the bin number, <code>p_train_i</code> is the sample proportion of the i-th bin in the training period, <code>p_oot_i</code> is the proportion of the same bin in the observation period (out-of-time), <code>Σ_i</code> sums all bins. Intuitive understanding: the closer the proportions of the two periods are, and both <code>p_train − p_oot</code> and <code>ln(p_train/p_oot)</code> approach 0, the smaller the PSI is; if the proportion of a certain box drops from 50% to 30%, this box will contribute a significant positive value. Calculation example: the proportion of the two boxes changes from (0.5, 0.5) to (0.7, 0.3), the first box contributes <code>(0.5−0.7)×ln(0.5/0.7) ≈ 0.067</code>, the second box contributes <code>(0.5−0.3)×ln(0.5/0.3) ≈ 0.102</code>, PSI ≈ 0.17 - falling in the &ldquo;warning&rdquo; interval. Bin by quantile and then compare bin by bin. Experience threshold: PSI &lt; 0.1 稳定；0.1~0.25 警惕；&gt; 0.25 This feature is not credible in the real market - the distribution has changed, and the model has learned the laws of the old world.</p>
+<p><strong>Why it matters.</strong> The ML line for the reference project behaves as a 13-factor ML line - using only 13 factors as features. This is not a limitation of computing power, but a choice: in a low signal-to-noise ratio environment, hundreds of weak features will cause the model to treat noise as a rule, and 13 stable features will leave the model no room for cheating. The essence of feature engineering is to &ldquo;delineate the scope of learning&rdquo; for the model.</p>
+<h3 id="project-confirmation-1">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-1" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+Referring to the 13-factor ML line of the project, the candidate factors are first precipitated into daily cross-sections of <code>factor_value</code> on the research platform, and then 13 inter-temporally stable, non-lookahead factors are selected as feature sets. The number 13 itself is a product of restraint—ask three things before adding an extra feature: Is its PSI stable over 12 years? Does importance replicate on rolling windows? Is the direction consistent with known economic intuition? If you can&rsquo;t pass the three questions, you won&rsquo;t be included in the feature set. After repeatedly looking at the survival rates of candidate play styles on the research line, I am even more convinced: subtracting the feature set is more valuable than adding the model.</p>
+</blockquote>
+<h3 id="functional-verification-1">Functional verification<a class="td-heading-self-link" href="#functional-verification-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at feature importance and factor definitions to eliminate leakage and collinearity</p>
+<p><strong>Entrance</strong>: Investment Research → Factor Workbench → Factor Dictionary/Candidate Factor; Investment Research → Model Workbench → Model Training</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>See the feature importance list in model training.</li>
+<li>The back factor dictionary confirms the definition, direction, and timing of each feature.</li>
+<li>For features of unusually high importance, check for leaks and collinearity first, rather than being happy first.</li>
+</ol>
+<p><strong>What to look at</strong>: Feature importance, direction, coverage, definition; importance does not equal causation.</p>
+<p><strong>Boundary</strong>: The page will not determine the leak for you; whether the feature is available on day t depends on the text and PIT caliber.</p>
+<h3 id="references-1">References<a class="td-heading-self-link" href="#references-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li><a href="https://github.com/shap/shap">shap/shap</a> — SHAP official repository, TreeExplainer works with LightGBM out of the box</li>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo; - Chapter 8 focuses on feature importance (comparison of MDI/MDA/SHAP)</li>
+<li><a href="https://github.com/microsoft/LightGBM">microsoft/LightGBM</a> — Parameter documentation: Values ​​and meanings of <code>importance_type</code></li>
+<li>Item table <code>factor_value</code>, <code>factor_scores_daily</code> — Experimental field for factor cross-section and scoring</li>
+</ul>
+<h3 id="self-test-1">Self-test<a class="td-heading-self-link" href="#self-test-1" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>Why should feature standardization use cross-sectional transformation instead of time series standardization?</li>
+</ol>
+<details><summary>View answer</summary>Cross-sectional transformation only uses the current day's information, naturally without looking ahead; time series standardization uses the mean variance of the entire sample, leaking future information into historical features, and the "historical mean" has no predictive significance in a non-stationary environment. Section transformation also allows sections on different dates to be compared.</details>
+<ol start="2">
+<li>gain importance What are the two known biases? What did SHAP make up for?</li>
+</ol>
+<details><summary>View answer</summary>Prefer high cardinality continuous features and favor splits close to the root node. SHAP fairly allocates the contribution of each prediction to the features and also gives the directionality (positive/negative contribution). When the two fight, SHAP is trusted.</details>
+<ol start="3">
+<li>What do the three interval thresholds of PSI mean? What to do if the threshold is exceeded?</li>
+</ol>
+<details><summary>View answer</summary>PSI<0.1 分布稳定；0.1~0.25 警惕、加强监控；>0.25 The feature distribution has seriously drifted, and the real offer is not credible—eliminate or modify (such as changing the cross-section rank) from the feature set before evaluating again.</details>
+<ol start="4">
+<li>Why does the ML line of the reference project only select 13 factors as features?</li>
+</ol>
+<details><summary>View answer</summary>The more features there are in a low signal-to-noise ratio environment, the easier it is for the model to treat noise as a pattern; 13 factors that are intertemporally stable and have no look-ahead constitute a "small and stable" feature set, which compresses the model's cheating space and makes the interpretation of importance more reliable.</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the feature set from &ldquo;13 intertemporal stable factors&rdquo; to &ldquo;200 factors newly selected after changing the market&rdquo;. How should you check it before going online?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: Follow the three questions in 7.2 one by one - is the PSI of each feature stable throughout history? Does significance replicate across multiple rolling windows? Is the direction consistent with known economic intuition? If you can't pass the three questions, you won't enter the feature set; the "small but stable" trade-off logic will not be invalidated by changing markets - the more features there are in a low signal-to-noise ratio environment, the easier it is for the model to treat noise as a rule. The most common mistakes: only looking at the single-window gain importance and letting the feature pass, high cardinality bias mixes pseudo features into the feature set. Recommended training: m7.2.
+</details>
+<h2 id="73-walk-forward-and-rolling-verification">7.3 Walk-forward and rolling verification<a class="td-heading-self-link" href="#73-walk-forward-and-rolling-verification" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-2">learning objectives<a class="td-heading-self-link" href="#learning-objectives-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Explain clearly the two types of leaks of random K-fold on time series data, and be able to draw a correct time segmentation diagram.</li>
+<li>Master the functions of purge and embargo patches</li>
+<li>Write restrained LightGBM hyperparameters for a small sample size of 2900 points</li>
+<li>Evaluate models with rolling IC series instead of single-point metrics</li>
+</ul>
+<h3 id="text-2">text<a class="td-heading-self-link" href="#text-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Randomly splitting the training set and test set is equivalent to letting the model peek into the future in terms of time series data. This chapter talks about rolling verification: only use past training, followed by future testing, and then roll forward; there is also an isolation period between training and testing.</p>
+<p><strong>Why random K-fold is wrong.</strong> Two leakage channels: First, adjacent samples on the trading day are highly similar (price sequence autocorrelation), and random segmentation is equivalent to allowing the training set to &ldquo;have seen&rdquo; the twin brothers on the test day; second, label overlap - the label is the future K-day earnings, and the label window of sample t and sample t+1 overlaps by K-1 days. The label of the training sample contains the earnings of the test period, which is equivalent to copying the answer into the training set.</p>
+<p><strong>Walk-forward protocol.</strong> Strictly simulate &ldquo;you can only use the past to predict the future&rdquo;:</p>
+<div class="td-code td-code--untitled" id="td-code-108c09c3-fence-3" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="4"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-108c09c3-fence-3" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-108c09c3-fence-3-viewport" data-td-code-viewport><pre tabindex="0"><code>Window 1: train [t0, t1) → predict [t1, t1+h)
+Window 2: train [t0, t2) → prediction [t2, t2+h) # expanding, or fixed length scrolling
+...
+Putting together the IC of all prediction windows = the true extrapolation score of the model</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>Symbol: <code>t0</code> is the starting point of the sample, <code>t1</code> and <code>t2</code> are the training deadlines of each round, <code>h</code> is the length of each prediction window (such as 21 trading days); <code>[</code> means that the day is included, and <code>)</code> means it is not included. Expanding means that the training window only increases but not decreases from t0, and rolling means that the fixed-length window slides backward. There is only one iron rule: the prediction window is always after the training window; the following purge/embargo interval must be left between the two windows according to the label span K.</p>
+<p>**Purge and embargo.**Two patches with overlapping patch labels:</p>
+<ul>
+<li><strong>Purge</strong>: Delete samples from the training set where the label window intersects with the test window. If the label spans K days, delete the training samples K-1 days before the starting point of the test window - because the labels of these days use the price in the test window, and keep them to put the answers into the training set in advance.</li>
+<li><strong>Embargo (Isolation)</strong>: Leave an additional buffer after the test window (López de Prado recommends that the magnitude is approximately equal to the label span) to prevent extreme market conditions during the test period from affecting the next training window through residual autocorrelation. On the date axis, there are two cuts: <code>train_end = test_start - K</code> and <code>next_train_start = test_end + embargo_days</code>: <code>train_end</code> is the last day of this round of training, <code>test_start</code> is the first day of the test window, <code>K</code> is the label span (K-day income in the future), <code>test_end</code> is the last day of the test window, and <code>embargo_days</code> is the number of isolation days. Calculation example: K=5, the test window starts on June 1st, and training can only be used until May 27th (inclusive); the test window ends on June 21st, embargo is 5 days, and the next round of training starts on June 27th at the earliest.</li>
+</ul>
+<p><strong>LightGBM super parameter restraint.</strong> On 2900 valid sample points, the default super parameters are too luxurious. Restraint list:</p>
+<div class="td-code td-code--untitled" id="td-code-108c09c3-fence-4" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="6"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-108c09c3-fence-4" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-108c09c3-fence-4-viewport" data-td-code-viewport><pre tabindex="0"><code>num_leaves 15~31 # The default value of 31 is already the upper limit, do not increase it further
+max_depth         3~5
+min_data_in_leaf &gt;= 50 # Below this number is recording samples
+learning_rate     0.01~0.05
+feature_fraction 0.6~0.8 # Randomly drop features to suppress the collusion of related features
+Early stopping uses the last period of the time series as the verification set (not a random verification set)</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>The names of these parameters must also be readable: <code>num_leaves</code> is the maximum number of leaves each tree can grow (the more, the easier it is to remember the sample details); <code>max_depth</code> is the upper limit of tree depth; <code>min_data_in_leaf</code> is the minimum number of samples required for a leaf to be allowed to continue to split (the larger the more conservative); <code>learning_rate</code> is the contribution step size of each tree to the final prediction (the smaller it is, the slower and more stable the learning is); <code>feature_fraction</code> It is the proportion of features randomly selected for each split (to reduce the impact of &ldquo;collusion&rdquo; of highly correlated features); early stopping uses a period further back in time as the verification set, and stops early when the verification score no longer improves.</p>
+<p><strong>The hyperparameter search itself is a multiple test.</strong> Grid search 20 sets of super parameters and pick the set with the highest rolling IC - you have just done 20 more hypothesis tests (echoing m1&rsquo;s N/20 false positives). Correct approach: Determine the super parameter range in advance (the above table is the answer), verify it once, and do not search.</p>
+<p><strong>Evaluation caliber.</strong> Instead of looking at single point indicators, look at the IC sequence spelled out by the rolling window: mean, ICIR, annual stability, and worst window. A model with a bull market window IC of 0.08 and a bear market window IC -0.02 is not as good as a model with a full IC of 0.03 - the former learns market conditions, not signals.</p>
+<p><strong>Why it matters.</strong> Validation protocols are the only line of defense between quantifying ML and having &ldquo;nice curves&rdquo;. If the protocol is wrong, all subsequent indicators are refined based on self-deception - the more refined the error, the harder it is to detect.</p>
+<h3 id="project-confirmation-2">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-2" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The verification method of the reference project research line adheres to the sequential rolling window instead of random segmentation: the training window only looks at the past, the prediction window only looks at the future, label overlapping segments are purged, and the rolling IC sequence passes the gate before the verification is passed. LightGBM only uses restrained hyperparameter combinations on this line - complexity in small samples is the risk itself. Any time you &ldquo;adjust parameters to make the IC look better&rdquo;, it&rsquo;s worth asking first: Is the signal getting stronger, or is overfitting becoming more refined? This sentence is a code of conduct established after seeing too many beautiful curves.</p>
+</blockquote>
+<figure><svg viewBox="0 0 640 280" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="wfPurge" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--fg2)" stroke-width="1.5"/>
+    </pattern>
+    <marker id="wfArr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L7,3 L0,6 Z" fill="var(--fg2)"/>
+    </marker>
+  </defs>
+  <line x1="30" y1="46" x2="600" y2="46" stroke="var(--fg2)" stroke-width="1.5" marker-end="url(#wfArr)"/>
+  <text x="30" y="36" font-size="12" fill="var(--fg2)">过去</text>
+  <text x="600" y="36" font-size="12" fill="var(--fg2)" text-anchor="end">现在</text>
+  <rect x="40" y="80" width="180" height="26" rx="8" fill="var(--ok)" fill-opacity="0.15" stroke="var(--ok)" stroke-width="1.5"/>
+  <text x="130" y="97" font-size="13" fill="var(--fg)" text-anchor="middle">训练窗 1</text>
+  <rect x="220" y="80" width="20" height="26" fill="url(#wfPurge)" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="244" y="80" width="96" height="26" rx="8" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="292" y="74" font-size="12" fill="var(--fg2)" text-anchor="middle">h = 21 日</text>
+  <text x="292" y="97" font-size="13" fill="var(--fg)" text-anchor="middle">测试窗</text>
+  <rect x="344" y="80" width="26" height="26" fill="none" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="230" y="121" font-size="12" fill="var(--fg2)" text-anchor="middle">purge</text>
+  <text x="357" y="121" font-size="12" fill="var(--fg2)" text-anchor="middle">embargo</text>
+  <rect x="40" y="140" width="260" height="26" rx="8" fill="var(--ok)" fill-opacity="0.15" stroke="var(--ok)" stroke-width="1.5"/>
+  <text x="170" y="157" font-size="13" fill="var(--fg)" text-anchor="middle">训练窗 2（expanding）</text>
+  <rect x="300" y="140" width="20" height="26" fill="url(#wfPurge)" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="324" y="140" width="96" height="26" rx="8" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="372" y="157" font-size="13" fill="var(--fg)" text-anchor="middle">测试窗</text>
+  <rect x="424" y="140" width="26" height="26" fill="none" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <rect x="456" y="140" width="80" height="26" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="496" y="157" font-size="12" fill="var(--fg2)" text-anchor="middle">下一训练窗</text>
+  <rect x="40" y="181" width="14" height="14" rx="4" fill="var(--ok)" fill-opacity="0.15" stroke="var(--ok)" stroke-width="1.5"/>
+  <text x="62" y="192" font-size="12" fill="var(--fg)">训练窗：只用过去，expanding 逐窗扩大</text>
+  <rect x="40" y="205" width="14" height="14" rx="4" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="62" y="216" font-size="12" fill="var(--fg)">测试窗：h = 21 日，各窗预测拼成滚动 IC 序列</text>
+  <rect x="40" y="229" width="14" height="14" fill="url(#wfPurge)" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="62" y="240" font-size="12" fill="var(--fg)">purge：删训练尾段，标签 K=5 → 删 K−1 = 4 日</text>
+  <rect x="40" y="253" width="14" height="14" fill="none" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="62" y="264" font-size="12" fill="var(--fg)">embargo：测试窗后再空 5 日 ≈ 标签跨度，防残留自相关</text>
+</svg><figcaption>图 7.3-1 Walk-forward 滚动验证：训练窗只吃过去、测试窗只看未来；purge 删标签重叠（K−1=4 日），embargo 在测试窗后再空 5 日缓冲</figcaption></figure>
+<h3 id="functional-verification-2">Functional verification<a class="td-heading-self-link" href="#functional-verification-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at the rolling window and the results of each fold to determine whether the model is stable.</p>
+<p><strong>Entrance</strong>: Investment Research → Model Workbench → Model Training/Prediction Tracking/Physical Examination File</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open model training and look at the rolling window and folds.</li>
+<li>Go to Forecast Tracking to see the out-of-sample performance of each fold, and note whether any particular fold is particularly poor.</li>
+<li>Go back to the physical examination file to see the conclusion; a beautiful result of one segmentation does not count.</li>
+</ol>
+<p><strong>What to look at</strong>: window, fold number, performance per fold, out-of-sample stability; stability is more important than single return.</p>
+<p><strong>Boundary</strong>: walk-forward will also overfit if the window/parameters are adjusted repeatedly; record the number of trials.</p>
+<h3 id="references-2">References<a class="td-heading-self-link" href="#references-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo;—Chapter 7 Source of Purged K-Fold CV and Embargo</li>
+<li><a href="https://github.com/microsoft/LightGBM">microsoft/LightGBM</a> — Parameter documentation (<code>num_leaves</code> / <code>min_data_in_leaf</code> / <code>feature_fraction</code>)</li>
+<li>Kelly &amp; Xiu 2023 &ldquo;Financial Machine Learning&rdquo; Review - An academic review of timing verification protocols</li>
+<li>Within the project: <code>src/backend/app/services/rs/playbook/</code> — The timing verification point of the play gate</li>
+</ul>
+<h3 id="self-test-2">Self-test<a class="td-heading-self-link" href="#self-test-2" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>When the label is earnings for the next 5 days, which training samples will purge specifically delete?</li>
+</ol>
+<details><summary>View answer</summary>Delete the samples in the training set where the label window (t to t+5) intersects with the test window, that is, the training samples within K-1=4 days before the starting point of the test window; otherwise, the labels of these samples contain the test period income.</details>
+<ol start="2">
+<li>What is the difference between embargo and purge? What kind of leaks do you prevent?</li>
+</ol>
+<details><summary>View answer</summary>purge deletes training samples whose labels overlap with those of the test period to prevent label overlap and leakage; embargo empties a buffer after the test window to prevent extreme market conditions during the test period from affecting subsequent training windows due to residual autocorrelation.</details>
+<ol start="3">
+<li>Why is hyperparameter grid search a dangerous practice in quantization?</li>
+</ol>
+<details><summary>View answer</summary>Searching N groups of super parameters to select the optimal one is equal to N hypothesis tests. The "optimal" selected has a high probability of being a noise peak (m1: N candidates expected N/20 false positives), and the true extrapolation ability will be compromised; the correct approach is to determine the range of the super parameters in advance and verify it once.</details>
+<ol start="4">
+<li>Why is the &ldquo;worst window&rdquo; a better indicator of model quality than the &ldquo;best window&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>The best window may just be market cooperation (the signal happens to be in the same direction as the current market state); the worst window exposes the model's true extrapolation ability and survivability in the headwind period, which determines how bad it can be in the real market at worst.</details>
+<ol start="5">
+<li><strong>Variation migration</strong>: Change the label from &ldquo;Income in the next 5 days&rdquo; to &ldquo;Income in the next 20 days&rdquo;. How to change the parameters of purge and embargo?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: purge deletes the length of the training tail section from K-1=4 days to K-1=19 days (the training sample label window K-1 days before the starting point of the test window intersects with the test window); the embargo magnitude is approximately equal to the label span, which is changed from 5 days to about 20 days; the two cuts are written as `train_end = test_start - K` and `next_train_start = test_end + embargo_days`, and the parameters follow K. The most common mistakes: only changing the label without changing the purge/embargo, leaving the overlapping segments - the protocol looks strict, but the answer actually leaks into the training set. Recommended training: m7.3.
+</details>
+<h2 id="74-ml-engineering-pit">7.4 ML Engineering Pit<a class="td-heading-self-link" href="#74-ml-engineering-pit" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-3">learning objectives<a class="td-heading-self-link" href="#learning-objectives-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Identify the three costs of the &ldquo;train per request&rdquo; anti-pattern: latency, CPU, and uncertainty</li>
+<li>Master the standard postures of model caching: pre-training, disk placement, loading, metadata</li>
+<li>Understand why training-serving skew (training/inference feature inconsistency) is hidden</li>
+<li>Learn to provide resources and monitoring guardrails for reasoning services</li>
+</ul>
+<h3 id="text-3">text<a class="td-heading-self-link" href="#text-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Retrain the model with every request, and latency, CPU, and reproducibility will explode at the same time. This chapter talks about machine learning engineering pitfalls: models are assets, training is batch tasks, and inference is services; don’t mix the three things together.</p>
+<p><strong>Anti-pattern: Train per request.</strong> The first pitfall of all ML servitization. A query interface retrains the model every time it is requested, and three costs occur at the same time: full delay (training at the level of seconds versus milliseconds for inference), full CPU (repeated training and core burn), and unreproducible results (training is random, and two requests at the same time return different scores).</p>
+<p><strong>Correct posture: The model is the asset and the training is the batch task.</strong></p>
+<div class="td-code td-code--untitled" id="td-code-108c09c3-fence-5" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="3"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-108c09c3-fence-5" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-108c09c3-fence-5-viewport" data-td-code-viewport><pre tabindex="0"><code>Offline: scheduled job pre-training → model placement (joblib / native format) → write version metadata
+Online: load the disk model when the service starts → memory cache → request only predict
+Retraining: triggered by the scheduler (data deadline change/regular), grayscale replacement, rollback</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>There is always metadata next to the model file: training data expiration date, feature list and order, super parameters, and code version. No one dares to load a model file that lacks a feature list after half a year - if the feature order is wrong, the inference result will be wrong, and no error will be reported.</p>
+<p><strong>Training-serving skew.</strong> Features are calculated with the research code during training, and features are recalculated with the service code during inference - the two codes have inconsistent understandings of the reweighting caliber, suspension filling, and cross-section normalization window. The model degrades silently when it goes online without any errors. There is only one line of defense: there is only one copy of the feature calculation code, which is shared between training and inference (even if there is an extra layer of service packaging on the inference side, the underlying operators cannot be rewritten).</p>
+<p><strong>Resource guardrail.</strong> The number of threads in the tree model must be explicitly controlled: LightGBM occupies all cores by default. On a shared machine, it is stealing the jobs of neighbors. The inference service should also handle three things: request-level timeout, feature distribution drift alarm (direct reuse of PSI in 7.2), and one-click rollback of the model version.</p>
+<p><strong>Why it matters.</strong> The research part of ML (7.1~7.3) determines whether the model is useful, and the engineering part determines whether it can survive safely. A model that burns through the CPU won&rsquo;t make it to production no matter how accurate it is - it&rsquo;s a platform mine, not an asset.</p>
+<h3 id="project-confirmation-3">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-3" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The <code>/pred/gate-status</code> interface of the reference project has encountered a complete pitfall: LightGBM is trained on-site for each request, and 32 threads are run concurrently. When there is traffic, 4~6 cores are burned, and the neighbor processes on the backend suffer. The repair method is to move the training out of the request path - pre-training is placed on the disk, the service is started and loaded, and the request is only for inference. After the repair, the CPU is reset to zero (commit <code>5f933a72</code>). This accident has settled into a hard rule: the model must be cached for pre-training, and training is always an offline job and not a hot path.</p>
+</blockquote>
+<h3 id="functional-verification-3">Functional verification<a class="td-heading-self-link" href="#functional-verification-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at the model version, training time and failure records to troubleshoot ML engineering pitfalls</p>
+<p><strong>Entrance</strong>: Investment Research → Model Workbench → Model Training; Settings → System Health; Notification Center</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Look at the model version, training time, and product path in model training.</li>
+<li>Go to the system health and notification center to view training failures, data versions, and resource alarms.</li>
+<li>Randomly check a failure record to confirm whether it is a data, code or resource problem.</li>
+</ol>
+<p><strong>What to look for</strong>: model version, training time, product, failure reason, data version; algorithm is not the only pitfall.</p>
+<p><strong>Boundary</strong>: Models without version numbers cannot be reproduced; do not use &ldquo;last run&rdquo; instead of records.</p>
+<h3 id="references-3">References<a class="td-heading-self-link" href="#references-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li><a href="https://github.com/microsoft/LightGBM">microsoft/LightGBM</a> — <code>num_threads</code> and other runtime parameter documentation</li>
+<li><a href="https://github.com/stefan-jansen/machine-learning-for-trading">stefan-jansen/machine-learning-for-trading</a> — Chapters related to model persistence and servitization</li>
+<li>Within the project: <code>src/backend/app/services/pred/</code> — Model loading and caching points for prediction and AI layers</li>
+</ul>
+<h3 id="self-test-3">Self-test<a class="td-heading-self-link" href="#self-test-3" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the three costs of &ldquo;on-demand training per request&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>Latency (the second level of training is much higher than the millisecond level of inference), CPU (repeated training and repeated core burning), non-reproducibility (the randomness of training makes the results of two requests at the same time different).</details>
+<ol start="2">
+<li>What kind of metadata must be placed next to the model file? What happens if it&rsquo;s missing?</li>
+</ol>
+<details><summary>View answer</summary>Training data deadline, feature list and order, super parameters, code/commit version. No one would dare to load a model without a feature list after half a year - if the order of features is wrong, the inference result will be wrong, and no error will be reported.</details>
+<ol start="3">
+<li>Why is training-serving skew dangerous and hard to find? What is the only line of defense?</li>
+</ol>
+<details><summary>View answer</summary>It does not report errors or crash, and the model degrades silently when it goes online. The only symptom is that the income quietly deteriorates. The line of defense is that training and inference share the same feature calculation code, and the underlying operators are not allowed to be rewritten.</details>
+<ol start="4">
+<li>What is the default behavior of LightGBM&rsquo;s <code>num_threads</code> when not set? Why do shared environments have to be set up explicitly?</li>
+</ol>
+<details><summary>View answer</summary>By default, all cores of the operating system are occupied; on a shared machine, it will seize the CPU of other processes, so it must be explicitly set to a smaller value (such as 2~4). This is one of the direct lessons from the `/pred/gate-status` core burning accident.</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the inference object from &ldquo;a drop tree model that is loaded and predicted&rdquo; to a &ldquo;lightweight model that calculates a batch of features for each request&rdquo;. Which rules in this chapter are still established and which ones need to be supplemented?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: Four things still hold true - training is still an offline job (pre-training disk placement, startup loading, request only predict), the four elements of metadata are complete, training and inference share the same feature calculation code (to prevent training-serving skew), and threads are explicitly current-limited; what needs to be supplemented is that the feature calculation itself has entered the hot path: feature operators must also be hung with request-level timeout and distribution drift alarms (PSI) Direct reuse), otherwise "the model is cached and the features are burned" and the same accident will happen again in a different posture. The most common mistake: only caching the model, forgetting that feature calculation is also in the request path, and the delay and CPU are less than half. Recommended training: m7.4.
+</details>
 
 	<div class="td-page-end">
   
@@ -613,11 +1066,11 @@
 </section>
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="Previous / Next">
-  <a class="td-pager__link td-pager__link--prev" href="/data-analysis-notes/en/docs/m6/"
+  <a class="td-pager__link td-pager__link--prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/"
     aria-label="Previous - 06 Trading Systems" title="06 Trading Systems" data-td-pager-prev>
     <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">06 Trading Systems</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/data-analysis-notes/en/docs/m8/"
+  <a class="td-pager__link td-pager__link--next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/"
     aria-label="Next - 08 Research Engineering" title="08 Research Engineering" data-td-pager-next>
     <span class="td-pager__title" dir="auto">08 Research Engineering</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
@@ -653,8 +1106,10 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#overview">English overview</a></li>
-    <li><a href="#coverage">What it covers</a></li>
+    <li><a href="#71-the-difference-between-quantitative-ml-and-kaggle">7.1 The difference between quantitative ML and Kaggle</a></li>
+    <li><a href="#72-feature-engineering-and-importance-interpretation">7.2 Feature Engineering and Importance Interpretation</a></li>
+    <li><a href="#73-walk-forward-and-rolling-verification">7.3 Walk-forward and rolling verification</a></li>
+    <li><a href="#74-ml-engineering-pit">7.4 ML Engineering Pit</a></li>
   </ul>
 </nav>
   </div>
@@ -679,14 +1134,14 @@
   </span><span class="td-footer__all_rights_reserved">All Rights Reserved</span></div>
   <div class="td-shell-footline__right">
     <div class="td-language-selector td-language-selector--menu td-shell-footline__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m7/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m7/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m7/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m7/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -700,9 +1155,9 @@
   </button>
   <ul class="td-version-menu__list"><li>
           <a class="dropdown-item active" aria-current="page"
-            href="/data-analysis-notes/en/docs/m7/">v1.1</a></li><li>
+            href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/">v1.1</a></li><li>
           <a class="dropdown-item"
-            href="/data-analysis-notes/v1.0/en/docs/m7/">v1.0</a></li>
+            href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m7/">v1.0</a></li>
   </ul>
 </div>
 
@@ -951,13 +1406,13 @@
   </div>
 </footer>
     </div>
-    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/data-analysis-notes/en/docs/m7/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m7/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/data-analysis-notes/en/docs/m7/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m7.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m7.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+7+%E2%80%94+Machine+Learning"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/data-analysis-notes/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/data-analysis-notes/docs/m7/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/data-analysis-notes/en/docs/m7/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/data-analysis-notes/en/docs/m7/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/data-analysis-notes/v1.0/en/docs/m7/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""},{"available":true,"description":"Copy v1.1 link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_version_link","keywords":["Copy v1.1 link","Copy link","v1.1","version","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy v1.1 link","url":"https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m7/"}],"commands":[],"home":"/data-analysis-notes/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/en/docs/m7/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m7/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/en/docs/m7/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m7.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m7.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+7+%E2%80%94+Machine+Learning"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/docs/m7/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/en/docs/m7/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/en/docs/m7/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/v1.0/en/docs/m7/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""}],"commands":[],"home":"/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
 
-<script src="/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/data-analysis-notes/" hidden><input type="checkbox" checked> Enable shortcuts</label>
-  <script src="/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
+  <script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
   <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/data-analysis-notes/offline-search-index.en.bb0231c91964b14a05b4a6ddba0b6a6a.json"
+     data-td-index-src="https://fadewalk.github.io/data-analysis-notes/offline-search-index.en.9d0f47a54d27c5b8d790b509e5b02508.json"
      data-td-max-results="10"
      data-td-t-empty="No results found"
      data-td-t-loading="Loading search index…"
@@ -1052,6 +1507,6 @@
     </div>
   </div>
 </div>
-<script src="/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/data-analysis-notes/en/docs/m7/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/data-analysis-notes/docs/m7/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/data-analysis-notes/v1.0/docs/m7/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/data-analysis-notes/v1.0/en/docs/m7/","version":"v1.0"}]}</script><script src="/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/code-block.min.c4b17aca4b8497e06a503f2ba642893fd2ab04c7d5c8581859129703f595fb11.js" integrity="sha256-xLF6ykuEl&#43;BqUD8rpkKJP9KrBMfVyFgYWRKXA/WV&#43;xE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/en/docs/m7/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/docs/m7/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/v1.0/docs/m7/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/v1.0/en/docs/m7/","version":"v1.0"}]}</script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
   </body>
 </html>

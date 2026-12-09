@@ -1,8 +1,8 @@
 <!doctype html>
-<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m3" data-td-version-html="/data-analysis-notes/en/docs/m3/" data-td-theme-init>
+<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m3" data-td-version-html="/en/docs/m3/" data-td-theme-init>
   <head>
     <meta charset="utf-8">
-<meta name="oink-compare-page" content="/data-analysis-notes/en/docs/m3/">
+<meta name="oink-compare-page" content="/en/docs/m3/">
 <script>
   (function () {
     try {
@@ -107,11 +107,11 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/index.md">
 
-<link rel="prev" href="/data-analysis-notes/en/docs/m2/">
-<link rel="next" href="/data-analysis-notes/en/docs/m4/"><meta name="robots" content="index, follow">
+<link rel="prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/">
+<link rel="next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/"><meta name="robots" content="index, follow">
 
 
-<title>Module 3 — Backtesting Science | Quant Handbook</title>
+<title>Module 3 — Backtesting Science | Data Analysis Handbook</title>
 <meta name="description" content="Vectorized and event-driven engines, look-ahead bias, data traps, cost friction, and overfitting.">
 <link rel="canonical" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/">
 <link rel="alternate" hreflang="zh-CN" href="https://fadewalk.github.io/data-analysis-notes/docs/m3/">
@@ -119,23 +119,23 @@
 <link rel="alternate" hreflang="x-default" href="https://fadewalk.github.io/data-analysis-notes/docs/m3/">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/">
-	<meta property="og:site_name" content="Quant Handbook">
+	<meta property="og:site_name" content="Data Analysis Handbook">
 	<meta property="og:title" content="Module 3 — Backtesting Science">
 	<meta property="og:description" content="Vectorized and event-driven engines, look-ahead bias, data traps, cost friction, and overfitting.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
 		<meta property="article:modified_time" content="2026-12-09T03:10:15+08:00">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"Vectorized and event-driven engines, look-ahead bias, data traps, cost friction, and overfitting.","headline":"Module 3 — Backtesting Science","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Quant Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m3/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m3/","name":"03 Backtesting","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"Vectorized and event-driven engines, look-ahead bias, data traps, cost friction, and overfitting.","headline":"Module 3 — Backtesting Science","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Data Analysis Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m3/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m3/","name":"03 Backtesting","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Module 3 — Backtesting Science">
 	<meta name="twitter:description" content="Vectorized and event-driven engines, look-ahead bias, data traps, cost friction, and overfitting.">
-<link rel="preload" href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
-    <template data-td-compare-style><link href="/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
+<link rel="preload" href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
+    <template data-td-compare-style><link href="https://fadewalk.github.io/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
     </template>
     <script>
       if (window.OinkComparePane) {
@@ -145,7 +145,7 @@
         slot.before(sheet);
       }
     </script>
-    <link href="/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
+    <link href="https://fadewalk.github.io/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
 <script>
   (function () {
     if (window.OinkComparePane) return;
@@ -186,10 +186,10 @@
 <header class="td-site-header d-print-none" data-td-header>
   <div class="td-site-container">
     <nav class="td-site-nav" aria-label="Main navigation">
-      <a href="/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
-         aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
-        <span class="td-nav-title">Quant Handbook</span>
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
+         aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">Data Analysis Handbook</span>
       </a><div class="td-nav-links td-nav-menu-zone">
         <div class="td-nav-overflow" data-td-nav-overflow hidden>
           <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
@@ -205,14 +205,14 @@
         </button>
         
           <div class="td-language-selector td-language-selector--menu td-nav-util td-site-nav__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m3/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m3/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m3/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m3/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -224,8 +224,8 @@
             title="Version" aria-label="Version" aria-expanded="false"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i></button>
           <div class="td-nav-hover-menu__pop" role="group" aria-label="Version">
             <div class="td-nav-hover-menu__scroll">
-              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="/data-analysis-notes/en/docs/m3/">v1.1</a>
-              <a class="td-nav-hover-menu__option" href="/data-analysis-notes/v1.0/en/docs/m3/">v1.0</a>
+              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/">v1.1</a>
+              <a class="td-nav-hover-menu__option" href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m3/">v1.0</a>
             </div>
           </div>
         </div><div class="td-appearance td-nav-appearance" data-td-appearance>
@@ -337,9 +337,9 @@
   <div class="td-shell-sidebar__panel">
   <div class="td-shell-sidebar__header">
     <div class="td-shell-sidebar__brand-row">
-      <a class="td-shell-sidebar__brand" href="/data-analysis-notes/en/" aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
-        <span class="td-shell-wordmark">Quant Handbook</span>
+      <a class="td-shell-sidebar__brand" href="https://fadewalk.github.io/data-analysis-notes/en/" aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">Data Analysis Handbook</span>
       </a>
       <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
         title="Search…" aria-label="Search…"
@@ -362,127 +362,127 @@
   <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
     <div id="td-sidebar-menu" class="td-shell-tree-wrap">
   <nav class="td-shell-tree" id="td-section-nav" aria-label="Section navigation"
-      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/data-analysis-notes/en/docs/">
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/en/docs/">
     <ul class="td-shell-tree__list td-shell-tree__list--0">
       <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
-      id="m-data-analysis-notesendocs-li">
+      id="m-endocs-li">
     <div class="td-shell-tree__row td-shell-tree__row--root">
-      <a href="/data-analysis-notes/en/docs/" title="Course"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/" title="Course"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocs"><span>Course</span></a>
+        id="m-endocs"><span>Course</span></a>
       
-    </div><div id="m-data-analysis-notesendocs-children" class="td-shell-tree__children td-shell-tree__children--static">
+    </div><div id="m-endocs-children" class="td-shell-tree__children td-shell-tree__children--static">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocszero-li">
+      id="m-endocszero-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocszero"><span>Start from Zero</span></a>
+        id="m-endocszero"><span>Start from Zero</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm00-li">
+      id="m-endocsm00-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm00"><span>Terms and Map</span></a>
+        id="m-endocsm00"><span>Terms and Map</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm0-li">
+      id="m-endocsm0-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm0"><span>00 Introduction</span></a>
+        id="m-endocsm0"><span>00 Introduction</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm1-li">
+      id="m-endocsm1-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm1"><span>01 Statistical Foundations</span></a>
+        id="m-endocsm1"><span>01 Statistical Foundations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm2-li">
+      id="m-endocsm2-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm2"><span>02 Factor Research</span></a>
+        id="m-endocsm2"><span>02 Factor Research</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-data-analysis-notesendocsm3-li">
+      id="m-endocsm3-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/data-analysis-notes/en/docs/m3/" aria-current="page" title="Module 3 — Backtesting Science"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/" aria-current="page" title="Module 3 — Backtesting Science"
         class="td-shell-tree__link active"
-        id="m-data-analysis-notesendocsm3"><span>03 Backtesting</span></a>
+        id="m-endocsm3"><span>03 Backtesting</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm4-li">
+      id="m-endocsm4-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm4"><span>04 Performance</span></a>
+        id="m-endocsm4"><span>04 Performance</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm5-li">
+      id="m-endocsm5-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm5"><span>05 Portfolio</span></a>
+        id="m-endocsm5"><span>05 Portfolio</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm6-li">
+      id="m-endocsm6-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm6"><span>06 Trading Systems</span></a>
+        id="m-endocsm6"><span>06 Trading Systems</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm7-li">
+      id="m-endocsm7-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm7"><span>07 Machine Learning</span></a>
+        id="m-endocsm7"><span>07 Machine Learning</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm8-li">
+      id="m-endocsm8-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm8"><span>08 Research Engineering</span></a>
+        id="m-endocsm8"><span>08 Research Engineering</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm9-li">
+      id="m-endocsm9-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm9"><span>09 Microstructure</span></a>
+        id="m-endocsm9"><span>09 Microstructure</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm10-li">
+      id="m-endocsm10-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm10"><span>10 Expectations</span></a>
+        id="m-endocsm10"><span>10 Expectations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocslab-li">
+      id="m-endocslab-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocslab"><span>Capstone Lab</span></a>
+        id="m-endocslab"><span>Capstone Lab</span></a>
       
     </div>
   </li></ul>
@@ -509,7 +509,7 @@
             <template data-td-language-suggest="zh-CN"><aside class="td-page-notice td-language-suggest" lang="zh-CN" dir="ltr" aria-label="语言建议">
   <i class="fa-solid fa-language" aria-hidden="true"></i>
   <div data-nosnippet><span>此页面也有简体中文版本。</span>
-    <a href="/data-analysis-notes/docs/m3/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
+    <a href="https://fadewalk.github.io/data-analysis-notes/docs/m3/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
   <button type="button" data-td-language-close aria-label="关闭语言建议"><span aria-hidden="true">×</span></button>
 </aside></template><script>(function(e){"use strict";const t=e.document;if(e.OinkLanguagePreference||e.top!==e||t.documentElement.hasAttribute("data-td-compare-pane"))return;const s="td-language-suggest",u=365*24*60*60*1e3,n=new Map;function i(e){if(typeof e!="string"||!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(e))return"";try{const n=typeof Intl!="undefined"&&Intl.getCanonicalLocales?Intl.getCanonicalLocales(e)[0]:e,t=n.toLowerCase().split(/-[a-z0-9]-/)[0];return t.split("-")[0]==="und"?"":t}catch{return""}}function r(t){return n.has(t)?n.get(t):e.localStorage.getItem(t)}function o(t,s){try{s===null?e.localStorage.removeItem(t):e.localStorage.setItem(t,s),n.delete(t)}catch{n.set(t,s)}}function c(e){const t=Date.now()-e;return Number.isFinite(e)&&e>0&&t>=0&&t<u}function h(){const e=r(s);if(!e)return"";try{const t=JSON.parse(e);return t&&c(t.at)?i(t.lang):""}catch{return""}}function a(e){return s+".dismissed."+e}function m(e){return c(Number(r(a(e))))}function l(e){const n=i(e);if(!n)return;o(a(n),null),o(s,JSON.stringify({lang:n,at:Date.now()})),t.dispatchEvent(new Event("td:language-choice"))}function f(e){o(a(e),String(Date.now()))}e.OinkLanguagePreference={tag:i,choice:h,dismissed:m,choose:l,dismiss:f,key:s},t.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;const t=e.target.closest&&e.target.closest("[data-td-language-action], .td-language-selector a[hreflang], button[data-td-language-current]");t&&!t.closest(".td-compare__menu")&&l(t.hreflang||t.lang)});function d(){for(const n of t.querySelectorAll('.td-language-selector span.td-language-selector__item[aria-current="page"]')){const e=t.createElement("button");e.type="button",e.className=n.className,e.lang=n.lang,e.dir=n.dir,e.setAttribute("aria-current","page"),e.setAttribute("data-td-language-current",""),e.textContent=n.textContent,n.replaceWith(e)}}t.readyState==="loading"?t.addEventListener("DOMContentLoaded",d,{once:!0}):d()})(window),function(e){"use strict";const t=e.OinkLanguagePreference;if(!t)return;const o=e.document,u=o.currentScript,r=Array.from(u.parentElement.querySelectorAll(":scope > template[data-td-language-suggest]"));function d(e){const n=t.tag(e);if(!n)return null;let s="";return typeof Intl!="undefined"&&Intl.Locale&&Intl.Locale.prototype.maximize&&(s=new Intl.Locale(n).maximize().script||""),{tag:n,primary:n.split("-")[0],script:s}}const a=[o.documentElement.lang,...r.map(e=>e.dataset.tdLanguageSuggest)].map(d),l=a[0];if(!l)return;function h(e){let t=null;for(const i of e){const n=d(i);if(!n)continue;const s=a.filter(e=>e&&e.primary===n.primary),r=s.find(e=>e.tag===n.tag),o=r||n.script&&s.find(e=>e.script===n.script);if(o)return o;!t&&s.length&&(t=s[0])}return t}function c(){try{const n=e.navigator,o=n.languages&&n.languages.length?n.languages:[n.language],s=h([t.choice(),...o]);if(s&&s!==l&&!t.dismissed(s.tag))return s}catch{}return null}const s=c();if(!s)return;const m=r[a.indexOf(s)-1],n=m.content.firstElementChild.cloneNode(!0);n.querySelector("[data-td-language-close]").addEventListener("click",function(e){t.dismiss(s.tag),n.remove(),e.detail===0&&o.getElementById("td-main-content")?.focus({preventScroll:!0})}),u.before(n);function i(){n.isConnected&&c()!==s&&n.remove()}o.addEventListener("td:language-choice",i),e.addEventListener("pageshow",e=>{e.persisted&&i()}),e.addEventListener("storage",e=>{(e.key===null||e.key===t.key||e.key.startsWith(t.key+".dismissed."))&&i()})}(window)</script>
             
@@ -517,7 +517,7 @@
   <nav aria-label="Breadcrumb" class="td-breadcrumbs">
   <ol class="breadcrumb">
       <li class="breadcrumb-item">
-        <a href="/data-analysis-notes/en/docs/">Course</a></li>
+        <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/">Course</a></li>
       <li class="breadcrumb-item active" aria-current="page">
         03 Backtesting</li>
   </ol>
@@ -531,7 +531,7 @@
 <span class="visually-hidden" role="status" data-td-compare-error></span><div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
   data-td-t-copied="Markdown copied" data-td-t-copy-error="Could not copy Markdown">
   <div class="td-page-actions__group">
-    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m3/index.md"
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/index.md"
       title="Copy Markdown" aria-label="Copy Markdown">
       <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
       <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
@@ -543,14 +543,10 @@
   </div>
   <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
     aria-label="Actions">
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m3/index.md">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/index.md">
       <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy Markdown</span>
     </button></li>
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_version_link" data-td-url="https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m3/"
-      data-td-t-copied="Link copied" data-td-t-copy-error="Could not copy the link">
-      <i class="fa-solid fa-link" aria-hidden="true"></i><span data-td-page-copy-label>Copy v1.1 link</span>
-    </button></li>
-    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/data-analysis-notes/en/docs/m3/index.md" target="_blank" rel="noopener">
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/index.md" target="_blank" rel="noopener">
       <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>View markdown</span>
     </a></li>
     <li><a class="td-page-actions__item" data-td-action="view_history" href="https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m3.en.md" target="_blank" rel="noopener">
@@ -566,7 +562,7 @@
     <li><a class="td-page-actions__item" data-td-action="create_issue" href="https://github.com/fadewalk/quant-course-src/issues/new?title=Module&#43;3&#43;%E2%80%94&#43;Backtesting&#43;Science" target="_blank" rel="noopener">
       <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>Create docs issue</span>
     </a></li>
-    <li><a class="td-page-actions__item" data-td-action="print_section" href="/data-analysis-notes/en/_print/docs/">
+    <li><a class="td-page-actions__item" data-td-action="print_section" href="https://fadewalk.github.io/data-analysis-notes/en/_print/docs/">
       <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print entire section</span>
     </a></li>
   </ul>
@@ -583,20 +579,424 @@
 	<div class="lead">Vectorized and event-driven engines, look-ahead bias, data traps, cost friction, and overfitting.</div>
 	<header class="td-article-meta">
 		
-<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; less than a minute &nbsp;</p>
+<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; 31 minute read &nbsp;</p>
 </header>
-	<h2 id="overview">English overview<a class="td-heading-self-link" href="#overview" aria-label="Link to this heading"></a>
+	<blockquote>
+<p><strong>English edition.</strong> This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.</p>
+</blockquote>
+<blockquote>
+<p><strong>Background before reading (zero basics)</strong>: This chapter will use &ldquo;strategy, backtesting, and transaction price&rdquo;. If you are not familiar with it yet, first read Sections 05 and 06 of <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/">Starting from Zero</a>. This chapter first answers a question:<strong>Why making money based on historical data does not mean making money in the future?</strong></p>
+</blockquote>
+<p>Backtesting is the laboratory of quantitative research: it determines how cheaply and honestly an idea can be disproven before it can be tested with real money. The value of backtesting is not to &ldquo;run out a good-looking number&rdquo;, but to &ldquo;let bad ideas die as quickly and credibly as possible.&rdquo; This module unfolds along four enemies of honesty: look-ahead bias (3.2), data traps (3.3), cost friction (3.4), overfitting (3.5), and the two engine forms that carry it all (3.1). Throughout the entire module is the dual-track backtest architecture of the reference project and several real repair accidents - every pitfall is worth real money.</p>
+<h2 id="31-vectorization-vs-event-driven-two-tracks-for-backtesting">3.1 Vectorization vs event-driven: two tracks for backtesting<a class="td-heading-self-link" href="#31-vectorization-vs-event-driven-two-tracks-for-backtesting" aria-label="Link to this heading"></a>
 </h2>
-<p>A backtest is a laboratory, not a marketing chart. Its job is to let bad ideas die cheaply and credibly. This module organizes the subject around four enemies of honesty: look-ahead bias, data traps, cost friction, and overfitting, plus the two engine designs that carry them.</p>
-<h2 id="coverage">What it covers<a class="td-heading-self-link" href="#coverage" aria-label="Link to this heading"></a>
-</h2>
+<h3 id="learning-objectives">learning objectives<a class="td-heading-self-link" href="#learning-objectives" aria-label="Link to this heading"></a>
+</h3>
 <ul>
-<li>Vectorized versus event-driven backtests, and when each is appropriate.</li>
-<li>Point-in-time data, survivorship bias, and corporate actions.</li>
-<li>Fees, slippage, market impact, and capacity.</li>
-<li>In-sample versus out-of-sample discipline.</li>
+<li>Explain the principle differences between vectorized backtesting and event-driven backtesting and their respective applicable boundaries.</li>
+<li>Understand the division of labor of the dual-track architecture of the reference project: the research line vectorization engine is responsible for screening, and the simulation disk event-driven matching is responsible for verification</li>
+<li>Establish a &ldquo;funnel verification&rdquo; workflow: vectorization eliminates the majority and event-driven review of survivors</li>
+<li>Ability to determine which track a strategy with intraday logic should take</li>
 </ul>
-<p>The Chinese full text is authoritative: <a href="/data-analysis-notes/docs/m3/">模块 3｜回测科学</a>.</p>
+<h3 id="text">text<a class="td-heading-self-link" href="#text" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Backtests are like pre-exam mock papers: some are done quickly and can answer many questions; some are done slowly, but are closer to the real exam room. This chapter talks about two types of engines - vectorized (fast, but with many assumptions) and event-driven (slow, but closer to real performance).</p>
+<p><strong>Vectorized backtest</strong> treats the entire history as a matrix and calculates it at once: the signal is generated by the full sequence rolling indicator, and the daily return of the strategy = <code>信号.shift(1) × 当日收益</code>. Here <code>shift(1)</code> is to move the entire column of signals down one row: signals calculated after the close of day t can only be used for the income of day t+1; if this line is not moved, it will become &ldquo;use signals that are only known at the close of that day to earn the same day&rsquo;s income&rdquo;, that is, look-ahead bias (detailed in 3.2). Multiply the daily income cumulatively to form the net worth curve. It is fast enough to run thousands of candidates a day, but it defaults to three strong assumptions: the decision is completed at the closing time, the order is fully filled at the price at the same time, and there is no slippage and no queuing.</p>
+<p><strong>Event-driven backtesting</strong> Advance the state machine bar by bar: only the current information is visible at each time step, orders are entered into the matching queue, matched according to the real market price, transaction returns and position cash are updated one by one. It is an order of magnitude slower, but can honestly answer &ldquo;whether this order can be completed and at what price.&rdquo;</p>
+<p>Vernacular intuition: vectorization is &ldquo;looking at a map and planning a route&rdquo;, and event-driven is &ldquo;driving a car&rdquo;. Maps can filter out 95% of bad routes cheaply, and surviving routes must be verified by driving - the map does not tell you which section of the road is under construction.</p>
+<p>Why it matters: The speed of the research phase determines how many ideas you can explore (the amount of exploration is the foundation of research methodology, see m8), and the authenticity of the verification phase determines whether you dare to put money in it. Speed ​​and authenticity are a tradeoff, and the architectural answer is a layered funnel rather than going all-in: vectorized for breadth, event-driven for depth.</p>
+<h3 id="project-confirmation">Project confirmation<a class="td-heading-self-link" href="#project-confirmation" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The reference project has two tracks based on this funnel: <code>src/backend/app/services/rs/playbook/</code>’s research engine moves towards a quantitative route, runs in batches the candidate ICs, stratification and post-cost returns, produces full results in seconds, and assumes the screening function; the simulation disk (sim) is event-driven matching, and orders, transaction returns, positions and cash are advanced in real time series, undertaking the verification function. The rules are: Only candidates who pass the research line are eligible to enter the simulation disk for re-runs. Only when the conclusions of the two tracks are consistent can we talk about scaling up - the vectorized fast is responsible for pressing the candidate space to the survivors, and the event-driven true is responsible for making the final judgment on the survivors. Both sides do what they are good at, and one cannot exist without the other.</p>
+</blockquote>
+<h3 id="functional-verification">Functional verification<a class="td-heading-self-link" href="#functional-verification" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Compare the backtest net value and the simulated net value to feel the difference between the two engines</p>
+<p><strong>Entrance</strong>: Investment Research → Strategy Workbench → Strategy Backtesting; Trading → Simulated Trading → Signals and Transactions/Review</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Run a strategy in strategy backtesting and note down the net value, annualization and drawdown.</li>
+<li>Go to simulated trading to see the signals and transactions of the same strategy, and write down the actual transaction price and net value.</li>
+<li>Put the two equity curves together. If the difference exceeds expectations, look for the reasons day by day: transaction price, transaction timing, cost or missing orders.</li>
+</ol>
+<p><strong>What to look at</strong>: Backtest net value vs simulated net value, transaction price, transaction date; the difference itself is information.</p>
+<p><strong>Boundary</strong>: Backtesting is a map, simulation is driving; do not use backtesting net value to replace real transactions.</p>
+<h3 id="references">References<a class="td-heading-self-link" href="#references" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li><a href="https://github.com/kernc/backtesting.py">kernc/backtesting.py</a> — Thousand-line event-driven backtesting framework, reading the source code to understand the minimal implementation of the matching cycle</li>
+<li><a href="https://github.com/polakowo/vectorbt">polakowo/vectorbt</a> — Industrial-grade vectorization backtesting library, see how far the &ldquo;fast&rdquo; road can go and where the boundary is</li>
+<li>López de Prado &ldquo;Advances in Financial Machine Learning&rdquo; (Wiley, 2018) — Chapter 11 &ldquo;The Dangers of Backtesting&rdquo; systematically talks about backtesting failure patterns</li>
+<li>Project path <code>src/backend/app/services/rs/playbook/</code> — Implementation of vectorization research engine in dual tracks</li>
+</ul>
+<h3 id="self-test">Self-test<a class="td-heading-self-link" href="#self-test" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the three default strong assumptions for vectorized backtesting?</li>
+</ol>
+<details><summary>View answer</summary>Decision-making is completed at the closing time (information known after the closing will not be included in the signal of the day); orders are fully completed at the price at the same time; there is no slippage, no queuing, and no impact costs. If any of these does not hold true in the real market, the vectorization results will be systematically optimistic.</details>
+<ol start="2">
+<li>Why is the relationship between the two tracks a funnel rather than an alternative?</li>
+</ol>
+<details><summary>View answer</summary>During the research phase, hundreds of candidates need to be explored, and only the speed of vectorization can support this amount of exploration; however, the assumptions of vectorization are strong, and survivors must be driven by events and reviewed based on reality. If all events are used, the exploration volume will collapse, while if all vectorization is used, hypothetical deviations will be directly brought into the real market.</details>
+<ol start="3">
+<li>A strategy that includes an intraday stop loss (sell immediately if it falls below a certain price), which track is suitable for verification?</li>
+</ol>
+<details><summary>View answer</summary>Event driven. Intraday price stop loss depends on the path dependence of intraday high and low prices and transaction timing. The daily frequency vectorization framework defaults to the closing decision. It cannot honestly express "the deal will be completed when it falls" and can only give a rough estimate.</details>
+<ol start="4">
+<li><strong>Variation migration</strong>: Change the [data granularity] from the daily line to the 5-minute line and run the same moving average crossover. Which of the three strong assumptions of the vectorization engine is distorted first? How do you judge whether this granularity can continue to move towards quantification?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The finer the granularity, the two items of "orders are fully executed at the price at the next time point, with no slippage and no queuing" are first distorted - the executability of minute-level transactions, the proportion of queuing and slippage increases significantly; the "closing decision" degenerates into the closing decision of each bar, which cannot save the first two. The judgment standard is still the difference between the two tracks (daily caliber reference 0.5%): the difference continues to exceed the threshold, indicating that the vectorization assumption at this granularity has been distorted, and survivors must go through event-driven review. The most common mistake: thinking that copying the daily logic of the minute line is just "running a little faster", ignoring slippage and queuing, assuming that they will worsen as the granularity becomes finer. Recommended training: m3.1.
+</details>
+<h2 id="32-look-ahead-bias-the-number-one-killer-of-backtesting">3.2 Look-ahead bias: the number one killer of backtesting<a class="td-heading-self-link" href="#32-look-ahead-bias-the-number-one-killer-of-backtesting" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-1">learning objectives<a class="td-heading-self-link" href="#learning-objectives-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Define lookahead bias: Backtesting on day t uses information that was not available on day t</li>
+<li>Master three common forms: future function indicators, decision-income misalignment, and information backfilling</li>
+<li>Will check for &ldquo;window orientation and alignment&rdquo; traps such as np.convolve</li>
+<li>Master the leak self-checking technique of &ldquo;freezing the future&rdquo; and use &ldquo;change only the future value&rdquo; to verify that past signals remain unchanged</li>
+</ul>
+<h3 id="text-1">text<a class="td-heading-self-link" href="#text-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> You made money before yesterday&rsquo;s close by using the news you only learned at today&rsquo;s close - this is the look-ahead bias. It will not report errors or crash, and the curve is very beautiful; this chapter will talk about its most common forms and how to detect them in the code.</p>
+<p>The definition of look-ahead bias is one sentence:<strong>In the decision-making on day t, things that cannot be known before the closing of day t are used</strong>. Its most hidden part is: the code does not report errors, and the curve is very beautiful. Three common forms:</p>
+<ol>
+<li><strong>Future Function Indicator</strong>: The rolling window is calculated in the opposite direction, or is not aligned. The classic pitfall is <code>np.convolve(a, v)</code> - it only does convolution and does not align the window to the timeline for you. None of the three <code>mode</code> are right-aligned rolling windows: the i-th output of <code>mode='valid'</code> is the mean of <code>a[i : i+n]</code>, which is a<strong>forward-looking</strong> window; <code>mode='same'</code> has the same length as the input, but the window is centered on the current point, and half of it falls in the future; the default <code>mode='full'</code> The length is n−1 more, and the first positions less than n are filled with zeros. Scroll statistics require a backward-looking window of <code>a[i-n+1 : i+1]</code> (<code>rolling</code> is the default). Using the wrong direction is equivalent to letting today&rsquo;s indicators peek into the next n days.</li>
+<li><strong>Decision-Return Dislocation</strong>: Multiply the day t return by the closing signal on day t. The correct caliber is <code>信号.shift(1) × 收益</code> - the signal is calculated at the closing price and can only affect the position of t+1 at the earliest.</li>
+<li><strong>Information backfill</strong>: The financial report is backfilled according to the &ldquo;reporting period&rdquo; (such as 2024-12-31), but the actual announcement is in April of the following year; aligning by the reporting period will allow the backtest to &ldquo;know&rdquo; the content of the annual report 4 months in advance.</li>
+</ol>
+<p><strong>Minimum example (can be reviewed by hand calculation)</strong>: Give five values ​​​​10, 20, 30, 40, 90 in time sequence, and do a three-period rolling average. The backward-looking window is at t4 = (20+30+40)/3 =<strong>30</strong>; change 90 in t5 to 900, and the result of t4 remains unchanged—future data cannot affect the past. This is the hand-calculated version of the &ldquo;freeze test&rdquo;. The conclusion immediately flips when the window is written incorrectly: <code>np.convolve(a, np.ones(3)/3, mode='same')</code> gives (30+40+90)/3 ≈<strong>53.3</strong> at t4, and it reads t5; after t5 is changed to 900, t4 then becomes (30+40+900)/3 ≈<strong>323.3</strong>. Same point in time, two windows, two answers - once future data can change past results, the leak will be confirmed. Note that &ldquo;the lengths are aligned&rdquo; does not mean &ldquo;aligned&rdquo;: the same version has exactly five outputs, and it still looks forward. The subsequent freeze test engineered this intuition: future recalculations are erased, and any change in the historical interval signal is a leak.</p>
+<p>The inspection method is &ldquo;freeze test&rdquo;: all data after a certain date in the future are erased and recalculated. If there is any change in the signal in the historical interval, there will be a leak. Future data cannot influence the past—a sufficient conditional probe of forward-looking bias.</p>
+<p>Why it matters: The magnitude of the effect of forward vision deviation can be &ldquo;several times fatter&rdquo; (see the case below). If you don&rsquo;t fix it, all subsequent statistical tests (m1) and over-fitting correction (3.5) will be done on a contaminated signal, all in vain.</p>
+<h3 id="project-confirmation-1">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-1" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+In the project, both the research line and the gate line used <code>np.convolve</code> to realize the sliding window, and the cut-out window looks like <code>[4:4+n]</code>—it is the forward window that contains the future. The consequence is that the &ldquo;multiple dead crosses&rdquo; effect is multiplied by 8 times: most of the seemingly strong signals are forward-sighted pollution. Fix commit <code>0b1d0fad</code>. This accident also exposed a structural problem: the research line and the gate are two separate codes. The same bug will contaminate two levels at the same time, making the gate useless. The conclusion is to converge such public indicators into the same implementation - don&rsquo;t let &ldquo;the line of defense&rdquo; and &ldquo;the thing protected by the line of defense&rdquo; share the same bug.</p>
+</blockquote>
+<figure>
+<svg viewBox="0 0 640 300" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="hatch-fwd32" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="var(--border)" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <text x="320" y="44" text-anchor="middle" font-size="13" fill="var(--fg)">决策时点之后（t6–t10）= 未来：当时不可得的信息（斜线区）</text>
+  <rect x="64" y="88" width="44" height="44" fill="var(--ok)" fill-opacity="0.28" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="116" y="88" width="44" height="44" fill="var(--ok)" fill-opacity="0.28" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="168" y="88" width="44" height="44" fill="var(--ok)" fill-opacity="0.28" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="220" y="88" width="44" height="44" fill="var(--ok)" fill-opacity="0.28" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="272" y="88" width="44" height="44" fill="var(--ok)" fill-opacity="0.28" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="324" y="88" width="44" height="44" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="324" y="88" width="44" height="44" fill="url(#hatch-fwd32)"/>
+  <rect x="376" y="88" width="44" height="44" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="376" y="88" width="44" height="44" fill="url(#hatch-fwd32)"/>
+  <rect x="428" y="88" width="44" height="44" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="428" y="88" width="44" height="44" fill="url(#hatch-fwd32)"/>
+  <rect x="480" y="88" width="44" height="44" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="480" y="88" width="44" height="44" fill="url(#hatch-fwd32)"/>
+  <rect x="532" y="88" width="44" height="44" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="532" y="88" width="44" height="44" fill="url(#hatch-fwd32)"/>
+  <text x="86" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t1</text>
+  <text x="138" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t2</text>
+  <text x="190" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t3</text>
+  <text x="242" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t4</text>
+  <text x="294" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t5</text>
+  <text x="346" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t6</text>
+  <text x="398" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t7</text>
+  <text x="450" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t8</text>
+  <text x="502" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t9</text>
+  <text x="554" y="115" text-anchor="middle" font-size="12" fill="var(--fg)">t10</text>
+  <line x1="320" y1="70" x2="320" y2="150" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <rect x="61" y="85" width="258" height="50" rx="6" fill="none" stroke="var(--ok)" stroke-width="2.5"/>
+  <rect x="269" y="85" width="258" height="50" rx="6" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="7,4"/>
+  <text x="66" y="168" font-size="13" fill="var(--ok)">正确：向后看（只用过去 t1–t5）</text>
+  <text x="530" y="168" text-anchor="end" font-size="13" fill="var(--accent)">错误：向前看（伸进未来）</text>
+  <rect x="30" y="196" width="580" height="78" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="320" y="226" text-anchor="middle" font-size="13" fill="var(--fg)">正文案例：np.convolve 滑窗形如 [4:4+n] —— 向前窗、含未来</text>
+  <text x="320" y="252" text-anchor="middle" font-size="13" fill="var(--fg)">"多死叉"效应虚胖 8 倍（修复 commit 0b1d0fad，研究线与闸门同犯）</text>
+</svg>
+<figcaption>Figure 3.2-1 Forward-looking deviation sliding window representation: the green window only uses the past; the diagonal texture window extends forward from the decision-making time point into the future area - np.convolve type error, the main text case is 8 times fatter</figcaption>
+</figure>
+<h3 id="functional-verification-1">Functional verification<a class="td-heading-self-link" href="#functional-verification-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Check lookahead bias using backtest consistency and trade date</p>
+<p><strong>Entrance</strong>: Investment Research → Strategy Workbench → Backtest Consistency; Strategy Backtest</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Turn on the backtest consistency and see the difference between the classmates&rsquo; reruns and the actual transactions in the simulated market.</li>
+<li>Randomly check a few transactions: whether the signal day, order day, and transaction day are in the order of T+1.</li>
+<li>If the signal day uses information that is known only after the close of the day, fix the time point first, and then discuss the quality of the strategy.</li>
+</ol>
+<p><strong>What to look at</strong>: Consistency differences, signal day/transaction day misalignment; the page will not automatically mark &ldquo;forward view&rdquo; and you need to explain the difference.</p>
+<p><strong>Boundary</strong>: The consistency page can only find &ldquo;incompatible&rdquo; and cannot prove that there is no look ahead; the idea of ​​freezing the test is still in the main text.</p>
+<h3 id="references-1">References<a class="td-heading-self-link" href="#references-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>López de Prado &ldquo;Advances in Financial Machine Learning&rdquo; (Wiley, 2018) — lookahead bias is the primary cause of backtest failure that is repeatedly emphasized throughout the book</li>
+<li><a href="https://github.com/polakowo/vectorbt">polakowo/vectorbt</a> — See how mature libraries force scrolling windows to be right-aligned</li>
+<li>Project repair commit <code>0b1d0fad</code> — np.convolve Original site of forward-looking repair</li>
+</ul>
+<h3 id="self-test-1">Self-test<a class="td-heading-self-link" href="#self-test-1" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What windows do the three <code>mode</code> of <code>np.convolve(a, v)</code> correspond to? Why is it wrong to use it directly as rolling average?</li>
+</ol>
+<details><summary>View answer</summary>Depends on `mode`: The i-th output of `valid` is the mean of `a[i : i+n]`, a forward-looking window, containing future data; `same` has the same length as the input, but the window is centered on the current point, and half of it falls in the future; the default `full` is n−1 longer, and the less than n positions at the beginning are suppressed by zero padding. The rolling mean needs to look backward `a[i-n+1 : i+1]`: taking `valid` and then shifting it to the right by n−1 (supplementing NaN at the beginning) can be equivalently obtained. Length alignment is not equal to window alignment - directly treating the convolution result as a rolling mean is equivalent to letting history peek into the future.</details>
+<ol start="2">
+<li>What is wrong with multiplying the closing signal on day t by the return on day t?</li>
+</ol>
+<details><summary>View answer</summary>The closing signal can only be obtained after the market closes on day t, and the profits on day t have already been completed, which is equivalent to "the closing price determines today's rise or fall." The correct caliber is to multiply by shift(1) and the signal will affect the position at t+1 at the earliest.</details>
+<ol start="3">
+<li>What is the principle of freeze testing?</li>
+</ol>
+<details><summary>View answer</summary>It is impossible for future data to influence past calculations. Erasing the future and recalculating, if the historical interval signal changes, it means that there is information in the calculation path "seeping" from the future back to the past - this is direct evidence of forward-looking leakage.</details>
+<ol start="4">
+<li><strong>Variation migration</strong>: Change the [indicator source] from rolling written by yourself to the &ldquo;rolling mean&rdquo; function of a third-party library - you don&rsquo;t have time to read the source code line by line, how to judge whether it is a forward window?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: two steps. Calculate the minimum example first: take a monotonically increasing short sequence (such as 10, 20, 30, 40, 90), and the rolling mean of the backward window at the last position is only affected by this point and the previous point. After changing the last position of the sequence, the output of the historical position must remain unchanged; if it changes accordingly, it is a forward window. Next, freeze test: cut off the tail of the sample and recalculate. Any changes in the historical interval signal will be leaked. The most common mistake: only looking at "whether the values ​​are reasonable" without comparing the last perturbations - the mean value of the forward window on the monotonic sequence is too large but not conspicuous. Recommended training: m3.2.
+</details>
+<h2 id="33-data-trap-foundation-acceptance-of-backtesting">3.3 Data trap: foundation acceptance of backtesting<a class="td-heading-self-link" href="#33-data-trap-foundation-acceptance-of-backtesting" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-2">learning objectives<a class="td-heading-self-link" href="#learning-objectives-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Recognize four types of data traps: survivor bias, point-in-time gap, weighting baseline drift, and unit caliber confusion</li>
+<li>Master the use of data check pages to identify gaps, duplications, unit errors and restoration breaks</li>
+<li>Understand why data errors &ldquo;do not report errors, only distort&rdquo;</li>
+</ul>
+<h3 id="text-2">text<a class="td-heading-self-link" href="#text-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> The backtest results are very good. It may not be a good strategy, but the data is lying to you: delisted stocks have disappeared, the financial report date is wrong, and the restoration price has drifted. This chapter talks about the foundation acceptance of backtesting. The foundation is unstable, and the top is full of castles in the air.</p>
+<p><strong>Survivor bias</strong>: Using today&rsquo;s stock list to backtest for ten years, delisted stocks disappear from the sample, and these are the left tail of the return distribution, and returns are systematically raised. The fix is ​​to filter by universe of &ldquo;currently on the market&rdquo; - this requires you to keep data on delisted stocks.</p>
+<p><strong>point-in-time gap</strong>: A lot of logic in the research requires &ldquo;what is this field as of day t&rdquo;. If an anchor field like the listing date is missing, any as_of filtering is going nowhere - you have no idea which stocks didn&rsquo;t exist at the time.</p>
+<p><strong>Re-righting base drift</strong>: The previous re-righting price is recalculated based on the latest dividend as the anchor for the entire history. When incremental synchronization only writes increments and does not recalculate stocks, different weighting benchmarks are used in different paragraphs of the same stock, the price series is internally broken, and the rate of return is all noise.</p>
+<p><strong>Incorrect unit caliber</strong>: Volumes from different suppliers and different years may be divided into &ldquo;lots&rdquo; (100 shares) and &ldquo;shares&rdquo;. The discriminant is reversed using the trading volume: <code>amount/(volume×100)/close</code>——The &ldquo;hand&rdquo; caliber should be approximately equal to 1, the &ldquo;stock&rdquo; caliber should be approximately equal to 0.01, and the threshold value is 0.15 to separate the two calibers.</p>
+<p>Vernacular intuition: The difference between data bugs and code bugs is that code bugs usually cause the program to crash, while data bugs allow the program to &ldquo;normally calculate a wrong world.&rdquo; Therefore, data acceptance relies on discriminants and invariants, not on &ldquo;just running through it&rdquo;.</p>
+<p>Why it’s important: For 3.2, you can catch it by reviewing the code, but for data traps, you must review the data itself. If the foundation is not inspected, the statistics building built on top of it will be invalidated - and you will never be told.</p>
+<h3 id="project-confirmation-2">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-2" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The reference project has gone through a set of textbook-level pitfalls: list_date is all NULL, which exposes that as_of time point filtering has no available listing time anchor; after stock_history is incrementally synchronized, the pre-rights benchmark drifts to 44%, and the stock is biased - old paragraphs are not recalculated with new dividends, and the sequence is internally broken; the &ldquo;dividend-reduced pre-rights&rdquo; of a certain exit data source will push the price in early years to close to or even fall below 0, directly amplifying early returns; and A period of 2023-09~2026-09 has a total of 1.148 million rows. The volume unit is &ldquo;share&rdquo; not &ldquo;hand&rdquo;, which can be determined by the discriminant <code>amount/(volume×100)/close ≤ 0.15</code>. The common lesson from these four channels is that just because the data is connected, it does not mean it can be used. Each channel must have its own physical examination criteria.</p>
+</blockquote>
+<figure>
+<svg viewBox="0 0 640 370" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <line x1="60" y1="50" x2="60" y2="290" stroke="var(--border)" stroke-width="1.5"/>
+  <line x1="60" y1="290" x2="600" y2="290" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="66" y="58" font-size="12" fill="var(--fg2)">前复权价</text>
+  <text x="595" y="308" text-anchor="end" font-size="12" fill="var(--fg2)">时间</text>
+  <line x1="90" y1="82" x2="130" y2="82" stroke="var(--ok)" stroke-width="2"/>
+  <text x="138" y="86" font-size="12" fill="var(--fg2)">无漂移（随最新分红重算）</text>
+  <line x1="90" y1="104" x2="130" y2="104" stroke="var(--accent)" stroke-width="2"/>
+  <text x="138" y="108" font-size="12" fill="var(--fg2)">漂移（增量同步未重算旧段）</text>
+  <line x1="362" y1="60" x2="362" y2="290" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="362" y="48" text-anchor="middle" font-size="12" fill="var(--fg2)">除息日</text>
+  <polyline points="70,255 120,242 170,230 220,222 260,226 300,206 336,198 362,194 400,186 450,176 500,166 550,156 590,148" fill="none" stroke="var(--ok)" stroke-width="2"/>
+  <polyline points="70,255 120,242 170,230 220,222 260,226 300,206 336,198 361,196 361,232 380,230 420,220 470,208 520,196 590,182" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <line x1="378" y1="196" x2="378" y2="230" stroke="var(--fg2)" stroke-width="1.5"/>
+  <line x1="374" y1="196" x2="382" y2="196" stroke="var(--fg2)" stroke-width="1.5"/>
+  <line x1="374" y1="230" x2="382" y2="230" stroke="var(--fg2)" stroke-width="1.5"/>
+  <text x="390" y="218" font-size="12" fill="var(--accent)">基准断裂</text>
+  <rect x="30" y="318" width="580" height="42" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="320" y="345" text-anchor="middle" font-size="13" fill="var(--fg)">项目案例：stock_history 增量同步后，44% 股票前复权基准漂移——序列内部断裂</text>
+</svg>
+<figcaption>Figure 3.3-1 Drift of the pre-rights benchmark: the drift-free curve is smooth and continuous; the drift curve has an unexpected step dislocation on the ex-dividend date - text case 44% of stocks affected</figcaption>
+</figure>
+<h3 id="functional-verification-2">Functional verification<a class="td-heading-self-link" href="#functional-verification-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Use data physical examination and freshness to confirm that the backtest foundation is clean</p>
+<p><strong>Entrance</strong>: Settings → Market Data → Data Checkup; Settings → System Health → Data Freshness/Data Source Status</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the data inspection and look at missing, duplicate, unit, coverage and abnormal rows.</li>
+<li>Go to System Health to check the data freshness and data source status, and confirm the last update time.</li>
+<li>Randomly check the re-rights, trading volume and trading suspension records of an underlying asset; if the data is not clean, stop backtesting first.</li>
+</ol>
+<p><strong>What to look at</strong>: missing/duplicate, unit, coverage, last updated time, suspension record.</p>
+<p><strong>Boundary</strong>: Passing the data physical examination does not mean that there are no PIT problems; the announcement day and financial report day still need to be checked according to the text.</p>
+<h3 id="references-2">References<a class="td-heading-self-link" href="#references-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>López de Prado &ldquo;Advances in Financial Machine Learning&rdquo; (Wiley, 2018) — Chapter 1-2 talks about financial data structures and the special form of point-in-time</li>
+<li><a href="https://github.com/polakowo/vectorbt">polakowo/vectorbt</a> — Its data cleaning layer demonstrates the engineering process of weighting and alignment</li>
+<li>Item table <code>stock_history</code> — about 6.13 million daily lines, the case source of the data physical examination in this section</li>
+</ul>
+<h3 id="self-test-2">Self-test<a class="td-heading-self-link" href="#self-test-2" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>Why does &ldquo;backtesting ten years using today&rsquo;s stock list&rdquo; systematically overestimate returns?</li>
+</ol>
+<details><summary>View answer</summary>Stocks that were delisted, acquired, or delisted due to thunderstorms disappeared from the list, and these are the left tail of the return distribution. Only the winners who "live to this day" are left in the sample, and the mean is inflated - this is survivor bias.</details>
+<ol start="2">
+<li>Discriminant <code>amount/(volume×100)/close ≤ 0.15</code> Why can we distinguish between &ldquo;stock&rdquo; and &ldquo;hand&rdquo; caliber?</li>
+</ol>
+<details><summary>View answer</summary>The trading volume is approximately equal to the number of shares traded multiplied by the average price. If the volume is calculated in "lots" (100 shares), amount/(volume×100)/close is approximately 1; if it is calculated in "shares", it is approximately 0.01. Taking 0.15 as the boundary can separate the two calibers.</details>
+<ol start="3">
+<li>Why does the price before restoration &ldquo;drift&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>Before the resumption of rights, the latest dividends were used as the anchor to recalculate the entire history. When incremental synchronization only appends new data and does not recalculate old paragraphs, the reweighting anchors of the new and old paragraphs in the same sequence are different, and there should be no breaks near the ex-weighting point, resulting in distortion of the rate of return.</details>
+<ol start="4">
+<li><strong>Variation Migration</strong>: Replace the [data source] with a new supplier quotation table without the <code>amount</code> field, only <code>close</code> and <code>volume</code> - the original discriminant for distinguishing &ldquo;lots/shares&rdquo; cannot be used, how should you accept it?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The discriminant is just a tool. The mother principle of acceptance is "each pipeline must have its own physical examination discriminant". If the field changes, the discriminant will be changed. If there is no `amount`, it can be compared with the accepted `stock_history`: the ratio of the volume of the same ticket on the same day is about 100, which is the caliber difference between "lots" and "shares", and about 1 is the same caliber; you can also use rough screening of invariants such as "the daily rise and fall does not exceed the price limit limit". The most common mistake: applying the old judgment method to the new table with missing fields, misjudgment without detecting anomalies - data bugs do not report errors, only distortion. Recommended training: m3.3.
+</details>
+<h2 id="34-cost-friction-certainty-drag-and-slippage-defense-line">3.4 Cost Friction: Certainty Drag and Slippage Defense Line<a class="td-heading-self-link" href="#34-cost-friction-certainty-drag-and-slippage-defense-line" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-3">learning objectives<a class="td-heading-self-link" href="#learning-objectives-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Create a list of costs: commissions, stamp duties, slippage, impact costs</li>
+<li>Will use the magnitude formula to estimate the drag of changing hands: daily frequency full position changing hands bilaterally 0.15%×244≈36.6%/year</li>
+<li>Understand why slippage must be managed by &ldquo;line of defense&rdquo; rather than by &ldquo;parameter&rdquo; fitting</li>
+</ul>
+<h3 id="text-3">text<a class="td-heading-self-link" href="#text-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Earn 30% in backtesting, deducting commissions, stamp duties, slippage, and impact costs, and you may lose more than half of it. This chapter shows you the calculation of transaction costs one by one, especially the most easily overlooked drag of &ldquo;full position change every day&rdquo;.</p>
+<p>There are four items in the cost list:<strong>Commission</strong> (bilateral),<strong>Stamp Duty</strong> (only charged by the seller of A shares, see m9 for details),<strong>Slippage</strong> (the difference between the order price and the transaction price),<strong>Impact Cost</strong> (your own order drives the price, only large funds are significant). Personal accounts are mainly composed of the first three items.</p>
+<p>Remember the magnitude formula in one line: daily frequency full position change of hands bilaterally 0.15%×244≈36.6%/year drag. Derivation: A full position is entered and exited once a day, and the total payment for buying and selling is 0.15%, 244 trading days a year. Read it the other way around: If you sell a strategy with an annualized rate of 30% every day, the cost can drag you into negative returns - the turnover rate is the leverage of the cost, <code>年拖累 ≈ 双边成本 × 年换手次数</code>.</p>
+<p>Vernacular intuition: Benefits are uncertain, costs are certain. Annualizing 12% at a cost of 6% is not as good as annualizing 8% at a cost of 1%. Backtesting must &ldquo;deduct the cost first&rdquo;, otherwise all rankings will be like a castle in the sand.</p>
+<p>Slippage is different from the fee rate: it is not a fixed fee rate, but the total amount of &ldquo;you were traded at the wrong price at the wrong time.&rdquo; The sources include misaligned snapshot timing, queue position, and moments of thin liquidity. Governance relies on mechanical defense, rather than inserting a slippage parameter into the backtest - parameter fitting will only include false slippage.</p>
+<p>Why it matters: A large number of backtested strategies that make money will return to zero after the cost; and if the slippage is created by the accounting logic itself (see case), you will spend months optimizing a deviation that does not exist at all.</p>
+<h3 id="project-confirmation-3">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-3" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+There was a &ldquo;frozen tickbuffer false slippage&rdquo; accident in the simulated market: the market snapshot used for transaction (tickbuffer freeze) was inconsistent with the market price used at the actual matching time, and a price difference that never occurred appeared on the account, which was treated as slippage and recorded in profit and loss. The project subsequently dropped three lines of defense when it comes to simulated slippage. The governance idea is: slippage must first prove that &ldquo;a deviation between the transaction price and the theoretical price really occurs&rdquo;, rather than being created by the accounting logic itself. This is the same as the lesson of 3.2 - the line of defense itself may also be a source of pollution, and the line of defense must be able to prove its innocence.</p>
+</blockquote>
+<h3 id="functional-verification-3">Functional verification<a class="td-heading-self-link" href="#functional-verification-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Run the cost switch once before and after, and see the real cost drag</p>
+<p><strong>Entrance</strong>: Investment Research → Strategy Workbench → Strategy Backtesting (Cost Parameters); Trading → Simulated Disk Performance → Caliber and Assumptions; Trading → Trading Flow</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>In the strategy backtest, set the cost parameter to 0 and the true value, run each test once, and record the net value difference.</li>
+<li>Look at the turnover rate and transaction price difference to determine whether the cost mainly comes from commission, stamp duty or slippage.</li>
+<li>Go to the transaction flow to randomly check the deviation between the transaction price and the signal price. Do not regard the book slippage as the real slippage.</li>
+</ol>
+<p><strong>What to look for</strong>: Net value before and after cost, change of hands, and transaction price difference; the cost magnitude must match the formula in the text.</p>
+<p><strong>Boundary</strong>: The backtest cost parameters are assumptions, and the actual slippage depends on the transaction; the two should not be confused.</p>
+<h3 id="references-3">References<a class="td-heading-self-link" href="#references-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Ilmanen &ldquo;Expected Returns&rdquo; (Wiley, 2011) - cost and capacity constraints on &ldquo;reapable returns&rdquo; are used throughout the book</li>
+<li>López de Prado &ldquo;Advances in Financial Machine Learning&rdquo; (Wiley, 2018) — a systematic discussion of backtesting statistics and transaction costs</li>
+<li>Project Path <code>src/backend/app/services/rs/playbook/</code> — Post-cost inspection layer in the study process</li>
+</ul>
+<h3 id="self-test-3">Self-test<a class="td-heading-self-link" href="#self-test-3" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>Daily frequency full position change, bilateral 0.15%, how much is the cost drag in one year?</li>
+</ol>
+<details><summary>View answer</summary>0.15% × 244 ≈ 36.6%. This is the quantitative meaning of "turnover rate is cost leverage": it is almost impossible to outperform costs with high-frequency full positions on daily scale.</details>
+<ol start="2">
+<li>Why is it said that slippage should be managed by the line of defense rather than by backtest parameter fitting?</li>
+</ol>
+<details><summary>View answer</summary>The causes of slippage are mechanical problems such as timing misalignment, queuing, and impact of snapshots and matching; inserting fixed slippage parameters into the backtest will only include real slippage and false slippage, covering up rather than repairing the mechanism. The line of defense (snapshot consistency verification, abnormal slippage blocking) targets the mechanism itself.</details>
+<ol start="3">
+<li>Among the four costs, which one does a small individual need to worry about least?</li>
+</ol>
+<details><summary>View answer</summary>Impact costs. The amount of personal funds is negligible compared to the market depth, and your own orders cannot push the price; commissions, stamp taxes, and slippage are the main frictions. Impact costs are a capacity constraint problem for large funds.</details>
+<ol start="4">
+<li><strong>Variable Migration</strong>: Change the [Change Frequency] from daily full position to weekly full position (the bilateral cost is still 0.15%). How to estimate the annual drag magnitude? How do you judge whether the cost is a life-or-death line?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The same formula `年拖累 ≈ 双边成本 × 年换手次数`, the weekly full position is about 52 times a year, 0.15% × 52 ≈ 7.8%/year, which is an order of magnitude lower than the daily frequency of 36.6%. The judgment standard follows the income expectation: the expected annualized rate is only a few a points, and 7.8% can still absorb all the income; when the annualized rate exceeds 20%, the cost is downgraded from "life and death line" to "one of the main frictions." The answer to cost always follows the turnover rate. Calculate the annual turnover first and then talk about cost pressure. The most common mistake: Memorizing the daily frequency answer of 36.6%, not recalculating the formula after changing the holding period, and continuing to scare yourself with the old magnitude. Recommended training: m3.4.
+</details>
+<h2 id="35-overfitting-correction-pbo-and-deflated-sharpe">3.5 Overfitting correction: PBO and Deflated Sharpe<a class="td-heading-self-link" href="#35-overfitting-correction-pbo-and-deflated-sharpe" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-4">learning objectives<a class="td-heading-self-link" href="#learning-objectives-4" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Put m1&rsquo;s multiple testing problem into the backtesting scenario: the more you try, the more suspicious the best one is</li>
+<li>Understanding the CSCV construction of PBO (Probability of Backtest Overfitting)</li>
+<li>Understanding Deflated Sharpe&rsquo;s triple deduction for &ldquo;tried N times&rdquo;</li>
+<li>Establish a positive interpretation of &ldquo;0 crossing the line = engine is correct&rdquo;</li>
+</ul>
+<h3 id="text-4">text<a class="td-heading-self-link" href="#text-4" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> You try 200 sets of parameters and pick the one with the highest Sharpe - it might just fit the noise just right for that period of history. This chapter talks about two things: how to judge whether a ranking list is generated by noise, and how to discount the &ldquo;number of trials and errors&rdquo;.</p>
+<p>The form of overfitting is very specific: in the same period of history, the more parameter combinations there are, the easier it is for the maximum value to be inflated by noise. m1 has been given a priori: N/20 false positives are expected among N independent candidates. There are two strategies for backtest engineering.</p>
+<p><strong>PBO (Probability of Backtest Overfitting)</strong>: Cut the sample into S blocks (commonly S = 16), do CSCV (combination symmetric cross validation, that is, enumerate all symmetric combinations of &ldquo;which blocks are used as training sets and which blocks are used as test sets&rdquo;) - in each combination, observe the relative ranking of &ldquo;the strategy with the highest ranking in the training set&rdquo; falling on the test set. If the training champion often falls to the second half of the test set, the PBO is high, indicating that the ranking is driven by noise. Formulaic expression: <code>PBO = P(测试集相对排名 λ ≤ 0.5 | 该策略训练集排名第一)</code>. <code>λ</code> is the relative ranking of the strategy in the test block, ranging from 0 to 1: 0 is the worst, 1 is the best, and 0.5 is the median; <code>P(· | ·)</code> is the conditional probability. For example: After enumerating all cutting methods, the training champion falls into the lower half of the test set 40% of the time, and the PBO is 0.40.</p>
+<p><strong>Deflated Sharpe</strong>: Triple reduction of the observed Sharpe - how many times it was tried (multiple testing), non-normal returns (fat tails, m1.2), and sample bias (interval selection). Only if the three items are still noticeable after being deducted, can it be called &ldquo;the real thing&rdquo;.</p>
+<p>Vernacular intuition: PBO answers &ldquo;Is your ranking credible?&rdquo; and Deflated Sharpe answers &ldquo;Is the one at the top really strong?&rdquo; The two passes together constitute overfitting correction.</p>
+<p>Why it matters: An uncorrected backtesting process is essentially a noise amplifier—the more you explore, the more false signals you get. Crossing the line at 0 after correction is not a failure, it is the engine rejecting the noise correctly; treat the noise as a result and go online, and the price is the real deal.</p>
+<h3 id="project-confirmation-4">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-4" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The playbook engine conducted a batch backtest with correction on 262 playbook candidates (24 engine variants + 238 candidates): 0 passed the line, and the best candidate had only 0.63 Sharp throughout the process. The first reaction is easily &ldquo;Is the engine broken?&rdquo;, but the correct interpretation is: the engine rejected all candidates after correction - the rule family itself is weak, rather than the screening mechanism failing (the correct reaction is to change the source of the hypothesis, see m8.3). This result echoes the prior of m1: 262 candidates are expected to be about 13 false positives at N/20 - if the engine releases a dozen &ldquo;over-the-line&rdquo; candidates, it means that the correction does not work. 0/262 is evidence of the corrective mechanism working.</p>
+</blockquote>
+<figure>
+<svg viewBox="0 0 640 310" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <text x="320" y="28" text-anchor="middle" font-size="14" fill="var(--fg)">样本内 IS 夏普 vs 样本外 OS 夏普：校正后的真实含义</text>
+  <line x1="50" y1="245" x2="350" y2="245" stroke="var(--border)" stroke-width="1.5"/>
+  <rect x="90" y="100" width="100" height="145" rx="8" fill="var(--accent)"/>
+  <rect x="230" y="197" width="100" height="48" rx="8" fill="var(--fg2)"/>
+  <text x="140" y="92" text-anchor="middle" font-size="12" fill="var(--fg)">多重检验幸存者</text>
+  <text x="280" y="189" text-anchor="middle" font-size="12" fill="var(--fg2)">真实水平</text>
+  <text x="140" y="266" text-anchor="middle" font-size="12" fill="var(--fg2)">样本内 IS 夏普</text>
+  <text x="280" y="266" text-anchor="middle" font-size="12" fill="var(--fg2)">样本外 OS 夏普</text>
+  <polyline points="190,100 215,100 215,197 226,197" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <polygon points="226,191 226,203 235,197" fill="var(--accent)"/>
+  <text x="222" y="145" font-size="12" fill="var(--accent)">样本外落差</text>
+  <rect x="400" y="85" width="215" height="150" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="507" y="110" text-anchor="middle" font-size="12" fill="var(--fg)">262 个候选批量回测</text>
+  <text x="507" y="132" text-anchor="middle" font-size="12" fill="var(--fg)">多重检验校正后 0 个过线</text>
+  <text x="507" y="154" text-anchor="middle" font-size="12" fill="var(--fg2)">（最好候选全程夏普仅 0.63）</text>
+  <text x="507" y="176" text-anchor="middle" font-size="12" fill="var(--fg2)">N/20 先验：期望约 13 个假阳性</text>
+  <text x="507" y="198" text-anchor="middle" font-size="12" fill="var(--accent)">0 过线 = 引擎在正确拒绝噪声</text>
+  <text x="320" y="292" text-anchor="middle" font-size="12" fill="var(--fg2)">IS = 样本内（调参挑选用）；OS = 样本外（从未参与调参的时段）</text>
+</svg>
+<figcaption>Figure 3.5-1 Sharpe gap inside and outside the sample: the high Sharpe picked out in the sample shrinks significantly outside the sample; in the text case, 0 of the 262 candidates passed the line after correction. It is the engine that correctly rejects the noise.</figcaption>
+</figure>
+<h3 id="functional-verification-4">Functional verification<a class="td-heading-self-link" href="#functional-verification-4" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: See how strategy evolution uses PBO/DSR to stop the overfitting champion</p>
+<p><strong>Entrance</strong>: Investment Research → Strategy Workbench → Strategy Evolution; Investment Research → Research Bench → Evolution</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open policy evolution and find the number of variants and the optimal variant.</li>
+<li>Look at the three indicators of PBO, DSR, and Reality Check to confirm whether it is intercepted if it fails to pass the line.</li>
+<li>Compare &ldquo;parameter isolated peaks&rdquo; and &ldquo;out-of-sample failures&rdquo; to understand why good-looking parameters cannot be put online directly.</li>
+</ol>
+<p><strong>What to look at</strong>: Number of variants, PBO, DSR, Reality Check, promotion status; PBO is not a revenue indicator.</p>
+<p><strong>Boundary</strong>: Don&rsquo;t use the single best result to refute the calibration; the calibration asks &ldquo;how credible is this after trying so many times?&rdquo;</p>
+<h3 id="references-4">References<a class="td-heading-self-link" href="#references-4" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Bailey, Borwein, López de Prado, Zhu &ldquo;The Probability of Backtest Overfitting&rdquo;, Journal of Computational Finance, 2017 — Original paper from PBO/CSCV</li>
+<li>López de Prado, Advances in Financial Machine Learning (Wiley, 2018) — Chapters 11-14 cover the dangers of backtesting, cross-validated backtesting, and Deflated Sharpe</li>
+<li><a href="https://github.com/kernc/backtesting.py">kernc/backtesting.py</a> — Used with self-written CSCV loop for candidate batch running</li>
+<li>Project path <code>src/backend/app/services/rs/playbook/</code> — 0/262 Batch calibration backtest execution site</li>
+</ul>
+<h3 id="self-test-4">Self-test<a class="td-heading-self-link" href="#self-test-4" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What does a high PBO mean?</li>
+</ol>
+<details><summary>View answer</summary>The relative ranking of the "highest-ranked policy on the training set" on the hold-out block often falls below the median - the rankings are driven by noise and the probability of overfitting is high. Don't trust the "optimal parameters" when PBO is high.</details>
+<ol start="2">
+<li>What three things does Deflated Sharpe deduct?</li>
+</ol>
+<details><summary>View answer</summary>The number of multiple tests (N candidates were tried), the return distribution is non-normal (fat tails raise the Sharpe estimate), and sample selection bias (the best interval is selected). With any of the three, the original Sharp is overrated.</details>
+<ol start="3">
+<li>Why is it said that &ldquo;0/262 crossing the line&rdquo; means the engine is correct rather than the engine failing?</li>
+</ol>
+<details><summary>View answer</summary>262 candidates are expected to have about 13 false positives based on N/20 a priori; if the correction mechanism is effective and there are no true patterns in the candidate family, the correct result is 0 crossing the line. Releasing a large number of "over-the-line" candidates actually indicates that the correction has failed. 0 The correct action to cross the line is to change the source of assumptions, not to lower the threshold.</details>
+<ol start="4">
+<li><strong>Variation Migration</strong>: Change the [Candidate Family] from &ldquo;same strategy parameter adjustment&rdquo; (parameter grid with moving average period 5..60) to &ldquo;60 mutually independent strategy ideas&rdquo;. Will the interpretation of PBO still be the same? How do you decide which candidate family has a more credible PBO?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: PBO tests "whether the rankings are driven by noise", which is applicable to both candidate family mechanisms; however, the candidates within the parameter grid are highly correlated, and the performance of the training champion in the test block is not equivalent to "changing a period of history", while the independent strategy family is closer to the assumption of "independent candidates" in the N/20 false positive prior of CSCV and m1 - the lower the candidate correlation, the more credible the PBO conclusion. The PBO of the parameter grid is optimistic, and it is necessary to superimpose the sample out-of-sample regression to avoid the bottom line. The most common mistake: directly promoting the low PBO of the parameter grid as "60 non-overlapping ideas are not easy to overfit", confusing grid correlation and candidate independence. Recommended training back: m3.5 (multiple testing priors can be back to m1).
+</details>
 
 	<div class="td-page-end">
   
@@ -613,11 +1013,11 @@
 </section>
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="Previous / Next">
-  <a class="td-pager__link td-pager__link--prev" href="/data-analysis-notes/en/docs/m2/"
+  <a class="td-pager__link td-pager__link--prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/"
     aria-label="Previous - 02 Factor Research" title="02 Factor Research" data-td-pager-prev>
     <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">02 Factor Research</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/data-analysis-notes/en/docs/m4/"
+  <a class="td-pager__link td-pager__link--next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/"
     aria-label="Next - 04 Performance" title="04 Performance" data-td-pager-next>
     <span class="td-pager__title" dir="auto">04 Performance</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
@@ -653,8 +1053,11 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#overview">English overview</a></li>
-    <li><a href="#coverage">What it covers</a></li>
+    <li><a href="#31-vectorization-vs-event-driven-two-tracks-for-backtesting">3.1 Vectorization vs event-driven: two tracks for backtesting</a></li>
+    <li><a href="#32-look-ahead-bias-the-number-one-killer-of-backtesting">3.2 Look-ahead bias: the number one killer of backtesting</a></li>
+    <li><a href="#33-data-trap-foundation-acceptance-of-backtesting">3.3 Data trap: foundation acceptance of backtesting</a></li>
+    <li><a href="#34-cost-friction-certainty-drag-and-slippage-defense-line">3.4 Cost Friction: Certainty Drag and Slippage Defense Line</a></li>
+    <li><a href="#35-overfitting-correction-pbo-and-deflated-sharpe">3.5 Overfitting correction: PBO and Deflated Sharpe</a></li>
   </ul>
 </nav>
   </div>
@@ -679,14 +1082,14 @@
   </span><span class="td-footer__all_rights_reserved">All Rights Reserved</span></div>
   <div class="td-shell-footline__right">
     <div class="td-language-selector td-language-selector--menu td-shell-footline__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m3/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m3/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m3/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m3/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -700,9 +1103,9 @@
   </button>
   <ul class="td-version-menu__list"><li>
           <a class="dropdown-item active" aria-current="page"
-            href="/data-analysis-notes/en/docs/m3/">v1.1</a></li><li>
+            href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/">v1.1</a></li><li>
           <a class="dropdown-item"
-            href="/data-analysis-notes/v1.0/en/docs/m3/">v1.0</a></li>
+            href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m3/">v1.0</a></li>
   </ul>
 </div>
 
@@ -951,13 +1354,13 @@
   </div>
 </footer>
     </div>
-    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/data-analysis-notes/en/docs/m3/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m3/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/data-analysis-notes/en/docs/m3/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m3.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m3.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+3+%E2%80%94+Backtesting+Science"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/data-analysis-notes/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/data-analysis-notes/docs/m3/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/data-analysis-notes/en/docs/m3/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/data-analysis-notes/en/docs/m3/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/data-analysis-notes/v1.0/en/docs/m3/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""},{"available":true,"description":"Copy v1.1 link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_version_link","keywords":["Copy v1.1 link","Copy link","v1.1","version","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy v1.1 link","url":"https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m3/"}],"commands":[],"home":"/data-analysis-notes/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/en/docs/m3/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m3/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/en/docs/m3/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m3.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m3.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+3+%E2%80%94+Backtesting+Science"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/docs/m3/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/en/docs/m3/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/en/docs/m3/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/v1.0/en/docs/m3/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""}],"commands":[],"home":"/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
 
-<script src="/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/data-analysis-notes/" hidden><input type="checkbox" checked> Enable shortcuts</label>
-  <script src="/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
+  <script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
   <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/data-analysis-notes/offline-search-index.en.bb0231c91964b14a05b4a6ddba0b6a6a.json"
+     data-td-index-src="https://fadewalk.github.io/data-analysis-notes/offline-search-index.en.9d0f47a54d27c5b8d790b509e5b02508.json"
      data-td-max-results="10"
      data-td-t-empty="No results found"
      data-td-t-loading="Loading search index…"
@@ -1052,6 +1455,6 @@
     </div>
   </div>
 </div>
-<script src="/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/data-analysis-notes/en/docs/m3/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/data-analysis-notes/docs/m3/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/data-analysis-notes/v1.0/docs/m3/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/data-analysis-notes/v1.0/en/docs/m3/","version":"v1.0"}]}</script><script src="/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/en/docs/m3/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/docs/m3/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/v1.0/docs/m3/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/v1.0/en/docs/m3/","version":"v1.0"}]}</script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
   </body>
 </html>

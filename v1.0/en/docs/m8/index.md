@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ The scarcest resource in personal quant is not ideas; it is a process that carri
 - A real retrospective: what failed and why.
 - Retirement criteria and decommissioning.
 
-The Chinese full text is authoritative: [模块 8｜研究工程化](/data-analysis-notes/v1.0/docs/m8/).
+The Chinese full text is authoritative: [模块 8｜研究工程化](/v1.0/docs/m8/).

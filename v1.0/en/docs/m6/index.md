@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ A strategy is only the tip of the iceberg. Below the waterline sit data pipeline
 - The execution funnel from signal to fill.
 - Three risk gates: pre-trade, in-trade, and post-trade.
 
-The Chinese full text is authoritative: [模块 6｜交易系统架构](/data-analysis-notes/v1.0/docs/m6/).
+The Chinese full text is authoritative: [模块 6｜交易系统架构](/v1.0/docs/m6/).

@@ -1,8 +1,8 @@
 <!doctype html>
-<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m6" data-td-version-html="/data-analysis-notes/en/docs/m6/" data-td-theme-init>
+<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m6" data-td-version-html="/en/docs/m6/" data-td-theme-init>
   <head>
     <meta charset="utf-8">
-<meta name="oink-compare-page" content="/data-analysis-notes/en/docs/m6/">
+<meta name="oink-compare-page" content="/en/docs/m6/">
 <script>
   (function () {
     try {
@@ -107,11 +107,11 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/index.md">
 
-<link rel="prev" href="/data-analysis-notes/en/docs/m5/">
-<link rel="next" href="/data-analysis-notes/en/docs/m7/"><meta name="robots" content="index, follow">
+<link rel="prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/">
+<link rel="next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/"><meta name="robots" content="index, follow">
 
 
-<title>Module 6 — Trading System Architecture | Quant Handbook</title>
+<title>Module 6 — Trading System Architecture | Data Analysis Handbook</title>
 <meta name="description" content="Institutional layers, point-in-time data, scheduling, the execution funnel, and three risk gates.">
 <link rel="canonical" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/">
 <link rel="alternate" hreflang="zh-CN" href="https://fadewalk.github.io/data-analysis-notes/docs/m6/">
@@ -119,23 +119,23 @@
 <link rel="alternate" hreflang="x-default" href="https://fadewalk.github.io/data-analysis-notes/docs/m6/">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/">
-	<meta property="og:site_name" content="Quant Handbook">
+	<meta property="og:site_name" content="Data Analysis Handbook">
 	<meta property="og:title" content="Module 6 — Trading System Architecture">
 	<meta property="og:description" content="Institutional layers, point-in-time data, scheduling, the execution funnel, and three risk gates.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
 		<meta property="article:modified_time" content="2026-12-09T03:10:15+08:00">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"Institutional layers, point-in-time data, scheduling, the execution funnel, and three risk gates.","headline":"Module 6 — Trading System Architecture","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Quant Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m6/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m6/","name":"06 Trading Systems","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"Institutional layers, point-in-time data, scheduling, the execution funnel, and three risk gates.","headline":"Module 6 — Trading System Architecture","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Data Analysis Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m6/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m6/","name":"06 Trading Systems","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Module 6 — Trading System Architecture">
 	<meta name="twitter:description" content="Institutional layers, point-in-time data, scheduling, the execution funnel, and three risk gates.">
-<link rel="preload" href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
-    <template data-td-compare-style><link href="/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
+<link rel="preload" href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
+    <template data-td-compare-style><link href="https://fadewalk.github.io/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
     </template>
     <script>
       if (window.OinkComparePane) {
@@ -145,7 +145,7 @@
         slot.before(sheet);
       }
     </script>
-    <link href="/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
+    <link href="https://fadewalk.github.io/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
 <script>
   (function () {
     if (window.OinkComparePane) return;
@@ -186,10 +186,10 @@
 <header class="td-site-header d-print-none" data-td-header>
   <div class="td-site-container">
     <nav class="td-site-nav" aria-label="Main navigation">
-      <a href="/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
-         aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
-        <span class="td-nav-title">Quant Handbook</span>
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
+         aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">Data Analysis Handbook</span>
       </a><div class="td-nav-links td-nav-menu-zone">
         <div class="td-nav-overflow" data-td-nav-overflow hidden>
           <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
@@ -205,14 +205,14 @@
         </button>
         
           <div class="td-language-selector td-language-selector--menu td-nav-util td-site-nav__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m6/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m6/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m6/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m6/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -224,8 +224,8 @@
             title="Version" aria-label="Version" aria-expanded="false"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i></button>
           <div class="td-nav-hover-menu__pop" role="group" aria-label="Version">
             <div class="td-nav-hover-menu__scroll">
-              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="/data-analysis-notes/en/docs/m6/">v1.1</a>
-              <a class="td-nav-hover-menu__option" href="/data-analysis-notes/v1.0/en/docs/m6/">v1.0</a>
+              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/">v1.1</a>
+              <a class="td-nav-hover-menu__option" href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m6/">v1.0</a>
             </div>
           </div>
         </div><div class="td-appearance td-nav-appearance" data-td-appearance>
@@ -337,9 +337,9 @@
   <div class="td-shell-sidebar__panel">
   <div class="td-shell-sidebar__header">
     <div class="td-shell-sidebar__brand-row">
-      <a class="td-shell-sidebar__brand" href="/data-analysis-notes/en/" aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
-        <span class="td-shell-wordmark">Quant Handbook</span>
+      <a class="td-shell-sidebar__brand" href="https://fadewalk.github.io/data-analysis-notes/en/" aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">Data Analysis Handbook</span>
       </a>
       <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
         title="Search…" aria-label="Search…"
@@ -362,127 +362,127 @@
   <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
     <div id="td-sidebar-menu" class="td-shell-tree-wrap">
   <nav class="td-shell-tree" id="td-section-nav" aria-label="Section navigation"
-      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/data-analysis-notes/en/docs/">
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/en/docs/">
     <ul class="td-shell-tree__list td-shell-tree__list--0">
       <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
-      id="m-data-analysis-notesendocs-li">
+      id="m-endocs-li">
     <div class="td-shell-tree__row td-shell-tree__row--root">
-      <a href="/data-analysis-notes/en/docs/" title="Course"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/" title="Course"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocs"><span>Course</span></a>
+        id="m-endocs"><span>Course</span></a>
       
-    </div><div id="m-data-analysis-notesendocs-children" class="td-shell-tree__children td-shell-tree__children--static">
+    </div><div id="m-endocs-children" class="td-shell-tree__children td-shell-tree__children--static">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocszero-li">
+      id="m-endocszero-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocszero"><span>Start from Zero</span></a>
+        id="m-endocszero"><span>Start from Zero</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm00-li">
+      id="m-endocsm00-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm00"><span>Terms and Map</span></a>
+        id="m-endocsm00"><span>Terms and Map</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm0-li">
+      id="m-endocsm0-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm0"><span>00 Introduction</span></a>
+        id="m-endocsm0"><span>00 Introduction</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm1-li">
+      id="m-endocsm1-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm1"><span>01 Statistical Foundations</span></a>
+        id="m-endocsm1"><span>01 Statistical Foundations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm2-li">
+      id="m-endocsm2-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm2"><span>02 Factor Research</span></a>
+        id="m-endocsm2"><span>02 Factor Research</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm3-li">
+      id="m-endocsm3-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm3"><span>03 Backtesting</span></a>
+        id="m-endocsm3"><span>03 Backtesting</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm4-li">
+      id="m-endocsm4-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm4"><span>04 Performance</span></a>
+        id="m-endocsm4"><span>04 Performance</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm5-li">
+      id="m-endocsm5-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm5"><span>05 Portfolio</span></a>
+        id="m-endocsm5"><span>05 Portfolio</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-data-analysis-notesendocsm6-li">
+      id="m-endocsm6-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/data-analysis-notes/en/docs/m6/" aria-current="page" title="Module 6 — Trading System Architecture"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/" aria-current="page" title="Module 6 — Trading System Architecture"
         class="td-shell-tree__link active"
-        id="m-data-analysis-notesendocsm6"><span>06 Trading Systems</span></a>
+        id="m-endocsm6"><span>06 Trading Systems</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm7-li">
+      id="m-endocsm7-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm7"><span>07 Machine Learning</span></a>
+        id="m-endocsm7"><span>07 Machine Learning</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm8-li">
+      id="m-endocsm8-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm8"><span>08 Research Engineering</span></a>
+        id="m-endocsm8"><span>08 Research Engineering</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm9-li">
+      id="m-endocsm9-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm9"><span>09 Microstructure</span></a>
+        id="m-endocsm9"><span>09 Microstructure</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm10-li">
+      id="m-endocsm10-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm10"><span>10 Expectations</span></a>
+        id="m-endocsm10"><span>10 Expectations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocslab-li">
+      id="m-endocslab-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocslab"><span>Capstone Lab</span></a>
+        id="m-endocslab"><span>Capstone Lab</span></a>
       
     </div>
   </li></ul>
@@ -509,7 +509,7 @@
             <template data-td-language-suggest="zh-CN"><aside class="td-page-notice td-language-suggest" lang="zh-CN" dir="ltr" aria-label="语言建议">
   <i class="fa-solid fa-language" aria-hidden="true"></i>
   <div data-nosnippet><span>此页面也有简体中文版本。</span>
-    <a href="/data-analysis-notes/docs/m6/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
+    <a href="https://fadewalk.github.io/data-analysis-notes/docs/m6/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
   <button type="button" data-td-language-close aria-label="关闭语言建议"><span aria-hidden="true">×</span></button>
 </aside></template><script>(function(e){"use strict";const t=e.document;if(e.OinkLanguagePreference||e.top!==e||t.documentElement.hasAttribute("data-td-compare-pane"))return;const s="td-language-suggest",u=365*24*60*60*1e3,n=new Map;function i(e){if(typeof e!="string"||!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(e))return"";try{const n=typeof Intl!="undefined"&&Intl.getCanonicalLocales?Intl.getCanonicalLocales(e)[0]:e,t=n.toLowerCase().split(/-[a-z0-9]-/)[0];return t.split("-")[0]==="und"?"":t}catch{return""}}function r(t){return n.has(t)?n.get(t):e.localStorage.getItem(t)}function o(t,s){try{s===null?e.localStorage.removeItem(t):e.localStorage.setItem(t,s),n.delete(t)}catch{n.set(t,s)}}function c(e){const t=Date.now()-e;return Number.isFinite(e)&&e>0&&t>=0&&t<u}function h(){const e=r(s);if(!e)return"";try{const t=JSON.parse(e);return t&&c(t.at)?i(t.lang):""}catch{return""}}function a(e){return s+".dismissed."+e}function m(e){return c(Number(r(a(e))))}function l(e){const n=i(e);if(!n)return;o(a(n),null),o(s,JSON.stringify({lang:n,at:Date.now()})),t.dispatchEvent(new Event("td:language-choice"))}function f(e){o(a(e),String(Date.now()))}e.OinkLanguagePreference={tag:i,choice:h,dismissed:m,choose:l,dismiss:f,key:s},t.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;const t=e.target.closest&&e.target.closest("[data-td-language-action], .td-language-selector a[hreflang], button[data-td-language-current]");t&&!t.closest(".td-compare__menu")&&l(t.hreflang||t.lang)});function d(){for(const n of t.querySelectorAll('.td-language-selector span.td-language-selector__item[aria-current="page"]')){const e=t.createElement("button");e.type="button",e.className=n.className,e.lang=n.lang,e.dir=n.dir,e.setAttribute("aria-current","page"),e.setAttribute("data-td-language-current",""),e.textContent=n.textContent,n.replaceWith(e)}}t.readyState==="loading"?t.addEventListener("DOMContentLoaded",d,{once:!0}):d()})(window),function(e){"use strict";const t=e.OinkLanguagePreference;if(!t)return;const o=e.document,u=o.currentScript,r=Array.from(u.parentElement.querySelectorAll(":scope > template[data-td-language-suggest]"));function d(e){const n=t.tag(e);if(!n)return null;let s="";return typeof Intl!="undefined"&&Intl.Locale&&Intl.Locale.prototype.maximize&&(s=new Intl.Locale(n).maximize().script||""),{tag:n,primary:n.split("-")[0],script:s}}const a=[o.documentElement.lang,...r.map(e=>e.dataset.tdLanguageSuggest)].map(d),l=a[0];if(!l)return;function h(e){let t=null;for(const i of e){const n=d(i);if(!n)continue;const s=a.filter(e=>e&&e.primary===n.primary),r=s.find(e=>e.tag===n.tag),o=r||n.script&&s.find(e=>e.script===n.script);if(o)return o;!t&&s.length&&(t=s[0])}return t}function c(){try{const n=e.navigator,o=n.languages&&n.languages.length?n.languages:[n.language],s=h([t.choice(),...o]);if(s&&s!==l&&!t.dismissed(s.tag))return s}catch{}return null}const s=c();if(!s)return;const m=r[a.indexOf(s)-1],n=m.content.firstElementChild.cloneNode(!0);n.querySelector("[data-td-language-close]").addEventListener("click",function(e){t.dismiss(s.tag),n.remove(),e.detail===0&&o.getElementById("td-main-content")?.focus({preventScroll:!0})}),u.before(n);function i(){n.isConnected&&c()!==s&&n.remove()}o.addEventListener("td:language-choice",i),e.addEventListener("pageshow",e=>{e.persisted&&i()}),e.addEventListener("storage",e=>{(e.key===null||e.key===t.key||e.key.startsWith(t.key+".dismissed."))&&i()})}(window)</script>
             
@@ -517,7 +517,7 @@
   <nav aria-label="Breadcrumb" class="td-breadcrumbs">
   <ol class="breadcrumb">
       <li class="breadcrumb-item">
-        <a href="/data-analysis-notes/en/docs/">Course</a></li>
+        <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/">Course</a></li>
       <li class="breadcrumb-item active" aria-current="page">
         06 Trading Systems</li>
   </ol>
@@ -531,7 +531,7 @@
 <span class="visually-hidden" role="status" data-td-compare-error></span><div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
   data-td-t-copied="Markdown copied" data-td-t-copy-error="Could not copy Markdown">
   <div class="td-page-actions__group">
-    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m6/index.md"
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/index.md"
       title="Copy Markdown" aria-label="Copy Markdown">
       <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
       <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
@@ -543,14 +543,10 @@
   </div>
   <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
     aria-label="Actions">
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m6/index.md">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/index.md">
       <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy Markdown</span>
     </button></li>
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_version_link" data-td-url="https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m6/"
-      data-td-t-copied="Link copied" data-td-t-copy-error="Could not copy the link">
-      <i class="fa-solid fa-link" aria-hidden="true"></i><span data-td-page-copy-label>Copy v1.1 link</span>
-    </button></li>
-    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/data-analysis-notes/en/docs/m6/index.md" target="_blank" rel="noopener">
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/index.md" target="_blank" rel="noopener">
       <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>View markdown</span>
     </a></li>
     <li><a class="td-page-actions__item" data-td-action="view_history" href="https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m6.en.md" target="_blank" rel="noopener">
@@ -566,7 +562,7 @@
     <li><a class="td-page-actions__item" data-td-action="create_issue" href="https://github.com/fadewalk/quant-course-src/issues/new?title=Module&#43;6&#43;%E2%80%94&#43;Trading&#43;System&#43;Architecture" target="_blank" rel="noopener">
       <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>Create docs issue</span>
     </a></li>
-    <li><a class="td-page-actions__item" data-td-action="print_section" href="/data-analysis-notes/en/_print/docs/">
+    <li><a class="td-page-actions__item" data-td-action="print_section" href="https://fadewalk.github.io/data-analysis-notes/en/_print/docs/">
       <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print entire section</span>
     </a></li>
   </ul>
@@ -583,20 +579,459 @@
 	<div class="lead">Institutional layers, point-in-time data, scheduling, the execution funnel, and three risk gates.</div>
 	<header class="td-article-meta">
 		
-<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; less than a minute &nbsp;</p>
+<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; 31 minute read &nbsp;</p>
 </header>
-	<h2 id="overview">English overview<a class="td-heading-self-link" href="#overview" aria-label="Link to this heading"></a>
+	<blockquote>
+<p><strong>English edition.</strong> This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.</p>
+</blockquote>
+<blockquote>
+<p><strong>Background before reading (zero basics)</strong>: This chapter will use &ldquo;data, orders, and risk control&rdquo;. If you are not familiar with it yet, first read Section 10 of <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/">Starting from Zero</a>. This chapter first answers a question:<strong>What steps does a signal go through from idea to transaction?</strong></p>
+</blockquote>
+<p>Strategies are just the tip of the iceberg of a quantitative system. Under the water are data pipelines, scheduling guards, execution links and risk control gates. This module uses organizational layering as the coordinate system, and compares the 9 modules of the reference project one by one, and extracts engineering lessons from real project accidents: time-point data and idempotent keys (6.2), scheduling and guarding (6.3), execution funnel (6.4), and three gates of risk control (6.5). Core position: Every constraint of the architecture should be taught by real failures, not by copying textbooks.</p>
+<h2 id="61-organizational-stratification-vs-reference-projects-9-modules">6.1 Organizational Stratification vs Reference Project’s 9 Modules<a class="td-heading-self-link" href="#61-organizational-stratification-vs-reference-projects-9-modules" aria-label="Link to this heading"></a>
 </h2>
-<p>A strategy is only the tip of the iceberg. Below the waterline sit data pipelines, schedulers, execution, and risk gates. This module uses institutional layers as a coordinate system and compares them with the nine modules of the reference project.</p>
-<h2 id="coverage">What it covers<a class="td-heading-self-link" href="#coverage" aria-label="Link to this heading"></a>
-</h2>
+<h3 id="learning-objectives">learning objectives<a class="td-heading-self-link" href="#learning-objectives" aria-label="Link to this heading"></a>
+</h3>
 <ul>
-<li>Data ingestion, point-in-time storage, and idempotency keys.</li>
-<li>Scheduling, monitoring, and recovery.</li>
-<li>The execution funnel from signal to fill.</li>
-<li>Three risk gates: pre-trade, in-trade, and post-trade.</li>
+<li>Master the classic layering of institutional quantitative platforms: data, research, combination, execution, risk control, operation and maintenance</li>
+<li>Correspond each layer to the 9 modules of the reference project to know what you have and what you are missing.</li>
+<li>Understand the three purposes of layering: single responsibility, fault isolation, and clear contracts between layers</li>
+<li>A layered perspective can be used to diagnose the layer where a real fault occurs.</li>
 </ul>
-<p>The Chinese full text is authoritative: <a href="/data-analysis-notes/docs/m6/">模块 6｜交易系统架构</a>.</p>
+<h3 id="text">text<a class="td-heading-self-link" href="#text" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> You write a strategy that can send out signals, and when you open the reference project, you find that there are still things like data synchronization, scheduled tasks, order placement, and risk control. This chapter first arranges these things into six layers in the organization, and then compares them with the nine modules of the reference project to see which layer has pages and which layer is only in the background.</p>
+<p>The institutional quantitative platform has roughly six layers from bottom to top: data platform (collection, cleaning, storage, time point management) → signal research (factor mining, backtesting, verification) → portfolio construction → execution management (EMS/OMS) → risk control → operation, maintenance and monitoring. The purpose of layering is three things: single responsibility (each layer only answers one question), faults can be isolated (the data layer is broken without affecting the risk control layer), and the contract between layers is clear (the upper layer data needs to be interfaced, and the database is not directly accessed).</p>
+<p>Comparison reference project (referring to the comparison framework of m0):</p>
+<div class="td-table-scroll" tabindex="0" role="region" aria-label="Scrollable table">
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Institutional level</th>
+      <th scope="col">Reference project module</th>
+      <th scope="col">One sentence review</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Data platform / MDM</td>
+      <td>mds market data + DMS migration layer</td>
+      <td>Multiple sources and priorities are in place, schema is managed by migration</td>
+    </tr>
+    <tr>
+      <td>Signal research</td>
+      <td>rs / pred / ins</td>
+      <td>playbook research cycle has passed batch inspection</td>
+    </tr>
+    <tr>
+      <td>Combination construction</td>
+      <td>pms</td>
+      <td>Combination layer experiment in progress (see m5.3)</td>
+    </tr>
+    <tr>
+      <td>Execute OMS/EMS</td>
+      <td>oms</td>
+      <td>The execution funnel has data to measure (see 6.4)</td>
+    </tr>
+    <tr>
+      <td>Risk control</td>
+      <td>rms</td>
+      <td>Three gates before/during/after the event (see 6.5)</td>
+    </tr>
+    <tr>
+      <td>Operation and maintenance and skill layer</td>
+      <td>ocm/skill</td>
+      <td>Scheduling guardian and operation and maintenance control (see 6.3)</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+
+<p>The conclusion follows the judgment of m0:<strong>You already have 80% of the organization&rsquo;s pipeline, but what is missing is the research methodology layer</strong> - pipeline (data, execution, risk control, operation and maintenance) is an engineering problem, and methodology (how to formulate hypotheses, how not to lie to yourself) is a research problem. The two methods of cultivation are completely different, don&rsquo;t mix them.</p>
+<p>Why it matters: A layered perspective is the number one tool for fault location. &ldquo;Incorrect data&rdquo;, &ldquo;incorrect signal&rdquo;, &ldquo;no transaction&rdquo; and &ldquo;risk control false positives&rdquo; point to different layers respectively. Locate the layer first and then locate the code; conversely, the most dangerous smell in the architecture is reaching out across layers - the business code bypasses the DAL and directly writes SQL, and the research code directly changes the production table. Everywhere is burying future accidents.</p>
+<h3 id="project-confirmation">Project confirmation<a class="td-heading-self-link" href="#project-confirmation" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The 9-module division of the reference project is based on the caliber specified by ADR-007 (cds no longer has an independent entity, and the business system adds DAL/DMS and extended capability domains). The authoritative document is at <code>docs/04-架构决策记录/ADR-007-9模块架构.md</code>, and the quick reference is at <code>docs/02-规范与标准/CLAUDE-架构速查.md</code>. The core constraint of the architecture is &ldquo;Business System → DAL → DMS → DB&rdquo; - DAL is the Data Access Layer, and DMS is the data migration layer (responsible for schema changes and migrations). This is the implementation of the inter-layer contract: business does not touch the database, schema is not lazy to build, and table structure changes must go through DMS migration. This constraint has prevented not only bad code in actual development, but also short-term convenient and long-term fatal habits such as &ldquo;researching scripts and changing production tables conveniently&rdquo;.</p>
+</blockquote>
+<h3 id="functional-verification">Functional verification<a class="td-heading-self-link" href="#functional-verification" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Use the four tabs of System Health to do a physical check on the 9 module</p>
+<p><strong>Entrance</strong>: Settings → System Health → Service Status/Data Source Status/Data Freshness/Ready Before Disk</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Read each of the four tabs and write down the questions answered on each tab.</li>
+<li>Refer to the 9-module table to indicate which tabs each module is visible on and which tabs are not visible at all.</li>
+<li>Write the modules that are invisible and belong to research methods as a &ldquo;to-be-filled&rdquo; list.</li>
+</ol>
+<p><strong>What to look for</strong>: service status, data source, data freshness, and pre-disk readiness; system health only proves the pipeline, not the research.</p>
+<p><strong>Boundary</strong>: Layering is a fault locating tool, not that the more pages the better; individual players can make the layers thin, but cannot have no layers.</p>
+<h3 id="references">References<a class="td-heading-self-link" href="#references" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Inside the Black Box&rdquo; (Rishi Narang, 2009) - a classic science popularization of the stratification of institutional quantitative systems, the original reference for six-layer comparison.</li>
+<li>&ldquo;Trading Systems and Methods&rdquo; (Perry Kaufman) - Lists the structure and engineering trade-offs of a large number of trading systems from a systems perspective.</li>
+<li>&ldquo;Building Winning Algorithmic Trading Systems&rdquo; (Kevin Davey, 2014) - The whole process of system building from the perspective of an individual trader.</li>
+</ul>
+<h3 id="self-test">Self-test<a class="td-heading-self-link" href="#self-test" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the three purposes of layering?</li>
+<li>What bad habits does this chain of &ldquo;Business System → DAL → DMS → DB&rdquo; restrict?</li>
+<li>Why do we say that the cultivation methods for pipeline issues and methodological issues are completely different?</li>
+<li>Which level should be checked first for &ldquo;Incorrect data&rdquo; and &ldquo;No transaction&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li>Single responsibilities, faults can be isolated, and contracts between layers are clear.</li>
+<li>The business code bypasses the data access layer and directly accesses the database, lazily creating tables at runtime; table structure changes require DMS migration.</li>
+<li>Pipeline is an engineering problem, which relies on testing, guarding, and code review; methodology is a research problem, which relies on pre-registration, out-of-sample, and falsification disciplines. The failure mode of the former is bugs, and the failure mode of the latter is self-deception.</li>
+<li>If the data is incorrect, check the data layer first (mds/DMS synchronization and timing); if there is no transaction, check the execution layer first (oms order status and funnel, see 6.4).</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Some people say &ldquo;You are just an individual player, you only have one module, and layering is over-designed&rdquo; - how do you judge whether you should split the layer?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The three purposes of layering (single responsibilities, fault isolation, and clear contracts between layers) are that the fault function is not a scale function - as long as you encounter positioning problems such as "the data is incorrect or the transaction is not completed", layers should exist; individual players can make the layers thin (hierarchical directories in the same module, interfaces between layers), but there cannot be no layers, otherwise there will be no positioning entrance for a data failure. The most common mistake: using "small scale" to argue that "no points are needed" saves positioning costs as investigation costs. Recommended practice: m6.1.
+</details>
+<h2 id="62-data-pipeline-and-point-in-time-data">6.2 Data pipeline and point-in-time data<a class="td-heading-self-link" href="#62-data-pipeline-and-point-in-time-data" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-1">learning objectives<a class="td-heading-self-link" href="#learning-objectives-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Master the point-in-time (PIT) principle: any historical decision can only use the data available at the time</li>
+<li>Understand the design essentials of idempotent keys: keys must cover all semantic dimensions</li>
+<li>Remember the lesson of &ldquo;zero audit records ≠ not cleared&rdquo;: Sentinels must be deployed in addition to audits</li>
+<li>Able to design idempotent keys for a table and verify anti-duplication capabilities</li>
+</ul>
+<h3 id="text-1">text<a class="td-heading-self-link" href="#text-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> The financial report was released on April 30, but the reporting period is March 31 - which date is used in the backtest, the results are completely different. This chapter talks about a principle: only use data that “can really be seen at the time” and no future information.</p>
+<p>Point-in-time principle: For any date t, your data set must contain exactly the information that is &ldquo;knowable at time t&rdquo; - not too much (the mixture of future information is the look-ahead bias, and the entire backtest is falsely high) but not too much (the lack of it is the coverage pit). The most typical negative side is financial report data: if the financial fields are organized by &ldquo;reporting period&rdquo; instead of &ldquo;announcement date&rdquo;, the backtest will use unpublished numbers before the announcement date. The all-NULL list_date mentioned by m3 is the same family of problems - the as_of time point gap is silent in the pipeline and is only exposed during cross-validation.</p>
+<p>The hierarchical placement of the data pipeline: the acquisition layer is responsible for multi-source pull and priority; the verification layer is responsible for explicit inspection of units, calibers, and coverage; the storage layer is managed by DMS migration to uniformly manage the schema, and lazy table creation at runtime is prohibited. The output of each layer is a contract for the upper layer. If the contract is violated, an error must be reported at the verification layer, instead of letting the dirty data flow to the research layer before being discovered.</p>
+<p>Idempotent keys: running the same task twice must not cause duplication. The design essential is that the key must cover all semantic dimensions**—event identification, source, and time caliber. If the key contains the minute digit of the release time, then once the time caliber is changed (for example, from &ldquo;hourly&rdquo; to &ldquo;minute level&rdquo;), the keys of the historical rows must be recalculated simultaneously. Otherwise, the old key rows and the new caliber rows will coexist, and ghost data of &ldquo;two rows for the same event&rdquo; will appear in the pipeline. Changing the aperture and changing the bond are the same atomic change.</p>
+<p>Why it matters: Errors in the data layer are a multiplier of all upstream errors - contamination at one point in time contaminates all backtests, all factors, all conclusions. The data layer error is the hardest to find, because it does not report an error, it just &ldquo;looks reasonably wrong&rdquo;. Therefore, this layer has the strictest discipline: explicit verification, idempotent writing, auditing and sentinels.</p>
+<h3 id="project-confirmation-1">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-1" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+Two true lessons. One: The <code>concept_mapping</code> table has been cleared four times, and the method used on 11-02 was &ldquo;trigger suppression&rdquo; - there were zero records in the audit, but the data was indeed gone. This taught me two things: audit zero records ≠ not cleared, audit logs are only a necessary condition; the countermeasure is to increase the frequency of the sentry to self-heal every 4 hours, and change &ldquo;discovery → repair&rdquo; from manual troubleshooting to system behavior. Second: The idempotent key of <code>intel_item</code> contains the minute digit of the release time, so item_key must be recalculated synchronously when changing the time caliber. This experience was later solidified into a check item for pipeline changes: caliber change and key recalculation must be atomic changes in one commit, and ghost data will be left after disassembling it.</p>
+</blockquote>
+<figure><svg viewBox="0 0 640 390" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <rect x="40" y="36" width="360" height="56" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="56" y="62" font-size="14" font-weight="bold" fill="var(--fg)">① 原始层</text>
+  <text x="56" y="82" font-size="12" fill="var(--fg2)">多源采集与优先级</text>
+  <line x1="220" y1="92" x2="220" y2="112" stroke="var(--border)" stroke-width="1.5"/>
+  <polygon points="220,120 216,112 224,112" fill="var(--border)"/>
+  <text x="234" y="110" font-size="12" fill="var(--fg2)">契约</text>
+  <rect x="40" y="120" width="360" height="56" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="56" y="146" font-size="14" font-weight="bold" fill="var(--fg)">② 清洗层</text>
+  <text x="56" y="166" font-size="12" fill="var(--fg2)">单位 / 口径 / 覆盖率校验</text>
+  <line x1="220" y1="176" x2="220" y2="196" stroke="var(--border)" stroke-width="1.5"/>
+  <polygon points="220,204 216,196 224,196" fill="var(--border)"/>
+  <text x="234" y="194" font-size="12" fill="var(--fg2)">契约</text>
+  <rect x="40" y="204" width="360" height="56" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="56" y="230" font-size="14" font-weight="bold" fill="var(--fg)">③ 特征层</text>
+  <text x="56" y="250" font-size="12" fill="var(--fg2)">点在时（PIT）计算</text>
+  <line x1="220" y1="260" x2="220" y2="280" stroke="var(--border)" stroke-width="1.5"/>
+  <polygon points="220,288 216,280 224,280" fill="var(--border)"/>
+  <text x="234" y="278" font-size="12" fill="var(--fg2)">契约</text>
+  <rect x="40" y="288" width="360" height="56" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="56" y="314" font-size="14" font-weight="bold" fill="var(--fg)">④ 信号层</text>
+  <text x="56" y="334" font-size="12" fill="var(--fg2)">因子与信号输出</text>
+  <line x1="400" y1="70" x2="440" y2="70" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="400" y1="152" x2="440" y2="152" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="400" y1="234" x2="440" y2="234" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="440" y="44" width="170" height="64" rx="8" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="452" y="68" font-size="12" font-weight="bold" fill="var(--fg)">哨兵自愈（每 4h）</text>
+  <text x="452" y="88" font-size="12" fill="var(--fg2)">审计零记录 ≠ 没被清</text>
+  <rect x="440" y="126" width="170" height="64" rx="8" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="452" y="150" font-size="12" font-weight="bold" fill="var(--fg)">停牌探针</text>
+  <text x="452" y="170" font-size="12" fill="var(--fg2)">空市/停牌日不产脏行</text>
+  <rect x="440" y="210" width="170" height="88" rx="8" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="452" y="234" font-size="12" font-weight="bold" fill="var(--fg)">幂等键重算</text>
+  <text x="452" y="254" font-size="12" fill="var(--fg2)">键含发布时间分钟位</text>
+  <text x="452" y="274" font-size="12" fill="var(--fg2)">口径变更 = 原子变更</text>
+  <text x="40" y="372" font-size="12" fill="var(--fg2)">PIT 原则：t 日决策只能用 t 日可知的数据——不多（前视）也不少（覆盖缺口）</text>
+</svg><figcaption>图 6.2-1 数据管道分层与质量守卫：原始→清洗→特征→信号逐层契约传递；右侧哨兵自愈（每 4h 水位检查）、停牌探针与幂等键重算（口径变更即原子变更）构成审计之外的兜底</figcaption></figure>
+<h3 id="functional-verification-1">Functional verification<a class="td-heading-self-link" href="#functional-verification-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: PIT versus idempotent risk with data physicals and freshness checks</p>
+<p><strong>Entrance</strong>: Settings → Market Data → Data Checkup; Settings → System Health → Data Freshness</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the data inspection and look at missing, duplicate, unit, coverage and abnormal rows.</li>
+<li>Check the data freshness to see the last update time and the number of consecutive non-updated rounds.</li>
+<li>Randomly check a piece of financial report/announcement data to confirm that the announcement date is used instead of the reporting period.</li>
+</ol>
+<p><strong>What to look at</strong>: Coverage, abnormal rows, last update time, announcement date/reporting period; PIT is not a switch, it is a habit of taking numbers.</p>
+<p><strong>Boundary</strong>: Zero audit records do not mean that they have not been cleared; idempotent keys and sentinels are still in the text, and the page can only show the status quo.</p>
+<h3 id="references-1">References<a class="td-heading-self-link" href="#references-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li><a href="https://www.postgresql.org/docs/current/">PostgreSQL Official Documentation</a> — Primitives for triggers, constraints, UPSERT, and idempotent writing are all here.</li>
+<li>&ldquo;Designing Data-Intensive Applications&rdquo; (Martin Kleppmann, 2017) — a systematic textbook on data pipelines, idempotence and consistency.</li>
+<li>Advances in Financial Machine Learning (López de Prado, 2018) — Chapter 2 discusses financial data structures and PIT.</li>
+</ul>
+<h3 id="self-test-1">Self-test<a class="td-heading-self-link" href="#self-test-1" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What is the point-in-time principle in one sentence? The most typical consequence of violating it?</li>
+<li>Why do idempotent keys cover all semantic dimensions? What should you pay attention to when changing the time caliber?</li>
+<li>What may be the mechanism behind &ldquo;audit zero records ≠ not cleared&rdquo;? What are the countermeasures?</li>
+<li>Why are data layer errors the most difficult to find?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li>For any historical time point t, the data set contains exactly the information that is knowable at time t; the consequence of violation is look-ahead bias, and backtesting returns are systematically falsely high.</li>
+<li>If the key is missing one dimension, rows with different semantics will be folded into the same key or duplicates will be missed; when changing the time caliber, the keys of the historical rows must be recalculated synchronously and submitted as atomic changes, otherwise the old and new caliber rows will coexist as ghost data.</li>
+<li>It may be trigger suppression, cleaning of bypass audit paths, etc.; the countermeasure is to add sentinel scheduled water level checks and self-healing in addition to auditing, and the two are mutually beneficial.</li>
+<li>Because it does not throw an exception, it just &ldquo;seems reasonably wrong&rdquo;, and the contamination spreads along the pipeline to all downstream (backtests, factors, conclusions), the multiplier effect is large.</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the time caliber contained in the key from &ldquo;release time minutes&rdquo; to &ldquo;hourly snapshot&rdquo; - how to deal with historical data when changing the caliber?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: Changing the caliber and changing the key are the same atomic change - the keys of the historical rows must be recalculated synchronously, otherwise the old key rows and the new caliber rows will coexist, and ghost data of "two rows of the same event" will appear in the pipeline; only the new data will be migrated without recalculating the inventory, and all subsequent anti-replication checks that press `event_key` will not be able to detect true duplication. The most common mistake: Split "caliber change" and "key recalculation" into two submissions, and the intermediate table mixes the old and new calibers. Recommended training: m6.2.
+</details>
+<h2 id="63-scheduling-and-guarding">6.3 Scheduling and guarding<a class="td-heading-self-link" href="#63-scheduling-and-guarding" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-2">learning objectives<a class="td-heading-self-link" href="#learning-objectives-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Master the three-piece set of idempotent scheduling, exponential backoff, and orphan process detection</li>
+<li>Understand the causes of &ldquo;double scheduling&rdquo; accidents: the scheduler thinks it is not running, but the process is actually running</li>
+<li>Remember that cron must be whitelisted on weekends/holidays and configured to prevent regression testing</li>
+<li>Ability to perform an idempotence and guardianship check for your scheduled tasks</li>
+</ul>
+<h3 id="text-2">text<a class="td-heading-self-link" href="#text-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> The scheduled task crashed in the middle of the night. No one knew about it before the market opened the next day, so the strategy just didn’t work. This chapter talks about scheduling and guarding: rerunning the same task will not be repeated, retrying after failure will not rush, someone will know if it breaks, and you can recover by yourself.</p>
+<p>The scheduled task is to quantify the heartbeat of the system. The heartbeat system has three basic functions:</p>
+<p><strong>Impotent Scheduling</strong>: The execution of the same (task, date) must be replayable safely - re-run without repeated drop-in and order-issuing. The drop point is the only constraint on (job, biz_date) on the task result table. Before execution, check whether it has been completed on the current day. Idempotence is not an option: scheduler timeout retry, manual make-up, and failure recovery will all trigger repeated execution.</p>
+<p><strong>Exponential Backoff</strong>: Failed retry cannot rush at a constant speed. The standard approach is exponential backoff plus jitter: <code>delay = min(cap, base × 2^n) × (0.5 + random())</code>, which not only gives downstream breathing time, but also avoids the avalanche (thundering herd) caused by simultaneous retries of multiple tasks. Symbol: <code>delay</code> is the number of seconds to wait before this retry, <code>base</code> is the initial wait (such as 1 second), <code>n</code> is the number of retries (starting from 0), <code>cap</code> is the upper limit of waiting (such as 60 seconds), <code>random()</code> is a random number in [0,1), so the jitter coefficient falls between 0.5<del>1.5. Calculation example: <code>base=1</code>, <code>cap=60</code>, n=0/1/2/3, the benchmark wait is 1/2/4/8 seconds, and after multiplying by jitter, they fall into 0.5</del>1.5, 1<del>3, 2</del>6, 4~12 seconds respectively - tasks that failed at the same time will not be retried neatly together.</p>
+<p><strong>Orphan process</strong>: The most hidden type of accident is &ldquo;double scheduling&rdquo; - after the scheduler restarts, it thinks that the previous worker is dead and pulls up another one, but the old process is actually still alive, and the same task writes the same table concurrently in two ways. Management is a double line of defense: the prevention line uses a single instance lock (file lock or pid file), and the process that cannot get the lock exits directly; the detection line uses a daemon to scan orphans regularly and clean them up. Both are required, because the lock may be left in the way due to abnormal exit, and the detection line is responsible for the bottom line.</p>
+<p><strong>Non-trading day whitelist</strong>: cron has no calendar awareness. If the tasks on weekends/holidays are not intercepted, they will be &ldquo;resurrected&rdquo; on empty market days and run as usual - at least generating garbage rows, and at worst triggering downstream chains. The method is to make the transaction calendar judgment a unified front-end of the scheduling entrance, and equip it with an anti-regression test: assert that any task will not be triggered on non-trading days.</p>
+<p>Why it matters: The failure mode of the scheduling layer is different from that of the business code - it is not reflected in the return value of a function, but is reflected in &ldquo;the task ran twice&rdquo;, &ldquo;the task did not run&rdquo;, &ldquo;the task ran but no one knew&rdquo;. This type of failure only becomes apparent during post-disk review, and the cost of discovery is extremely high, so it must be prevented at the architecture level rather than learning from accidents.</p>
+<h3 id="project-confirmation-2">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-2" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+Two lines of defense in exchange for two accidents. 2026-10-07/08 I encountered an orphan worker dual-scheduling accident: after the scheduler was restarted, the old worker did not die, and the new worker came up again, and the same task was written to the library concurrently by two channels. The fix is ​​process_guard&rsquo;s dual lines of defense - prevention line (single instance lock, exit directly if the lock cannot be obtained) + detection line (the daemon regularly scans orphans and cleans them up). During the same period, the weekend cron resurrection problem was also fixed: tasks on non-trading days were not blocked, and there were two resurrection accidents. Finally, the holiday whitelist was implemented to add anti-regression testing - turning &ldquo;people remember&rdquo; into &ldquo;test remember&rdquo;. These two lessons have been integrated into <code>docs/02-规范与标准/CLAUDE-后端并发与启动.md</code> and <code>docs/03-功能文档/故障排查.md</code>, the latter being the first entry point when troubleshooting.</p>
+</blockquote>
+<h3 id="functional-verification-2">Functional verification<a class="td-heading-self-link" href="#functional-verification-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at the last/next run and failure notification of the scheduled task</p>
+<p><strong>Entrance</strong>: Settings → Scheduled Tasks; Notification Center; Settings → System Health</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the scheduled task and view the task list, last run, next run and status.</li>
+<li>Go to the notification center to see the failure/delay notification and confirm if anyone knows about the failure.</li>
+<li>Return to the system health to see whether the service is protected and whether the data is fresh; the combination of the three is &ldquo;scheduling + protection&rdquo;.</li>
+</ol>
+<p><strong>What to look at</strong>: Last/next run, failure records, notifications, data freshness; the fact that the timer is not hanging does not mean that the guardian is effective.</p>
+<p><strong>Boundary</strong>: The page will not display all retry logic; the key is to see whether there is notification and self-healing after failure.</p>
+<h3 id="references-2">References<a class="td-heading-self-link" href="#references-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li><a href="https://apscheduler.readthedocs.io/en/3.x/">APScheduler official document</a> — misfire_grace_time, coalesce and concurrency configuration are the first parameters to prevent double scheduling.</li>
+<li>&ldquo;The Practice of System and Network Administration&rdquo; (Limoncelli et al., Addison-Wesley) - A practical collection of operation and maintenance guarding, change management and incident review.</li>
+<li>&ldquo;Release It!&rdquo; (Michael Nygard, 2007) — A classic book on stability patterns such as timeouts, retries, and circuit breakers.</li>
+</ul>
+<h3 id="self-test-2">Self-test<a class="td-heading-self-link" href="#self-test-2" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the causes of double dispatch accidents? What are the two lines of defense?</li>
+<li>Idempotent scheduling usually falls on which constraint of which table?</li>
+<li>Why do we need to add jitter when retrying?</li>
+<li>Why does the whitelist need to be equipped with anti-regression testing on non-trading days?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li>After the scheduler restarts, it misjudges that the old worker is dead and pulls up a new one. Two ways write the same resource concurrently; the prevention line is a single instance lock, and the detection line is the daemon process scanning and cleaning up orphans.</li>
+<li>The only constraint on (job, biz_date) on the task result table, check whether it has been completed on the current day before execution.</li>
+<li>This prevents multiple failed tasks from retrying at the same time, thundering herd; jitter breaks up the retry time.</li>
+<li>Because the whitelist is a configuration change, if there is no test to maintain it, it will be silently removed in the next refactoring - this project has been revived twice and accidents occurred, and testing turned the lessons into an executable regression line of defense.</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variable Migration</strong>: To change the task from &ldquo;daily frequency post-disk task&rdquo; to &ldquo;minute-level intra-disk task&rdquo;, how to design the idempotent scheduling key? Should the guard be tighter?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: idempotent keys must cover all semantic dimensions - "business date" in minute-level tasks should be refined to the time slice corresponding to the task instance (such as (job, biz_date, slot)), otherwise the same time slice will be treated as a different task when the scheduler retries or manually makes up for it, and the re-run will be dropped again; the guard is also tightened - the intraday concurrency window is shorter, the period of single instance lock and orphan process scanning should be increased accordingly, and the cost of double scheduling accidents in the disk is much higher than after the disk. The most common mistake: using (job, biz_date) without adding a time slice, mistakenly believing that the "once a day" assumption still holds. Recommended training: m6.3.
+</details>
+<h2 id="64-execution-system">6.4 Execution system<a class="td-heading-self-link" href="#64-execution-system" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-3">learning objectives<a class="td-heading-self-link" href="#learning-objectives-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Master the concept of execution funnel: signal → plan → order → transaction, each level has a conversion rate</li>
+<li>Learn to use the funnel to find the biggest blocking points instead of optimizing each level evenly</li>
+<li>Understand the three management methods for the expiration of plan items: plan TTL, follow-up order, and partial transaction</li>
+<li>Ability to conduct a funnel measurement of the execution links of your own system</li>
+</ul>
+<h3 id="text-3">text<a class="td-heading-self-link" href="#text-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Once the signal is sent, it does not mean that the order can be filled. This chapter draws execution as a funnel: signal → plan → order → order → deal; whichever level has the most leakage will be repaired first.</p>
+<p>The correct way to open the execution system is to draw the link as a funnel: signal generation → enter execution plan → convert to order → place order → close transaction. There is a conversion rate between each level, and the product of each level of the funnel is the end-to-end closing rate. The first principle of optimizing the execution system:<strong>Find the biggest blocking point first, and then take action</strong> - the reciprocal of the conversion rate at each level is the &ldquo;leakage ratio&rdquo; of that level. Allocate engineering energy according to the leakage ratio, rather than spreading it evenly according to intuition.</p>
+<p>Expired schedule items are often an underestimated blocking point. There is a delay between the signal generation and the actual order placement (manual confirmation, fund check, timing queue). During this time, the market has changed: the signal conditions have failed, the price has crossed a reasonable range, or it has simply been forgotten. If the expired plan just &ldquo;stays in the queue&rdquo;, it will neither be completed nor cleared, and it will also pollute subsequent statistics. Three governance methods:</p>
+<ul>
+<li><strong>Plan TTL</strong>: Each plan has an expiration time, and it will be automatically invalidated and the reason will be dropped when it expires - the queue will always only contain plans that are &ldquo;still valid at this moment&rdquo;;</li>
+<li><strong>Order chasing</strong>: Unfilled orders will not be hung at the original price and will be automatically chased according to the preset rules (or the order will be canceled and re-quoted), turning &ldquo;waiting for the transaction&rdquo; into &ldquo;chasing the transaction&rdquo;;</li>
+<li><strong>Partial transaction</strong>: Accept the reality that transactions arrive in shards, and the processing of remaining volume (continue holding plan, downgrade price pursuit, abandonment) must be explicitly modeled, rather than implicit in the naive assumption that &ldquo;orders only have two statuses: full/full/failed&rdquo;.</li>
+</ul>
+<p>Why it matters: All upstream research efforts flow through the execution funnel. When the end-to-end funnel only has a few percentage points, the ten more points of Alpha dug up by the research end will only be a fraction at the account level; conversely, reducing the maximum blocking point from 90% leakage to 50% leakage is equivalent to doubling the end-to-end efficiency of all strategies - this is the optimization with the highest leverage in the entire system.</p>
+<h3 id="project-confirmation-3">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-3" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+I tested the entire funnel on the execution link: the overall transaction rate was 4.6%. The biggest sticking point was not order failure or risk control interception, but 94% of the planned items expired before they became orders. This number directly rewrites the optimization priority: the first lever is not matching details, but planning life cycle management. There are three directions for improvement: planned TTL (the plan has an expiration time, and the expiration date is automatically cleared instead of hanging in the queue), order chasing (unfilled orders are automatically chased for price), and partial transactions (explicit processing of remaining amounts). 94% is also a mirror - it shows that more than 90% of the output of upstream research is missed before entering the transaction process. At this time, it is better to talk about &ldquo;improving signal quality&rdquo; than to fix the leaks first.</p>
+</blockquote>
+<h3 id="functional-verification-3">Functional verification<a class="td-heading-self-link" href="#functional-verification-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at the execution funnel along the plan → commission → transaction, and calculate the transaction rate</p>
+<p><strong>Entrance</strong>: Trading → Simulated Trading → Day Plan/Order/Signal and Transaction; Trading → Transaction Flow</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the day&rsquo;s plan and write down the planned buy/sell quantity.</li>
+<li>Go to the order form to see the status of creation, sending to the broker, transaction, and rejection, and write down the reasons for rejection.</li>
+<li>Go to the signal and transaction/transaction flow to check the transaction price and quantity, and calculate the transaction rate and missed order rate.</li>
+</ol>
+<p><strong>What to look for</strong>: Number of plans, number of orders, number of transactions, reasons for rejection, transaction spread; low transaction rate is not necessarily a bad thing.</p>
+<p><strong>Boundary</strong>: The funnel is the account of the execution layer, not all the strategies are good or bad; first distinguish between &ldquo;no signal&rdquo; and &ldquo;no deal with signal&rdquo;.</p>
+<h3 id="references-3">References<a class="td-heading-self-link" href="#references-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li><a href="https://github.com/vnpy/vnpy">vnpy open source framework</a> — Order state machine implementation of event-driven trading system, reference code for order chasing and partial transactions.</li>
+<li>&ldquo;Algorithmic Trading: Winning Strategies and Their Rationale&rdquo; (Ernest Chan, 2013) - a practical chapter on the connection between backtesting and real execution.</li>
+<li>&ldquo;Trading and Exchanges&rdquo; (Larry Harris, 2003) - the authoritative textbook on market microstructure and order execution mechanisms (also the main reference for m9).</li>
+</ul>
+<h3 id="self-test-3">Self-test<a class="td-heading-self-link" href="#self-test-3" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the general levels of an execution funnel? What is the first principle of optimization?</li>
+<li>Why are expired plan items an underestimated blocking point? What are the three governance methods?</li>
+<li>Why do partial deals have to be modeled explicitly?</li>
+<li>When the end-to-end closing rate is 4.6%, why fix the funnel first instead of improving signal quality first?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li>Signal → Plan → Order → Transaction (including orders in the middle); the first principle is to allocate optimization energy according to the proportion of leakage at each level, and fix the biggest blocking points first.</li>
+<li>Because it happens silently: the expired plan does not report an error, it just stays in the queue and pollutes statistics; the three methods are explicit processing of plan TTL, follow-up orders, and partial transactions.</li>
+<li>Because transactions arrive in slices, the direction of the remaining amount (continue to hold, downgrade to pursue price, give up) will be implicit in the wrong assumption of &ldquo;all success/nothing&rdquo; if not explicitly modeled.</li>
+<li>Because 94% of the plan entries have expired, which means that more than 90% of the research output cannot enter the transaction stage, the first leakage correction is equally effective for all strategies, and the leverage is much higher than that of a single signal.</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Replace &ldquo;the biggest blocking point is plan expiration (94% leakage)&rdquo; with &ldquo;the biggest blocking point is at the order failure level&rdquo; - how to change your optimization list?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The first principle of optimization remains unchanged - allocate energy according to the proportion of leaks at each level, fix the biggest blocking points first, but only the content of the first lever has changed: from planning life cycle management (TTL, follow-up orders, partial transactions) to the order submission link itself (order channel, price band, re-quote logic); the order of funnel measurement first and action last remains unchanged. The most common mistake: Even if the blocking point is changed, the optimization list from the previous round is still used, and the engineering energy is spent on the level with the smallest leakage proportion. Recommended training: m6.4.
+</details>
+<h2 id="65-three-gates-of-wind-control-system">6.5 Three gates of wind control system<a class="td-heading-self-link" href="#65-three-gates-of-wind-control-system" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-4">learning objectives<a class="td-heading-self-link" href="#learning-objectives-4" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Master the three-gate structure of pre-inspection/circuit break/post-audit</li>
+<li>Understanding the anchoring baseline problem of fuses: restarting cannot reset the memory of risk control</li>
+<li>Understand the value of shadow profit and loss: Calibrating risk control occurs during periods when there is no real money</li>
+<li>Design the minimum implementation of three gates for your own system</li>
+</ul>
+<h3 id="text-4">text<a class="td-heading-self-link" href="#text-4" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Risk control is not a wall, but three gates: preventing bad orders from occurring beforehand, stopping losses during the process when losses are reached, and leaving evidence in post-event audits. This chapter explains what each of the three gates does, and why &ldquo;being rejected&rdquo; is better than &ldquo;being dragged away.&rdquo;</p>
+<p>Take the three gates apart and take a look at each one:</p>
+<p><strong>Pre-inspection</strong>: Certainty check before the order is generated and issued - the upper limit of single ticket weight, the upper limit of total position, blacklisted targets, available funds, and the upper and lower limit price bands. The characteristics are pure rules, zero model, and microsecond level. Any single order will not exist. This is a natural extension of the 5.4 position gate.</p>
+<p><strong>Circuit Break</strong>: Continuous monitoring during the position holding period - daily loss circuit breaker (all strategies will stop opening new positions when the day&rsquo;s loss reaches the threshold), number of consecutive losses circuit breaker, and abnormal volatility circuit breaker. The fuse is a stateful machine: its judgment basis (such as &ldquo;how much has been lost that day&rdquo;) must be maintained across restarts.</p>
+<p><strong>Post-event audit</strong>: Reconciliation and review after closing - transaction returns and position verification, profit and loss attribution, abnormal transaction scanning. Auditing does not prevent anything, but it is the calibration source of the first two gates: whether the thresholds of the gates are set correctly and whether there are too many false positives are only answered by audit data.</p>
+<p>The most easily damaged of the three gates is the<strong>anchoring reference</strong> that is blown during the incident. To answer &ldquo;We have lost X% today&rdquo; for daily loss circuit breaker, we must have &ldquo;today&rsquo;s starting net value&rdquo;. If this anchor point is recalculated from the current state every time the process is restarted, then the restart itself will &ldquo;cure&rdquo; the losses that have occurred - large losses trigger circuit breakers, restart services, baseline resets, circuit breakers are lifted, and risk control is bypassed by its own restart mechanism. The correct approach is to persist the day&rsquo;s anchor point: no matter how many times it is restarted on the same day, the baseline remains unchanged. To summarize in one sentence:<strong>Risk control status is a state machine in the transaction day dimension, not a variable in the process dimension</strong>.</p>
+<p>Why it matters: There are two failure modes of risk control systems - false negatives (failure to melt when it should) and false positives (failure to melt when not supposed). Money is lost due to omissions, and trust is lost due to false positives: Risk controls with many false positives will be turned off by the holder personally, which means there is no risk control. Therefore, the acceptance criteria for risk control projects are not only &ldquo;can be stopped&rdquo;, but also &ldquo;the false alarm rate can be measured and converged&rdquo;. Shadow profit and loss is the test bed for false alarm rates.</p>
+<h3 id="project-confirmation-4">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-4" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The daily loss circuit breaker of RMS had continued to falsely report, and the root cause was found to be very simple: every time it was restarted, the anchor would be reset to <code>daily_start_nav</code>, so the memory of &ldquo;how much has been lost today&rdquo; was restarted and cleared, and the circuit breaker baseline drifted. The method of repair is to make the anchor point of the day permanent, so that the baseline will remain unchanged no matter how many times you restart it on the same day. This incident turned the above sentence &ldquo;Risk control status is a state machine in the trading day dimension&rdquo; into a hard rule in the project. Another implementation in the same period is shadow profit and loss: the signal first uses the shadow ledger to calculate the profit and loss, and then compares it with the real offer before increasing the volume - it allows the calibration of the risk control threshold to occur during a period when there is no real money, and the false alarm rate can be measured during the shadow period, instead of using real offer funds as a test bed.</p>
+</blockquote>
+<figure><svg viewBox="0 0 640 320" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <text x="117" y="52" font-size="12" text-anchor="middle" fill="var(--fg2)">订单发出前</text>
+  <text x="332" y="52" font-size="12" text-anchor="middle" fill="var(--fg2)">持仓期间</text>
+  <text x="535" y="52" font-size="12" text-anchor="middle" fill="var(--fg2)">收盘后</text>
+  <rect x="30" y="64" width="175" height="76" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="44" y="94" font-size="14" font-weight="bold" fill="var(--fg)">① 事前预检查</text>
+  <text x="44" y="116" font-size="12" fill="var(--fg2)">纯规则·零模型·微秒级</text>
+  <rect x="245" y="64" width="175" height="76" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="259" y="94" font-size="14" font-weight="bold" fill="var(--fg)">② 事中熔断</text>
+  <text x="259" y="116" font-size="12" fill="var(--fg2)">持仓期连续监测·有状态</text>
+  <rect x="460" y="64" width="150" height="76" rx="8" fill="var(--bg2)" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="472" y="94" font-size="14" font-weight="bold" fill="var(--fg)">③ 事后审计</text>
+  <text x="472" y="116" font-size="12" fill="var(--fg2)">对账·扫描·阈值标定</text>
+  <line x1="205" y1="102" x2="237" y2="102" stroke="var(--border)" stroke-width="2"/>
+  <polygon points="245,102 237,98 237,106" fill="var(--border)"/>
+  <line x1="420" y1="102" x2="452" y2="102" stroke="var(--border)" stroke-width="2"/>
+  <polygon points="460,102 452,98 452,106" fill="var(--border)"/>
+  <line x1="117" y1="140" x2="117" y2="164" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="332" y1="140" x2="332" y2="164" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="535" y1="140" x2="535" y2="164" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="30" y="164" width="175" height="56" rx="8" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="44" y="186" font-size="12" font-weight="bold" fill="var(--fg)">仓位闸门前置（引 5.4）</text>
+  <text x="44" y="206" font-size="12" fill="var(--fg2)">超限订单根本不生成</text>
+  <rect x="240" y="164" width="185" height="76" rx="8" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="259" y="186" font-size="12" font-weight="bold" fill="var(--fg)">熔断重锚事故</text>
+  <text x="259" y="206" font-size="12" fill="var(--fg2)">重启重锚 daily_start_nav</text>
+  <text x="259" y="226" font-size="12" fill="var(--fg2)">当日锚点必须持久化</text>
+  <rect x="460" y="164" width="150" height="76" rx="8" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="472" y="186" font-size="12" font-weight="bold" fill="var(--fg)">影子盈亏</text>
+  <text x="472" y="206" font-size="12" fill="var(--fg2)">阈值校准在影子期完成</text>
+  <text x="472" y="226" font-size="12" fill="var(--fg2)">不用实盘当测试床</text>
+  <path d="M535 240 V286 H22 V110" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <polygon points="30,110 22,106 22,114" fill="var(--border)"/>
+  <text x="300" y="304" font-size="12" text-anchor="middle" fill="var(--fg2)">审计反哺前两道闸：标定阈值，误报率可测、可收敛</text>
+</svg><figcaption>图 6.5-1 风控三道闸横向流程：事前预检查（订单发出前，纯规则）→ 事中熔断（当日锚点持久化，防重启重锚漂移）→ 事后审计（影子盈亏校准阈值）；审计数据反哺前两道闸</figcaption></figure>
+<h3 id="functional-verification-4">Functional verification<a class="td-heading-self-link" href="#functional-verification-4" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at what is blocked by the three wind control gates.</p>
+<p><strong>Entrance</strong>: Trading → Risk Control Center → Dashboard/Configuration Log; Simulated Trading → Order; Settings → Configuration Center</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the risk control center and look at the records of pre-inspection, circuit breaker during the event, and post-event audit.</li>
+<li>Go to the order list to see the blocked orders and the reasons.</li>
+<li>Go back to the configuration center to confirm the rule threshold; risk control without threshold is just a slogan.</li>
+</ol>
+<p><strong>What to look at</strong>: pre-check results, circuit breaker status, interception reasons, audit logs, threshold configuration; all three gates are indispensable.</p>
+<p><strong>Boundary</strong>: Risk control is not about predicting the market, it is about limiting the consequences of mistakes; don’t close the entire gate just because of one wrong block.</p>
+<h3 id="references-4">References<a class="td-heading-self-link" href="#references-4" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Inside the Black Box&rdquo; (Rishi Narang, 2009) - an industrial description of the three gates of organizational risk control.</li>
+<li>&ldquo;Trading Risk&rdquo; (Kenneth Grant, 2004) - The practice of risk budgeting and circuit breaker threshold setting at the portfolio level.</li>
+<li>&ldquo;Release It!&rdquo; (Michael Nygard, 2007) - The original classic of circuit breaker and stability mode, the fuse gate has the same origin as the &ldquo;test bed first&rdquo; operation and maintenance methodology.</li>
+</ul>
+<h3 id="self-test-4">Self-test<a class="td-heading-self-link" href="#self-test-4" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the three gates? What are the characteristics of each?</li>
+<li>What is the root cause pattern of daily loss circuit breaker false alarms? What is the universal lesson in one sentence?</li>
+<li>What are the two failure modes of risk control systems? What kind of loss of trust?</li>
+<li>What is the role of shadow profit and loss in risk control projects?</li>
+</ol>
+<details><summary>View answer</summary>
+<ol>
+<li>Pre-inspection (pure rules, pre-order, microsecond level), circuit breaker during the event (continuous monitoring during position holding, stateful), post-event audit (closing reconciliation review, calibrating thresholds for the first two gates).</li>
+<li>Each restart re-anchors the starting net value of the day, and restarts to &ldquo;cure&rdquo; the losses and benchmark drift that have occurred; general lesson: the risk control state is a state machine in the trading day dimension, not a variable in the process dimension, and the anchor point must be persistent.</li>
+<li>False negatives (loss of money) and false positives (loss of trust); risk controls with many false positives will be turned off by hand, which means there is no risk control.</li>
+<li>Test bed for false alarm rate and threshold calibration: The signal first goes through the shadow ledger, and the risk control rules are calibrated during the shadow period before the volume is released. There is no need for real funds to be used as a test bed.</li>
+</ol>
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Apply the conclusion of &ldquo;the day&rsquo;s anchor point must be persistent&rdquo; to the &ldquo;counter of the number of consecutive losses fuse&rdquo; - should it be cleared to zero after restarting?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: It should not be cleared - the same iron law: the risk control state is a state machine in the trading day dimension, not a variable in the process dimension; the counter must be persistent like the daily anchor point, and the count will not change no matter how many times it is restarted on the same day, otherwise restarting will also "cure" the continuous loss that has occurred and bypass the circuit breaker. The most common mistake: thinking that only the amount anchor needs to be persisted, placing the transaction counter in the memory, and counting consecutive losses from zero after restarting. Recommended training: m6.5.
+</details>
 
 	<div class="td-page-end">
   
@@ -613,11 +1048,11 @@
 </section>
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="Previous / Next">
-  <a class="td-pager__link td-pager__link--prev" href="/data-analysis-notes/en/docs/m5/"
+  <a class="td-pager__link td-pager__link--prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/"
     aria-label="Previous - 05 Portfolio" title="05 Portfolio" data-td-pager-prev>
     <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">05 Portfolio</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/data-analysis-notes/en/docs/m7/"
+  <a class="td-pager__link td-pager__link--next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/"
     aria-label="Next - 07 Machine Learning" title="07 Machine Learning" data-td-pager-next>
     <span class="td-pager__title" dir="auto">07 Machine Learning</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
@@ -653,8 +1088,11 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#overview">English overview</a></li>
-    <li><a href="#coverage">What it covers</a></li>
+    <li><a href="#61-organizational-stratification-vs-reference-projects-9-modules">6.1 Organizational Stratification vs Reference Project’s 9 Modules</a></li>
+    <li><a href="#62-data-pipeline-and-point-in-time-data">6.2 Data pipeline and point-in-time data</a></li>
+    <li><a href="#63-scheduling-and-guarding">6.3 Scheduling and guarding</a></li>
+    <li><a href="#64-execution-system">6.4 Execution system</a></li>
+    <li><a href="#65-three-gates-of-wind-control-system">6.5 Three gates of wind control system</a></li>
   </ul>
 </nav>
   </div>
@@ -679,14 +1117,14 @@
   </span><span class="td-footer__all_rights_reserved">All Rights Reserved</span></div>
   <div class="td-shell-footline__right">
     <div class="td-language-selector td-language-selector--menu td-shell-footline__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m6/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m6/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m6/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m6/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -700,9 +1138,9 @@
   </button>
   <ul class="td-version-menu__list"><li>
           <a class="dropdown-item active" aria-current="page"
-            href="/data-analysis-notes/en/docs/m6/">v1.1</a></li><li>
+            href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/">v1.1</a></li><li>
           <a class="dropdown-item"
-            href="/data-analysis-notes/v1.0/en/docs/m6/">v1.0</a></li>
+            href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m6/">v1.0</a></li>
   </ul>
 </div>
 
@@ -951,13 +1389,13 @@
   </div>
 </footer>
     </div>
-    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/data-analysis-notes/en/docs/m6/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m6/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/data-analysis-notes/en/docs/m6/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m6.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m6.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+6+%E2%80%94+Trading+System+Architecture"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/data-analysis-notes/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/data-analysis-notes/docs/m6/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/data-analysis-notes/en/docs/m6/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/data-analysis-notes/en/docs/m6/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/data-analysis-notes/v1.0/en/docs/m6/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""},{"available":true,"description":"Copy v1.1 link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_version_link","keywords":["Copy v1.1 link","Copy link","v1.1","version","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy v1.1 link","url":"https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m6/"}],"commands":[],"home":"/data-analysis-notes/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/en/docs/m6/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m6/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/en/docs/m6/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m6.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m6.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+6+%E2%80%94+Trading+System+Architecture"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/docs/m6/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/en/docs/m6/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/en/docs/m6/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/v1.0/en/docs/m6/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""}],"commands":[],"home":"/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
 
-<script src="/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/data-analysis-notes/" hidden><input type="checkbox" checked> Enable shortcuts</label>
-  <script src="/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
+  <script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
   <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/data-analysis-notes/offline-search-index.en.bb0231c91964b14a05b4a6ddba0b6a6a.json"
+     data-td-index-src="https://fadewalk.github.io/data-analysis-notes/offline-search-index.en.9d0f47a54d27c5b8d790b509e5b02508.json"
      data-td-max-results="10"
      data-td-t-empty="No results found"
      data-td-t-loading="Loading search index…"
@@ -1052,6 +1490,6 @@
     </div>
   </div>
 </div>
-<script src="/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/data-analysis-notes/en/docs/m6/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/data-analysis-notes/docs/m6/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/data-analysis-notes/v1.0/docs/m6/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/data-analysis-notes/v1.0/en/docs/m6/","version":"v1.0"}]}</script><script src="/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/en/docs/m6/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/docs/m6/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/v1.0/docs/m6/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/v1.0/en/docs/m6/","version":"v1.0"}]}</script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
   </body>
 </html>

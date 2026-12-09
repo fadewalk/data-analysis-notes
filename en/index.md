@@ -1,9 +1,9 @@
-# Quant Handbook
+# Data Analysis Handbook
 
-LLMS index: [llms.txt](/data-analysis-notes/en/llms.txt)
+LLMS index: [llms.txt](/en/llms.txt)
 
 ---
 
 Section pages:
 
-- [Course](/data-analysis-notes/en/docs/): English guide to the Chinese-first quant research handbook.
+- [Course](/en/docs/): English guide to the Chinese-first data analysis handbook.

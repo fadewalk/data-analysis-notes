@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ A good strategy can still be destroyed by a bad position. This module is about t
 - Volatility targeting and position limits.
 - Turning sizing rules into code-level checks.
 
-The Chinese full text is authoritative: [模块 5｜组合与仓位](/data-analysis-notes/v1.0/docs/m5/).
+The Chinese full text is authoritative: [模块 5｜组合与仓位](/v1.0/docs/m5/).

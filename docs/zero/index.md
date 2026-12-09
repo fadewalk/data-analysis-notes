@@ -4,13 +4,13 @@
 
 ---
 
-LLMS 索引： [llms.txt](/data-analysis-notes/llms.txt)
+LLMS 索引： [llms.txt](/llms.txt)
 
 ---
 
 > 这一页是整门课的前置背景。你不需要金融学位，也不需要会写代码；只要跟着 10 个问题，把“股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统”这些词变成直觉。
 >
-> 读法：每个小节只记一句“它在回答什么问题”；公式看不懂先跳过，后面模块会展开。读完再进 [术语表](/data-analysis-notes/docs/m00/#术语与背景) 和模块 0。
+> 读法：每个小节只记一句“它在回答什么问题”；公式看不懂先跳过，后面模块会展开。读完再进 [术语表](/docs/m00/#术语与背景) 和模块 0。
 
 ## 从零开始的一条主线
 
@@ -187,7 +187,7 @@ LLMS 索引： [llms.txt](/data-analysis-notes/llms.txt)
 
 如果你完全零基础，按这个顺序走，不要从模块 7 机器学习开始：
 
-1. **第 0 步（1 天）**：这一页 + [术语表](/data-analysis-notes/docs/m00/#术语与背景)。只求知道每个词在说什么，不背定义。
+1. **第 0 步（1 天）**：这一页 + [术语表](/docs/m00/#术语与背景)。只求知道每个词在说什么，不背定义。
 2. **第 1 周**：模块 0 导论 + 模块 1 的 1.1~1.2。先建立“收益、复利、波动、回撤”的直觉。
 3. **第 2 周**：模块 1 的 1.3~1.4 + 模块 2 因子研究。先懂“什么叫显著、什么叫 alpha”。
 4. **第 3 周**：模块 3 回测科学 + 模块 4 绩效评估。先懂“回测为什么会骗人、怎么读净值”。
@@ -202,16 +202,16 @@ LLMS 索引： [llms.txt](/data-analysis-notes/llms.txt)
 
 反链：
 
-- [阅读路线](/data-analysis-notes/docs/)
-- [00 导论](/data-analysis-notes/docs/m0/)
-- [术语与功能地图](/data-analysis-notes/docs/m00/)
-- [01 统计地基](/data-analysis-notes/docs/m1/)
-- [10 心态与路线](/data-analysis-notes/docs/m10/)
-- [02 因子研究](/data-analysis-notes/docs/m2/)
-- [03 回测科学](/data-analysis-notes/docs/m3/)
-- [04 绩效评估](/data-analysis-notes/docs/m4/)
-- [05 组合与仓位](/data-analysis-notes/docs/m5/)
-- [06 交易系统](/data-analysis-notes/docs/m6/)
-- [07 机器学习](/data-analysis-notes/docs/m7/)
-- [08 研究工程](/data-analysis-notes/docs/m8/)
-- [09 微观结构](/data-analysis-notes/docs/m9/)
+- [阅读路线](/docs/)
+- [00 导论](/docs/m0/)
+- [术语与功能地图](/docs/m00/)
+- [01 统计地基](/docs/m1/)
+- [10 心态与路线](/docs/m10/)
+- [02 因子研究](/docs/m2/)
+- [03 回测科学](/docs/m3/)
+- [04 绩效评估](/docs/m4/)
+- [05 组合与仓位](/docs/m5/)
+- [06 交易系统](/docs/m6/)
+- [07 机器学习](/docs/m7/)
+- [08 研究工程](/docs/m8/)
+- [09 微观结构](/docs/m9/)

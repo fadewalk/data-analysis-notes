@@ -1,8 +1,8 @@
 <!doctype html>
-<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m9" data-td-version-html="/data-analysis-notes/en/docs/m9/" data-td-theme-init>
+<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m9" data-td-version-html="/en/docs/m9/" data-td-theme-init>
   <head>
     <meta charset="utf-8">
-<meta name="oink-compare-page" content="/data-analysis-notes/en/docs/m9/">
+<meta name="oink-compare-page" content="/en/docs/m9/">
 <script>
   (function () {
     try {
@@ -107,11 +107,11 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/index.md">
 
-<link rel="prev" href="/data-analysis-notes/en/docs/m8/">
-<link rel="next" href="/data-analysis-notes/en/docs/m10/"><meta name="robots" content="index, follow">
+<link rel="prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/">
+<link rel="next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/"><meta name="robots" content="index, follow">
 
 
-<title>Module 9 — Market Microstructure and A-shares | Quant Handbook</title>
+<title>Module 9 — Market Microstructure and A-shares | Data Analysis Handbook</title>
 <meta name="description" content="Order books and liquidity, A-share constraints, a full factor falsification, and compliance red lines.">
 <link rel="canonical" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/">
 <link rel="alternate" hreflang="zh-CN" href="https://fadewalk.github.io/data-analysis-notes/docs/m9/">
@@ -119,23 +119,23 @@
 <link rel="alternate" hreflang="x-default" href="https://fadewalk.github.io/data-analysis-notes/docs/m9/">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/">
-	<meta property="og:site_name" content="Quant Handbook">
+	<meta property="og:site_name" content="Data Analysis Handbook">
 	<meta property="og:title" content="Module 9 — Market Microstructure and A-shares">
 	<meta property="og:description" content="Order books and liquidity, A-share constraints, a full factor falsification, and compliance red lines.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
 		<meta property="article:modified_time" content="2026-12-09T03:10:15+08:00">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"Order books and liquidity, A-share constraints, a full factor falsification, and compliance red lines.","headline":"Module 9 — Market Microstructure and A-shares","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Quant Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m9/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m9/","name":"09 Microstructure","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"Order books and liquidity, A-share constraints, a full factor falsification, and compliance red lines.","headline":"Module 9 — Market Microstructure and A-shares","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Data Analysis Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m9/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m9/","name":"09 Microstructure","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Module 9 — Market Microstructure and A-shares">
 	<meta name="twitter:description" content="Order books and liquidity, A-share constraints, a full factor falsification, and compliance red lines.">
-<link rel="preload" href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
-    <template data-td-compare-style><link href="/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
+<link rel="preload" href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
+    <template data-td-compare-style><link href="https://fadewalk.github.io/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
     </template>
     <script>
       if (window.OinkComparePane) {
@@ -145,7 +145,7 @@
         slot.before(sheet);
       }
     </script>
-    <link href="/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
+    <link href="https://fadewalk.github.io/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
 <script>
   (function () {
     if (window.OinkComparePane) return;
@@ -186,10 +186,10 @@
 <header class="td-site-header d-print-none" data-td-header>
   <div class="td-site-container">
     <nav class="td-site-nav" aria-label="Main navigation">
-      <a href="/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
-         aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
-        <span class="td-nav-title">Quant Handbook</span>
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
+         aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">Data Analysis Handbook</span>
       </a><div class="td-nav-links td-nav-menu-zone">
         <div class="td-nav-overflow" data-td-nav-overflow hidden>
           <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
@@ -205,14 +205,14 @@
         </button>
         
           <div class="td-language-selector td-language-selector--menu td-nav-util td-site-nav__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m9/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m9/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m9/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m9/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -224,8 +224,8 @@
             title="Version" aria-label="Version" aria-expanded="false"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i></button>
           <div class="td-nav-hover-menu__pop" role="group" aria-label="Version">
             <div class="td-nav-hover-menu__scroll">
-              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="/data-analysis-notes/en/docs/m9/">v1.1</a>
-              <a class="td-nav-hover-menu__option" href="/data-analysis-notes/v1.0/en/docs/m9/">v1.0</a>
+              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/">v1.1</a>
+              <a class="td-nav-hover-menu__option" href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m9/">v1.0</a>
             </div>
           </div>
         </div><div class="td-appearance td-nav-appearance" data-td-appearance>
@@ -337,9 +337,9 @@
   <div class="td-shell-sidebar__panel">
   <div class="td-shell-sidebar__header">
     <div class="td-shell-sidebar__brand-row">
-      <a class="td-shell-sidebar__brand" href="/data-analysis-notes/en/" aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
-        <span class="td-shell-wordmark">Quant Handbook</span>
+      <a class="td-shell-sidebar__brand" href="https://fadewalk.github.io/data-analysis-notes/en/" aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">Data Analysis Handbook</span>
       </a>
       <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
         title="Search…" aria-label="Search…"
@@ -362,127 +362,127 @@
   <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
     <div id="td-sidebar-menu" class="td-shell-tree-wrap">
   <nav class="td-shell-tree" id="td-section-nav" aria-label="Section navigation"
-      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/data-analysis-notes/en/docs/">
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/en/docs/">
     <ul class="td-shell-tree__list td-shell-tree__list--0">
       <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
-      id="m-data-analysis-notesendocs-li">
+      id="m-endocs-li">
     <div class="td-shell-tree__row td-shell-tree__row--root">
-      <a href="/data-analysis-notes/en/docs/" title="Course"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/" title="Course"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocs"><span>Course</span></a>
+        id="m-endocs"><span>Course</span></a>
       
-    </div><div id="m-data-analysis-notesendocs-children" class="td-shell-tree__children td-shell-tree__children--static">
+    </div><div id="m-endocs-children" class="td-shell-tree__children td-shell-tree__children--static">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocszero-li">
+      id="m-endocszero-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocszero"><span>Start from Zero</span></a>
+        id="m-endocszero"><span>Start from Zero</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm00-li">
+      id="m-endocsm00-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm00"><span>Terms and Map</span></a>
+        id="m-endocsm00"><span>Terms and Map</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm0-li">
+      id="m-endocsm0-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm0"><span>00 Introduction</span></a>
+        id="m-endocsm0"><span>00 Introduction</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm1-li">
+      id="m-endocsm1-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/" title="Module 1 — Statistical Foundations"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm1"><span>01 Statistical Foundations</span></a>
+        id="m-endocsm1"><span>01 Statistical Foundations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm2-li">
+      id="m-endocsm2-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm2"><span>02 Factor Research</span></a>
+        id="m-endocsm2"><span>02 Factor Research</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm3-li">
+      id="m-endocsm3-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm3"><span>03 Backtesting</span></a>
+        id="m-endocsm3"><span>03 Backtesting</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm4-li">
+      id="m-endocsm4-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm4"><span>04 Performance</span></a>
+        id="m-endocsm4"><span>04 Performance</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm5-li">
+      id="m-endocsm5-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm5"><span>05 Portfolio</span></a>
+        id="m-endocsm5"><span>05 Portfolio</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm6-li">
+      id="m-endocsm6-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm6"><span>06 Trading Systems</span></a>
+        id="m-endocsm6"><span>06 Trading Systems</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm7-li">
+      id="m-endocsm7-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm7"><span>07 Machine Learning</span></a>
+        id="m-endocsm7"><span>07 Machine Learning</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm8-li">
+      id="m-endocsm8-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm8"><span>08 Research Engineering</span></a>
+        id="m-endocsm8"><span>08 Research Engineering</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-data-analysis-notesendocsm9-li">
+      id="m-endocsm9-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/data-analysis-notes/en/docs/m9/" aria-current="page" title="Module 9 — Market Microstructure and A-shares"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/" aria-current="page" title="Module 9 — Market Microstructure and A-shares"
         class="td-shell-tree__link active"
-        id="m-data-analysis-notesendocsm9"><span>09 Microstructure</span></a>
+        id="m-endocsm9"><span>09 Microstructure</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm10-li">
+      id="m-endocsm10-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm10"><span>10 Expectations</span></a>
+        id="m-endocsm10"><span>10 Expectations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocslab-li">
+      id="m-endocslab-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocslab"><span>Capstone Lab</span></a>
+        id="m-endocslab"><span>Capstone Lab</span></a>
       
     </div>
   </li></ul>
@@ -509,7 +509,7 @@
             <template data-td-language-suggest="zh-CN"><aside class="td-page-notice td-language-suggest" lang="zh-CN" dir="ltr" aria-label="语言建议">
   <i class="fa-solid fa-language" aria-hidden="true"></i>
   <div data-nosnippet><span>此页面也有简体中文版本。</span>
-    <a href="/data-analysis-notes/docs/m9/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
+    <a href="https://fadewalk.github.io/data-analysis-notes/docs/m9/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
   <button type="button" data-td-language-close aria-label="关闭语言建议"><span aria-hidden="true">×</span></button>
 </aside></template><script>(function(e){"use strict";const t=e.document;if(e.OinkLanguagePreference||e.top!==e||t.documentElement.hasAttribute("data-td-compare-pane"))return;const s="td-language-suggest",u=365*24*60*60*1e3,n=new Map;function i(e){if(typeof e!="string"||!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(e))return"";try{const n=typeof Intl!="undefined"&&Intl.getCanonicalLocales?Intl.getCanonicalLocales(e)[0]:e,t=n.toLowerCase().split(/-[a-z0-9]-/)[0];return t.split("-")[0]==="und"?"":t}catch{return""}}function r(t){return n.has(t)?n.get(t):e.localStorage.getItem(t)}function o(t,s){try{s===null?e.localStorage.removeItem(t):e.localStorage.setItem(t,s),n.delete(t)}catch{n.set(t,s)}}function c(e){const t=Date.now()-e;return Number.isFinite(e)&&e>0&&t>=0&&t<u}function h(){const e=r(s);if(!e)return"";try{const t=JSON.parse(e);return t&&c(t.at)?i(t.lang):""}catch{return""}}function a(e){return s+".dismissed."+e}function m(e){return c(Number(r(a(e))))}function l(e){const n=i(e);if(!n)return;o(a(n),null),o(s,JSON.stringify({lang:n,at:Date.now()})),t.dispatchEvent(new Event("td:language-choice"))}function f(e){o(a(e),String(Date.now()))}e.OinkLanguagePreference={tag:i,choice:h,dismissed:m,choose:l,dismiss:f,key:s},t.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;const t=e.target.closest&&e.target.closest("[data-td-language-action], .td-language-selector a[hreflang], button[data-td-language-current]");t&&!t.closest(".td-compare__menu")&&l(t.hreflang||t.lang)});function d(){for(const n of t.querySelectorAll('.td-language-selector span.td-language-selector__item[aria-current="page"]')){const e=t.createElement("button");e.type="button",e.className=n.className,e.lang=n.lang,e.dir=n.dir,e.setAttribute("aria-current","page"),e.setAttribute("data-td-language-current",""),e.textContent=n.textContent,n.replaceWith(e)}}t.readyState==="loading"?t.addEventListener("DOMContentLoaded",d,{once:!0}):d()})(window),function(e){"use strict";const t=e.OinkLanguagePreference;if(!t)return;const o=e.document,u=o.currentScript,r=Array.from(u.parentElement.querySelectorAll(":scope > template[data-td-language-suggest]"));function d(e){const n=t.tag(e);if(!n)return null;let s="";return typeof Intl!="undefined"&&Intl.Locale&&Intl.Locale.prototype.maximize&&(s=new Intl.Locale(n).maximize().script||""),{tag:n,primary:n.split("-")[0],script:s}}const a=[o.documentElement.lang,...r.map(e=>e.dataset.tdLanguageSuggest)].map(d),l=a[0];if(!l)return;function h(e){let t=null;for(const i of e){const n=d(i);if(!n)continue;const s=a.filter(e=>e&&e.primary===n.primary),r=s.find(e=>e.tag===n.tag),o=r||n.script&&s.find(e=>e.script===n.script);if(o)return o;!t&&s.length&&(t=s[0])}return t}function c(){try{const n=e.navigator,o=n.languages&&n.languages.length?n.languages:[n.language],s=h([t.choice(),...o]);if(s&&s!==l&&!t.dismissed(s.tag))return s}catch{}return null}const s=c();if(!s)return;const m=r[a.indexOf(s)-1],n=m.content.firstElementChild.cloneNode(!0);n.querySelector("[data-td-language-close]").addEventListener("click",function(e){t.dismiss(s.tag),n.remove(),e.detail===0&&o.getElementById("td-main-content")?.focus({preventScroll:!0})}),u.before(n);function i(){n.isConnected&&c()!==s&&n.remove()}o.addEventListener("td:language-choice",i),e.addEventListener("pageshow",e=>{e.persisted&&i()}),e.addEventListener("storage",e=>{(e.key===null||e.key===t.key||e.key.startsWith(t.key+".dismissed."))&&i()})}(window)</script>
             
@@ -517,7 +517,7 @@
   <nav aria-label="Breadcrumb" class="td-breadcrumbs">
   <ol class="breadcrumb">
       <li class="breadcrumb-item">
-        <a href="/data-analysis-notes/en/docs/">Course</a></li>
+        <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/">Course</a></li>
       <li class="breadcrumb-item active" aria-current="page">
         09 Microstructure</li>
   </ol>
@@ -531,7 +531,7 @@
 <span class="visually-hidden" role="status" data-td-compare-error></span><div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
   data-td-t-copied="Markdown copied" data-td-t-copy-error="Could not copy Markdown">
   <div class="td-page-actions__group">
-    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m9/index.md"
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/index.md"
       title="Copy Markdown" aria-label="Copy Markdown">
       <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
       <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
@@ -543,14 +543,10 @@
   </div>
   <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
     aria-label="Actions">
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m9/index.md">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/index.md">
       <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy Markdown</span>
     </button></li>
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_version_link" data-td-url="https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m9/"
-      data-td-t-copied="Link copied" data-td-t-copy-error="Could not copy the link">
-      <i class="fa-solid fa-link" aria-hidden="true"></i><span data-td-page-copy-label>Copy v1.1 link</span>
-    </button></li>
-    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/data-analysis-notes/en/docs/m9/index.md" target="_blank" rel="noopener">
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/index.md" target="_blank" rel="noopener">
       <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>View markdown</span>
     </a></li>
     <li><a class="td-page-actions__item" data-td-action="view_history" href="https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m9.en.md" target="_blank" rel="noopener">
@@ -566,7 +562,7 @@
     <li><a class="td-page-actions__item" data-td-action="create_issue" href="https://github.com/fadewalk/quant-course-src/issues/new?title=Module&#43;9&#43;%E2%80%94&#43;Market&#43;Microstructure&#43;and&#43;A-shares" target="_blank" rel="noopener">
       <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>Create docs issue</span>
     </a></li>
-    <li><a class="td-page-actions__item" data-td-action="print_section" href="/data-analysis-notes/en/_print/docs/">
+    <li><a class="td-page-actions__item" data-td-action="print_section" href="https://fadewalk.github.io/data-analysis-notes/en/_print/docs/">
       <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print entire section</span>
     </a></li>
   </ul>
@@ -583,20 +579,402 @@
 	<div class="lead">Order books and liquidity, A-share constraints, a full factor falsification, and compliance red lines.</div>
 	<header class="td-article-meta">
 		
-<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; less than a minute &nbsp;</p>
+<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; 25 minute read &nbsp;</p>
 </header>
-	<h2 id="overview">English overview<a class="td-heading-self-link" href="#overview" aria-label="Link to this heading"></a>
+	<blockquote>
+<p><strong>English edition.</strong> This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.</p>
+</blockquote>
+<blockquote>
+<p><strong>Pre-reading background (zero basics)</strong>: This chapter will use &ldquo;order book, spread, T+1&rdquo;. If you are not familiar with it yet, first read Sections 05 and 10 of <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/">Starting from Zero</a>. This chapter first answers a question:<strong>Why is the transaction based on the closing price in the backtest possible, but it may not be possible in reality?</strong></p>
+</blockquote>
+<p>The first eight modules default to &ldquo;the market is smooth&rdquo;: if the signal is established, the transaction will be completed, and the transaction price is the closing price. This module adds the final layer of reality - how order books and liquidity price your entry and exit (9.1), how A-share institutional constraints rewrite strategic conclusions and data pipelines (9.2), a complete falsification process of real factors (9.3), and personal quantification of compliance red lines (9.4).</p>
+<h2 id="91-order-book-and-liquidity-spread-is-the-price-of-liquidity">9.1 Order book and liquidity: spread is the price of liquidity<a class="td-heading-self-link" href="#91-order-book-and-liquidity-spread-is-the-price-of-liquidity" aria-label="Link to this heading"></a>
 </h2>
-<p>The first eight modules assume a smooth market: if a signal exists, it can be filled at the close. This module adds the real layer — order books, spreads, liquidity, T+1, price limits, and the compliance rules that constrain personal quant research in China.</p>
-<h2 id="coverage">What it covers<a class="td-heading-self-link" href="#coverage" aria-label="Link to this heading"></a>
-</h2>
+<h3 id="learning-objectives">learning objectives<a class="td-heading-self-link" href="#learning-objectives" aria-label="Link to this heading"></a>
+</h3>
 <ul>
-<li>Order books, bid-ask spread, and market impact.</li>
-<li>T+1, lot sizes, price limits, and short-sale constraints.</li>
-<li>A complete factor falsification in A-shares.</li>
-<li>Compliance red lines for personal researchers.</li>
+<li>Understand the three elements of the order book: bid and offer quotes, spread, and depth</li>
+<li>Establish intuition about &ldquo;spread = price of liquidity&rdquo; and market impact</li>
+<li>Master the least labor-intensive way to stress test the &ldquo;fill at closing price&rdquo; hypothesis</li>
+<li>Recognize the structural advantages of &ldquo;no capacity constraints&rdquo; for small personal funds</li>
 </ul>
-<p>The Chinese full text is authoritative: <a href="/data-analysis-notes/docs/m9/">模块 9｜微观结构与 A 股</a>.</p>
+<h3 id="text">text<a class="td-heading-self-link" href="#text" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> You want to buy 100,000 shares, but there are only 10,000 shares listed - your big order will push the price up. This chapter talks about the order book, bid-ask spread, order depth and market impact, and tells you how expensive the assumption of &ldquo;executing at the closing price&rdquo; is.</p>
+<p>The core of any exchange matching is the order book. Buy orders are queued from high to low, and sell orders are queued from low to high. The highest buying price is called bid, and the lowest selling price is called ask:</p>
+<div class="td-code td-code--untitled" id="td-code-76f379af-fence-0" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="5"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-76f379af-fence-0" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-76f379af-fence-0-viewport" data-td-code-viewport><pre tabindex="0"><code>bid = 10.02 (buy one price, pending order 500 lots)
+ask = 10.04 (sell one price, pending order 300 lots)
+mid    = (bid + ask) / 2 = 10.03
+spread = ask − bid = 0.02
+Relative spread s = (ask − bid) / mid ≈ 0.2%</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>Symbols: <code>bid</code> is the buying price, <code>ask</code> is the selling price, <code>mid</code> is the middle price, <code>spread</code> is the bid-ask spread, <code>s</code> is the relative spread (spread divided by mid, converted into a percentage); 1 lot of A shares = 100 shares, 500 lots is 50,000 shares. The 0.2% here is the magnitude of the spread cost to be paid once for &ldquo;buy now, sell immediately&rdquo; - the round trip is about 0.4%, not counting commissions and stamp duties.</p>
+<p><strong>spread is the price of liquidity.</strong> If you want to &ldquo;execute immediately&rdquo; (market order takes the opponent&rsquo;s order), you have to pay the spread; if you are willing to &ldquo;queue the order&rdquo; (limit order), you can save the spread, but you have to bear the risk of non-execution and adverse selection - your limit order is most likely to be executed by &ldquo;people who know the news&rdquo;. For stocks with good liquidity, this &ldquo;ticket for immediate transaction&rdquo; is cheap; for stocks with poor liquidity, the ticket is so expensive that it can eat up all expected returns.</p>
+<p>Depth determines market impact. If you buy 100 shares, 300 lots of sell one is enough, and the transaction price is ask; if you buy 1 million shares, you will suffer from sell one all the way to sell five or even deeper, and the average transaction price is significantly higher than the ask when the order is placed - this is a market impact. The famous square root approximation in engineering:</p>
+<div class="td-code td-code--untitled" id="td-code-76f379af-fence-1" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-76f379af-fence-1" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-76f379af-fence-1-viewport" data-td-code-viewport><pre tabindex="0"><code>impact ≈ k · σ · √(Q / ADV)</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>Q</code> is the order volume, <code>ADV</code> is the average daily turnover (or trading volume), <code>σ</code> is the daily volatility, and <code>k</code> is the experience coefficient. The units must be aligned: <code>Q</code> and <code>ADV</code> either use the number of shares or the amount, not one yuan per share; <code>σ</code> use decimals (2% is written as 0.02). <code>k</code> is a dimensionless experience coefficient. The common magnitude of stock impact is about 0.1~1 - different markets and different calibers vary greatly. In backtesting, you should infer from your own transaction data and do not copy it. Calculation example: <code>σ=2%</code>, <code>Q/ADV=1%</code>, take <code>k=0.5</code>, then <code>impact ≈ 0.5×0.02×√0.01 = 0.5×0.02×0.1 = 0.001 = 0.1%</code>, that is, the average impact of this transaction is about 10 basis points. The meaning of the square root: The impact grows much slower with scale than linearly - when the volume is amplified by 10 times, the impact is amplified by about 3 times; but it also means that any large funds cannot enter and exit for free small illiquid tickets.</p>
+<p>Why this is fatal for backtesting: The backtesting engine trades at the closing price, implying the assumption of &ldquo;zero spread, zero impact&rdquo;. The most labor-saving stress test is to move the transaction price in the unfavorable direction by half the spread (buying is based on ask, selling is based on bid) and running it again to see how much Sharpe attenuation is. Large attenuation means that your &ldquo;income&rdquo; originally lives in the gaps in the microstructure and cannot be replicated in the real market.</p>
+<p>The last lesson is the most counter-intuitive advantage of individual investors:<strong>Small funds have no capacity constraints.</strong> Once the scale of an institution&rsquo;s strategy is so large that impact costs erode returns, the capacity must be limited; your hundreds of thousands of funds are noise to the ADV of most A-share targets, and you can freely enter and exit small and medium-sized caps that institutions dare not touch. This is the foreshadowing of the m10.1 organization vs. individual strengths and weaknesses table, and is also the structural footing of individual play styles.</p>
+<h3 id="project-confirmation">Project confirmation<a class="td-heading-self-link" href="#project-confirmation" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The simulation disk matchmaking layer of the reference project has paid tuition in this course: the &ldquo;frozen tickbuffer false slippage accident&rdquo; detailed in m3.4 - once the assumptions about the transaction price in the matchmaking process deviate, the entire performance evaluation chain will be distorted, and the project has three lines of defense against slippage. The lesson is the same as the formula in this section: any link (spread, impact, slippage) that is &ldquo;free by default&rdquo; by the model will become a certain cost in the real market. The only difference is who discovers it first.</p>
+</blockquote>
+<figure><svg viewBox="0 0 640 300" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+  <text x="320" y="32" font-size="14" fill="var(--fg)" text-anchor="middle">spread = 流动性的价格</text>
+  <rect x="340" y="52" width="188" height="22" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="346" y="67" font-size="12" fill="var(--fg)">1100 手</text>
+  <text x="534" y="67" font-size="12" fill="var(--fg2)">10.06</text>
+  <rect x="340" y="80" width="120" height="22" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="346" y="95" font-size="12" fill="var(--fg)">700 手</text>
+  <text x="466" y="95" font-size="12" fill="var(--fg2)">10.05</text>
+  <rect x="340" y="108" width="51" height="22" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="346" y="123" font-size="12" fill="var(--fg)">300 手</text>
+  <text x="397" y="123" font-size="12" fill="var(--fg2)">10.04</text>
+  <line x1="30" y1="153" x2="160" y2="153" stroke="var(--border)" stroke-width="1.5"/>
+  <line x1="460" y1="153" x2="610" y2="153" stroke="var(--border)" stroke-width="1.5"/>
+  <text x="606" y="147" font-size="12" fill="var(--fg2)" text-anchor="end">mid = 10.03</text>
+  <line x1="320" y1="132" x2="320" y2="168" stroke="var(--accent)" stroke-width="1.5"/>
+  <line x1="314" y1="132" x2="326" y2="132" stroke="var(--accent)" stroke-width="1.5"/>
+  <line x1="314" y1="168" x2="326" y2="168" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="308" y="154" font-size="12" fill="var(--accent)" text-anchor="end">spread = 0.02（≈0.2%）</text>
+  <rect x="214" y="170" width="86" height="22" fill="var(--ok)" fill-opacity="0.18" stroke="var(--ok)" stroke-width="1.5"/>
+  <text x="208" y="185" font-size="12" fill="var(--fg2)" text-anchor="end">10.02</text>
+  <text x="294" y="185" font-size="12" fill="var(--fg)" text-anchor="end">500 手</text>
+  <rect x="146" y="198" width="154" height="22" fill="var(--ok)" fill-opacity="0.18" stroke="var(--ok)" stroke-width="1.5"/>
+  <text x="140" y="213" font-size="12" fill="var(--fg2)" text-anchor="end">10.01</text>
+  <text x="294" y="213" font-size="12" fill="var(--fg)" text-anchor="end">900 手</text>
+  <rect x="62" y="226" width="238" height="22" fill="var(--ok)" fill-opacity="0.18" stroke="var(--ok)" stroke-width="1.5"/>
+  <text x="56" y="241" font-size="12" fill="var(--fg2)" text-anchor="end">10.00</text>
+  <text x="294" y="241" font-size="12" fill="var(--fg)" text-anchor="end">1400 手</text>
+  <rect x="40" y="265" width="14" height="14" rx="4" fill="var(--ok)" fill-opacity="0.18" stroke="var(--ok)" stroke-width="1.5"/>
+  <text x="62" y="276" font-size="12" fill="var(--fg)">买单深度（bid，挂单排队）</text>
+  <rect x="250" y="265" width="14" height="14" rx="4" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="272" y="276" font-size="12" fill="var(--fg)">卖单深度（ask）</text>
+  <text x="390" y="276" font-size="12" fill="var(--fg2)">深度越长，市场冲击越小</text>
+</svg><figcaption>图 9.1-1 订单簿深度示意：bid 10.02（挂单 500 手）/ ask 10.04（挂单 300 手），spread = 0.02 ≈ 0.2%——spread 就是"立刻成交"的价格，深度越长冲击越小</figcaption></figure>
+<h3 id="functional-verification">Functional verification<a class="td-heading-self-link" href="#functional-verification" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Estimating liquidity costs from the perspective of transaction spread and activity</p>
+<p><strong>Entrance</strong>: Market → Market Data Center → Market Panorama/Dragon and Tiger List; Trading → Simulated Trading → Signals and Transactions</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the market panorama and see the turnover, turnover and trading activity.</li>
+<li>Go to simulated trading signals and transactions, and randomly check the difference between the transaction price and the signal price.</li>
+<li>For low-liquidity targets, estimate the one-time entry and exit costs according to the spread logic in the text; if there is no L2 page, just estimate it from the side.</li>
+</ol>
+<p><strong>What to look at</strong>: Transaction spread, turnover, turnover, activity; the reference project does not have an L2 order book page.</p>
+<p><strong>Boundary</strong>: Don’t pretend to be able to see the market depth; spread can only be estimated from transaction and public data.</p>
+<h3 id="references">References<a class="td-heading-self-link" href="#references" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Corwin &amp; Schultz, &ldquo;A Simple Way to Estimate Bid-Ask Spreads from Daily High and Low Prices&rdquo;, Journal of Finance, 2012 — The classic method of estimating spreads from daily high and low prices, the source of the functional verification in this section</li>
+<li><a href="https://github.com/vnpy/vnpy">vnpy</a> — Domestic open source event-driven trading framework, reference implementation of order book, slippage and matching modeling</li>
+<li><a href="https://github.com/microsoft/qlib">microsoft/qlib</a> — Microsoft open source quantitative platform, including engineering examples of transaction costs and execution layers</li>
+</ul>
+<h3 id="self-test">Self-test<a class="td-heading-self-link" href="#self-test" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What is the economic meaning of spread?</li>
+</ol>
+<details><summary>View answer</summary>
+It is the price of "immediate transaction": market order pays spread in exchange for immediacy, limit order saves spread but bears the risk of non-execution and adverse selection. The worse the liquidity, the more expensive the tickets.
+</details>
+<ol start="2">
+<li>What does the square root shock model say?</li>
+</ol>
+<details><summary>View answer</summary>
+impact ≈ k·σ·√(Q/ADV): ​​The impact grows with the square root of the scale (10 times the volume is about 3 times the impact), and is positively related to the volatility and relative transaction size; it also explains the large fund limit and the individual no capacity constraint.
+</details>
+<ol start="3">
+<li>How to perform the most labor-saving microstructure stress test for backtesting &ldquo;according to closing price&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>
+Press ask to buy and bid to sell (move half the price difference each) and run the backtest again to see the Sharpe attenuation; a large attenuation indicates that the income relies on the zero-impact assumption, and the real offer cannot be copied.
+</details>
+<ol start="4">
+<li>What are the structural advantages of individual small funds over institutions?</li>
+</ol>
+<details><summary>View answer</summary>
+No capacity constraints: Funds are noise relative to ADV, and can freely enter and exit small and medium-sized markets that institutions dare not touch due to impact costs. There is no need to limit capacity or sacrifice signal for scale.
+</details>
+<ol start="5">
+<li><strong>Variable Migration</strong>: Change the situation of &ldquo;several hundred thousand personal funds&rdquo; to a large order amount relative to the ADV. How do you judge whether you can still buy this ticket?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: Use `impact ≈ k·σ·√(Q/ADV)` to calculate the impact - `Q` relative to `ADV`. The greater the impact, the more expensive it is. If the impact cost eats up the expected return, it must be limited or abandoned; the judgment standard is the ratio of the impact cost to the expected return, not "whether you want to buy it or not." The most common mistake: only looking at whether it can be bought, not counting the impact on the ledger on both sides of the entry and exit. Recommended practice: m9.1.
+</details>
+<h2 id="92-a-share-system-constraints-t1-price-limit-and-dead-links-in-data-pipelines">9.2 A-share system constraints: T+1, price limit and dead links in data pipelines<a class="td-heading-self-link" href="#92-a-share-system-constraints-t1-price-limit-and-dead-links-in-data-pipelines" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-1">learning objectives<a class="td-heading-self-link" href="#learning-objectives-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Explain clearly the three specific constraints of T+1 on the daily frequency strategy</li>
+<li>Understand that the price limit is a &ldquo;liquidity wall&rdquo;: targets with continuous price limits cannot actually be traded</li>
+<li>Keep in mind the fee structure: stamp duty is 0.05% for the seller only</li>
+<li>Learn to identify &ldquo;dead links&rdquo; in data pipelines: Do not connect fields that are always 0.</li>
+</ul>
+<h3 id="text-1">text<a class="td-heading-self-link" href="#text-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> In the backtest, if you buy today, you can sell it today; if you buy A shares today, you can sell them tomorrow. This chapter talks about how this rule, price limit, trading suspension, ST and other institutional constraints can rewrite the strategic conclusion and even turn the data pipeline into a dead link.</p>
+<p>T+1: Stocks purchased on the same day can be sold on the next trading day. There are three specific constraints on the daily frequency strategy:</p>
+<ol>
+<li><strong>&ldquo;Buy on the same day, stop loss on the same day&rdquo; does not exist.</strong> If you take a short position at night after opening a position in late trading, you can only watch the overnight risk materialize - overnight gapping is a compulsory tax for every position holder under the T+1 system.</li>
+<li><strong>Intraday reversal is not possible for ordinary accounts.</strong> The method of netting the same stock on the same day to earn the price difference is prohibited by the system.</li>
+<li><strong>Signals and transactions are naturally overnight.</strong> The signal for the closing of day T will be executed as early as the opening of T+1 - this is why the evaluation of various ratings of reference projects starts from T+1, not the same day.</li>
+</ol>
+<p>Price limit: Main board ±10%, GEM and Science and Technology Innovation Board ±20% (main board ST shares ±5%).<strong>The essence of the price limit is a liquidity wall, not a price guardrail.</strong> Just because the price is sealed on the daily limit board, it does not mean that you can make a deal - your buy order is queued up at the daily limit price, and there are hundreds of millions of orders ahead of it. If the seller doesn&rsquo;t show up for a day, you won&rsquo;t be able to buy. &ldquo;Strong stocks&rdquo; with continuous daily limit are precisely the targets that are most likely to be overvalued in backtesting: in backtesting, &ldquo;buying on signal days&rdquo; often cannot be traded at all, and the real market can only watch it connect. Backtesting discipline: Signal days that hit the daily limit will be deemed untradable (or the next day&rsquo;s opening price will be used instead), otherwise momentum strategies will be systematically beautified.</p>
+<p>The fee structure is recorded in two numbers: the commission is based on your brokerage agreement (on the order of one ten thousandth to three ten thousandths), and the<strong>stamp tax is only 0.05% for the seller</strong> (current caliber). The unilateral levy of stamp duty means that there is no charge for buying and 0.05% for selling - this is a deterministic tax for high-frequency hand-changing strategies.</p>
+<p>The intraday real-time trading disclosure of northbound funds (Shanghai Stock Connect/Shenzhen Stock Connect) will be stopped from 2024-08. Northbound data used to be the input source for many &ldquo;smart money&rdquo; factors. Once the system changed, all factor inputs that relied on real-time intraday northbound flow were directly cut off.</p>
+<h3 id="project-confirmation-1">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-1" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+This system change of northbound suspension of disclosure has become a data pipeline discipline in the reference project: the project has removed the northbound real-time link - after the suspension of disclosure, the Shanghai Stock Connect/Shenzhen Stock Connect net buy and stop disclosure is constant 0, which is a dead link with &ldquo;the field exists but is never valid&rdquo;, do not connect it back; the southbound is retained (disclosure is not affected); another active link is confirmed: the &ldquo;Shenzhen Stock Connect exclusive&rdquo; seat on the Longhu List is still disclosed normally and can be used as a low-frequency agent for foreign investment trends. Rule of thumb: Before receiving any external data, ask &ldquo;Will this field still change under the current system?&rdquo; - fields with constant 0, constant null, and constant are all time bombs.</p>
+</blockquote>
+<h3 id="functional-verification-1">Functional verification<a class="td-heading-self-link" href="#functional-verification-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Bullish price limit, T+1, trading suspension, ST. How to intercept orders</p>
+<p><strong>Entrance</strong>: Trading → Simulated Trading → Day Plan/Order; Settings → Market Data → Data Checkup</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the day&rsquo;s plan and see if there are any upper limit/lower limit/suspension/ST marks.</li>
+<li>Go to the order sheet to see the rejected or delayed orders and read the reasons.</li>
+<li>Return to the data check to see the coverage and update time of these status fields.</li>
+</ol>
+<p><strong>What to look at</strong>: price limit, T+1, trading suspension, ST mark, reason for rejection; institutional constraints are hard boundaries.</p>
+<p><strong>Boundary</strong>: The &ldquo;must close&rdquo; assumption in backtesting often does not hold true in A-shares; look at the system first, and then talk about strategies.</p>
+<h3 id="references-1">References<a class="td-heading-self-link" href="#references-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Trading Rules&rdquo; and &ldquo;Implementation Rules for Margin and Securities Lending Transactions&rdquo; of the Shanghai and Shenzhen Stock Exchanges - the authoritative original text of T+1, price increase and decrease and fee systems (available on the official website of the exchange, no volatile links are posted)</li>
+<li><a href="https://github.com/vnpy/vnpy">vnpy</a> — Engineering implementation reference for A-share trading interface and institutional constraints</li>
+<li><a href="https://github.com/microsoft/qlib">microsoft/qlib</a> — Backtesting framework including A-share data samples and cost assumptions</li>
+</ul>
+<h3 id="self-test-1">Self-test<a class="td-heading-self-link" href="#self-test-1" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the three specific constraints that T+1 imposes on the daily frequency strategy?</li>
+</ol>
+<details><summary>View answer</summary>
+There is no stop loss on the same day of buying (overnight risks cannot be avoided); intraday reversal is not feasible; signals and transactions are naturally overnight, and evaluation must be calculated from T+1.
+</details>
+<ol start="2">
+<li>Why is the price limit said to be a liquidity wall? How to deal with it in backtest?</li>
+</ol>
+<details><summary>View answer</summary>
+When the market is closed, buy orders queue up and the seller does not come out. The price stops but the transaction cannot be completed. Most of the "signal day buys" with continuous daily limit bids cannot be completed. Backtesting should treat signals that hit the daily limit as untradable (eliminate or postpone transactions to the next day), otherwise the momentum strategy will be systematically overvalued.
+</details>
+<ol start="3">
+<li>What is the current standard for A-share stamp duty?</li>
+</ol>
+<details><summary>View answer</summary>
+0.05% (one side) levied on seller only. There is no stamp duty on purchases and 0.05% on sales.
+</details>
+<ol start="4">
+<li>What are the characteristics and solutions for &ldquo;dead links&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>
+After the system changes, the link will always be 0/Hong Kong (for example, the northbound intraday real-time disclosure will stop from 2024-08, and the Shanghai-Hong Kong Stock Connect/Shenzhen-Hong Kong Stock Connect net buy-and-stop disclosure will always be 0); the disposal is to remove it and do not put it back. When necessary, replace it with a low-frequency agent that is still disclosed normally (such as the "Shenzhen-Hong Kong Stock Connect exclusive" seat on the Dragon Tiger List).
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the assumption of &ldquo;the backtest is executed based on the closing price&rdquo; to the real time series under the T+1 system (the signal is visible at the close of day T and executed on T+1). How do you rearrange the test criteria?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: Signals and transactions are naturally overnight, and evaluation must be calculated from T+1; if the daily limit is reached on the signal day, it will be deemed untradable, and the transaction will be changed to the opening price of T+1 or eliminated; overnight gapping is a compulsory tax under the T+1 system, and it cannot be assumed that the loss can be stopped on the same day. The most common mistake: only changing the transaction price without changing the evaluation starting point, the virtual income on T day is still included in the performance. Recommended training: m9.2.
+</details>
+<h2 id="93-falsification-of-a-factor-anatomy-of-the-five-dimensional-score-of-the-dragon-and-tiger-list">9.3 Falsification of a factor: Anatomy of the five-dimensional score of the Dragon and Tiger List<a class="td-heading-self-link" href="#93-falsification-of-a-factor-anatomy-of-the-five-dimensional-score-of-the-dragon-and-tiger-list" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-2">learning objectives<a class="td-heading-self-link" href="#learning-objectives-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Repeat the complete closed loop of &ldquo;propose hypothesis → test → falsify&rdquo;, and reduce the m2/m8 methodology to a real factor</li>
+<li>Learn to interpret &ldquo;noise level&rdquo; numbers like ρ≈0.017 and +0.22pp</li>
+<li>Establish the discipline of &ldquo;not removing rules that have not been falsified based on intuition&rdquo;</li>
+<li>Understanding the falsification of conclusions is also a research output, and writing it in the log is an asset.</li>
+</ul>
+<h3 id="text-2">text<a class="td-heading-self-link" href="#text-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Is buying institutional seats on the Dragon and Tiger list “smart money”? This chapter uses a complete factor falsification process to tell you: intuition has to pass four tests - whether the prediction is accurate, whether there is a gradient after grouping, whether it is still profitable after deducting costs, and whether it is still valid after changing to a period outside the sample; if it cannot pass, you have to admit that it is just a story.</p>
+<p>The Dragon and Tiger List is the details of changing stock seats disclosed by the exchange every day: which sales department seats were bought and how many were sold. It is the public data that is most likely to stimulate intuition - &ldquo;Institutional seat buying = smart money enters the market&rdquo;, &ldquo;Lhasa seat (retail investor base camp) on the list = wants to take over&rdquo;, each of which sounds like a factor. By systematizing this kind of intuition, we can get the five-dimensional score of the Dragon and Tiger List: the seat information is divided into several dimensions for weighted scoring, and those with higher scores are given priority.</p>
+<p>Then comes the inspection. The process is consistent with the eight steps of m2: point-in-time calculation (only use data visible after disclosure) → calculate IC sequence → look at hierarchical monotonicity → test after deducting costs. The conclusion is finished with two figures:</p>
+<div class="td-code td-code--untitled" id="td-code-76f379af-fence-2" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="2"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-76f379af-fence-2" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-76f379af-fence-2-viewport" data-td-code-viewport><pre tabindex="0"><code>rank IC：ρ ≈ 0.017
+Excess return: +0.22pp (noise level)</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>ρ</code> is the rank correlation coefficient (rank IC, the caliber is the same as m2: the correlation between factor ranking and future return ranking); <code>pp</code> is the percentage point, and <code>+0.22pp</code> is <code>+0.22%</code>. The IC of 0.017 and the excess of 0.22% are both of &ldquo;almost zero&rdquo; magnitude in terms of daily frequency noise.</p>
+<p>How to read these two numbers: According to the t-test framework of m1, the mean value of 0.22pp is excessively put into the test, and the noise within the sample can easily cover it; IC 0.017 is statistically close to zero.<strong>False conclusion: This factor has no usable predictive power.</strong></p>
+<p>There is a more important discipline after falsification -<strong>Lhasa seat counts +10 points if it has not been falsified, do not remove it based on intuition.</strong> Intuitively, it is tempting to say that &ldquo;retail investor seats are a reverse indicator&rdquo;, but the conclusion after this sub-item has been tested is &ldquo;not falsified&rdquo;: there is no evidence that it is harmful, and there is no evidence that it is effective. Removing an unfalsified rule is the same mistake as retaining an unproven rule—substituting intuition for data. The retirement mechanism of m8 talks about the same principle: whether to deactivate or not, the data has the final say.</p>
+<p>Finally, there is the mentality level: falsification is not failure. When zero output is written into the research journal, it eliminates a direction for you so that you don’t have to spend two weeks testing the same intuition next time. The review of m8.3 is the same as this: the engine rejects the family of weak hypotheses, which precisely pushes research resources in the right direction.</p>
+<h3 id="project-confirmation-2">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-2" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The five-dimensional scoring of the Dragon and Tiger List has completed a complete closed loop in the research line of the reference project: it ran a test before going online, and the measured rank IC ρ≈0.017, excess +0.22pp - noise level, falsification. At the same time, a counter-intuitive archive was left: the sub-item of Lhasa seat count +10 points has not been falsified, so do not remove it based on intuition - intuition says that &ldquo;retail seats are a reverse indicator&rdquo;, but the data does not support removal, so the rules will remain as they are until stronger evidence is available. The value of this archive is not in the score itself (it has been falsified), but in the fact that it demonstrates the rule of &ldquo;data approval is required for removal&rdquo;.</p>
+</blockquote>
+<h3 id="functional-verification-2">Functional verification<a class="td-heading-self-link" href="#functional-verification-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Use the five-dimensional score of the Dragon and Tiger List to verify the intuition of &ldquo;the daily limit will continue to rise the next day&rdquo;</p>
+<p><strong>Entrance</strong>: Market → Market Data Center → Dragon and Tiger List (five-dimensional score + AI review); Investment Research → Factor Workbench → Factor Verification</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the Dragon and Tiger List to see the five-dimensional score and AI review.</li>
+<li>Randomly check the performance on the next day/five days after scoring and compare it with the benchmark.</li>
+<li>Go to factor verification to see the t value and the return after cost; if it cannot pass the threshold, it will be falsified, and do not change the caliber to save it.</li>
+</ol>
+<p><strong>What to look at</strong>: five-dimensional score, next-day performance, t-value, benefit after cost; an intuition is ultimately determined by the falsification process.</p>
+<p><strong>Boundary</strong>: The Dragon and Tiger list is public data, not insider information; high ratings do not mean future increases.</p>
+<h3 id="references-2">References<a class="td-heading-self-link" href="#references-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Jegadeesh &amp; Titman, &ldquo;Returns to Buying Winners and Selling Losers&rdquo;, Journal of Finance, 1993 — An original test of the momentum factor, against your micro-falsification</li>
+<li><a href="https://github.com/microsoft/qlib">microsoft/qlib</a> — Engineering implementation of factor testing and event studies</li>
+<li>Path within the project: <code>src/backend/app/services/rs/playbook/</code> (the implementation location of the standardized inspection process)</li>
+</ul>
+<h3 id="self-test-2">Self-test<a class="td-heading-self-link" href="#self-test-2" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>ρ≈0.017, excess +0.22pp How to judge these two numbers together?</li>
+</ol>
+<details><summary>View answer</summary>
+Noise level: IC is almost zero, and the excess mean value is easily covered by sample noise when put into the t test; the conclusion is that there is no usable predictive power and is falsified.
+</details>
+<ol start="2">
+<li>&ldquo;Lhasa seat count +10 points has not been falsified&rdquo; Why can&rsquo;t it be taken?</li>
+</ol>
+<details><summary>View answer</summary>
+Both removal and retention require a decision based on data: not being falsified means that there is no evidence that it is harmful. Removal based on intuition is equivalent to replacing testing with intuition, which is the same mistake as "weighting something without confirmation".
+</details>
+<ol start="3">
+<li>What is the research value of falsifying conclusions?</li>
+</ol>
+<details><summary>View answer</summary>
+After writing it into the research log, it will rule out a direction for you to avoid repeated verification of the same intuition; the accumulation of multiple falsifications can also describe "which type of intuition is systematically unreliable."
+</details>
+<ol start="4">
+<li>What is the most pitfall to guard against when inspecting dragon and tiger ranking data?</li>
+</ol>
+<details><summary>View answer</summary>
+Look-ahead bias: visible only after seat details. Any calculation of "the same day using the same day list" is a future function; it must be calculated at the moment, and the signal is executed at T+1 at the earliest.
+</details>
+<ol start="5">
+<li><strong>Variation migration</strong>: Replace the &ldquo;five-dimensional score ρ≈0.017 was falsified&rdquo; with your own new intuition factor that came out at t=2.4 (passed the conventional 2-fold line, but did not pass t≥3). How should you decide whether to keep it, remove it, or continue to observe?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: both removal and retention require a decision based on data - t=2.4 is "unconfirmed" rather than "falsified". Write a three-line report and archive it in the log, follow m8's decommissioning principle and other stronger evidence, instead of weighting it based on intuition or throwing it away directly. The most common mistake: mistaking "nearly significant" as "basically significant" and raising rights in advance to enter the firm offer. Recommended training: m9.3.
+</details>
+<h2 id="94-compliance-boundaries-open-data-no-inside-information-open-source-opportunities">9.4 Compliance boundaries: open data, no inside information, open source opportunities<a class="td-heading-self-link" href="#94-compliance-boundaries-open-data-no-inside-information-open-source-opportunities" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-3">learning objectives<a class="td-heading-self-link" href="#learning-objectives-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Draw clear data boundaries: Low-frequency crawling of public data is feasible, but undisclosed information must never be accessed</li>
+<li>Understand the difference between &ldquo;technically feasible&rdquo; and &ldquo;compliantly safe&rdquo;</li>
+<li>Think clearly about the decision-making logic of open source timing: why postpone it until stable profitability</li>
+<li>Minimal checklist for establishing warehouse credential hygiene</li>
+</ul>
+<h3 id="text-3">text<a class="td-heading-self-link" href="#text-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> The easiest compliance red line to step on in personal quantification is not the strategy itself, but the data source and inside information. This chapter talks about three sentences: public data, low-frequency acquisition; do not touch undisclosed information; open source should wait until the strategy is stable.</p>
+<p>Personally quantified compliance boundaries can be condensed into three sentences.</p>
+<p><strong>The first sentence: public data, low-frequency crawling.</strong> Exchange disclosures, listed company announcements, and index quotes are all public information, and the acquisition itself is legal. But &ldquo;public&rdquo; does not mean &ldquo;unlimited crawling&rdquo;: low frequency, speed limit, compliance with robots and terms of service, not cracking encryption, and not bypassing anti-crawling are not only polite to the data source, but also a legal safety pad. Just because you can technically bypass anti-climbing doesn&rsquo;t mean you should. For the data level of personal research (several million daily lines), daily incremental synchronization is completely sufficient, and high-frequency crawling is not required.</p>
+<p>**Second sentence: Do not touch undisclosed information.**Insider trading is a criminal red line, not a gray area. &ldquo;Undisclosed major information&rdquo; includes pre-announcement performance reports, mergers and acquisitions, regulatory penalty decisions, etc.; more hidden is the &ldquo;small composition&rdquo; communication chain - the so-called internal information circulated in the group, the dissemination and use of which are equally responsible. There is only one default action when encountering ambiguous information: don’t use it. Any piece of information in the revenue model requires &ldquo;the ability to write a public source.&rdquo;</p>
+<p><strong>The third sentence: Open source is postponed until stable profitability.</strong> The strategy code is your asset. Open source before stable profitability is equivalent to exposing your own alpha, and will also introduce compliance complexities for third-party use. This doesn’t mean never open source—wait until the combination of strategies fails faster than the cost of a leak. Layered open source is a safe path: infrastructure code (data pipeline, backtesting framework) can be open sourced first, and signals and position rules can be open sourced last.</p>
+<p>It is equipped with<strong>Warehouse Credential Hygiene</strong>: API keys, database passwords, and brokerage tokens will not be entered into git; <code>.env</code> will be entered into <code>.gitignore</code>; once the key has been entered into the history submission, it is considered to have been leaked and rotated immediately instead of deleting the file - it is still in the git history.</p>
+<h3 id="project-confirmation-3">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-3" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The reference project implements this boundary at the engineering layer: the warehouse&rsquo;s harness self-check (<code>scripts/harness-check.sh</code>) has built-in sensitive configuration checks, and AGENTS.md clearly lists the prohibited submission list - <code>.env*</code>, <code>*.pem</code>, <code>credentials.json</code>, and local configurations containing token/api_key/secret; <code>.playwright-mcp/</code>, <code>.codegraph/</code> and other product directories are also included in <code>.gitignore</code>. In terms of the rhythm of open source, the project chooses to stabilize internal strength first and then open source, which is consistent with the principle of &ldquo;postponing until profitability is stable&rdquo;. Experience: Compliance is not a post-facto review, it is a default constraint written into the tool chain - boundaries that cannot be maintained by human memory, but can only be maintained by pre-commit and harness.</p>
+</blockquote>
+<h3 id="functional-verification-3">Functional verification<a class="td-heading-self-link" href="#functional-verification-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Check whether there are keys, black data, and untraceable sources in the configuration and warehouse</p>
+<p><strong>Entrance</strong>: Settings → Configuration Center/AI Service; key scanning and .gitignore of project warehouse</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the configuration center/AI service and confirm that the plaintext key is not displayed on the page.</li>
+<li>Run a key scan in the repository to check whether <code>.gitignore</code> contains sensitive files.</li>
+<li>Randomly check data sources and confirm that each data source can be clearly stated; there is no compliance page, compliance is an engineering discipline.</li>
+</ol>
+<p><strong>What to look for</strong>: Whether the key is entered into the interface/submitted, whether the data source is traceable, whether sensitive files are ignored; there is no product button in this section.</p>
+<p><strong>Boundaries</strong>: Disclose data, do not touch insider information, and do not submit keys; compliance is a habit, not a page function.</p>
+<h3 id="references-3">References<a class="td-heading-self-link" href="#references-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Securities Law of the People&rsquo;s Republic of China&rdquo; and judicial interpretations related to insider trading - the authoritative text of compliance red lines (available through official channels, no volatile links are posted)</li>
+<li><a href="https://github.com/microsoft/qlib">microsoft/qlib</a> — Demonstration of open source quantitative infrastructure from big manufacturers: open source framework and private signal layering</li>
+<li><a href="https://github.com/vnpy/vnpy">vnpy</a> — Data interface compliance implementation reference of the open source transaction framework</li>
+</ul>
+<h3 id="self-test-3">Self-test<a class="td-heading-self-link" href="#self-test-3" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What are the three safety pads for public data scraping?</li>
+</ol>
+<details><summary>View answer</summary>
+Low-frequency speed limit, comply with robots and terms of service, do not crack or bypass anti-crawling. "Technically feasible" and "compliance and safety" are two different things.
+</details>
+<ol start="2">
+<li>What is the only correct action when encountering &ldquo;inside information&rdquo; from ambiguous sources?</li>
+</ol>
+<details><summary>View answer</summary>
+Need not. Any information that enters the model must be written from a public source; the use of the "small composition" communication chain also has legal responsibilities.
+</details>
+<ol start="3">
+<li>Timing principles for open source policy code?</li>
+</ol>
+<details><summary>View answer</summary>
+Postpone it until profits are stable; wait until the strategy fails faster than the leakage loss. The infrastructure can be open sourced first, and the signals and position rules can be open sourced last.
+</details>
+<ol start="4">
+<li>The key has been committed to git history, what is the correct treatment?</li>
+</ol>
+<details><summary>View answer</summary>
+Considered to have been leaked: rotate the key immediately, then clean up the history (filter-repo/BFG), and check clones and forks; just deleting the file without changing the history means no processing.
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Replace &ldquo;the key has entered the git history&rdquo; with &ldquo;a message of unknown origin circulating in the group points to a certain target&rdquo;. How do you judge whether it can be used?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The same bottom line as the key - information that cannot be written from a public source will not be used; the dissemination and use of "small compositions" are equally responsible, and the default action for fuzzy information is "don't use", not "try after verification". The most common mistake: Mistaking "many people are spreading" as public information. Recommended training: m9.4.
+</details>
 
 	<div class="td-page-end">
   
@@ -613,11 +991,11 @@
 </section>
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="Previous / Next">
-  <a class="td-pager__link td-pager__link--prev" href="/data-analysis-notes/en/docs/m8/"
+  <a class="td-pager__link td-pager__link--prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/"
     aria-label="Previous - 08 Research Engineering" title="08 Research Engineering" data-td-pager-prev>
     <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">08 Research Engineering</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/data-analysis-notes/en/docs/m10/"
+  <a class="td-pager__link td-pager__link--next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/"
     aria-label="Next - 10 Expectations" title="10 Expectations" data-td-pager-next>
     <span class="td-pager__title" dir="auto">10 Expectations</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
@@ -653,8 +1031,10 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#overview">English overview</a></li>
-    <li><a href="#coverage">What it covers</a></li>
+    <li><a href="#91-order-book-and-liquidity-spread-is-the-price-of-liquidity">9.1 Order book and liquidity: spread is the price of liquidity</a></li>
+    <li><a href="#92-a-share-system-constraints-t1-price-limit-and-dead-links-in-data-pipelines">9.2 A-share system constraints: T+1, price limit and dead links in data pipelines</a></li>
+    <li><a href="#93-falsification-of-a-factor-anatomy-of-the-five-dimensional-score-of-the-dragon-and-tiger-list">9.3 Falsification of a factor: Anatomy of the five-dimensional score of the Dragon and Tiger List</a></li>
+    <li><a href="#94-compliance-boundaries-open-data-no-inside-information-open-source-opportunities">9.4 Compliance boundaries: open data, no inside information, open source opportunities</a></li>
   </ul>
 </nav>
   </div>
@@ -679,14 +1059,14 @@
   </span><span class="td-footer__all_rights_reserved">All Rights Reserved</span></div>
   <div class="td-shell-footline__right">
     <div class="td-language-selector td-language-selector--menu td-shell-footline__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m9/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m9/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m9/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m9/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -700,9 +1080,9 @@
   </button>
   <ul class="td-version-menu__list"><li>
           <a class="dropdown-item active" aria-current="page"
-            href="/data-analysis-notes/en/docs/m9/">v1.1</a></li><li>
+            href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/">v1.1</a></li><li>
           <a class="dropdown-item"
-            href="/data-analysis-notes/v1.0/en/docs/m9/">v1.0</a></li>
+            href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m9/">v1.0</a></li>
   </ul>
 </div>
 
@@ -951,13 +1331,13 @@
   </div>
 </footer>
     </div>
-    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/data-analysis-notes/en/docs/m9/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m9/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/data-analysis-notes/en/docs/m9/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m9.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m9.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+9+%E2%80%94+Market+Microstructure+and+A-shares"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/data-analysis-notes/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/data-analysis-notes/docs/m9/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/data-analysis-notes/en/docs/m9/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/data-analysis-notes/en/docs/m9/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/data-analysis-notes/v1.0/en/docs/m9/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""},{"available":true,"description":"Copy v1.1 link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_version_link","keywords":["Copy v1.1 link","Copy link","v1.1","version","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy v1.1 link","url":"https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m9/"}],"commands":[],"home":"/data-analysis-notes/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/en/docs/m9/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m9/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/en/docs/m9/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m9.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m9.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+9+%E2%80%94+Market+Microstructure+and+A-shares"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/docs/m9/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/en/docs/m9/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/en/docs/m9/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/v1.0/en/docs/m9/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""}],"commands":[],"home":"/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
 
-<script src="/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/data-analysis-notes/" hidden><input type="checkbox" checked> Enable shortcuts</label>
-  <script src="/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
+  <script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
   <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/data-analysis-notes/offline-search-index.en.bb0231c91964b14a05b4a6ddba0b6a6a.json"
+     data-td-index-src="https://fadewalk.github.io/data-analysis-notes/offline-search-index.en.9d0f47a54d27c5b8d790b509e5b02508.json"
      data-td-max-results="10"
      data-td-t-empty="No results found"
      data-td-t-loading="Loading search index…"
@@ -1052,6 +1432,6 @@
     </div>
   </div>
 </div>
-<script src="/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/data-analysis-notes/en/docs/m9/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/data-analysis-notes/docs/m9/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/data-analysis-notes/v1.0/docs/m9/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/data-analysis-notes/v1.0/en/docs/m9/","version":"v1.0"}]}</script><script src="/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/code-block.min.c4b17aca4b8497e06a503f2ba642893fd2ab04c7d5c8581859129703f595fb11.js" integrity="sha256-xLF6ykuEl&#43;BqUD8rpkKJP9KrBMfVyFgYWRKXA/WV&#43;xE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/en/docs/m9/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/docs/m9/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/v1.0/docs/m9/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/v1.0/en/docs/m9/","version":"v1.0"}]}</script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
   </body>
 </html>

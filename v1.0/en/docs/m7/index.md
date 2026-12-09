@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ Machine learning in quant finance is neither magic nor nonsense. It is a way to 
 - Walk-forward and rolling validation.
 - Training-serving skew and model monitoring.
 
-The Chinese full text is authoritative: [模块 7｜机器学习](/data-analysis-notes/v1.0/docs/m7/).
+The Chinese full text is authoritative: [模块 7｜机器学习](/v1.0/docs/m7/).

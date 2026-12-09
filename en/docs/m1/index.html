@@ -1,8 +1,8 @@
 <!doctype html>
-<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m1" data-td-version-html="/data-analysis-notes/en/docs/m1/" data-td-theme-init>
+<html dir="ltr" lang="en-US" data-td-typography="technical" data-td-preset="paper" data-td-site-preset="paper" data-td-version-page="0/guest/en/docs/m1" data-td-version-html="/en/docs/m1/" data-td-theme-init>
   <head>
     <meta charset="utf-8">
-<meta name="oink-compare-page" content="/data-analysis-notes/en/docs/m1/">
+<meta name="oink-compare-page" content="/en/docs/m1/">
 <script>
   (function () {
     try {
@@ -107,11 +107,11 @@
 </script>
 <link rel="alternate" type="text/markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/index.md">
 
-<link rel="prev" href="/data-analysis-notes/en/docs/m0/">
-<link rel="next" href="/data-analysis-notes/en/docs/m2/"><meta name="robots" content="index, follow">
+<link rel="prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/">
+<link rel="next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/"><meta name="robots" content="index, follow">
 
 
-<title>Module 1 — Statistical Foundations | Quant Handbook</title>
+<title>Module 1 — Statistical Foundations | Data Analysis Handbook</title>
 <meta name="description" content="Log returns and volatility drag, the real shape of return distributions, significance tests, and multiple testing.">
 <link rel="canonical" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/">
 <link rel="alternate" hreflang="zh-CN" href="https://fadewalk.github.io/data-analysis-notes/docs/m1/">
@@ -119,23 +119,23 @@
 <link rel="alternate" hreflang="x-default" href="https://fadewalk.github.io/data-analysis-notes/docs/m1/">
 <meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:url" content="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/">
-	<meta property="og:site_name" content="Quant Handbook">
+	<meta property="og:site_name" content="Data Analysis Handbook">
 	<meta property="og:title" content="Module 1 — Statistical Foundations">
 	<meta property="og:description" content="Log returns and volatility drag, the real shape of return distributions, significance tests, and multiple testing.">
 	<meta property="og:locale" content="en_US">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
 		<meta property="article:modified_time" content="2026-12-09T03:10:15+08:00">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"Log returns and volatility drag, the real shape of return distributions, significance tests, and multiple testing.","headline":"Module 1 — Statistical Foundations","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Quant Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m1/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m1/","name":"01 Statistical Foundations","position":2}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","dateModified":"2026-12-09T03:10:15+08:00","description":"Log returns and volatility drag, the real shape of return distributions, significance tests, and multiple testing.","headline":"Module 1 — Statistical Foundations","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"Data Analysis Handbook","url":"https://fadewalk.github.io/data-analysis-notes/en/"},"url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m1/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/","name":"Course","position":1},{"@type":"ListItem","item":"https://fadewalk.github.io/data-analysis-notes/en/docs/m1/","name":"01 Statistical Foundations","position":2}]}]}</script>
 
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Module 1 — Statistical Foundations">
 	<meta name="twitter:description" content="Log returns and volatility drag, the real shape of return distributions, significance tests, and multiple testing.">
-<link rel="preload" href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
-<link href="/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
-    <template data-td-compare-style><link href="/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
+<link rel="preload" href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" as="style" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/fontawesome.min.b933711648e9dfb84e4b2139f0e97d109209cb6ed7167a6b611b25cd21af8dc0.css" rel="stylesheet" integrity="sha256-uTNxFkjp37hOSyE58Ol9EJIJy27XFnprYRslzSGvjcA=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/main.min.9233c519f003127ba13519a263210a5be098548eaf6c997e0be202d08baae378.css" rel="stylesheet" integrity="sha256-kjPFGfADEnuhNRmiYyEKW&#43;CYVI6vbJl&#43;C&#43;IC0Iuq43g=" crossorigin="anonymous">
+<link href="https://fadewalk.github.io/data-analysis-notes/css/experimental-presets.min.2c9a0b388f6596f6bd142d108ff5d2d5eea3d607292f6a8b4495750527cb93b5.css" rel="stylesheet" data-td-experimental-presets integrity="sha256-LJoLOI9llva9FC0Qj/XS1e6j1gcpL2qLRJV1BSfLk7U=" crossorigin="anonymous">
+    <template data-td-compare-style><link href="https://fadewalk.github.io/data-analysis-notes/css/compare.min.213a5ec61c5bda01e6419d05a2f122a637812e475c8f3662cb47f7e6fa68289b.css" rel="stylesheet" integrity="sha256-ITpexhxb2gHmQZ0FovEipjeBLkdcjzZiy0f35vpoKJs=" crossorigin="anonymous">
     </template>
     <script>
       if (window.OinkComparePane) {
@@ -145,7 +145,7 @@
         slot.before(sheet);
       }
     </script>
-    <link href="/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
+    <link href="https://fadewalk.github.io/data-analysis-notes/css/project.min.1ce4a63dbb1c77e686ee6cd5c1d9345b426f9e2f52efe70b90da04ea39e0464c.css" rel="stylesheet" integrity="sha256-HOSmPbscd&#43;aG7mzVwdk0W0Jvni9S7&#43;cLkNoE6jngRkw=" crossorigin="anonymous">
 <script>
   (function () {
     if (window.OinkComparePane) return;
@@ -186,10 +186,10 @@
 <header class="td-site-header d-print-none" data-td-header>
   <div class="td-site-container">
     <nav class="td-site-nav" aria-label="Main navigation">
-      <a href="/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
-         aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
-        <span class="td-nav-title">Quant Handbook</span>
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/" class="td-nav-brand" data-td-navbar-route
+         aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" class="td-nav-logo" width="22" height="22">
+        <span class="td-nav-title">Data Analysis Handbook</span>
       </a><div class="td-nav-links td-nav-menu-zone">
         <div class="td-nav-overflow" data-td-nav-overflow hidden>
           <button type="button" class="td-nav-overflow__trigger" data-td-nav-overflow-toggle
@@ -205,14 +205,14 @@
         </button>
         
           <div class="td-language-selector td-language-selector--menu td-nav-util td-site-nav__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m1/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m1/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m1/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m1/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -224,8 +224,8 @@
             title="Version" aria-label="Version" aria-expanded="false"><i class="td-shell-icon td-shell-icon--code-branch fa-solid fa-code-branch" aria-hidden="true"></i></button>
           <div class="td-nav-hover-menu__pop" role="group" aria-label="Version">
             <div class="td-nav-hover-menu__scroll">
-              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="/data-analysis-notes/en/docs/m1/">v1.1</a>
-              <a class="td-nav-hover-menu__option" href="/data-analysis-notes/v1.0/en/docs/m1/">v1.0</a>
+              <a class="td-nav-hover-menu__option td-is-active" aria-current="page" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/">v1.1</a>
+              <a class="td-nav-hover-menu__option" href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m1/">v1.0</a>
             </div>
           </div>
         </div><div class="td-appearance td-nav-appearance" data-td-appearance>
@@ -337,9 +337,9 @@
   <div class="td-shell-sidebar__panel">
   <div class="td-shell-sidebar__header">
     <div class="td-shell-sidebar__brand-row">
-      <a class="td-shell-sidebar__brand" href="/data-analysis-notes/en/" aria-label="Quant Handbook — Home">
-        <img src="/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
-        <span class="td-shell-wordmark">Quant Handbook</span>
+      <a class="td-shell-sidebar__brand" href="https://fadewalk.github.io/data-analysis-notes/en/" aria-label="Data Analysis Handbook — Home">
+        <img src="https://fadewalk.github.io/data-analysis-notes/icons/logo.svg" alt="" width="20" height="20">
+        <span class="td-shell-wordmark">Data Analysis Handbook</span>
       </a>
       <button type="button" class="td-shell-iconbtn td-shell-sidebar__search" data-td-shell-search-open
         title="Search…" aria-label="Search…"
@@ -362,127 +362,127 @@
   <div class="td-shell-sidebar__viewport" data-td-shell-sidebar-scroll>
     <div id="td-sidebar-menu" class="td-shell-tree-wrap">
   <nav class="td-shell-tree" id="td-section-nav" aria-label="Section navigation"
-      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/data-analysis-notes/en/docs/">
+      data-td-sidebar-icon-policy="groups" data-td-sidebar-root-id="/en/docs/">
     <ul class="td-shell-tree__list td-shell-tree__list--0">
       <li class="td-shell-tree__item td-has-child td-active-path td-shell-tree__item--root"
-      id="m-data-analysis-notesendocs-li">
+      id="m-endocs-li">
     <div class="td-shell-tree__row td-shell-tree__row--root">
-      <a href="/data-analysis-notes/en/docs/" title="Course"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/" title="Course"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocs"><span>Course</span></a>
+        id="m-endocs"><span>Course</span></a>
       
-    </div><div id="m-data-analysis-notesendocs-children" class="td-shell-tree__children td-shell-tree__children--static">
+    </div><div id="m-endocs-children" class="td-shell-tree__children td-shell-tree__children--static">
         <div class="td-shell-tree__children-inner">
           <ul class="td-shell-tree__list td-shell-tree__list--1"><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocszero-li">
+      id="m-endocszero-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/" title="Start from Zero — Ten Ideas"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocszero"><span>Start from Zero</span></a>
+        id="m-endocszero"><span>Start from Zero</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm00-li">
+      id="m-endocsm00-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m00/" title="Before You Start — Terms and Map"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm00"><span>Terms and Map</span></a>
+        id="m-endocsm00"><span>Terms and Map</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm0-li">
+      id="m-endocsm0-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/" title="Module 0 — Introduction: Where Alpha Comes From"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm0"><span>00 Introduction</span></a>
+        id="m-endocsm0"><span>00 Introduction</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf td-active-path"
-      id="m-data-analysis-notesendocsm1-li">
+      id="m-endocsm1-li">
     <div class="td-shell-tree__row td-shell-active">
-      <a href="/data-analysis-notes/en/docs/m1/" aria-current="page" title="Module 1 — Statistical Foundations"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/" aria-current="page" title="Module 1 — Statistical Foundations"
         class="td-shell-tree__link active"
-        id="m-data-analysis-notesendocsm1"><span>01 Statistical Foundations</span></a>
+        id="m-endocsm1"><span>01 Statistical Foundations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm2-li">
+      id="m-endocsm2-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/" title="Module 2 — Factor Research"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm2"><span>02 Factor Research</span></a>
+        id="m-endocsm2"><span>02 Factor Research</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm3-li">
+      id="m-endocsm3-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m3/" title="Module 3 — Backtesting Science"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm3"><span>03 Backtesting</span></a>
+        id="m-endocsm3"><span>03 Backtesting</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm4-li">
+      id="m-endocsm4-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m4/" title="Module 4 — Performance Evaluation"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm4"><span>04 Performance</span></a>
+        id="m-endocsm4"><span>04 Performance</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm5-li">
+      id="m-endocsm5-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m5/" title="Module 5 — Portfolio and Position Sizing"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm5"><span>05 Portfolio</span></a>
+        id="m-endocsm5"><span>05 Portfolio</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm6-li">
+      id="m-endocsm6-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m6/" title="Module 6 — Trading System Architecture"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm6"><span>06 Trading Systems</span></a>
+        id="m-endocsm6"><span>06 Trading Systems</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm7-li">
+      id="m-endocsm7-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m7/" title="Module 7 — Machine Learning"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm7"><span>07 Machine Learning</span></a>
+        id="m-endocsm7"><span>07 Machine Learning</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm8-li">
+      id="m-endocsm8-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m8/" title="Module 8 — Research Engineering"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm8"><span>08 Research Engineering</span></a>
+        id="m-endocsm8"><span>08 Research Engineering</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm9-li">
+      id="m-endocsm9-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m9/" title="Module 9 — Market Microstructure and A-shares"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm9"><span>09 Microstructure</span></a>
+        id="m-endocsm9"><span>09 Microstructure</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocsm10-li">
+      id="m-endocsm10-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/m10/" title="Module 10 — Expectations and Roadmap"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocsm10"><span>10 Expectations</span></a>
+        id="m-endocsm10"><span>10 Expectations</span></a>
       
     </div>
   </li><li class="td-shell-tree__item td-leaf"
-      id="m-data-analysis-notesendocslab-li">
+      id="m-endocslab-li">
     <div class="td-shell-tree__row">
-      <a href="/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
+      <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/lab/" title="Capstone Lab — Four Deliverables"
         class="td-shell-tree__link"
-        id="m-data-analysis-notesendocslab"><span>Capstone Lab</span></a>
+        id="m-endocslab"><span>Capstone Lab</span></a>
       
     </div>
   </li></ul>
@@ -509,7 +509,7 @@
             <template data-td-language-suggest="zh-CN"><aside class="td-page-notice td-language-suggest" lang="zh-CN" dir="ltr" aria-label="语言建议">
   <i class="fa-solid fa-language" aria-hidden="true"></i>
   <div data-nosnippet><span>此页面也有简体中文版本。</span>
-    <a href="/data-analysis-notes/docs/m1/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
+    <a href="https://fadewalk.github.io/data-analysis-notes/docs/m1/" hreflang="zh-CN" data-td-language-action>阅读简体中文版</a></div>
   <button type="button" data-td-language-close aria-label="关闭语言建议"><span aria-hidden="true">×</span></button>
 </aside></template><script>(function(e){"use strict";const t=e.document;if(e.OinkLanguagePreference||e.top!==e||t.documentElement.hasAttribute("data-td-compare-pane"))return;const s="td-language-suggest",u=365*24*60*60*1e3,n=new Map;function i(e){if(typeof e!="string"||!/^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i.test(e))return"";try{const n=typeof Intl!="undefined"&&Intl.getCanonicalLocales?Intl.getCanonicalLocales(e)[0]:e,t=n.toLowerCase().split(/-[a-z0-9]-/)[0];return t.split("-")[0]==="und"?"":t}catch{return""}}function r(t){return n.has(t)?n.get(t):e.localStorage.getItem(t)}function o(t,s){try{s===null?e.localStorage.removeItem(t):e.localStorage.setItem(t,s),n.delete(t)}catch{n.set(t,s)}}function c(e){const t=Date.now()-e;return Number.isFinite(e)&&e>0&&t>=0&&t<u}function h(){const e=r(s);if(!e)return"";try{const t=JSON.parse(e);return t&&c(t.at)?i(t.lang):""}catch{return""}}function a(e){return s+".dismissed."+e}function m(e){return c(Number(r(a(e))))}function l(e){const n=i(e);if(!n)return;o(a(n),null),o(s,JSON.stringify({lang:n,at:Date.now()})),t.dispatchEvent(new Event("td:language-choice"))}function f(e){o(a(e),String(Date.now()))}e.OinkLanguagePreference={tag:i,choice:h,dismissed:m,choose:l,dismiss:f,key:s},t.addEventListener("click",function(e){if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey)return;const t=e.target.closest&&e.target.closest("[data-td-language-action], .td-language-selector a[hreflang], button[data-td-language-current]");t&&!t.closest(".td-compare__menu")&&l(t.hreflang||t.lang)});function d(){for(const n of t.querySelectorAll('.td-language-selector span.td-language-selector__item[aria-current="page"]')){const e=t.createElement("button");e.type="button",e.className=n.className,e.lang=n.lang,e.dir=n.dir,e.setAttribute("aria-current","page"),e.setAttribute("data-td-language-current",""),e.textContent=n.textContent,n.replaceWith(e)}}t.readyState==="loading"?t.addEventListener("DOMContentLoaded",d,{once:!0}):d()})(window),function(e){"use strict";const t=e.OinkLanguagePreference;if(!t)return;const o=e.document,u=o.currentScript,r=Array.from(u.parentElement.querySelectorAll(":scope > template[data-td-language-suggest]"));function d(e){const n=t.tag(e);if(!n)return null;let s="";return typeof Intl!="undefined"&&Intl.Locale&&Intl.Locale.prototype.maximize&&(s=new Intl.Locale(n).maximize().script||""),{tag:n,primary:n.split("-")[0],script:s}}const a=[o.documentElement.lang,...r.map(e=>e.dataset.tdLanguageSuggest)].map(d),l=a[0];if(!l)return;function h(e){let t=null;for(const i of e){const n=d(i);if(!n)continue;const s=a.filter(e=>e&&e.primary===n.primary),r=s.find(e=>e.tag===n.tag),o=r||n.script&&s.find(e=>e.script===n.script);if(o)return o;!t&&s.length&&(t=s[0])}return t}function c(){try{const n=e.navigator,o=n.languages&&n.languages.length?n.languages:[n.language],s=h([t.choice(),...o]);if(s&&s!==l&&!t.dismissed(s.tag))return s}catch{}return null}const s=c();if(!s)return;const m=r[a.indexOf(s)-1],n=m.content.firstElementChild.cloneNode(!0);n.querySelector("[data-td-language-close]").addEventListener("click",function(e){t.dismiss(s.tag),n.remove(),e.detail===0&&o.getElementById("td-main-content")?.focus({preventScroll:!0})}),u.before(n);function i(){n.isConnected&&c()!==s&&n.remove()}o.addEventListener("td:language-choice",i),e.addEventListener("pageshow",e=>{e.persisted&&i()}),e.addEventListener("storage",e=>{(e.key===null||e.key===t.key||e.key.startsWith(t.key+".dismissed."))&&i()})}(window)</script>
             
@@ -517,7 +517,7 @@
   <nav aria-label="Breadcrumb" class="td-breadcrumbs">
   <ol class="breadcrumb">
       <li class="breadcrumb-item">
-        <a href="/data-analysis-notes/en/docs/">Course</a></li>
+        <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/">Course</a></li>
       <li class="breadcrumb-item active" aria-current="page">
         01 Statistical Foundations</li>
   </ol>
@@ -531,7 +531,7 @@
 <span class="visually-hidden" role="status" data-td-compare-error></span><div class="td-page-actions d-print-none" data-td-page-actions data-td-page-context
   data-td-t-copied="Markdown copied" data-td-t-copy-error="Could not copy Markdown">
   <div class="td-page-actions__group">
-    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m1/index.md"
+    <button type="button" class="td-page-actions__primary" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/index.md"
       title="Copy Markdown" aria-label="Copy Markdown">
       <span class="td-page-actions__icon"><i class="td-shell-icon td-shell-icon--copy fa-regular fa-copy" aria-hidden="true"></i></span>
       <span class="td-page-actions__icon td-page-actions__icon--done"><i class="td-shell-icon td-shell-icon--check fa-solid fa-check" aria-hidden="true"></i></span>
@@ -543,14 +543,10 @@
   </div>
   <ul class="td-page-actions__menu" id="td-page-actions-menu" data-td-page-actions-menu
     aria-label="Actions">
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="/data-analysis-notes/en/docs/m1/index.md">
+    <li><button type="button" class="td-page-actions__item" data-td-action="copy_markdown" data-td-url="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/index.md">
       <i class="fa-regular fa-copy" aria-hidden="true"></i><span>Copy Markdown</span>
     </button></li>
-    <li><button type="button" class="td-page-actions__item" data-td-action="copy_version_link" data-td-url="https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m1/"
-      data-td-t-copied="Link copied" data-td-t-copy-error="Could not copy the link">
-      <i class="fa-solid fa-link" aria-hidden="true"></i><span data-td-page-copy-label>Copy v1.1 link</span>
-    </button></li>
-    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="/data-analysis-notes/en/docs/m1/index.md" target="_blank" rel="noopener">
+    <li><a class="td-page-actions__item" data-td-action="view_markdown" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/index.md" target="_blank" rel="noopener">
       <i class="fa-brands fa-markdown" aria-hidden="true"></i><span>View markdown</span>
     </a></li>
     <li><a class="td-page-actions__item" data-td-action="view_history" href="https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m1.en.md" target="_blank" rel="noopener">
@@ -566,7 +562,7 @@
     <li><a class="td-page-actions__item" data-td-action="create_issue" href="https://github.com/fadewalk/quant-course-src/issues/new?title=Module&#43;1&#43;%E2%80%94&#43;Statistical&#43;Foundations" target="_blank" rel="noopener">
       <i class="fa-solid fa-circle-question" aria-hidden="true"></i><span>Create docs issue</span>
     </a></li>
-    <li><a class="td-page-actions__item" data-td-action="print_section" href="/data-analysis-notes/en/_print/docs/">
+    <li><a class="td-page-actions__item" data-td-action="print_section" href="https://fadewalk.github.io/data-analysis-notes/en/_print/docs/">
       <i class="fa-solid fa-print" aria-hidden="true"></i><span>Print entire section</span>
     </a></li>
   </ul>
@@ -583,19 +579,532 @@
 	<div class="lead">Log returns and volatility drag, the real shape of return distributions, significance tests, and multiple testing.</div>
 	<header class="td-article-meta">
 		
-<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; less than a minute &nbsp;</p>
+<p class="td-reading-time"><i class="fa-solid fa-clock" aria-hidden="true"></i>&nbsp; 29 minute read &nbsp;</p>
 </header>
-	<h2 id="overview">English overview<a class="td-heading-self-link" href="#overview" aria-label="Link to this heading"></a>
+	<blockquote>
+<p><strong>English edition.</strong> This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.</p>
+</blockquote>
+<blockquote>
+<p><strong>Pre-reading background (zero basics)</strong>: This chapter will use &ldquo;return, compound interest, and volatility&rdquo;. If you are not familiar with it yet, first read Sections 02 and 03 of <a href="https://fadewalk.github.io/data-analysis-notes/en/docs/zero/">Starting from Zero</a>. This chapter first answers a question:<strong>Why does only looking at the &ldquo;average return&rdquo; underestimate the losses of the real account?</strong></p>
+</blockquote>
+<p>The upper limit of quality of quantitative research is determined by statistical skills. This module completes three foundations: the correct measurement of returns (1.1), the true shape of return distribution (1.2), and the discipline of determining &ldquo;what counts as significant&rdquo; (1.3, 1.4).</p>
+<h2 id="11-logarithmic-returns-and-volatility-drag">1.1 Logarithmic returns and volatility drag<a class="td-heading-self-link" href="#11-logarithmic-returns-and-volatility-drag" aria-label="Link to this heading"></a>
 </h2>
-<p>Quantitative research inherits its quality ceiling from statistics. This module builds three foundations: measuring returns correctly, describing the actual shape of return distributions, and deciding when a result is significant after accounting for how many tests were tried.</p>
-<h2 id="coverage">What it covers<a class="td-heading-self-link" href="#coverage" aria-label="Link to this heading"></a>
-</h2>
+<h3 id="learning-objectives">learning objectives<a class="td-heading-self-link" href="#learning-objectives" aria-label="Link to this heading"></a>
+</h3>
 <ul>
-<li>Log returns, compounding, and volatility drag.</li>
-<li>Fat tails, skew, and why a mean and a standard deviation are not enough.</li>
-<li>Confidence intervals, hypothesis tests, and multiple-testing discipline.</li>
+<li>Understand the additivity of logarithmic returns and its conversion relationship with simple returns</li>
+<li>Hand push +50%/−50% example to establish the intuition that &ldquo;fluctuation itself is a cost&rdquo;</li>
+<li>Master geometry ≈ arithmetic − σ²/2 approximation and its applicable boundaries</li>
+<li>Be able to quantify the magnitude of the drag on volatility on your own data</li>
 </ul>
-<p>The Chinese full text is authoritative: <a href="/data-analysis-notes/docs/m1/">模块 1｜统计地基</a>.</p>
+<h3 id="text">text<a class="td-heading-self-link" href="#text" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> Let’s do some elementary school arithmetic first: if 100 yuan first rises by 50% and then falls by 50%, how much is left? Not 100, but 75. This chapter starts from this question, explaining why &ldquo;the rise and fall look symmetrical&rdquo;, but the account is shrinking.</p>
+<p>There are two algorithms for returns. Simple income: <code>r = P_t / P_{t-1} − 1</code>, multi-period compound multiplication: <code>R = (1+r_1)(1+r_2)…(1+r_n) − 1</code>. Logarithmic return: <code>r = ln(P_t / P_{t-1})</code>, direct addition of multiple periods: <code>R = r_1 + r_2 + … + r_n</code>.<strong>Additivity is a core advantage of logarithmic returns</strong> - regressions, aggregations, and intertemporal comparisons are therefore clean.</p>
+<p>Symbol: <code>P_t</code> is the closing price of period t, <code>r</code> is the single-period return rate, <code>R</code> is the multi-period cumulative return rate, and <code>ln</code> is the natural logarithm. Calculation example: The price rises from 100 to 110, the simple return is <code>110/100 − 1 = 10%</code>, and the logarithmic return is <code>ln(1.10) ≈ 9.53%</code>; the smaller the increase or decrease, the closer the two are, and the deeper the decline, the greater the difference - this is also the intuitive source of &ldquo;logarithmic return can be added, simple return can only be multiplied&rdquo;.</p>
+<p>The zero return example is first pushed by hand: first +50% and then −50%. The arithmetic mean of the simple return is 0, which looks like a &ldquo;tie&rdquo;. The actual capital is <code>1.5 × 0.5 = 0.75</code>, and the net loss is 25%. Repeat this pairing: <code>0.75^k → 0</code>, and the account tends to return to zero.** Fluctuations do not change the arithmetic mean, but they actually eat up compound interest.**</p>
+<p>The quantitative description is the fluctuation drag formula. Assuming that the arithmetic average return of a single period is <code>a</code>, the standard deviation is <code>σ</code>, and the geometric mean of long-term compound interest is <code>g</code>, it is approximately:</p>
+<div class="td-code td-code--untitled" id="td-code-b13b434f-fence-0" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-b13b434f-fence-0" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-b13b434f-fence-0-viewport" data-td-code-viewport><pre tabindex="0"><code>g ≈ a − σ²/2</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>a</code>, <code>σ</code>, and <code>g</code> must have the same frequency and the same unit (usually annualized and decimal). Calculation example: <code>a = 8%</code>, <code>σ = 20%</code>, then <code>g ≈ 8% − 2% = 6%</code>——Light fluctuation eats up about 2 percentage points every year. This is the quantified version of &ldquo;the fluctuation itself is a cost&rdquo;.</p>
+<p>The applicable condition is that the return rate is not too extreme (|r| is far less than 1, and both daily and weekly frequencies are met). Use the zeroing example to verify: <code>a = 0</code>, <code>σ = 0.5</code>, approximately gives <code>g ≈ 0 − 0.125</code>; the true value is <code>ln(0.75) ≈ −0.288</code>. The signs are consistent and the magnitudes are in the same direction, but when σ is large, it is approximately optimistic - this is exactly the meaning of the condition &ldquo;the return rate is not too extreme&rdquo;.</p>
+<p>Why it matters:</p>
+<ul>
+<li><strong>Risk is not just &ldquo;the possibility of losing a lot of money&rdquo;, volatility itself is the enemy of compound interest.</strong> Two strategies with the same arithmetic mean, the one with lower volatility is richer in the long run.</li>
+<li>Using the arithmetic mean annualized rate to convert total returns will systematically overestimate; if the backtest report only reports the arithmetic mean, you have already overestimated yourself.</li>
+<li>This explains why mature portfolios do &ldquo;volatility targeting&rdquo; (detailed in m5): pressing σ is equal to directly raising g.</li>
+</ul>
+<p>A counter-intuitive corollary concludes: a 50% drop requires a 100% rise to recover. The recovery from deep retracement is super linear, so &ldquo;controlling retracement&rdquo; is not a matter of mentality, but a matter of compound interest mathematics.</p>
+<h3 id="project-confirmation">Project confirmation<a class="td-heading-self-link" href="#project-confirmation" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The performance report layer of the reference project has encountered similar caliber pitfalls for this purpose: Historically, the annualized base numbers have been mixed with 244/252/250 (see the annualized chapter of m4 for details, the historical figure difference is ±3%). The root cause is consistent with &ldquo;inconsistent measurement calibers&rdquo; - the same history, if the caliber is changed, the conclusion will drift. Let me lend you a lesson first: before calculating any income, ask &ldquo;what is the caliber?&rdquo; The function verification in this section compares the cumulative income and the annualized caliber in the simulated performance. You will see that the more volatile the combination, the greater the difference between the two calibers - that is what σ²/2 looks like in terms of the real net worth.</p>
+</blockquote>
+<figure>
+<svg viewBox="0 0 640 300" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+<line x1="70" y1="60" x2="70" y2="250" stroke="var(--border)" stroke-width="1.5"/>
+<line x1="70" y1="250" x2="600" y2="250" stroke="var(--border)" stroke-width="1.5"/>
+<circle cx="70" cy="250" r="3" fill="var(--fg)"/>
+<text x="64" y="254" text-anchor="end" font-size="12" fill="var(--fg2)">1.0</text>
+<text x="52" y="155" text-anchor="middle" font-size="12" fill="var(--fg2)" transform="rotate(-90 52 155)">净值</text>
+<line x1="85" y1="72" x2="115" y2="72" stroke="var(--ok)" stroke-width="2"/>
+<text x="121" y="76" font-size="12" fill="var(--fg)">年化 σ = 10%</text>
+<line x1="85" y1="94" x2="115" y2="94" stroke="var(--accent)" stroke-width="2"/>
+<text x="121" y="98" font-size="12" fill="var(--fg)">年化 σ = 20%</text>
+<line x1="85" y1="116" x2="115" y2="116" stroke="var(--fg)" stroke-width="2"/>
+<text x="121" y="120" font-size="12" fill="var(--fg)">年化 σ = 30%</text>
+<polyline points="70,250 136.3,241.5 202.5,230.7 268.8,217.1 335,199.9 401.3,177.9 467.5,150.1 533.8,114.8 600,70" fill="none" stroke="var(--ok)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70,250 136.3,243 202.5,234.4 268.8,224 335,211.2 401.3,195.5 467.5,176.6 533.8,153.2 600,124.8" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70,250 136.3,245.3 202.5,240 268.8,233.8 335,226.8 401.3,218.7 467.5,209.4 533.8,198.7 600,186.5" fill="none" stroke="var(--fg)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="606" y="74" font-size="12" font-weight="bold" fill="var(--ok)">×6.7</text>
+<text x="606" y="129" font-size="12" font-weight="bold" fill="var(--accent)">×5.0</text>
+<text x="606" y="190" font-size="12" font-weight="bold" fill="var(--fg)">×3.0</text>
+<text x="335" y="272" text-anchor="middle" font-size="12" fill="var(--fg2)">时间（年，20 年区间）</text>
+<text x="335" y="292" text-anchor="middle" font-size="12" fill="var(--fg2)">算术均值相同（10%/年），仅波动不同：g ≈ a − σ²/2，σ 越大长期复利越低</text>
+</svg>
+<figcaption>Figure 1.1-1 Three strategies with the same arithmetic mean, 20-year compound interest net value under annualized fluctuations of 10%/20%/30%: the greater the fluctuation, the lower the final value</figcaption>
+</figure>
+<h3 id="functional-verification">Functional verification<a class="td-heading-self-link" href="#functional-verification" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Use a real net worth curve to feel the difference between the arithmetic mean and the geometric mean</p>
+<p><strong>Entrance</strong>: Trading → Simulation performance → Net value and retracement; Trading → Portfolio management → Performance comparison</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Select a simulated portfolio that has been running for a period of time, open &ldquo;Net Value and Drawdown&rdquo;, and record the cumulative return and maximum drawdown.</li>
+<li>Open &ldquo;Performance Comparison&rdquo; and compare annualized returns and fluctuations to determine the approximate drag of fluctuations.</li>
+<li>Calculate by hand using the formula in the text: geometric return ≈ arithmetic return − σ²/2, and compare it with the annualized difference on the page.</li>
+</ol>
+<p><strong>What to look at</strong>: Cumulative return, maximum drawdown, annualization and volatility; focus on &ldquo;whether high volatility eats up compound interest&rdquo; rather than just looking at the final return.</p>
+<p><strong>Boundary</strong>: The page will not distinguish arithmetic/geometric calibers for you; the annualization of short samples can only be used as observation values.</p>
+<h3 id="references">References<a class="td-heading-self-link" href="#references" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo; (Marcos López de Prado, Wiley) — an engineering discussion of return measurement and sampling size</li>
+<li>&ldquo;Quantitative Trading&rdquo; (Ernest Chan) — A personal practical perspective on backtesting return measurement</li>
+</ul>
+<h3 id="self-test">Self-test<a class="td-heading-self-link" href="#self-test" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>+50% and then −50%, what is the final net worth? What is the arithmetic mean return?</li>
+</ol>
+<details><summary>View answer</summary>
+Net value 0.75, net loss 25%; arithmetic mean 0%. This is the trap of "evening the average and losing a quarter of the account."
+</details>
+<ol start="2">
+<li>What is the form and applicable conditions of the volatility drag formula?</li>
+</ol>
+<details><summary>View answer</summary>
+g ≈ a − σ²/2; suitable for scenarios where the return rate is not too extreme (|r| is much less than 1), and daily and weekly frequencies are usually satisfied; this approximation will overestimate g under extreme fat tails.
+</details>
+<ol start="3">
+<li>Why is it said that &ldquo;controlling drawdowns is a compound interest math problem&rdquo;?</li>
+</ol>
+<details><summary>View answer</summary>
+There is asymmetry between loss and loss recovery: if you fall x%, you need to rise x/(1−x)% to recover your investment, and deep retracements restore super-linearity; volatility drags down σ²/2 and continues to erode compound interest, so suppressing retracements and suppressing volatility directly improves long-term compound returns.
+</details>
+<ol start="4">
+<li>What is the greatest engineering advantage of logarithmic returns over simple returns?</li>
+</ol>
+<details><summary>View answer</summary>
+Additivity: The direct sum of multi-period logarithmic returns equals the total logarithmic return. Aggregation, regression, and inter-temporal comparison do not require compound multiplication.
+</details>
+<ol start="5">
+<li><strong>Variable migration</strong>: Replace the ordinary positions in the experiment with leveraged products - the single-period fluctuation σ is magnified by about 3 times, the arithmetic mean remains unchanged, and the volatility drag (σ²/2 term) becomes how many times the original? How do you judge whether this strategy can be held for the long term?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: The drag term in `g ≈ a − σ²/2` grows with the square of σ, σ×3 is σ²/2×9; recalculate the geometric mean, if g changes from positive to negative, the compound interest mechanism is isomorphic to the zeroing example (`0.75^k → 0`), and it tends to return to zero in the long term. The most common mistake: Thinking that drag amplifies linearly with σ, or thinking that it is okay if the arithmetic mean does not change. Recommended training: m1.1.
+</details>
+<h2 id="12-distribution-and-moments-your-returns-are-not-normal">1.2 Distribution and Moments: Your returns are not normal<a class="td-heading-self-link" href="#12-distribution-and-moments-your-returns-are-not-normal" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-1">learning objectives<a class="td-heading-self-link" href="#learning-objectives-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Review the fourth moment and remember that kurtosis = 3 is the measure of the normal distribution</li>
+<li>Use real data to verify the fat tail of financial returns (kurtosis far exceeds 3)</li>
+<li>Understand the impact of 10σ events such as 1987/A-share 2015 on the normality assumption</li>
+<li>Explain the two systematic consequences of the normality assumption: Sharp overestimation and VaR underestimation.</li>
+</ul>
+<h3 id="text-1">text<a class="td-heading-self-link" href="#text-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> You don&rsquo;t need to understand the word &ldquo;moment&rdquo; first. First, remember one fact: Real market returns do not fluctuate gently around the average, and there are more extreme days than in textbooks. This chapter explains why you cannot use a normal curve to manage risk.</p>
+<p>The fourth moments of a distribution: mean (position), variance (dispersion), skewness (asymmetry), kurtosis (thickness of the tail). You are already familiar with the first two; the definitions of the latter two are:</p>
+<div class="td-code td-code--untitled" id="td-code-b13b434f-fence-1" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="4"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-b13b434f-fence-1" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-b13b434f-fence-1-viewport" data-td-code-viewport><pre tabindex="0"><code>mean = E[r]
+Variance = E[(r − μ)²]
+Skewness = E[(r − μ)³] / σ³
+Kurtosis = E[(r − μ)⁴] / σ⁴</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>r</code> is the single-period return, <code>μ</code> is the mean, <code>σ</code> is the standard deviation, and <code>E[·]</code> is the average of the entire sample. The variance is the second power, the skewness is the third power, and the kurtosis is the fourth power; the higher the degree, the more extreme values ​​are amplified: a day of −10σ has a limited impact on the mean and variance, but it is astronomical to the fourth power - so kurtosis is specifically used to measure &ldquo;how thick the tail is.&rdquo; Normal distribution kurtosis = 3, subtract 3 to get<strong>excess kurtosis</strong>, normal excess kurtosis = 0; measured values ​​of 5, 10 or even higher mean that extreme days are much more frequent than predicted by normality.<strong>The measured kurtosis of financial daily returns is often 5, 10 or even higher - fat tails are the norm, not an anomaly.</strong></p>
+<p>The intuitive consequence of fat tails is that extreme events are much more frequent than predicted by normality. The one-day plunge in the U.S. stock market in October 1987 and the 1,000-share A-share price limit in 2015 were all 10σ events according to normal assumptions - if daily returns were truly normal, the probability of a 10σ event would be so small that it would be almost impossible to encounter it, but it has happened many times in history visible to our naked eyes. This isn&rsquo;t bad luck, it&rsquo;s the assumption of the distribution shape that&rsquo;s wrong. (Strictly speaking, the σ multiple depends on which volatility range is used to estimate: In 1987, the S&amp;P single-day discount was about −20σ based on the current volatility; in 2015, A-shares were more about individual stock limit drops and liquidity events, and the index caliber was not as exaggerated as 10σ. “10σ level” is a colloquial term for magnitude, not an accurate estimate.)</p>
+<p>Two systematic consequences of the normality assumption:</p>
+<ul>
+<li><strong>Sharpe overestimation</strong>: Sharpe = mean / standard deviation, only looking at the first two moments. Under the fat-tail distribution, the &ldquo;risk-adjusted return&rdquo; calculated using the historical mean and standard deviation is systematically optimistic, and the tail risk does not enter the denominator at all.</li>
+<li><strong>VaR Underestimation</strong>: VaR (Value at Risk) answers &ldquo;95% of the days, what is the maximum loss in a day&rdquo;. Under the normal assumption, it only looks at σ (95% daily VaR ≈ <code>μ − 1.645σ</code>; <code>1.645</code> is the 5% quantile of the standard normal distribution, <code>μ</code>, <code>σ</code> are the daily frequency mean and fluctuation), the real quantile under the fat tail is much deeper than the normal quantile, and the risk exposure is systematically underestimated. The tail risk chapter of m4 will compare the three calibers of parametric method / historical method / EWMA.</li>
+</ul>
+<p>Vernacular intuition: Market returns are like the distribution of vehicle speeds on a highway—steady most of the time, with the occasional person driving the wrong way at 300 kilometers per hour. Using &ldquo;average vehicle speed ± a little fluctuation&rdquo; to manage highways will fail on the day when braking is most needed.</p>
+<p>What to do, three pragmatic steps:</p>
+<ol>
+<li>Always measure kurtosis first, never assume distribution</li>
+<li>Risk indicators preferentially use historical quantiles or calibers that are more sensitive to the tail (CVaR, conditional VaR: the average loss of the part where the loss exceeds VaR, detailed in m4.4)</li>
+<li>Take &ldquo;normality assumption only holds true in naive models&rdquo; as the default understanding, and discount any conclusion based on normality.</li>
+</ol>
+<h3 id="project-confirmation-1">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-1" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+According to the actual measurement on the stock_history of the reference project (about 6.13 million daily lines), the kurtosis of the daily returns of the major broad-based indexes generally far exceeds 3, and individual extreme days are 10σ events. This directly affects two design decisions of the project: first, the daily loss circuit breaker of risk control does not set a threshold value based on the normal quantile (the absolute loss amount is used for the rms three-gate circuit breaker); second, the VaR caliber of the performance report is finally selected as the main historical method, supplemented by EWMA (λ=0.94, the report caliber has been implemented, wired=False) - the underestimation of the parametric method normal VaR under the fat tail is a conclusion that has been measured in practice, not copied from a book.</p>
+</blockquote>
+<figure>
+<svg viewBox="0 0 640 300" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+<line x1="85" y1="62" x2="120" y2="62" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="126" y="66" font-size="12" fill="var(--fg)">正态分布（峰度 = 3）</text>
+<line x1="85" y1="84" x2="120" y2="84" stroke="var(--accent)" stroke-width="2"/>
+<text x="126" y="88" font-size="12" fill="var(--fg)">金融日收益实测（肥尾）</text>
+<path d="M 60 214 L 60 230 L 160 230 L 160 207 Z" fill="var(--accent)" fill-opacity="0.18"/>
+<path d="M 480 207 L 580 214 L 580 230 L 480 230 Z" fill="var(--accent)" fill-opacity="0.18"/>
+<line x1="60" y1="230" x2="580" y2="230" stroke="var(--border)" stroke-width="1.5"/>
+<line x1="320" y1="52" x2="320" y2="228" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M 60 226 C 150 226 200 210 250 150 C 280 115 300 60 320 60 C 340 60 360 115 390 150 C 440 210 490 226 580 226" fill="none" stroke="var(--fg2)" stroke-width="1.5" stroke-dasharray="6 4"/>
+<path d="M 60 214 C 130 212 180 205 240 175 C 280 155 300 110 320 110 C 340 110 360 155 400 175 C 460 205 510 212 580 214" fill="none" stroke="var(--accent)" stroke-width="2"/>
+<text x="498" y="150" text-anchor="middle" font-size="12" font-weight="bold" fill="var(--fg)">10σ 级事件真实发生过</text>
+<text x="498" y="168" text-anchor="middle" font-size="12" fill="var(--fg2)">1987 美股 · 2015 A 股千股跌停</text>
+<line x1="505" y1="176" x2="522" y2="202" stroke="var(--accent)" stroke-width="1.5"/>
+<text x="103" y="248" text-anchor="middle" font-size="12" fill="var(--fg2)">−5σ</text>
+<text x="190" y="248" text-anchor="middle" font-size="12" fill="var(--fg2)">−3σ</text>
+<text x="320" y="248" text-anchor="middle" font-size="12" fill="var(--fg2)">0</text>
+<text x="450" y="248" text-anchor="middle" font-size="12" fill="var(--fg2)">+3σ</text>
+<text x="537" y="248" text-anchor="middle" font-size="12" fill="var(--fg2)">+5σ</text>
+<text x="320" y="272" text-anchor="middle" font-size="12" fill="var(--fg2)">日收益（以 σ 为单位）</text>
+<text x="320" y="292" text-anchor="middle" font-size="12" fill="var(--fg2)">正态假设的两个后果：夏普高估、VaR 低估</text>
+</svg>
+<figcaption>Figure 1.2-1 Overlay comparison between normal distribution and fat-tail distribution: the tail areas on both sides are highlighted, and 10σ events have actually occurred</figcaption>
+</figure>
+<h3 id="functional-verification-1">Functional verification<a class="td-heading-self-link" href="#functional-verification-1" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at tail risk in terms of real net value, rather than just looking at a smooth curve</p>
+<p><strong>Entrance</strong>: Trading → Simulation performance → Net value and retracement / sub-strategy attribution; Trading → Risk control center → Dashboard</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open the net value and retracement, find the time period when the maximum retracement occurred, see how long it fell and how long it took to recover.</li>
+<li>Turn on sub-strategy attribution to determine whether the retracement was contributed by a certain strategy or whether multiple strategies failed at the same time.</li>
+<li>Go to the risk control center to check the stop loss trigger and position coefficient, and confirm whether the system automatically reduces risks when the tail comes.</li>
+</ol>
+<p><strong>What to look at</strong>: Maximum retracement, retracement duration, stop loss triggering, position coefficient; the fat tail manifests itself as &ldquo;piercing the curve on a few days&rdquo;, which is not a normal distribution chart.</p>
+<p><strong>Boundary</strong>: There is no income histogram on the page; when you need the distribution shape, go back to the text and look at the kurtosis and tail examples. Do not use a curve to replace the distribution.</p>
+<h3 id="references-1">References<a class="td-heading-self-link" href="#references-1" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo; (López de Prado) — A consistent position on return non-normality and sampling issues</li>
+<li>Expected Returns (Antti Ilmanen, Wiley) — A realist discussion of risk premiums and distribution shapes</li>
+</ul>
+<h3 id="self-test-1">Self-test<a class="td-heading-self-link" href="#self-test-1" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What is the kurtosis of a normal distribution? How do financial daily returns usually measure?</li>
+</ol>
+<details><summary>View answer</summary>
+Normal kurtosis = 3 (excess kurtosis 0); measured financial daily returns generally far exceed 3, showing sharp peaks and thick tails (fat tails).
+</details>
+<ol start="2">
+<li>Why can 10σ events occur multiple times?</li>
+</ol>
+<details><summary>View answer</summary>
+If returns are normal, the probability of a 10σ event is so small that it is almost impossible to encounter; its repeated occurrence indicates that the distribution itself has fat tails—the normality assumption is wrong in the shape, not the sample length.
+</details>
+<ol start="3">
+<li>What are the two major systematic consequences of the normality assumption?</li>
+</ol>
+<details><summary>View answer</summary>
+Sharp overestimation (the first two moments ignore tail risk) and VaR underestimation (the normal quantile is shallower than the true fat-tail quantile).
+</details>
+<ol start="4">
+<li>In the face of fat tail, three pragmatic countermeasures?</li>
+</ol>
+<details><summary>View answer</summary>
+First, measure kurtosis; risk indicators use tail-sensitive calibers such as historical quantiles/CVaR; discount all conclusions based on the normal assumption.
+</details>
+<ol start="5">
+<li><strong>Variation Migration</strong>: Change the window of &ldquo;finding extreme days in the past 5 years&rdquo; to the past 1 year. If there is no trading day other than 3σ in this year, will the fat-tail conclusion still hold? How should you judge?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: Fat tail is a long-term property of the distribution shape - 10σ level events have occurred many times in the history visible to the naked eye (1987, 2015). A calm short window does not mean that the distribution is not fat-tailed; the discipline of this chapter is "always measure the kurtosis first, do not assume the distribution", the actual measurement should be done on a long enough window, and the conclusion should be reported together with the sample window. The most common mistake: using "no extreme days" in a short window to overturn the long-term shape conclusion, or treating an extreme day in a short window as the new normal. Recommended training: m1.2.
+</details>
+<h2 id="13-hypothesis-testing-and-confidence-intervals-how-many-samples-are-needed-to-draw-conclusions">1.3 Hypothesis testing and confidence intervals: How many samples are needed to draw conclusions?<a class="td-heading-self-link" href="#13-hypothesis-testing-and-confidence-intervals-how-many-samples-are-needed-to-draw-conclusions" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-2">learning objectives<a class="td-heading-self-link" href="#learning-objectives-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Can count <code>t = mean / (std / √n)</code> and explain each ingredient</li>
+<li>A 95% confidence interval will be used to determine whether a record deviates significantly from the baseline</li>
+<li>Through the Nominating Officer T+5 case (n≈580), it is equally important to understand that &ldquo;significantly worse&rdquo; is as important as &ldquo;significantly better&rdquo;</li>
+<li>Establish the intuition that &ldquo;sample size determines how small a signal you can hear&rdquo;</li>
+<li>It can simultaneously report the significance level, power and required sample size for &ldquo;detecting a 2pp winning rate difference&rdquo;</li>
+</ul>
+<h3 id="text-2">text<a class="td-heading-self-link" href="#text-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> You backtest a curve with an annualized rate of 20%, how do you know it is not luck? This chapter talks about what &ldquo;significant&rdquo; means: how long the sample is and how big the gap is before we dare to say &ldquo;this is not a coincidence.&rdquo;</p>
+<p>The most common problem in quantitative research is not that you can&rsquo;t calculate returns, but that you don&rsquo;t know whether a performance is luck. Hypothesis testing is a tool for answering this question.</p>
+<p>Never mind the formula for now. Think of it like a courtroom debate: first assume &ldquo;this record is just luck&rdquo; (the null hypothesis), and then see how far the sample in hand is from this assumption. The t-value is a measure of this distance—the farther the distance, the harder it is to explain it by luck; the closer the distance, the less luck can be ruled out.</p>
+<p>Core formula:</p>
+<div class="td-code td-code--untitled" id="td-code-b13b434f-fence-2" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-b13b434f-fence-2" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-b13b434f-fence-2-viewport" data-td-code-viewport><pre tabindex="0"><code>t = mean / (std / √n)</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<ul>
+<li><code>mean</code>: sample mean (such as average excess return, or winning rate − 50%)</li>
+<li><code>std</code>: Sample standard deviation (fluctuation of a single result)</li>
+<li><code>√n</code>: Sample size square root——<strong>Signal press √n to enlarge</strong>, this is the most important component of the whole formula</li>
+</ul>
+<p>Strictly written, <code>t = (mean − μ₀) / (std / √n)</code>: <code>μ₀</code> is the mean under the null hypothesis. When testing whether the return is zero, <code>μ₀ = 0</code>; when testing whether the winning rate is 50%, replace <code>mean</code> with <code>p − 0.5</code> and <code>μ₀</code> and it will still be 0. The larger the absolute value of t, the farther the sample mean is from the null hypothesis, and the harder it is to explain &ldquo;it&rsquo;s luck&rdquo;.</p>
+<p>Empirical scale: <code>|t| ≥ 2</code> (strict value 1.96) ≈ significant at 95% confidence, <code>|t|</code> is an absolute value, only looking at how far away from 0 it is, not positive or negative. Confidence interval:</p>
+<div class="td-code td-code--untitled" id="td-code-b13b434f-fence-3" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-b13b434f-fence-3" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-b13b434f-fence-3-viewport" data-td-code-viewport><pre tabindex="0"><code>CI ≈ mean ± 1.96 × std / √n</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>1.96</code> is the critical value of the 95% two-sided interval of the standard normal distribution (95% in the middle, 2.5% on each side); <code>std/√n</code> is the standard error, that is, &ldquo;how much fluctuation does the sample mean itself have?&rdquo; What it means is: if you resample many times, about 95% of the intervals will cover the true mean.</p>
+<p>There is a more trouble-free formula for winning rate problems: winning rate p, sample n, standard error ≈ <code>sqrt(p(1-p)/n)</code>, which is approximately equal to <code>0.5 / √n</code> near 50%.</p>
+<p>Case breakdown. According to the &ldquo;Nomination Officer&rdquo; link in a certain research process (the rules for nominating candidate stocks every day), its T+5 record is calculated: winning rate 41.4%, average excess −0.92pp, sample n≈580. Standard error ≈ 0.5/√580 ≈ 2.1%, 95% confidence interval about ±4pp:</p>
+<div class="td-code td-code--untitled" id="td-code-b13b434f-fence-4" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-b13b434f-fence-4" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-b13b434f-fence-4-viewport" data-td-code-viewport><pre tabindex="0"><code>41.4% ± 4pp → [37.4%, 45.4%]</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p>The interval overall falls below 50%, and the t-statistic ≈ (41.4 − 50)/2.1 ≈ −4, well above ±2. Conclusion:<strong>Significantly worse than flipping a coin</strong> - It&rsquo;s not bad luck, it&rsquo;s this link that is systematically holding back.</p>
+<p>More informative is the second set of numbers: T+10 with the same rules has a win rate of only 30%. The longer it is held, the worse it gets, indicating that the quality of the nomination decays over time - the signal has a short half-life, or is overwhelmed by market drift. &ldquo;Significant difference&rdquo; is much more valuable than &ldquo;not significant&rdquo;: not significant means that we are busy, and significant difference means that there is an immediate direction for improvement.</p>
+<p>Two disciplines:</p>
+<ol>
+<li><strong>Sample size and confidence interval must be reported when reporting results.</strong> Any behavior that only reports winning percentage is considered unprofessional.</li>
+<li>When the sample size is small (n &lt; 100), differences within a few percentage points are treated as noise - √n cannot amplify things that do not exist.</li>
+</ol>
+<p>When calculating the sample size in reverse, the three numbers must be reported together. The significance level asks &ldquo;How likely am I to falsely report when there is no effect&rdquo; (α), and the power level asks &ldquo;How likely am I to detect the effect when it actually exists&rdquo; (1−β). The sample size is determined by these two thresholds, the gap to be detected δ and the variance of the winning rate itself:</p>
+<div class="td-code td-code--untitled" id="td-code-b13b434f-fence-5" data-td-code data-td-code-auto-id
+     data-td-language="" data-td-line-count="1"><div class="td-code__utilities td-code__utilities--compact">
+  <button class="td-code__copy" type="button" hidden data-td-code-copy
+          data-td-code-target="td-code-b13b434f-fence-5" data-td-copy-mode="all"
+          data-td-label-copy="Copy code"
+          data-td-label-copied="Copied"
+          data-td-label-error="Copy failed"
+          aria-label="Copy code" title="Copy code">
+    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+  </button>
+</div>
+  <div class="td-code__viewport" id="td-code-b13b434f-fence-5-viewport" data-td-code-viewport><pre tabindex="0"><code>n = (z_α·√(p₀(1−p₀)) + z_β·√(p₁(1−p₁)))² / (p₁−p₀)²</code></pre></div>
+  <span class="visually-hidden" role="status" aria-live="polite" data-td-code-status></span>
+</div>
+<p><code>p₀</code> is the base winning rate (50%), <code>p₁</code> is the real winning rate you want to detect, <code>δ = p₁ − p₀</code> is the gap to be detected, <code>z_α</code> takes 1.96, which corresponds to 5% on both sides, and <code>z_β</code> takes 0.84, which corresponds to 80% certainty. Both variances are about 0.25 when the win rate is around 50%, which can be simplified to <code>n ≈ (z_α+z_β)² × 0.25 / δ²</code>. Use it to answer &ldquo;How many moves are needed to detect a strategy with a true winning rate of 52%&rdquo;: Just find that the expected value of t is just enough to reach 1.96 (only 50% sure), about 2,400 moves; 80% sure, about 4,900 moves; 90% sure, about 6,600 moves. Two common mistakes will distort this number - leaving out the variance term <code>p(1−p)</code> will overestimate demand by a factor of four (the same question came up with about 9,600), and not writing confidence means the number is meaningless: 50% confidence means that you will discard half of the true strategies as noise.</p>
+<h3 id="project-confirmation-2">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-2" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+The nominating officer’s T+5 win rate is 41.4% (average excess −0.92pp, n≈580, 95%CI ±4pp=[37.4%,45.4%], significantly worse than 50%), T+10 is only 30%, and the longer it gets worse, the worse it gets—this set of numbers comes from a real audit of the reference project research line. It changed two things: First, the nominating officer link was sentenced to death by data, and auditing was done first to reduce the power, and then talk about optimization, instead of continuing to adjust parameters and extend life; second, the project has since written &ldquo;all performance reports must contain n and confidence intervals&rdquo; into the research specifications, and the winning rate without sample size will be returned. The decay curve of T+10 also gave rise to a holding period sensitivity check: any signal must report the results of multiple holding periods T+1/T+5/T+10 at the same time to prevent it from looking good only in a single window.</p>
+</blockquote>
+<h3 id="functional-verification-2">Functional verification<a class="td-heading-self-link" href="#functional-verification-2" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: Look at the significance conclusion of a factor/strategy to determine whether the sample size is sufficient</p>
+<p><strong>Entrance</strong>: Investment Research → Factor Workbench → Factor Verification; Investment Research → Strategy Workbench → Online Physical Examination</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Select a factor in factor validation and note the IC, t-value, and sample interval.</li>
+<li>Open the online physical examination and look at the evidence chain and conclusion of this strategy; note that the page gives &ldquo;pass/fail&rdquo;, not a complete derivation.</li>
+<li>Back to the text, use the relationship between t and sample size to judge: on what sample t was obtained, and whether it is enough to support the conclusion.</li>
+</ol>
+<p><strong>What to look for</strong>: IC, t value, sample interval, online physical examination conclusion; when the sample is too short, be cautious no matter how large t is.</p>
+<p><strong>Boundary</strong>: The page will not show the complete hypothesis testing process; the premises (independence, normality, stable variance) are still in the text.</p>
+<h3 id="references-2">References<a class="td-heading-self-link" href="#references-2" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>&ldquo;Advances in Financial Machine Learning&rdquo; (López de Prado) — Requirements for significance reporting in backtest statistics</li>
+<li>&ldquo;Quantitative Trading&rdquo; (Ernest Chan) — Personal practice of hypothesis testing in strategy screening</li>
+</ul>
+<h3 id="self-test-2">Self-test<a class="td-heading-self-link" href="#self-test-2" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>What is the formula for the t-statistic? What does the √n term mean?</li>
+</ol>
+<details><summary>View answer</summary>
+t = mean / (std/√n). √n means that the sample size amplifies the signal: for the same mean difference, the larger n is, the more likely it is to be significant.
+</details>
+<ol start="2">
+<li>What is the conclusion in the Nominating Officer case? Why is &ldquo;significantly different&rdquo; valuable?</li>
+</ol>
+<details><summary>View answer</summary>
+T+5 win rate of 41.4% (mean excess −0.92pp, n≈580, 95%CI [37.4%, 45.4%]) is significantly worse than 50%, and T+10 is only 30% worse the longer it goes. Significant difference gives a clear direction for improvement (there is a problem with the link itself) and is more informative than "not significant" (cannot distinguish noise from invalidity).
+</details>
+<ol start="3">
+<li>Approximately how wide is the confidence interval for winning percentage when n=100?</li>
+</ol>
+<details><summary>View answer</summary>
+Standard error ≈ 0.5/√100 = 5%, 95% CI about ±10pp - unless the difference is huge, all conclusions under n=100 should be regarded as noise level.
+</details>
+<ol start="4">
+<li>Why must the record report give the winning rate, n and confidence interval at the same time?</li>
+</ol>
+<details><summary>View answer</summary>
+The winning rate is meaningless without the sample size; the confidence interval quantifies "this winning rate may be luck". Only the combination of the three can determine the credibility of the conclusion, and one of them is indispensable.
+</details>
+<ol start="5">
+<li>Someone said: &ldquo;A strategy with a true winning rate of 52% requires at least about 9,600 moves to detect significance.&rdquo; What is wrong with this sentence? What is the correct number?</li>
+</ol>
+<details><summary>View answer</summary>
+Two mistakes: missing the variance term of winning rate `p(1−p)=0.25` (overestimating demand four times), and not explaining the degree of certainty. Press `n ≈ (z_α+z_β)²×0.25/δ²`: The expectation of only asking for t reaches 1.96 (50% sure) for about 2,400 moves, and 80% sure for about 4,900 moves. The sample size, significance level, and power must be reported together - only one sample size number is reported, and others cannot judge the false alarm rate and missed detection rate it corresponds to.
+</details>
+<ol start="6">
+<li><strong>Variation Migration</strong>: Change the case sample into a small sample - a certain strategy has a winning rate of 55% in 30 transactions. How do you judge whether it is significant?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: standard error ≈ `0.5/√30 ≈ 9%`, t = (0.55 − 0.5)/0.09 ≈ 0.5, far less than 2; the rule in this chapter is that when n < 100, differences within a few percentage points are treated as noise - √n cannot amplify weak signals in small samples. The most common mistake: declaring it valid if the winning rate exceeds 50%, not reporting the sample size and not counting the confidence interval. Recommended training: m1.3.
+</details>
+<h2 id="14-multiple-testing-it-is-not-bad-news-that-there-are-no-treasures-among-262-candidates">1.4 Multiple testing: It is not bad news that there are no treasures among 262 candidates<a class="td-heading-self-link" href="#14-multiple-testing-it-is-not-bad-news-that-there-are-no-treasures-among-262-candidates" aria-label="Link to this heading"></a>
+</h2>
+<h3 id="learning-objectives-3">learning objectives<a class="td-heading-self-link" href="#learning-objectives-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Understand the multiple testing problem: test N candidates, expect N/20 false positives</li>
+<li>Know the conclusion of Harvey-Liu-Zhu 2016 on 316 published factors: t&gt;2 is not enough, ≥3 is required</li>
+<li>Understanding the Intuition of Bailey &amp; López de Prado 2014 Deflated Sharpe</li>
+<li>Learn to correctly interpret &ldquo;zero results&rdquo; through playbook 262 candidate 0 crossing cases</li>
+</ul>
+<h3 id="text-3">text<a class="td-heading-self-link" href="#text-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>Let’s talk about people first.</strong> You try 100 strategies and pick the best one - it&rsquo;s probably just the one that happens to be significant out of 100 times. This chapter talks about multiple tests: why the more you try, the higher the threshold must be; and why &ldquo;annihilation&rdquo; may mean that the engine is normal.</p>
+<p>Suppose you test a strategy at the 5% significance level. Even if it has no true alpha, there is still a 5% chance that it &ldquo;happens to be significant&rdquo;. Now test N candidates:<strong>Expected false positives = N × 5% = N/20</strong>. Test 100 ideas and expect 5 &ldquo;fake treasures&rdquo;; test 1,000 ideas and expect 50. The bad habit of individual researchers is to report only the most significant ones and forget how many they have tested - the number of tests is your own mine, and only you know how many you have buried.**</p>
+<p>Academia has already paid the price. Harvey, Liu, and Zhu (2016, Review of Financial Studies) took stock of<strong>316</strong> cross-sectional return factors published by academics and concluded: Considering that these 316 are survivors of massive experiments,<strong>the new factor&rsquo;s t&gt;2 is no longer qualified and requires t≥3</strong> - this is the famous t-stat threshold increase.</p>
+<p>The corresponding tool in the financial engineering world is the Deflated Sharpe Ratio (Bailey &amp; López de Prado, 2014, Journal of Portfolio Management): taking into account the number of strategies you have tried, the sample length, and the skewness-kurtosis of the return distribution, answer &ldquo;Is this Sharpe considered high in the context of all your experiments?&rdquo;</p>
+<p>The implementation discipline of individual researchers:</p>
+<ol>
+<li><strong>Record the number of tests</strong>: Register each candidate tested. This is not a ritual, it is an input into a corrective formula.</li>
+<li><strong>Threshold raised</strong>: Your candidate must be at least t≥3; the more trials, the higher the threshold.</li>
+<li><strong>Separation of discovery and confirmation</strong>: The patterns discovered on the exploration set must be confirmed on data that has never participated in the experiment.</li>
+</ol>
+<p>The case is the most important zero result in the entire course. The research engine playbook has<strong>262</strong> playstyle candidates (24 engine variants + 238 candidates), and the number of passes:<strong>0</strong>. The top candidate had an overall Sharpe of just 0.63. How to interpret it?</p>
+<ul>
+<li>If the threshold is loose, there will be a high probability of a few &ldquo;passing the line&rdquo; among the 262 candidates - but according to the logic of multiple testing, those passing the line are just false positives in N/20</li>
+<li>Engine rejects all candidates after correction =<strong>Engine is working correctly</strong></li>
+<li>0/262 does not mean that the engine is broken, but that the sources of assumptions (rule families) themselves are weak - the correct response is to change the sources of assumptions (new fields such as fundamentals, market value, dividends, etc. enter the search space), rather than lowering the threshold</li>
+</ul>
+<p>&ldquo;Zero results + high threshold + documented&rdquo; is one of the healthiest states in quantitative research. You will return to this case repeatedly in m3 (overfitting correction) and m8 (review methodology).</p>
+<h3 id="project-confirmation-3">Project confirmation<a class="td-heading-self-link" href="#project-confirmation-3" aria-label="Link to this heading"></a>
+</h3>
+<blockquote>
+<p><strong>Reference project verification</strong>
+playbook 262 playbook candidates (24 engine variants + 238 candidates) 0 passed the line, the best overall Sharp 0.63 - this is the real record of the reference project research line, and it is also the core case repeatedly cited in this course. The conclusion of the review is written into the research specifications: do not lower the threshold or relax the significance, but instead expand the sources of assumptions (the fields of fundamentals, market value, and dividends have entered the search space). At the same time, the project put Harvey-Liu-Zhu&rsquo;s t≥3 spirit into the gate parameters and &ldquo;each candidate must register test metadata&rdquo; into the engine input. You will see the second interpretation of the same case in the context of PBO/CSCV and Deflated Sharpe in m3.</p>
+</blockquote>
+<figure>
+<svg viewBox="0 0 640 300" width="100%" style="max-width:640px;height:auto" xmlns="http://www.w3.org/2000/svg">
+<line x1="90" y1="50" x2="90" y2="240" stroke="var(--border)" stroke-width="1.5"/>
+<line x1="90" y1="240" x2="580" y2="240" stroke="var(--border)" stroke-width="1.5"/>
+<text x="44" y="145" text-anchor="middle" font-size="12" fill="var(--fg2)" transform="rotate(-90 44 145)">期望假阳性数</text>
+<text x="82" y="244" text-anchor="end" font-size="12" fill="var(--fg2)">0</text>
+<line x1="86" y1="183.3" x2="90" y2="183.3" stroke="var(--border)" stroke-width="1.5"/>
+<text x="82" y="187" text-anchor="end" font-size="12" fill="var(--fg2)">5</text>
+<line x1="86" y1="126.7" x2="90" y2="126.7" stroke="var(--border)" stroke-width="1.5"/>
+<text x="82" y="130" text-anchor="end" font-size="12" fill="var(--fg2)">10</text>
+<line x1="86" y1="70" x2="90" y2="70" stroke="var(--border)" stroke-width="1.5"/>
+<text x="82" y="74" text-anchor="end" font-size="12" fill="var(--fg2)">15</text>
+<rect x="155" y="228.7" width="90" height="11.3" rx="8" fill="var(--accent)" fill-opacity="0.8"/>
+<rect x="285" y="183.3" width="90" height="56.7" rx="8" fill="var(--accent)" fill-opacity="0.8"/>
+<rect x="415" y="70" width="90" height="170" rx="8" fill="var(--accent)" fill-opacity="0.8"/>
+<text x="200" y="221" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--fg)">1</text>
+<text x="330" y="175" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--fg)">5</text>
+<text x="460" y="62" text-anchor="middle" font-size="14" font-weight="bold" fill="var(--fg)">15</text>
+<text x="200" y="262" text-anchor="middle" font-size="12" fill="var(--fg)">候选数 20</text>
+<text x="330" y="262" text-anchor="middle" font-size="12" fill="var(--fg)">候选数 100</text>
+<text x="460" y="262" text-anchor="middle" font-size="12" fill="var(--fg)">候选数 300</text>
+<text x="335" y="288" text-anchor="middle" font-size="12" fill="var(--fg2)">5% 显著水平下期望假阳性 = N × 5% = N/20；候选越多，假宝藏越必然</text>
+</svg>
+<figcaption>Figure 1.4-1 At the 5% significance level, the expected number of false positives corresponding to the number of candidates 20/100/300 is 1/5/15</figcaption>
+</figure>
+<h3 id="functional-verification-3">Functional verification<a class="td-heading-self-link" href="#functional-verification-3" aria-label="Link to this heading"></a>
+</h3>
+<p><strong>What to verify</strong>: See how a batch test is blocked by multiple test corrections</p>
+<p><strong>Entrance</strong>: Investment Research → Strategy Workbench → Strategy Evolution; Investment Research → Research Bench → Evolution</p>
+<p><strong>How ​​to do it</strong>:</p>
+<ol>
+<li>Open Strategy Evolution and find the number of variants and &ldquo;test winning/promotion&rdquo; records.</li>
+<li>Look at the three correction results of PBO, DSR, and Reality Check to confirm whether it was intercepted when it failed to pass the line.</li>
+<li>Back to the main text, think of 262 candidates as one batch of trials rather than 262 independent stories.</li>
+</ol>
+<p><strong>What to look at</strong>: Number of variants, PBO, DSR, Reality Check, and promotion/blocking status; 262 is the batch result, not the page button.</p>
+<p><strong>Bounds</strong>: Don&rsquo;t use the good net worth of a single variant to argue against multiple testing; calibration is about &ldquo;how many times it was tried.&rdquo;</p>
+<h3 id="references-3">References<a class="td-heading-self-link" href="#references-3" aria-label="Link to this heading"></a>
+</h3>
+<ul>
+<li>Harvey, Liu &amp; Zhu, &ldquo;… and the Cross-Section of Expected Returns&rdquo;, Review of Financial Studies, 2016 — 316 Factors and the t≥3 Threshold Original Article</li>
+<li>Bailey &amp; López de Prado, &ldquo;The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality&rdquo;, Journal of Portfolio Management, 2014 — Sharpe’s Multiple Testing Correction</li>
+<li>Grossman &amp; Stiglitz, American Economic Review, 1980 — Information costs and sources of alpha (echoing m0.1)</li>
+</ul>
+<h3 id="self-test-3">Self-test<a class="td-heading-self-link" href="#self-test-3" aria-label="Link to this heading"></a>
+</h3>
+<ol>
+<li>Testing 200 uncorrelated candidates at the 5% level, how many false positives can be expected?</li>
+</ol>
+<details><summary>View answer</summary>
+200 × 5% = 10. The false positive expectation increases linearly with more trials.
+</details>
+<ol start="2">
+<li>The core conclusion of Harvey-Liu-Zhu 2016?</li>
+</ol>
+<details><summary>View answer</summary>
+316 published cross-sectional factors were inventoried; since they are survivors of massive multiple testing, the significance threshold for new factors should be raised from t>2 to t≥3.
+</details>
+<ol start="3">
+<li>How to interpret playbook 0/262?</li>
+</ol>
+<details><summary>View answer</summary>
+262 play style candidates (24 engine variants + 238 candidates) were all rejected after correction, and the best overall Sharpe was only 0.63 - the engine correctly rejected the weak hypothesis family; the correct response was to change the hypothesis source rather than lower the threshold.
+</details>
+<ol start="4">
+<li>What question does Deflated Sharpe answer?</li>
+</ol>
+<details><summary>View answer</summary>
+This Sharpe is not unusually high after taking into account the number of trials, sample length, and return skewness kurtosis—the multiple testing corrected version of Sharpe.
+</details>
+<ol start="5">
+<li>Three minimum disciplines for individual researchers to combat multiple testing?</li>
+</ol>
+<details><summary>View answer</summary>
+Register the number of tests; the threshold is raised according to the number of tests (at least t ≥ 3); discovery and confirmation are separated - the exploratory set rules must be retested on clean samples.
+</details>
+<ol start="6">
+<li><strong>Variation Migration</strong>: Replace &ldquo;262 candidates 0 crossing the line&rdquo; with your own situation - 3 candidates with t&gt;2 ran out on the exploration set. How do you judge whether this is a discovery?</li>
+</ol>
+<details><summary>View answer</summary>
+Judgment basis: First ask about the total number of registered tests N - the expected false positive at the 5% level is N/20. If N has hundreds of times, 3 "crossing lines" may not exceed the noise baseline; the self-research candidate threshold is at least t≥3, and discovery and confirmation are separated, and must be retested on data that has never participated in the test. The most common mistakes: only reporting the significant ones, not registering the total number of tests, and treating N/20 false positives as treasure. Recommended training: m1.4.
+</details>
 
 	<div class="td-page-end">
   
@@ -612,11 +1121,11 @@
 </section>
   <nav class="td-pager d-print-none" data-td-pager
   aria-label="Previous / Next">
-  <a class="td-pager__link td-pager__link--prev" href="/data-analysis-notes/en/docs/m0/"
+  <a class="td-pager__link td-pager__link--prev" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m0/"
     aria-label="Previous - 00 Introduction" title="00 Introduction" data-td-pager-prev>
     <span class="td-pager__arrow" aria-hidden="true">←</span><span class="td-pager__title" dir="auto">00 Introduction</span>
   </a>
-  <a class="td-pager__link td-pager__link--next" href="/data-analysis-notes/en/docs/m2/"
+  <a class="td-pager__link td-pager__link--next" href="https://fadewalk.github.io/data-analysis-notes/en/docs/m2/"
     aria-label="Next - 02 Factor Research" title="02 Factor Research" data-td-pager-next>
     <span class="td-pager__title" dir="auto">02 Factor Research</span><span class="td-pager__arrow" aria-hidden="true">→</span>
   </a>
@@ -652,8 +1161,10 @@
   <div class="td-shell-toc__body" id="td-shell-toc-body">
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#overview">English overview</a></li>
-    <li><a href="#coverage">What it covers</a></li>
+    <li><a href="#11-logarithmic-returns-and-volatility-drag">1.1 Logarithmic returns and volatility drag</a></li>
+    <li><a href="#12-distribution-and-moments-your-returns-are-not-normal">1.2 Distribution and Moments: Your returns are not normal</a></li>
+    <li><a href="#13-hypothesis-testing-and-confidence-intervals-how-many-samples-are-needed-to-draw-conclusions">1.3 Hypothesis testing and confidence intervals: How many samples are needed to draw conclusions?</a></li>
+    <li><a href="#14-multiple-testing-it-is-not-bad-news-that-there-are-no-treasures-among-262-candidates">1.4 Multiple testing: It is not bad news that there are no treasures among 262 candidates</a></li>
   </ul>
 </nav>
   </div>
@@ -678,14 +1189,14 @@
   </span><span class="td-footer__all_rights_reserved">All Rights Reserved</span></div>
   <div class="td-shell-footline__right">
     <div class="td-language-selector td-language-selector--menu td-shell-footline__language">
-  <a class="td-language-selector__trigger" href="/data-analysis-notes/docs/m1/"
+  <a class="td-language-selector__trigger" href="https://fadewalk.github.io/data-analysis-notes/docs/m1/"
     hreflang="zh-CN"
     title="Switch language: 简体中文" aria-expanded="false"><i class="td-shell-icon td-shell-icon--languages fa-solid fa-language" aria-hidden="true"></i>
     <span class="td-language-selector__name"><span class="visually-hidden">Switch language: </span><bdi lang="zh-CN" dir="ltr">简体中文</bdi></span>
   </a>
   <ul aria-label="Choose language">
     <li>
-      <a class="td-language-selector__item" href="/data-analysis-notes/docs/m1/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
+      <a class="td-language-selector__item" href="https://fadewalk.github.io/data-analysis-notes/docs/m1/" lang="zh-CN" hreflang="zh-CN" dir="ltr">简体中文</a>
     </li>
     <li>
       <span class="td-language-selector__item active" lang="en-US" dir="ltr" aria-current="page">English</span>
@@ -699,9 +1210,9 @@
   </button>
   <ul class="td-version-menu__list"><li>
           <a class="dropdown-item active" aria-current="page"
-            href="/data-analysis-notes/en/docs/m1/">v1.1</a></li><li>
+            href="https://fadewalk.github.io/data-analysis-notes/en/docs/m1/">v1.1</a></li><li>
           <a class="dropdown-item"
-            href="/data-analysis-notes/v1.0/en/docs/m1/">v1.0</a></li>
+            href="https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m1/">v1.0</a></li>
   </ul>
 </div>
 
@@ -950,13 +1461,13 @@
   </div>
 </footer>
     </div>
-    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/data-analysis-notes/en/docs/m1/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m1/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/data-analysis-notes/en/docs/m1/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m1.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m1.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+1+%E2%80%94+Statistical+Foundations"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/data-analysis-notes/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/data-analysis-notes/docs/m1/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/data-analysis-notes/en/docs/m1/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/data-analysis-notes/en/docs/m1/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/data-analysis-notes/v1.0/en/docs/m1/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""},{"available":true,"description":"Copy v1.1 link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_version_link","keywords":["Copy v1.1 link","Copy link","v1.1","version","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy v1.1 link","url":"https://fadewalk.github.io/data-analysis-notes/v1.1/en/docs/m1/"}],"commands":[],"home":"/data-analysis-notes/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
+    <script type="application/json" id="td-action-manifest">{"actions":[{"available":true,"description":"Copy Markdown","disabledReason":"","icon":"fa-regular fa-copy","id":"copy_markdown","keywords":["Copy Markdown","markdown","copy"],"kind":"copy","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Copy Markdown","url":"/en/docs/m1/index.md"},{"available":true,"description":"Copy link","disabledReason":"","icon":"fa-solid fa-link","id":"copy_link","keywords":["Copy link","Share","link","url","permalink"],"kind":"copy","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Copy link","url":"https://fadewalk.github.io/data-analysis-notes/en/docs/m1/"},{"available":false,"description":"Open in ChatGPT","disabledReason":"Open in ChatGPT: unavailable","icon":"fa-brands fa-openai","id":"open_chatgpt","keywords":["Open in ChatGPT","Ask about this page","chatgpt","gpt","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in ChatGPT","url":""},{"available":false,"description":"Open in Claude","disabledReason":"Open in Claude: unavailable","icon":"fa-brands fa-claude","id":"open_claude","keywords":["Open in Claude","Ask about this page","claude","anthropic","ai","llm"],"kind":"url","options":[],"placements":{"page":false,"palette":false},"promptTemplate":"Read from %s so I can ask questions about it.","target":"blank","title":"Open in Claude","url":""},{"available":true,"description":"View markdown","disabledReason":"","icon":"fa-brands fa-markdown","id":"view_markdown","keywords":["View markdown","markdown","source"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View markdown","url":"/en/docs/m1/index.md"},{"available":true,"description":"View edit history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"view_history","keywords":["View edit history","history","commits","changelog","git"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"View edit history","url":"https://github.com/fadewalk/quant-course-src/commits/main/manual/v1.1/docs/m1.en.md"},{"available":true,"description":"Edit this page","disabledReason":"","icon":"fa-solid fa-pencil","id":"edit_page","keywords":["Edit this page","edit","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Edit this page","url":"https://github.com/fadewalk/quant-course-src/edit/main/manual/v1.1/docs/m1.en.md"},{"available":true,"description":"Create child page","disabledReason":"","icon":"fa-solid fa-file-circle-plus","id":"create_child_page","keywords":["Create child page","child","new","page"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create child page","url":"https://github.com/fadewalk/quant-course-src/new/main/manual/v1.1/docs?filename=change-me.md\u0026value=---%0Atitle%3A+%22Long+Page+Title%22%0AlinkTitle%3A+%22Short+Nav+Title%22%0Aweight%3A+100%0Adescription%3A+%3E-%0A+++++Page+description+for+heading+and+indexes.%0A---%0A%0A%23%23+Heading%0A%0AEdit+this+template+to+create+your+new+page.%0A%0A%2A+Give+it+a+good+name%2C+ending+in+%60.md%60+-+e.g.+%60get-started.md%60%0A%2A+Edit+the+%22front+matter%22+section+at+the+top+of+the+page+%28weight+controls+how+its+ordered+amongst+other+pages+in+the+same+directory%3B+lowest+number+first%29.%0A%2A+Add+a+good+commit+message+at+the+bottom+of+the+page+%28%3C80+characters%3B+use+the+extended+description+field+for+more+detail%29.%0A%2A+Create+a+new+branch+so+you+can+preview+your+new+file+and+request+a+review+via+Pull+Request.%0A"},{"available":true,"description":"Create docs issue","disabledReason":"","icon":"fa-solid fa-circle-question","id":"create_issue","keywords":["Create docs issue","issue","github"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create docs issue","url":"https://github.com/fadewalk/quant-course-src/issues/new?title=Module+1+%E2%80%94+Statistical+Foundations"},{"available":false,"description":"Create project issue","disabledReason":"Create project issue: unavailable","icon":"fa-solid fa-circle-exclamation","id":"create_project_issue","keywords":["Create project issue","issue","github","project"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"blank","title":"Create project issue","url":""},{"available":true,"description":"Print entire section","disabledReason":"","icon":"fa-solid fa-print","id":"print_section","keywords":["Print entire section","print","section"],"kind":"url","options":[],"placements":{"page":true,"palette":true},"target":"self","title":"Print entire section","url":"/en/_print/docs/"},{"available":true,"description":"Print this page","disabledReason":"","icon":"fa-solid fa-print","id":"print","keywords":["Print this page","print"],"kind":"invoke","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Print this page","url":""},{"available":false,"description":"Space","disabledReason":"Space: unavailable","icon":"fa-solid fa-compass-drafting","id":"switch_role","keywords":["Space","space","role"],"kind":"choice","options":[],"placements":{"page":false,"palette":false},"target":"self","title":"Space","url":""},{"available":true,"description":"Switch language","disabledReason":"","icon":"fa-solid fa-language","id":"switch_language","keywords":["Switch language","language"],"kind":"choice","options":[{"active":false,"available":true,"disabledReason":"","id":"zh-CN","title":"简体中文","url":"/docs/m1/"},{"active":true,"available":true,"disabledReason":"","id":"en-US","title":"English","url":"/en/docs/m1/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Switch language","url":""},{"available":true,"description":"Version","disabledReason":"","icon":"fa-solid fa-code-branch","id":"switch_version","keywords":["Version","version"],"kind":"choice","options":[{"active":true,"available":true,"disabledReason":"","id":"v1.1","title":"v1.1","url":"/en/docs/m1/"},{"active":false,"available":true,"disabledReason":"","id":"v1.0","title":"v1.0","url":"/v1.0/en/docs/m1/"}],"placements":{"page":false,"palette":true},"target":"self","title":"Version","url":""},{"available":true,"description":"Appearance","disabledReason":"","icon":"fa-solid fa-palette","id":"switch_preset","keywords":["preset","style","Paper","Slate","GitHub","Ink","News","Terminal","Style"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"paper","title":"Paper","value":"paper"},{"available":true,"disabledReason":"","id":"slate","title":"Slate","value":"slate"},{"available":true,"disabledReason":"","id":"github","title":"GitHub","value":"github"},{"available":true,"disabledReason":"","id":"ink","title":"Ink","value":"ink"},{"available":true,"disabledReason":"","id":"news","title":"News","value":"news"},{"available":true,"disabledReason":"","id":"terminal","title":"Terminal","value":"terminal"}],"placements":{"page":false,"palette":true},"target":"self","title":"Style","url":""},{"available":true,"description":"Toggle color theme","disabledReason":"","icon":"fa-solid fa-circle-half-stroke","id":"switch_theme","keywords":["Toggle color theme","Light","Dark"],"kind":"choice","options":[{"available":true,"disabledReason":"","id":"auto","title":"System","value":"auto"},{"available":true,"disabledReason":"","id":"light","title":"Light","value":"light"},{"available":true,"disabledReason":"","id":"dark","title":"Dark","value":"dark"}],"placements":{"page":false,"palette":true},"target":"self","title":"Toggle color theme","url":""},{"available":true,"description":"GitHub","disabledReason":"","icon":"fa-brands fa-github","id":"open_github","keywords":["GitHub","repository","source"],"kind":"url","options":[],"placements":{"page":false,"palette":true},"target":"blank","title":"GitHub","url":"https://github.com/fadewalk/quant-course-src"},{"available":true,"description":"Browsing history","disabledReason":"","icon":"fa-solid fa-clock-rotate-left","id":"browse_history","keywords":["Browsing history","history","recent","visited"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Browsing history","url":""},{"available":true,"description":"Open duo view","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_translations","keywords":["Duo View","Open duo view","duo","bilingual","compare","side by side","translation","language"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Duo View","url":""},{"available":true,"description":"Compare versions","disabledReason":"","icon":"fa-solid fa-code-compare","id":"compare_versions","keywords":["Compare versions","Duo View","duo","version","compare","side by side","diff"],"kind":"invoke","options":[],"placements":{"page":false,"palette":true},"target":"self","title":"Compare versions","url":""}],"commands":[],"home":"/en/","language":"en","quickLinks":[],"rootOrder":[],"version":1}</script>
 
-<script src="/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/actions.min.502c6e346e4d6021c77c8816cf6bd1bd9e5908a3f4528740e5c827cd539dad26.js" integrity="sha256-UCxuNG5NYCHHfIgWz2vRvZ5ZCKP0UodA5cgnzVOdrSY=" crossorigin="anonymous"></script>
 <label class="td-shortcut-preference d-print-none" data-td-shortcut-preference="/data-analysis-notes/" hidden><input type="checkbox" checked> Enable shortcuts</label>
-  <script src="/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
+  <script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/language-core.min.3cc01ab0132ed4d015e11e678c657e24904e7d8e3cfd94c0a36d0a86ebb9d88f.js" integrity="sha256-PMAasBMu1NAV4R5njGV&#43;JJBOfY48/ZTAo20Khuu52I8=" crossorigin="anonymous"></script>
   <div id="td-shell-search" class="td-shell-search" hidden
-     data-td-index-src="/data-analysis-notes/offline-search-index.en.bb0231c91964b14a05b4a6ddba0b6a6a.json"
+     data-td-index-src="https://fadewalk.github.io/data-analysis-notes/offline-search-index.en.9d0f47a54d27c5b8d790b509e5b02508.json"
      data-td-max-results="10"
      data-td-t-empty="No results found"
      data-td-t-loading="Loading search index…"
@@ -1051,6 +1562,6 @@
     </div>
   </div>
 </div>
-<script src="/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/data-analysis-notes/en/docs/m1/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/data-analysis-notes/docs/m1/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/data-analysis-notes/v1.0/docs/m1/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/data-analysis-notes/v1.0/en/docs/m1/","version":"v1.0"}]}</script><script src="/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
+<script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/shell.min.fbf23fcf68b1824e27fb41bf47ab1bbd73514b77520640d72474504764c82a51.js" integrity="sha256-&#43;/I/z2ixgk4n&#43;0G/R6sbvXNRS3dSBkDXJHRQR2TIKlE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/keyboard.min.78862e1bab94cf63ca2e402bca9d7668c73a35ae3d53c8eed00acd1bfbdb4001.js" integrity="sha256-eIYuG6uUz2PKLkAryp12aMc6Na49U8ju0ArNG/vbQAE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/local-search.min.d040ba35424ce14d3fe77294b7121a4d2f70d1deb12e9c38c2389bbc73ae84c0.js" integrity="sha256-0EC6NUJM4U0/53KUtxIaTS9w0d6xLpw4wjibvHOuhMA=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/dark-mode.min.609cc084b4a5ffbc461a9fd270389946501958471673f97d7207c5a38350608d.js" integrity="sha256-YJzAhLSl/7xGGp/ScDiZRlAZWEcWc/l9cgfFo4NQYI0=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/appearance.min.596aa95b853ef63509bcd464b64bd63565b67d648aed2c7842694a35db35d2f9.js" integrity="sha256-WWqpW4U&#43;9jUJvNRktkvWNWW2fWSK7Sx4QmlKNds10vk=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/code-block.min.c4b17aca4b8497e06a503f2ba642893fd2ab04c7d5c8581859129703f595fb11.js" integrity="sha256-xLF6ykuEl&#43;BqUD8rpkKJP9KrBMfVyFgYWRKXA/WV&#43;xE=" crossorigin="anonymous"></script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/rich-copy.min.fd88ac817df3c381dbd90b504622592fea4083651b56e5478bd439145169d64e.js" integrity="sha256-/YisgX3zw4Hb2QtQRiJZL&#43;pAg2UbVuVHi9Q5FFFp1k4=" crossorigin="anonymous"></script><script type="application/json" id="td-compare-config">{"axes":{"translation":true,"version":true},"current":{"code":"en-US","direction":"ltr","label":"English","latest":true,"url":"/en/docs/m1/","version":"v1.1","versions":["v1.1","v1.0"]},"integrity":"sha256-1e/MWqkge1536enKmMPpqkeLLdWuCvap59pVBBbZSXg=","labels":{"approximate":"Some headings differ between the two pages, so positions between matching headings are estimated.","close":"Close","error":"Could not load this page.","language":"Choose language","loading":"Loading…","open":"Open","progress":"No usable shared heading can align these pages, so sync follows overall reading progress.","retry":"Retry","sync":"Sync Scroll","title":"Duo View","unavailable":"Sync is unavailable because the headings are duplicated or out of order.","version":"Choose version"},"shortcut":"B","shortcuts":{"translation":"B","version":"V"},"src":"/data-analysis-notes/js/chunks/document-compare.min.d5efcc5aa9207b5e77e9e9ca98c3e9aa478b2dd5ae0af6a9e7da550416d94978.js","targets":[{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":true,"url":"/docs/m1/","version":"v1.1"},{"code":"zh-CN","direction":"ltr","label":"简体中文","latest":false,"url":"/v1.0/docs/m1/","version":"v1.0"},{"code":"en-US","direction":"ltr","label":"English","latest":false,"url":"/v1.0/en/docs/m1/","version":"v1.0"}]}</script><script src="https://fadewalk.github.io/data-analysis-notes/js/chunks/compare-entry.min.91d94db4d2dda4db36021f8fd1db29502ffc81696c896bf96aad80edc20b0b4c.js" integrity="sha256-kdlNtNLdpNs2Ah&#43;P0dspUC/8gWlsiWv5aq2A7cILC0w=" crossorigin="anonymous"></script>
   </body>
 </html>

@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ The lab is optional and does not require a database. It takes one research hypot
 - A reproducible research workflow.
 - A scoring rubric that maps weaknesses back to chapters.
 
-The Chinese full text is authoritative: [贯穿实战线](/data-analysis-notes/v1.0/docs/lab/).
+The Chinese full text is authoritative: [贯穿实战线](/v1.0/docs/lab/).

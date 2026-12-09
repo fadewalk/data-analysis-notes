@@ -4,7 +4,7 @@
 
 ---
 
-LLMS 索引： [llms.txt](/data-analysis-notes/v1.0/llms.txt)
+LLMS 索引： [llms.txt](/v1.0/llms.txt)
 
 ---
 
@@ -106,7 +106,7 @@ LLMS 索引： [llms.txt](/data-analysis-notes/v1.0/llms.txt)
 
 1. 点击下面的按钮下载数据集 A，放到你的研究档案目录（例如 `research/lab/`）。
 
-[下载数据集 A（lab_a.csv）](/data-analysis-notes/files/lab_a.csv)
+[下载数据集 A（lab_a.csv）](/files/lab_a.csv)
 
 2. 建环境并做首次读数：
 
@@ -726,7 +726,7 @@ research/lab/
 1. 冻结流程。把阶段二修正后的研究线和阶段三的回放进同一个入口脚本，一条命令跑完，输出报告需要的全部数字。先在数据集 A 上重跑一遍，和已记录的数字逐项核对。
 2. 下载数据集 B，只改入口脚本里的路径，跑完全程。下载之前不要打开它看。
 
-[下载数据集 B（lab_b.csv）](/data-analysis-notes/files/lab_b.csv)
+[下载数据集 B（lab_b.csv）](/files/lab_b.csv)
 
 3. 写 `transfer/decision_b.md`，三件事：审计发现（B 的陷阱位置和 A 不同，流程应当自动处理）；检验结果逐条对照判据；结论三选一，并写明理由和复查条件。
 4. 选一个条件，先在 A 上写下预期——方向、理由、什么结果会让你改变想法——再实现、再跑，写进 `transfer/condition.md`。
@@ -879,6 +879,6 @@ research/lab/
 
 反链：
 
-- [阅读路线](/data-analysis-notes/v1.0/docs/)
-- [00 导论](/data-analysis-notes/v1.0/docs/m0/)
-- [10 心态与路线](/data-analysis-notes/v1.0/docs/m10/)
+- [阅读路线](/v1.0/docs/)
+- [00 导论](/v1.0/docs/m0/)
+- [10 心态与路线](/v1.0/docs/m10/)

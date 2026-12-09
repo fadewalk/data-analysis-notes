@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -19,4 +19,4 @@ The first eight modules assume a smooth market: if a signal exists, it can be fi
 - A complete factor falsification in A-shares.
 - Compliance red lines for personal researchers.
 
-The Chinese full text is authoritative: [模块 9｜微观结构与 A 股](/data-analysis-notes/v1.0/docs/m9/).
+The Chinese full text is authoritative: [模块 9｜微观结构与 A 股](/v1.0/docs/m9/).

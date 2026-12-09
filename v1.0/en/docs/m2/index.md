@@ -4,7 +4,7 @@
 
 ---
 
-LLMS index: [llms.txt](/data-analysis-notes/v1.0/en/llms.txt)
+LLMS index: [llms.txt](/v1.0/en/llms.txt)
 
 ---
 
@@ -18,4 +18,4 @@ Factor research is the craft of turning an idea into a testable claim about cros
 - IC, rank IC, layered backtests, and turnover.
 - Pre-registration, falsification, and the cost of trying too many variants.
 
-The Chinese full text is authoritative: [模块 2｜因子研究](/data-analysis-notes/v1.0/docs/m2/).
+The Chinese full text is authoritative: [模块 2｜因子研究](/v1.0/docs/m2/).

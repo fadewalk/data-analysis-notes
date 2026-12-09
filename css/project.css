@@ -1,6 +1,16 @@
 /* 课程站点的少量定制：只改阅读体验，不覆盖 OINK 的设计系统。 */
 :root {
   --course-accent: #d97706;
+
+  /* 旧课程 SVG 用 --fg/--bg2/--ok 等变量；映射到 OINK 主题，避免 var() 解析为空后画成黑色。 */
+  --fg: var(--bs-body-color);
+  --fg2: var(--bs-secondary-color);
+  --fg3: var(--bs-tertiary-color);
+  --bg2: var(--bs-secondary-bg);
+  --border: var(--bs-border-color);
+  --accent: var(--td-accent);
+  --accentSoft: var(--bs-primary-bg-subtle);
+  --ok: var(--bs-success);
 }
 
 .td-content .lead {
@@ -100,4 +110,12 @@
 [data-bs-theme="dark"] .td-content .td-code[data-td-language=""]::before,
 [data-bs-theme="dark"] .td-content .td-code[data-td-language="text"]::before {
   color: #d0a15c;
+}
+
+/* 子路径部署：CSS 相对路径会保留 /data-analysis-notes/ 前缀。 */
+.td-landing-hero__media {
+  background-image: url("../images/hero-light.svg");
+}
+[data-bs-theme='dark'] .td-landing-hero__media {
+  background-image: url("../images/hero-dark.svg");
 }

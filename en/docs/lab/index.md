@@ -25,5 +25,6 @@ The Chinese full text is authoritative: [中文实战线](https://fadewalk.githu
 
 Backlinks:
 
+- [Course](/en/docs/)
 - [00 Introduction](/en/docs/m0/)
 - [10 Expectations](/en/docs/m10/)

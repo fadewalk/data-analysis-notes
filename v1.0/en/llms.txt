@@ -2,31 +2,31 @@
 
 ## Site index
 
-- [Home page](https://fadewalk.github.io/data-analysis-notes/v1.0/en/index.md)
+- [Home page](http://localhost:1313/v1.0/en/index.md)
 
 ## Documentation index
 
-- [Start from Zero](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/zero/index.md): Ten questions that turn stocks, returns, risk, benchmarks, strategies, backtests, factors, alpha, portfolios, and systems into intuition.
-- [Terms and Map](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m00/index.md): Plain-language explanations of CAPM, alpha, beta, IC, and PBO, plus where each idea lives in the reference project.
-- [00 Introduction](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m0/index.md): Theoretical sources of alpha, the institutional pipeline, what the reference project covers, and how to read the course.
-- [01 Statistical Foundations](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m1/index.md): Log returns and volatility drag, the real shape of return distributions, significance tests, and multiple testing.
-- [02 Factor Research](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m2/index.md): From CAPM to the factor zoo, IC and layered tests, the standard research workflow, and a real engineering incident.
-- [03 Backtesting](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m3/index.md): Vectorized and event-driven engines, look-ahead bias, data traps, cost friction, and overfitting.
-- [04 Performance](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m4/index.md): Metric systems, annualization traps, return attribution, and tail-risk measurement.
-- [05 Portfolio](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m5/index.md): The mathematics of diversification, position sizing as multiplication, volatility targeting, and code-level guards.
-- [06 Trading Systems](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m6/index.md): Institutional layers, point-in-time data, scheduling, the execution funnel, and three risk gates.
-- [07 Machine Learning](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m7/index.md): How quant ML differs from Kaggle, feature engineering, walk-forward validation, and ML engineering traps.
-- [08 Research Engineering](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m8/index.md): The full research loop, pre-registration and reproducibility, a real retrospective, and the retirement mechanism.
-- [09 Microstructure](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m9/index.md): Order books and liquidity, A-share constraints, a full factor falsification, and compliance red lines.
-- [10 Expectations](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/m10/index.md): Calibrating realistic expectations, the leverage points from a current project to a mature system, and a layered reading list.
-- [Capstone Lab](https://fadewalk.github.io/data-analysis-notes/v1.0/en/docs/lab/index.md): Use one offline CSV to connect hypothesis, signal test, execution flow, and a transfer exam into one research dossier.
+- [Start from Zero](http://localhost:1313/v1.0/en/docs/zero/index.md): Ten questions that turn stocks, returns, risk, benchmarks, strategies, backtests, factors, alpha, portfolios, and systems into intuition.
+- [Terms and Map](http://localhost:1313/v1.0/en/docs/m00/index.md): Plain-language explanations of CAPM, alpha, beta, IC, and PBO, plus where each idea lives in the reference project.
+- [00 Introduction](http://localhost:1313/v1.0/en/docs/m0/index.md): Theoretical sources of alpha, the institutional pipeline, what the reference project covers, and how to read the course.
+- [01 Statistical Foundations](http://localhost:1313/v1.0/en/docs/m1/index.md): Log returns and volatility drag, the real shape of return distributions, significance tests, and multiple testing.
+- [02 Factor Research](http://localhost:1313/v1.0/en/docs/m2/index.md): From CAPM to the factor zoo, IC and layered tests, the standard research workflow, and a real engineering incident.
+- [03 Backtesting](http://localhost:1313/v1.0/en/docs/m3/index.md): Vectorized and event-driven engines, look-ahead bias, data traps, cost friction, and overfitting.
+- [04 Performance](http://localhost:1313/v1.0/en/docs/m4/index.md): Metric systems, annualization traps, return attribution, and tail-risk measurement.
+- [05 Portfolio](http://localhost:1313/v1.0/en/docs/m5/index.md): The mathematics of diversification, position sizing as multiplication, volatility targeting, and code-level guards.
+- [06 Trading Systems](http://localhost:1313/v1.0/en/docs/m6/index.md): Institutional layers, point-in-time data, scheduling, the execution funnel, and three risk gates.
+- [07 Machine Learning](http://localhost:1313/v1.0/en/docs/m7/index.md): How quant ML differs from Kaggle, feature engineering, walk-forward validation, and ML engineering traps.
+- [08 Research Engineering](http://localhost:1313/v1.0/en/docs/m8/index.md): The full research loop, pre-registration and reproducibility, a real retrospective, and the retirement mechanism.
+- [09 Microstructure](http://localhost:1313/v1.0/en/docs/m9/index.md): Order books and liquidity, A-share constraints, a full factor falsification, and compliance red lines.
+- [10 Expectations](http://localhost:1313/v1.0/en/docs/m10/index.md): Calibrating realistic expectations, the leverage points from a current project to a mature system, and a layered reading list.
+- [Capstone Lab](http://localhost:1313/v1.0/en/docs/lab/index.md): Use one offline CSV to connect hypothesis, signal test, execution flow, and a transfer exam into one research dossier.
 
 ## Site locales
 
-- [简体中文](https://fadewalk.github.io/data-analysis-notes/v1.0/index.md)
-- [English](https://fadewalk.github.io/data-analysis-notes/v1.0/en/index.md)
+- [简体中文](http://localhost:1313/v1.0/index.md)
+- [English](http://localhost:1313/v1.0/en/index.md)
 
 ## Site versions
 
-- [v1.1](https://fadewalk.github.io/data-analysis-notes/en/index.md)
-- [v1.0](https://fadewalk.github.io/data-analysis-notes/v1.0/en/index.md)
+- [v1.1](http://localhost:1313/en/index.md)
+- [v1.0](http://localhost:1313/v1.0/en/index.md)

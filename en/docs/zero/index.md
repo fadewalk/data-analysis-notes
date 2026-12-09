@@ -204,6 +204,7 @@ If you have absolutely zero knowledge, follow this order and don’t start with 
 
 Backlinks:
 
+- [Course](/en/docs/)
 - [00 Introduction](/en/docs/m0/)
 - [Terms and Map](/en/docs/m00/)
 - [01 Statistical Foundations](/en/docs/m1/)

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>课程 on 数据分析手册</title>
-    <link>https://fadewalk.github.io/data-analysis-notes/docs/</link>
+    <link>http://localhost:1313/docs/</link>
     <description>Recent content in 课程 on 数据分析手册</description>
     <generator>Hugo</generator>
     <language>zh-CN</language>
@@ -12,133 +12,133 @@
       <lastBuildDate>Wed, 09 Dec 2026 03:10:15 +0800</lastBuildDate>
     
     
-      <atom:link href="https://fadewalk.github.io/data-analysis-notes/docs/index.xml" rel="self" type="application/rss+xml" />
+      <atom:link href="http://localhost:1313/docs/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
         <title>贯穿实战线｜一份研究档案的四次交付</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/lab/</link>
+        <link>http://localhost:1313/docs/lab/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/lab/</guid>
+        <guid>http://localhost:1313/docs/lab/</guid>
         <description>&lt;blockquote&gt;&#xA;&lt;p&gt;这条实战线是可选的：不要求读数据库，也不要求写代码。只想理解方法时，读四次交付、规格和评分表即可；想动手时再用离线 CSV 跑一遍。&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;课程模块教你每一环怎么做，这条线让你在同一道题上把它们连起来做一遍。整条线只用一个研究假设和一份可离线运行的样例数据：四个阶段各交一份产出——研究假设卡、信号检验报告、信号到成交的流程图与检查记录、迁移考核——四份产出累积成同一份研究档案。前两个阶段给完整示范，你照着复算；第三个阶段只给规格，想动手时自己写代码，不想写代码就只读规格和评分表；第四个阶段换一份没见过的数据、再换一个条件，独立做完，最后用评分表定位该回哪一章回练。&lt;/p&gt;</description>
       </item>
     <item>
         <title>模块 10｜心态预期与路线</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m10/</link>
+        <link>http://localhost:1313/docs/m10/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m10/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“夏普、回撤、超额”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 02、04 节。本模块先回答：&lt;strong&gt;怎样判断自己是在稳步进步，还是在追一个不现实的收益目标？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m10/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“夏普、回撤、超额”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 02、04 节。本模块先回答：&lt;strong&gt;怎样判断自己是在稳步进步，还是在追一个不现实的收益目标？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>模块 9｜微观结构与 A 股</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m9/</link>
+        <link>http://localhost:1313/docs/m9/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m9/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“订单簿、价差、T+1”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 05、10 节。本章先回答一个问题：&lt;strong&gt;为什么回测里按收盘价成交，现实里可能做不到？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m9/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“订单簿、价差、T+1”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 05、10 节。本章先回答一个问题：&lt;strong&gt;为什么回测里按收盘价成交，现实里可能做不到？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>模块 8｜研究工程化</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m8/</link>
+        <link>http://localhost:1313/docs/m8/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m8/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“假设、复核、影子期”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 06、10 节。本章先回答一个问题：&lt;strong&gt;一个想法怎样才算真的走完一生？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;个人量化最稀缺的不是想法，是把想法可靠地走完一生的流程。机构研究的壁垒不在某个模型，在&amp;quot;假设怎么登记、检验怎么复核、上线怎么放量、失败怎么退役&amp;quot;这条流水线。本模块四章：完整研究循环（8.1）、预注册与可复现（8.2）、一个真实复盘（8.3）、退役机制（8.4）。核心立场：把研究从&amp;quot;手艺&amp;quot;变成&amp;quot;工程&amp;quot;——任何一步不可复现、不可审计、不可退出，最终都会变成账面上的损失。&lt;/p&gt;</description>
+        <guid>http://localhost:1313/docs/m8/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“假设、复核、影子期”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 06、10 节。本章先回答一个问题：&lt;strong&gt;一个想法怎样才算真的走完一生？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;个人量化最稀缺的不是想法，是把想法可靠地走完一生的流程。机构研究的壁垒不在某个模型，在&amp;quot;假设怎么登记、检验怎么复核、上线怎么放量、失败怎么退役&amp;quot;这条流水线。本模块四章：完整研究循环（8.1）、预注册与可复现（8.2）、一个真实复盘（8.3）、退役机制（8.4）。核心立场：把研究从&amp;quot;手艺&amp;quot;变成&amp;quot;工程&amp;quot;——任何一步不可复现、不可审计、不可退出，最终都会变成账面上的损失。&lt;/p&gt;</description>
       </item>
     <item>
         <title>模块 7｜机器学习</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m7/</link>
+        <link>http://localhost:1313/docs/m7/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m7/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“特征、标签、过拟合”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 06、07 节。本章先回答一个问题：&lt;strong&gt;机器学习在量化里到底放大什么？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;机器学习在量化里的名声两极：要么被吹成点石成金，要么被贬为高级过拟合器。本模块要你站在中间——知道它在哪里有效（放大微弱的真实信号）、在哪里失效（低信噪比数据上的高复杂度模型），以及把它安全接到参考项目上需要哪些工程纪律。四章：认知差异（7.1）、特征工程与重要性解读（7.2）、Walk-forward 与滚动验证（7.3）、ML 工程坑（7.4）。核心立场：量化 ML 的成败一半在方法论（克制），一半在工程（训练与推理分离）。&lt;/p&gt;</description>
+        <guid>http://localhost:1313/docs/m7/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“特征、标签、过拟合”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 06、07 节。本章先回答一个问题：&lt;strong&gt;机器学习在量化里到底放大什么？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;机器学习在量化里的名声两极：要么被吹成点石成金，要么被贬为高级过拟合器。本模块要你站在中间——知道它在哪里有效（放大微弱的真实信号）、在哪里失效（低信噪比数据上的高复杂度模型），以及把它安全接到参考项目上需要哪些工程纪律。四章：认知差异（7.1）、特征工程与重要性解读（7.2）、Walk-forward 与滚动验证（7.3）、ML 工程坑（7.4）。核心立场：量化 ML 的成败一半在方法论（克制），一半在工程（训练与推理分离）。&lt;/p&gt;</description>
       </item>
     <item>
         <title>模块 6｜交易系统架构</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m6/</link>
+        <link>http://localhost:1313/docs/m6/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m6/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“数据、订单、风控”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 10 节。本章先回答一个问题：&lt;strong&gt;一条信号从想法到成交，中间要经过哪些环节？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m6/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“数据、订单、风控”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 10 节。本章先回答一个问题：&lt;strong&gt;一条信号从想法到成交，中间要经过哪些环节？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>模块 5｜组合与仓位</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m5/</link>
+        <link>http://localhost:1313/docs/m5/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m5/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“组合、相关性、仓位”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 09 节。本章先回答一个问题：&lt;strong&gt;为什么买很多只股票，不等于分散？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;前四个模块都在回答&amp;quot;策略行不行&amp;quot;；本模块回答&amp;quot;给多少仓、怎么放，好策略才不会被坏仓位毁掉&amp;quot;。仓位管理不产生 Alpha，但它决定 Alpha 能不能活到年底。四条主线：分散化的数学（5.1）、仓位与优势的乘法（5.2）、把仓位交给波动率（5.3）、把这一切变成代码闸门（5.4）。核心立场：仓位是最容易&amp;quot;感觉良好、实际失控&amp;quot;的环节，所以它必须数学化、然后工程化。&lt;/p&gt;</description>
+        <guid>http://localhost:1313/docs/m5/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“组合、相关性、仓位”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 09 节。本章先回答一个问题：&lt;strong&gt;为什么买很多只股票，不等于分散？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;前四个模块都在回答&amp;quot;策略行不行&amp;quot;；本模块回答&amp;quot;给多少仓、怎么放，好策略才不会被坏仓位毁掉&amp;quot;。仓位管理不产生 Alpha，但它决定 Alpha 能不能活到年底。四条主线：分散化的数学（5.1）、仓位与优势的乘法（5.2）、把仓位交给波动率（5.3）、把这一切变成代码闸门（5.4）。核心立场：仓位是最容易&amp;quot;感觉良好、实际失控&amp;quot;的环节，所以它必须数学化、然后工程化。&lt;/p&gt;</description>
       </item>
     <item>
         <title>模块 4｜绩效评估</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m4/</link>
+        <link>http://localhost:1313/docs/m4/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m4/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“收益、波动、回撤”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 02、03 节。本章先回答一个问题：&lt;strong&gt;一条净值曲线，怎么判断是本事还是运气？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m4/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“收益、波动、回撤”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 02、03 节。本章先回答一个问题：&lt;strong&gt;一条净值曲线，怎么判断是本事还是运气？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>模块 3｜回测科学</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m3/</link>
+        <link>http://localhost:1313/docs/m3/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m3/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“策略、回测、成交价”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 05、06 节。本章先回答一个问题：&lt;strong&gt;为什么历史数据上赚钱，不等于未来能赚钱？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m3/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“策略、回测、成交价”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 05、06 节。本章先回答一个问题：&lt;strong&gt;为什么历史数据上赚钱，不等于未来能赚钱？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>模块 2｜因子研究：从想法到可检验的 Alpha</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m2/</link>
+        <link>http://localhost:1313/docs/m2/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m2/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“收益、基准、β、alpha”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 04、07、08 节。本章先回答一个问题：&lt;strong&gt;为什么同一只股票，有人只赚市场的钱，有人能赚市场之外的钱？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m2/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“收益、基准、β、alpha”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 04、07、08 节。本章先回答一个问题：&lt;strong&gt;为什么同一只股票，有人只赚市场的钱，有人能赚市场之外的钱？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>模块 1｜统计地基：量化研究的三块基石</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m1/</link>
+        <link>http://localhost:1313/docs/m1/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m1/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“收益、复利、波动”。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 02、03 节。本章先回答一个问题：&lt;strong&gt;为什么只看“平均收益”，会低估真实账户的损耗？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m1/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“收益、复利、波动”。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 02、03 节。本章先回答一个问题：&lt;strong&gt;为什么只看“平均收益”，会低估真实账户的损耗？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>模块 0｜导论：Alpha 从哪里来</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m0/</link>
+        <link>http://localhost:1313/docs/m0/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m0/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“市场、指数、alpha”这几个词。如果还不熟，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 01、04、08 节。本章先回答一个问题：&lt;strong&gt;如果市场很有效，个人还有没有机会？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m0/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;读前背景（零基础）&lt;/strong&gt;：这一章会用到“市场、指数、alpha”这几个词。如果还不熟，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt; 的 01、04、08 节。本章先回答一个问题：&lt;strong&gt;如果市场很有效，个人还有没有机会？&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>开始之前｜术语背景与功能地图</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/m00/</link>
+        <link>http://localhost:1313/docs/m00/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/m00/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;这套课程不要求你读数据库，也不要求你写代码。它首先是一本理论教材：&lt;strong&gt;先补背景，再讲原理，最后告诉你这个原理在参考项目里落在哪个菜单、哪个页面。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;完全零基础的话，先读 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/zero/&#34;&gt;零基础起步&lt;/a&gt;；再回到这一页查术语。遇到 CAPM、α、β、IC、PBO 这些词，先在这一页查一句人话解释；再回章节看公式和推导；最后按功能地图打开页面看一眼。不要一上来就背符号，也不要假装自己已经懂了。&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/m00/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;这套课程不要求你读数据库，也不要求你写代码。它首先是一本理论教材：&lt;strong&gt;先补背景，再讲原理，最后告诉你这个原理在参考项目里落在哪个菜单、哪个页面。&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;完全零基础的话，先读 &lt;a href=&#34;http://localhost:1313/docs/zero/&#34;&gt;零基础起步&lt;/a&gt;；再回到这一页查术语。遇到 CAPM、α、β、IC、PBO 这些词，先在这一页查一句人话解释；再回章节看公式和推导；最后按功能地图打开页面看一眼。不要一上来就背符号，也不要假装自己已经懂了。&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>零基础起步｜先懂这 10 件事</title>
-        <link>https://fadewalk.github.io/data-analysis-notes/docs/zero/</link>
+        <link>http://localhost:1313/docs/zero/</link>
         
         
         
-        <guid>https://fadewalk.github.io/data-analysis-notes/docs/zero/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;这一页是整门课的前置背景。你不需要金融学位，也不需要会写代码；只要跟着 10 个问题，把“股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统”这些词变成直觉。&lt;/p&gt;&#xA;&lt;p&gt;读法：每个小节只记一句“它在回答什么问题”；公式看不懂先跳过，后面模块会展开。读完再进 &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/m00/#%e6%9c%af%e8%af%ad%e4%b8%8e%e8%83%8c%e6%99%af&#34;&gt;术语表&lt;/a&gt; 和模块 0。&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>http://localhost:1313/docs/zero/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;这一页是整门课的前置背景。你不需要金融学位，也不需要会写代码；只要跟着 10 个问题，把“股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统”这些词变成直觉。&lt;/p&gt;&#xA;&lt;p&gt;读法：每个小节只记一句“它在回答什么问题”；公式看不懂先跳过，后面模块会展开。读完再进 &lt;a href=&#34;http://localhost:1313/docs/m00/#%e6%9c%af%e8%af%ad%e4%b8%8e%e8%83%8c%e6%99%af&#34;&gt;术语表&lt;/a&gt; 和模块 0。&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     
   </channel>

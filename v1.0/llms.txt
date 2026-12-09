@@ -4,31 +4,31 @@
 
 ## Site index
 
-- [Home page](https://fadewalk.github.io/data-analysis-notes/v1.0/index.md)
+- [Home page](http://localhost:1313/v1.0/index.md)
 
 ## Documentation index
 
-- [零基础起步](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/zero/index.md): 用 10 个问题，把股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统变成直觉。
-- [术语与功能地图](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m00/index.md): CAPM、α、β、IC、PBO 的人话解释，以及课程每个原理对应的菜单和页面。
-- [00 导论](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m0/index.md): Alpha 的理论来源、机构玩家的完整管道、参考项目覆盖了哪一段，以及这门课怎么读。
-- [01 统计地基](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m1/index.md): 对数收益与波动拖累、收益分布的真实形状、显著性检验与多重检验。
-- [02 因子研究](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m2/index.md): 从 CAPM 到因子动物园、IC 与分层检验、标准研究流程，以及一个真实工程事故。
-- [03 回测科学](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m3/index.md): 向量化与事件驱动两条轨道，以及前视偏差、数据陷阱、成本摩擦和过拟合四个敌人。
-- [04 绩效评估](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m4/index.md): 指标体系与现实标尺、年化口径的坑、收益归因、尾部风险度量。
-- [05 组合与仓位](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m5/index.md): 分散化的数学、仓位与优势的乘法、波动率目标，以及把仓位变成代码闸门。
-- [06 交易系统](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m6/index.md): 机构分层与参考项目的 9 模块、时点数据与幂等键、调度守护、执行漏斗、风控三道闸。
-- [07 机器学习](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m7/index.md): 量化 ML 与 Kaggle 的差异、特征工程、Walk-forward 验证与 ML 工程坑。
-- [08 研究工程](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m8/index.md): 完整研究循环、预注册与可复现、一个真实复盘，以及策略的退役机制。
-- [09 微观结构](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m9/index.md): 订单簿与流动性、A 股制度约束、一个因子的完整证伪过程，以及个人量化的合规红线。
-- [10 心态与路线](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/m10/index.md): 校准现实预期、找到从当前项目到成熟体系的杠杆点，以及按深度分层的书单和毕业设计。
-- [实战线](https://fadewalk.github.io/data-analysis-notes/v1.0/docs/lab/index.md): 用一份离线 CSV，把研究假设、信号检验、成交链路和迁移考核连成一份完整研究档案。
+- [零基础起步](http://localhost:1313/v1.0/docs/zero/index.md): 用 10 个问题，把股票、收益、风险、基准、策略、回测、因子、alpha、组合、系统变成直觉。
+- [术语与功能地图](http://localhost:1313/v1.0/docs/m00/index.md): CAPM、α、β、IC、PBO 的人话解释，以及课程每个原理对应的菜单和页面。
+- [00 导论](http://localhost:1313/v1.0/docs/m0/index.md): Alpha 的理论来源、机构玩家的完整管道、参考项目覆盖了哪一段，以及这门课怎么读。
+- [01 统计地基](http://localhost:1313/v1.0/docs/m1/index.md): 对数收益与波动拖累、收益分布的真实形状、显著性检验与多重检验。
+- [02 因子研究](http://localhost:1313/v1.0/docs/m2/index.md): 从 CAPM 到因子动物园、IC 与分层检验、标准研究流程，以及一个真实工程事故。
+- [03 回测科学](http://localhost:1313/v1.0/docs/m3/index.md): 向量化与事件驱动两条轨道，以及前视偏差、数据陷阱、成本摩擦和过拟合四个敌人。
+- [04 绩效评估](http://localhost:1313/v1.0/docs/m4/index.md): 指标体系与现实标尺、年化口径的坑、收益归因、尾部风险度量。
+- [05 组合与仓位](http://localhost:1313/v1.0/docs/m5/index.md): 分散化的数学、仓位与优势的乘法、波动率目标，以及把仓位变成代码闸门。
+- [06 交易系统](http://localhost:1313/v1.0/docs/m6/index.md): 机构分层与参考项目的 9 模块、时点数据与幂等键、调度守护、执行漏斗、风控三道闸。
+- [07 机器学习](http://localhost:1313/v1.0/docs/m7/index.md): 量化 ML 与 Kaggle 的差异、特征工程、Walk-forward 验证与 ML 工程坑。
+- [08 研究工程](http://localhost:1313/v1.0/docs/m8/index.md): 完整研究循环、预注册与可复现、一个真实复盘，以及策略的退役机制。
+- [09 微观结构](http://localhost:1313/v1.0/docs/m9/index.md): 订单簿与流动性、A 股制度约束、一个因子的完整证伪过程，以及个人量化的合规红线。
+- [10 心态与路线](http://localhost:1313/v1.0/docs/m10/index.md): 校准现实预期、找到从当前项目到成熟体系的杠杆点，以及按深度分层的书单和毕业设计。
+- [实战线](http://localhost:1313/v1.0/docs/lab/index.md): 用一份离线 CSV，把研究假设、信号检验、成交链路和迁移考核连成一份完整研究档案。
 
 ## Site locales
 
-- [简体中文](https://fadewalk.github.io/data-analysis-notes/v1.0/index.md)
-- [English](https://fadewalk.github.io/data-analysis-notes/v1.0/en/index.md)
+- [简体中文](http://localhost:1313/v1.0/index.md)
+- [English](http://localhost:1313/v1.0/en/index.md)
 
 ## Site versions
 
-- [v1.1](https://fadewalk.github.io/data-analysis-notes/index.md)
-- [v1.0](https://fadewalk.github.io/data-analysis-notes/v1.0/index.md)
+- [v1.1](http://localhost:1313/index.md)
+- [v1.0](http://localhost:1313/v1.0/index.md)

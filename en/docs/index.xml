@@ -9,7 +9,7 @@
     
     
     
-      <lastBuildDate>Wed, 09 Dec 2026 09:20:38 +0800</lastBuildDate>
+      <lastBuildDate>Wed, 09 Dec 2026 09:35:46 +0800</lastBuildDate>
     
     
       <atom:link href="https://fadewalk.github.io/data-analysis-notes/en/docs/index.xml" rel="self" type="application/rss+xml" />
@@ -21,7 +21,7 @@
         
         
         <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/lab/</guid>
-        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The lab is optional and does not require a database. It takes one research hypothesis and one offline CSV through four deliverables: a hypothesis card, a signal test report, an execution-flow check, and a transfer exam on unseen data.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;The four deliverables and their acceptance criteria.&lt;/li&gt;&#xA;&lt;li&gt;The offline dataset and field conventions.&lt;/li&gt;&#xA;&lt;li&gt;A reproducible research workflow.&lt;/li&gt;&#xA;&lt;li&gt;A scoring rubric that maps weaknesses back to chapters.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/lab/&#34;&gt;penetrating the actual battle line&lt;/a&gt;.&lt;/p&gt;</description>
+        <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The lab is optional and does not require a database. It takes one research hypothesis and one offline CSV through four deliverables: a hypothesis card, a signal test report, an execution-flow check, and a transfer exam on unseen data.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;The four deliverables and their acceptance criteria.&lt;/li&gt;&#xA;&lt;li&gt;The offline dataset and field conventions.&lt;/li&gt;&#xA;&lt;li&gt;A reproducible research workflow.&lt;/li&gt;&#xA;&lt;li&gt;A scoring rubric that maps weaknesses back to chapters.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/lab/&#34;&gt;中文实战线&lt;/a&gt;.&lt;/p&gt;</description>
       </item>
     <item>
         <title>Module 10 — Expectations and Roadmap</title>

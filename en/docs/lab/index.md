@@ -19,7 +19,7 @@ The lab is optional and does not require a database. It takes one research hypot
 - A reproducible research workflow.
 - A scoring rubric that maps weaknesses back to chapters.
 
-The Chinese full text is authoritative: [penetrating the actual battle line](/docs/lab/).
+The Chinese full text is authoritative: [中文实战线](https://fadewalk.github.io/data-analysis-notes/docs/lab/).
 
 ---
 

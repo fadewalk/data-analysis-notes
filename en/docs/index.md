@@ -19,7 +19,7 @@ Every chapter has a full English edition. Formulas, code, figures, and the techn
 3. Read modules 0–10 in order.
 4. Walk the [Capstone Lab](/en/docs/lab/) when you want to practice.
 
-The Chinese original is available at [中文字幕](/docs/).
+The Chinese original is available at [中文原文](https://fadewalk.github.io/data-analysis-notes/docs/).
 
 ---
 

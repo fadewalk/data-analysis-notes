@@ -302,7 +302,6 @@ If it actually annualizes 14% over the long term, the extra `14% − 11.6% = 2.4
 
 Backlinks:
 
-- [Course](/en/docs/)
 - [00 Introduction](/en/docs/m0/)
 - [02 Factor Research](/en/docs/m2/)
 - [Start from Zero](/en/docs/zero/)

@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Data Analysis Handbook</title>
-    <link>http://localhost:1313/en/</link>
+    <link>https://fadewalk.github.io/data-analysis-notes/en/</link>
     <description>Recent content on Data Analysis Handbook</description>
     <generator>Hugo</generator>
     <language>en-US</language>
@@ -12,133 +12,133 @@
       <lastBuildDate>Wed, 09 Dec 2026 09:36:36 +0800</lastBuildDate>
     
     
-      <atom:link href="http://localhost:1313/en/index.xml" rel="self" type="application/rss+xml" />
+      <atom:link href="https://fadewalk.github.io/data-analysis-notes/en/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
         <title>Capstone Lab — Four Deliverables</title>
-        <link>http://localhost:1313/en/docs/lab/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/lab/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/lab/</guid>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/lab/</guid>
         <description>&lt;h2 id=&#34;overview&#34;&gt;English overview&#xA;&lt;/h2&gt;&#xA;&lt;p&gt;The lab is optional and does not require a database. It takes one research hypothesis and one offline CSV through four deliverables: a hypothesis card, a signal test report, an execution-flow check, and a transfer exam on unseen data.&lt;/p&gt;&#xA;&lt;h2 id=&#34;coverage&#34;&gt;What it covers&#xA;&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;The four deliverables and their acceptance criteria.&lt;/li&gt;&#xA;&lt;li&gt;The offline dataset and field conventions.&lt;/li&gt;&#xA;&lt;li&gt;A reproducible research workflow.&lt;/li&gt;&#xA;&lt;li&gt;A scoring rubric that maps weaknesses back to chapters.&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;p&gt;The Chinese full text is authoritative: &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/docs/lab/&#34;&gt;中文实战线&lt;/a&gt;.&lt;/p&gt;</description>
       </item>
     <item>
         <title>Module 10 — Expectations and Roadmap</title>
-        <link>http://localhost:1313/en/docs/m10/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m10/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m10/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;Sharp, retracement, and excess&amp;rdquo;. If you are not familiar with it yet, first read Sections 02 and 04 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This module first answers:&lt;strong&gt;How ​​to judge whether you are making steady progress or chasing an unrealistic income target?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m10/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;Sharp, retracement, and excess&amp;rdquo;. If you are not familiar with it yet, first read Sections 02 and 04 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This module first answers:&lt;strong&gt;How ​​to judge whether you are making steady progress or chasing an unrealistic income target?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>Module 9 — Market Microstructure and A-shares</title>
-        <link>http://localhost:1313/en/docs/m9/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m9/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m9/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;order book, spread, T+1&amp;rdquo;. If you are not familiar with it yet, first read Sections 05 and 10 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;Why is the transaction based on the closing price in the backtest possible, but it may not be possible in reality?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m9/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;order book, spread, T+1&amp;rdquo;. If you are not familiar with it yet, first read Sections 05 and 10 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;Why is the transaction based on the closing price in the backtest possible, but it may not be possible in reality?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>Module 8 — Research Engineering</title>
-        <link>http://localhost:1313/en/docs/m8/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m8/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m8/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basis)&lt;/strong&gt;: This chapter will use &amp;ldquo;hypothesis, review, shadow period&amp;rdquo;. If you are not familiar with it yet, first read Sections 06 and 10 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;How ​​can an idea truly complete a lifetime?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;The most scarce thing in personal quantification is not the idea, but the process of reliably carrying the idea through a lifetime. The barriers to institutional research are not in a certain model, but in the assembly line of &amp;ldquo;how to register a hypothesis, how to review the test, how to increase the volume when it goes online, and how to retire if it fails.&amp;rdquo; Four chapters in this module: complete research cycle (8.1), pre-registration and reproducibility (8.2), a real review (8.3), and decommissioning mechanism (8.4). Core position: Transform research from &amp;ldquo;craft&amp;rdquo; to &amp;ldquo;engineering&amp;rdquo; - any step that cannot be repeated, audited, or withdrawn will eventually turn into a loss on the books.&lt;/p&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m8/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basis)&lt;/strong&gt;: This chapter will use &amp;ldquo;hypothesis, review, shadow period&amp;rdquo;. If you are not familiar with it yet, first read Sections 06 and 10 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;How ​​can an idea truly complete a lifetime?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;The most scarce thing in personal quantification is not the idea, but the process of reliably carrying the idea through a lifetime. The barriers to institutional research are not in a certain model, but in the assembly line of &amp;ldquo;how to register a hypothesis, how to review the test, how to increase the volume when it goes online, and how to retire if it fails.&amp;rdquo; Four chapters in this module: complete research cycle (8.1), pre-registration and reproducibility (8.2), a real review (8.3), and decommissioning mechanism (8.4). Core position: Transform research from &amp;ldquo;craft&amp;rdquo; to &amp;ldquo;engineering&amp;rdquo; - any step that cannot be repeated, audited, or withdrawn will eventually turn into a loss on the books.&lt;/p&gt;</description>
       </item>
     <item>
         <title>Module 7 — Machine Learning</title>
-        <link>http://localhost:1313/en/docs/m7/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m7/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m7/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero foundation)&lt;/strong&gt;: This chapter will use &amp;ldquo;features, labels, and overfitting&amp;rdquo;. If you are not familiar with it yet, first read Sections 06 and 07 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;What exactly does machine learning amplify in quantification?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Machine learning has a polarizing reputation in quantification: either it is praised as having the Midas touch, or it is dismissed as an advanced overfitter. This module wants you to stand in the middle - know where it works (amplifying weak real signals), where it fails (high complexity models on low signal-to-noise ratio data), and what engineering disciplines are required to safely connect it to a reference project. Chapter Four: Cognitive Differences (7.1), Feature Engineering and Importance Interpretation (7.2), Walk-forward and Rolling Verification (7.3), ML Engineering Pitfalls (7.4). Core position: The success or failure of quantitative ML lies half in methodology (restraint) and half in engineering (separation of training and inference).&lt;/p&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m7/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero foundation)&lt;/strong&gt;: This chapter will use &amp;ldquo;features, labels, and overfitting&amp;rdquo;. If you are not familiar with it yet, first read Sections 06 and 07 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;What exactly does machine learning amplify in quantification?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Machine learning has a polarizing reputation in quantification: either it is praised as having the Midas touch, or it is dismissed as an advanced overfitter. This module wants you to stand in the middle - know where it works (amplifying weak real signals), where it fails (high complexity models on low signal-to-noise ratio data), and what engineering disciplines are required to safely connect it to a reference project. Chapter Four: Cognitive Differences (7.1), Feature Engineering and Importance Interpretation (7.2), Walk-forward and Rolling Verification (7.3), ML Engineering Pitfalls (7.4). Core position: The success or failure of quantitative ML lies half in methodology (restraint) and half in engineering (separation of training and inference).&lt;/p&gt;</description>
       </item>
     <item>
         <title>Module 6 — Trading System Architecture</title>
-        <link>http://localhost:1313/en/docs/m6/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m6/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m6/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Background before reading (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;data, orders, and risk control&amp;rdquo;. If you are not familiar with it yet, first read Section 10 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;What steps does a signal go through from idea to transaction?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Strategies are just the tip of the iceberg of a quantitative system. Under the water are data pipelines, scheduling guards, execution links and risk control gates. This module uses organizational layering as the coordinate system, and compares the 9 modules of the reference project one by one, and extracts engineering lessons from real project accidents: time-point data and idempotent keys (6.2), scheduling and guarding (6.3), execution funnel (6.4), and three gates of risk control (6.5). Core position: Every constraint of the architecture should be taught by real failures, not by copying textbooks.&lt;/p&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m6/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Background before reading (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;data, orders, and risk control&amp;rdquo;. If you are not familiar with it yet, first read Section 10 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;What steps does a signal go through from idea to transaction?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;Strategies are just the tip of the iceberg of a quantitative system. Under the water are data pipelines, scheduling guards, execution links and risk control gates. This module uses organizational layering as the coordinate system, and compares the 9 modules of the reference project one by one, and extracts engineering lessons from real project accidents: time-point data and idempotent keys (6.2), scheduling and guarding (6.3), execution funnel (6.4), and three gates of risk control (6.5). Core position: Every constraint of the architecture should be taught by real failures, not by copying textbooks.&lt;/p&gt;</description>
       </item>
     <item>
         <title>Module 5 — Portfolio and Position Sizing</title>
-        <link>http://localhost:1313/en/docs/m5/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m5/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m5/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;combination, correlation, and position&amp;rdquo;. If you are not familiar with it yet, please read Section 09 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt; first. This chapter first answers a question: Why does buying many stocks not mean diversification?**&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;The first four modules all answer &amp;ldquo;Is the strategy feasible?&amp;rdquo;; this module answers &amp;ldquo;How many positions should be given and how to place them so that a good strategy will not be ruined by bad positions.&amp;rdquo; Position management does not generate Alpha, but it determines whether Alpha can survive until the end of the year. Four main lines: the mathematics of diversification (5.1), the multiplication of positions and advantages (5.2), handing over positions to volatility (5.3), and turning it all into code gates (5.4). Core position: Positioning is the link that is most likely to &amp;ldquo;feel good but actually lose control&amp;rdquo;, so it must be mathematicalized and then engineered.&lt;/p&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m5/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;combination, correlation, and position&amp;rdquo;. If you are not familiar with it yet, please read Section 09 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt; first. This chapter first answers a question: Why does buying many stocks not mean diversification?**&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;p&gt;The first four modules all answer &amp;ldquo;Is the strategy feasible?&amp;rdquo;; this module answers &amp;ldquo;How many positions should be given and how to place them so that a good strategy will not be ruined by bad positions.&amp;rdquo; Position management does not generate Alpha, but it determines whether Alpha can survive until the end of the year. Four main lines: the mathematics of diversification (5.1), the multiplication of positions and advantages (5.2), handing over positions to volatility (5.3), and turning it all into code gates (5.4). Core position: Positioning is the link that is most likely to &amp;ldquo;feel good but actually lose control&amp;rdquo;, so it must be mathematicalized and then engineered.&lt;/p&gt;</description>
       </item>
     <item>
         <title>Module 4 — Performance Evaluation</title>
-        <link>http://localhost:1313/en/docs/m4/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m4/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m4/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basis)&lt;/strong&gt;: This chapter will use &amp;ldquo;return, volatility, retracement&amp;rdquo;. If you are not familiar with it yet, first read Sections 02 and 03 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;How ​​to judge whether a net worth curve is due to skill or luck?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m4/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basis)&lt;/strong&gt;: This chapter will use &amp;ldquo;return, volatility, retracement&amp;rdquo;. If you are not familiar with it yet, first read Sections 02 and 03 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;How ​​to judge whether a net worth curve is due to skill or luck?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>Module 3 — Backtesting Science</title>
-        <link>http://localhost:1313/en/docs/m3/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m3/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m3/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Background before reading (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;strategy, backtesting, and transaction price&amp;rdquo;. If you are not familiar with it yet, first read Sections 05 and 06 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;Why making money based on historical data does not mean making money in the future?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m3/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Background before reading (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;strategy, backtesting, and transaction price&amp;rdquo;. If you are not familiar with it yet, first read Sections 05 and 06 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;Why making money based on historical data does not mean making money in the future?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>Module 2 — Factor Research</title>
-        <link>http://localhost:1313/en/docs/m2/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m2/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m2/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basis)&lt;/strong&gt;: This chapter will use &amp;ldquo;revenue, benchmark, beta, alpha&amp;rdquo;. If you are not familiar with it yet, first read Sections 04, 07, and 08 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;Why do some people only make money in the market for the same stock, while others can make money outside the market?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m2/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basis)&lt;/strong&gt;: This chapter will use &amp;ldquo;revenue, benchmark, beta, alpha&amp;rdquo;. If you are not familiar with it yet, first read Sections 04, 07, and 08 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;Why do some people only make money in the market for the same stock, while others can make money outside the market?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>Module 1 — Statistical Foundations</title>
-        <link>http://localhost:1313/en/docs/m1/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m1/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m1/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;return, compound interest, and volatility&amp;rdquo;. If you are not familiar with it yet, first read Sections 02 and 03 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;Why does only looking at the &amp;ldquo;average return&amp;rdquo; underestimate the losses of the real account?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m1/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero basics)&lt;/strong&gt;: This chapter will use &amp;ldquo;return, compound interest, and volatility&amp;rdquo;. If you are not familiar with it yet, first read Sections 02 and 03 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;Why does only looking at the &amp;ldquo;average return&amp;rdquo; underestimate the losses of the real account?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>Module 0 — Introduction: Where Alpha Comes From</title>
-        <link>http://localhost:1313/en/docs/m0/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m0/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m0/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero foundation)&lt;/strong&gt;: This chapter will use the words &amp;ldquo;market, index, alpha&amp;rdquo;. If you are not familiar with it yet, first read Sections 01, 04, and 08 of &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;If the market is very efficient, do individuals still have a chance?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m0/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;Pre-reading background (zero foundation)&lt;/strong&gt;: This chapter will use the words &amp;ldquo;market, index, alpha&amp;rdquo;. If you are not familiar with it yet, first read Sections 01, 04, and 08 of &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero&lt;/a&gt;. This chapter first answers a question:&lt;strong&gt;If the market is very efficient, do individuals still have a chance?&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>Before You Start — Terms and Map</title>
-        <link>http://localhost:1313/en/docs/m00/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/m00/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/m00/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;This course does not require you to read databases or write code. It is first of all a theoretical textbook:&lt;strong&gt;First add the background, then talk about the principles, and finally tell you which menu and page this principle falls on in the reference project.&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;If you have no basic knowledge, first read &lt;a href=&#34;http://localhost:1313/en/docs/zero/&#34;&gt;Starting from Zero Basics&lt;/a&gt;; then return to this page to look up the terminology. When you encounter the words CAPM, α, β, IC, and PBO, first look up a human explanation on this page; then go back to the chapter to read the formulas and derivation; finally, open the page according to the function map and take a look. Don&amp;rsquo;t memorize symbols right from the start, and don&amp;rsquo;t pretend that you already understand them.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/m00/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;This course does not require you to read databases or write code. It is first of all a theoretical textbook:&lt;strong&gt;First add the background, then talk about the principles, and finally tell you which menu and page this principle falls on in the reference project.&lt;/strong&gt;&lt;/p&gt;&#xA;&lt;p&gt;If you have no basic knowledge, first read &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/zero/&#34;&gt;Starting from Zero Basics&lt;/a&gt;; then return to this page to look up the terminology. When you encounter the words CAPM, α, β, IC, and PBO, first look up a human explanation on this page; then go back to the chapter to read the formulas and derivation; finally, open the page according to the function map and take a look. Don&amp;rsquo;t memorize symbols right from the start, and don&amp;rsquo;t pretend that you already understand them.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     <item>
         <title>Start from Zero — Ten Ideas</title>
-        <link>http://localhost:1313/en/docs/zero/</link>
+        <link>https://fadewalk.github.io/data-analysis-notes/en/docs/zero/</link>
         
         
         
-        <guid>http://localhost:1313/en/docs/zero/</guid>
-        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;This page is the background for the entire course. You don’t need a finance degree or the ability to code; just follow these 10 questions and turn words like “stock, return, risk, benchmark, strategy, backtest, factor, alpha, portfolio, system” into intuition.&lt;/p&gt;&#xA;&lt;p&gt;Reading method: Only remember one sentence for each section: &amp;ldquo;What question is it answering?&amp;rdquo; If you don&amp;rsquo;t understand the formula, skip it first, and the modules will be expanded later. After reading, proceed to &lt;a href=&#34;http://localhost:1313/en/docs/m00/#%e6%9c%af%e8%af%ad%e4%b8%8e%e8%83%8c%e6%99%af&#34;&gt;Glossary&lt;/a&gt; and Module 0.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
+        <guid>https://fadewalk.github.io/data-analysis-notes/en/docs/zero/</guid>
+        <description>&lt;blockquote&gt;&#xA;&lt;p&gt;&lt;strong&gt;English edition.&lt;/strong&gt; This is a full English translation of the Chinese chapter. Formulas, code, links and figures are unchanged; the Chinese original remains authoritative.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;This page is the background for the entire course. You don’t need a finance degree or the ability to code; just follow these 10 questions and turn words like “stock, return, risk, benchmark, strategy, backtest, factor, alpha, portfolio, system” into intuition.&lt;/p&gt;&#xA;&lt;p&gt;Reading method: Only remember one sentence for each section: &amp;ldquo;What question is it answering?&amp;rdquo; If you don&amp;rsquo;t understand the formula, skip it first, and the modules will be expanded later. After reading, proceed to &lt;a href=&#34;https://fadewalk.github.io/data-analysis-notes/en/docs/m00/#%e6%9c%af%e8%af%ad%e4%b8%8e%e8%83%8c%e6%99%af&#34;&gt;Glossary&lt;/a&gt; and Module 0.&lt;/p&gt;&#xA;&lt;/blockquote&gt;</description>
       </item>
     
   </channel>

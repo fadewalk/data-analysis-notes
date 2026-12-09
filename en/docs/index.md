@@ -10,7 +10,7 @@ LLMS index: [llms.txt](/en/llms.txt)
 
 ## English edition {#english-edition}
 
-Every chapter has a full English edition. Formulas, code, figures, and the technical stack are identical across both languages; the Chinese original remains the authoritative text.
+Every theory chapter has a full English edition; the capstone lab currently has an English overview. Formulas, code, figures, and the technical stack are identical across both languages; the Chinese original remains the authoritative text.
 
 ## Start here {#start-here}
 
